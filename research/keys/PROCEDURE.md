@@ -33,7 +33,10 @@ a position afterwards is costly. A position enters if Ben or Nathan drew it, or
 if at least two agents drew it and the passages support it; positions merge
 only when they give the same answer for the same reason. Claude drafted them
 from Nathan's lists, Ben's two lists and the agents' extra positions; Ben
-accepted them with Nathan's delegation. Each list also groups its positions
+accepted them with Nathan's delegation. Of the 11 positions only the agents
+found, Ben folded five into Nathan's where answer and reason matched, cut two
+(Q39, passages now Off) and kept four as separate positions: Morgan (Q08),
+Ruskin, Taylor and Ford (Q18). Each list also groups its positions
 into four or five broad buckets for reporting.
 
 Result (`scripts/score-key-agents.py`), same yes/no/other on passages both
