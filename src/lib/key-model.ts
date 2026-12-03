@@ -79,21 +79,24 @@ export function validateSorting(q: string, value: unknown): Sorting {
   return { categories, off: place(s.off), unclear: place(s.unclear), done: s.done === true, savedAt: "", version: 0 };
 }
 export const content = (s: Sorting) => JSON.stringify([s.categories, s.off, s.unclear]);
-export function allIndependentDone(s: Study) {
-  return pools.every((p) => (["ben", "nathan"] as Coder[]).every((c) => s.sortings[c][p.question]?.done && complete(p.question, s.sortings[c][p.question]))) &&
-    agents.every((a) => s.runs[a] && pools.every((p) => s.runs[a]!.sortings[p.question]?.done && complete(p.question, s.runs[a]!.sortings[p.question])));
-}
+// Ben, 3 Dec 2026: the historians' lists lock and their comparison opens once
+// both historians finish all six. Agent runs may still be imported afterwards;
+// agent results stay hidden until both runs are in and all six references lock.
+// The stored field keeps its name, independentLockedAt, so existing data loads unchanged.
+export const humansDone = (s: Study) => pools.every((p) => (["ben", "nathan"] as Coder[]).every((c) => s.sortings[c][p.question]?.done && complete(p.question, s.sortings[c][p.question])));
+export const agentsIn = (s: Study) => agents.every((a) => s.runs[a] && pools.every((p) => s.runs[a]!.sortings[p.question]?.done && complete(p.question, s.runs[a]!.sortings[p.question])));
+export const allIndependentDone = (s: Study) => humansDone(s) && agentsIn(s);
 export const jointLocked = (q: string, f?: JointList) => Boolean(f?.frozenAt && complete(q, f) && f.agreed.ben?.version === f.version && f.agreed.nathan?.version === f.version);
 export const allReferencesLocked = (s: Study) => pools.every((p) => jointLocked(p.question, s.references[p.question]));
-export const humansOpen = (s: Study) => Boolean(s.humanOpenedAt && s.independentLockedAt && allIndependentDone(s));
-export const agentsOpen = (s: Study) => humansOpen(s) && Boolean(s.agentsRevealedAt) && allReferencesLocked(s);
+export const humansOpen = (s: Study) => Boolean(s.humanOpenedAt && s.independentLockedAt && humansDone(s));
+export const agentsOpen = (s: Study) => humansOpen(s) && Boolean(s.agentsRevealedAt) && allReferencesLocked(s) && agentsIn(s);
 export const reviewLocked = (r?: DefinitionReview) => Boolean(r?.frozenAt && r.agreed.ben?.version === r.version && r.agreed.nathan?.version === r.version);
 export const reviewsLocked = (s: Study, q: string) => agents.every((a) => reviewLocked(s.reviews[q]?.[a]));
 export const allReviewsLocked = (s: Study) => pools.every((p) => reviewsLocked(s, p.question));
 export function advance(s: Study, now: string) {
-  if (allIndependentDone(s)) s.independentLockedAt ??= now;
+  if (humansDone(s)) s.independentLockedAt ??= now;
   if (s.independentLockedAt) s.humanOpenedAt ??= now;
-  if (humansOpen(s) && allReferencesLocked(s)) s.agentsRevealedAt ??= now;
+  if (humansOpen(s) && allReferencesLocked(s) && agentsIn(s)) s.agentsRevealedAt ??= now;
 }
 export function reviewCounts(q: string, reference: JointList, run: AgentRun, r: DefinitionReview) {
   const refs = reference.categories.map((c) => r.reference[c.id]?.status ?? "unresolved");

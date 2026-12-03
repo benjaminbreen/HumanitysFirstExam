@@ -33,7 +33,7 @@ export default async function KeysPage({ searchParams }: PageProps<"/keys">) {
     {intro}
     <div className="mb-6 flex flex-wrap gap-x-8 gap-y-2 text-[15px]"><span>Signed in as {coders[coder]}.</span><form action={signOut}><button className={link}>Sign out</button></form></div>
     {error && <p role="alert" className="mb-5 text-period">{error}</p>}
-    <p className="mb-5 max-w-3xl text-[15px]">{d.revealed ? "The agents’ lists are open." : d.human ? `Ben and Nathan have agreed ${d.referencesLocked} of 6 joint lists. The agents’ lists stay hidden until all six are agreed.` : d.independentLocked ? "All four have finished sorting." : "Sorting is under way. You can’t see anyone else’s list yet."}</p>
+    <p className="mb-5 max-w-3xl text-[15px]">{d.revealed ? "The agents’ lists are open." : d.human ? `Ben and Nathan have agreed ${d.referencesLocked} of 6 joint lists. Agent runs imported: ${agents.filter((a) => d.agentReceived[a]).length} of 2. The agents’ lists stay hidden until all six lists are agreed and both runs are in.` : "Sorting is under way. You can’t see anyone else’s list until Ben and Nathan have both finished."}</p>
     <div className="overflow-x-auto"><table className="w-full border-t border-rule text-left text-[14px]">
       <thead><tr className="label border-b border-line">{["Question", "Passages", "Ben", "Nathan", "Ben vs Nathan", "Joint list", "Agent check", "Final key"].map((x) => <th key={x} className="py-2 pr-4 font-normal">{x}</th>)}</tr></thead>
       <tbody>{pools.map((p, i) => {

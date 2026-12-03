@@ -48,7 +48,7 @@ for (const storage of ['file', 'redis']) test(`${storage}: all-six gates, no age
   const h = harness(storage);
   try {
     await h.as(null, () => assert.rejects(h.keys.dashboard(), /Sign in/));
-    await h.as('ben', () => assert.rejects(h.keys.comparison('Q01'), /All four must finish/));
+    await h.as('ben', () => assert.rejects(h.keys.comparison('Q01'), /must both finish/));
     await h.finishIndependent();
     let d = await h.as('ben', () => h.keys.dashboard());
     assert.equal(d.independentLocked, true); assert.equal(d.human, true); assert.equal(d.revealed, false);
@@ -68,6 +68,29 @@ for (const storage of ['file', 'redis']) test(`${storage}: all-six gates, no age
     await assert.rejects(h.keys.startJoint('Q01', 'final', 'ben'), /definition reviews/);
     if (storage === 'redis') assert.ok(h.history.length > 5);
     else assert.ok(fs.readdirSync(path.join(h.temp, 'research/keys/entries/history/passages-20261028')).length > 5);
+  } finally { h.cleanup(); }
+});
+for (const storage of ['file', 'redis']) test(`${storage}: historians' comparison opens before agent runs arrive; agents stay hidden until both runs are in`, async () => {
+  const h = harness(storage);
+  try {
+    await h.as('ben', async () => { for (const p of h.model.pools) await h.keys.saveSorting(p.question, h.sorting(p.question), 0); });
+    await h.as('ben', () => assert.rejects(h.keys.comparison('Q01'), /must both finish/));
+    const saved = JSON.stringify((await h.store.readStudy()).sortings.ben);
+    await h.as('nathan', async () => { for (const p of h.model.pools) await h.keys.saveSorting(p.question, h.sorting(p.question), 0); });
+    let d = await h.as('ben', () => h.keys.dashboard());
+    assert.equal(d.human, true); assert.equal(d.revealed, false);
+    assert.equal(JSON.stringify((await h.store.readStudy()).sortings.ben), saved);
+    await assert.rejects(h.keys.saveSorting('Q01', h.sorting('Q01'), 1), /locked/);
+    assert.equal((await h.keys.comparison('Q01')).runs, null);
+    await h.keys.importAgentRun(h.run('opus'));
+    for (const p of h.model.pools) await h.lockReference(p.question);
+    assert.equal((await h.keys.dashboard()).revealed, false);
+    assert.equal((await h.keys.comparison()).runs, null);
+    await assert.rejects(h.keys.reviewFor('Q01'), /stay hidden/);
+    await h.keys.importAgentRun(h.run('sol'));
+    d = await h.keys.dashboard(); assert.equal(d.revealed, true);
+    assert.match(JSON.stringify((await h.keys.comparison()).runs), /HIDDEN_OPUS_CLAIM/);
+    await assert.rejects(h.keys.importAgentRun(h.run('sol')), /already recorded/);
   } finally { h.cleanup(); }
 });
 test('compare-and-set prevents lost edits and approvals of an unseen version', async () => {

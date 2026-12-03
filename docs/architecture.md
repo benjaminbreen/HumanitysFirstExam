@@ -98,8 +98,8 @@ the relevant pages.
 | `/sources` | All works; filters (`?lang=&form=&century=&text=`) and sort (`?sort=`) |
 | `/sources/[id]` | One work: record, its answer to each question, passages |
 | `/keys` | Four-sorter progress, allowed pooled comparisons, and further-use decisions. Before human references lock, no agent content or scores are returned |
-| `/keys/[q]` | Shared written instructions and the signed-in historian's independent sorting. Earlier entries load as unfinished drafts. All independent lists lock together when all four sorters finish all six questions |
-| `/keys/[q]/agreement` | Opens after all independent lists lock. Only Ben and Nathan are returned until all six human references lock; then the four historian–agent comparisons and agent lists are returned. `/compare` redirects here |
+| `/keys/[q]` | Shared written instructions and the signed-in historian's independent sorting. Earlier entries load as unfinished drafts. Both historians' lists lock together when both finish all six questions (Ben, 3 Dec 2026); agent runs can still be imported afterwards |
+| `/keys/[q]/agreement` | Opens after both historians' lists lock. Only Ben and Nathan are returned until all six human references lock and both agent runs are imported; then the four historian–agent comparisons and agent lists are returned. `/compare` redirects here |
 | `/keys/[q]/reference` | Human-only reference, started from either historian's independent list. Both approve the same content version. Frozen references are preserved separately from final keys |
 | `/keys/[q]/review` | Opens only after both historians lock all six references. Versioned definition judgments, matching position IDs, notes and recovered/missed/unsupported/discovery/unresolved counts for each agent; both historians approve the same review |
 | `/keys/[q]/final` | Starts from the saved human reference after that question's two reviews lock and both further-use decisions are recorded. Both historians approve the same final version |
@@ -178,7 +178,7 @@ A coordinator imports each envelope with
 `node scripts/import-key-agent-run.mjs <run-envelope.json>`. Set
 `KEYS_APP_URL` to the app origin (default `http://localhost:3000`) and set the
 same `KEYS_IMPORT_TOKEN` in the server and importing environment. Importing
-requires that token, not a historian cookie. Existing runs cannot be replaced.
+requires that token, not a historian cookie. Existing runs cannot be replaced, and no run is accepted after agent results are revealed. The stored field `independentLockedAt` now records when both historians' lists locked; it kept its name so existing data loads unchanged.
 The app does not call model APIs or generate runs automatically. Original drafts
 and failed outputs remain research records; do not relabel them as new runs.
 

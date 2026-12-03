@@ -19,10 +19,10 @@ function version(actual: number, expected: number) {
   if (!Number.isSafeInteger(expected) || expected < 0 || actual !== expected) throw new Error("This version has changed. Reload before saving or agreeing.");
 }
 function requireHumans(s: Study) {
-  if (!humansOpen(s)) throw new Error("All four must finish sorting first");
+  if (!humansOpen(s)) throw new Error("Ben and Nathan must both finish sorting first");
 }
 function requireAgents(s: Study) {
-  if (!agentsOpen(s)) throw new Error("Agent results stay hidden until both historians lock all six human references");
+  if (!agentsOpen(s)) throw new Error("Agent results stay hidden until both historians lock all six human references and both agent runs are imported");
 }
 function question(q: string) { if (!getPool(q)) throw new Error("Unknown question"); }
 function requireJoint(s: Study, q: string, kind: JointKind) {
@@ -64,7 +64,7 @@ export async function saveSorting(q: string, value: Sorting, expected: number) {
   const coder = await reader(), tidy = validateSorting(q, value);
   if (tidy.done && !complete(q, tidy)) throw new Error("Place every passage and write an answer, reason and direction for every position first");
   return updateStudy((s, now) => {
-    if (s.independentLockedAt) throw new Error("All independent sortings are locked");
+    if (s.independentLockedAt) throw new Error("Both historians' sortings are locked");
     version(s.sortings[coder][q]?.version ?? 0, expected);
     const next = { ...tidy, savedAt: now, version: expected + 1 };
     s.sortings[coder][q] = next;
@@ -145,7 +145,7 @@ export async function importAgentRun(value: unknown) {
     sortings[p.question] = { ...sorting, done: true, version: 1, savedAt: r.createdAt };
   }
   await updateStudy((s, now) => {
-    if (s.runs[r.agent] || s.independentLockedAt) throw new Error("This agent run is already recorded or independent sorting has locked. Original runs cannot be replaced.");
+    if (s.runs[r.agent] || s.agentsRevealedAt) throw new Error("This agent run is already recorded or agent results have been revealed. Original runs cannot be replaced.");
     s.runs[r.agent] = { agent: r.agent, model: r.model.trim(), settings: r.settings, createdAt: r.createdAt, inputVersion, instructionsVersion: instructions.version, independent: true, exposureNote: r.exposureNote, originalOutput: r.originalOutput, sortings, receivedAt: now };
   });
 }

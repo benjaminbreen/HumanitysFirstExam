@@ -12,7 +12,9 @@ dropped the advance evaluation rule: further use is decided after the review
 (step 5). On 20 November 2026 Ben cut the historians' work so the pilot can
 report by the Cosmos demo day on 8 December: steps 3 and 4 may share one
 sitting, and Claude drafts the match tables in step 4 for the historians to
-accept or reject. The `/keys` app implements these stages; storage and run-import details
+accept or reject. On 3 December 2026 Ben changed the gate so the
+historians' comparison opens once Ben and Nathan have both finished, without
+waiting for the agent runs (step 1). The `/keys` app implements these stages; storage and run-import details
 are in [architecture](../../docs/architecture.md). This document remains the
 authority for the method.
 
@@ -89,14 +91,19 @@ identifier, actual Medium effort, other available settings, date, the full run
 prompt and original output. Preserve any later
 edits separately. Do not silently repair an output and score it as the original.
 
-Save and lock **all six questions for all four sorters before revealing any
-other sorter's categories or comparison results**. If someone has already seen
+Save and lock **all six questions for both historians before revealing either
+historian's categories or the comparison**. The agent runs use the fixed
+prompt and passages above and receive nothing from the historians, so they
+may be made and imported after the historians' lists open (Ben, 3 December
+2026). No agent result is revealed before both agent runs are imported and all
+six human references are locked. An agent run cannot be imported or replaced
+after agent results are revealed. If someone has already seen
 another list, record who saw what and when before sorting. Do not call that
 work blind. The known exposure record is below.
 
 ## 2. Compare only the two human sortings
 
-Once all independent sortings are locked,
+Once both historians' sortings are locked,
 show Ben and Nathan their own lists and the Ben–Nathan comparison. Keep
 **all agent results hidden**, including scores, directions, groupings and
 category text, until the human references in step 3 are locked. Agent

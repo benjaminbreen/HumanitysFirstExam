@@ -364,7 +364,7 @@ export function Board({ q, passages, initial, labels, max, mode = "sort", locked
                   <span className="block text-[13px] text-ink-faint">
                     {missing.length && !s.done
                       ? `Still to do: ${missing.join("; ")}.`
-                      : "Marked finished. You can keep editing until all four have finished."}
+                      : "Marked finished. You can keep editing until Ben and Nathan have both finished."}
                   </span>
                 </span>
               </label>
