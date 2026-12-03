@@ -161,7 +161,7 @@ test('committed joint lists load locked and open the agents; the real file is co
     await h.as('ben', () => h.keys.closeSorting());
     const d = await h.keys.dashboard();
     assert.equal(d.referencesLocked, 6); assert.equal(d.revealed, true);
-    assert.equal((await h.keys.reviewFor('Q39')).reference.categories.length, 5);
+    assert.equal((await h.keys.reviewFor('Q39')).reference.categories.length, real.Q39.categories.length);
   } finally { h.cleanup(); }
 });
 test('compare-and-set prevents lost edits and approvals of an unseen version', async () => {

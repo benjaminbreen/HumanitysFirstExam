@@ -25,21 +25,24 @@ authority for the method.
 Nathan sorted all six questions and Ben two (Q01, Q39). On those two, they gave
 the same yes/no/other answer on 14 of 19 passages both treated as on-topic
 (74%), against a 70% bar Ben and Nathan set; most other differences were about
-which passages are on-topic. Claude merged their independent sortings into
-joint lists of four to six positions per question, and Ben accepted them with
-Nathan's delegation (`research/keys/references.json`). Each agent is scored
-against the joint lists and against each historian's original lists, so the
-Claude-drafted lists are not the only benchmark.
+which passages are on-topic.
 
-Result (`scripts/score-key-agents.py`). Same yes/no/other on passages both
-treat as on-topic: against the joint lists, Opus 5.5 81% (73/90), GPT-6.2 Sol
-78% (65/83), Fable 5.2 80% (72/90), GPT-6.2 Astra 84% (68/81); against Nathan's
-original lists 82%, 78%, 81% and 85%. Ben and Nathan agreed on 74% (14/19).
-Same on-topic/off-topic call against the joint lists: 79–84%. Grouping
-agreement is low (12–23%) because the agents used 6–15 positions per question
-against the joint lists' 4–6, so it says little here. The Claude models score
-no higher than the GPT models against Nathan's untouched lists. Six questions;
-a pilot.
+The joint lists (`research/keys/references.json`) allow up to 15 positions,
+the limit the sorters had, because passages will be added later and splitting
+a position afterwards is costly. A position enters if Ben or Nathan drew it, or
+if at least two agents drew it and the passages support it; positions merge
+only when they give the same answer for the same reason. Claude drafted them
+from Nathan's lists, Ben's two lists and the agents' extra positions; Ben
+accepted them with Nathan's delegation. Each list also groups its positions
+into four or five broad buckets for reporting.
+
+Result (`scripts/score-key-agents.py`), same yes/no/other on passages both
+treat as on-topic. Against Nathan's original lists, which no agent or Claude
+edit touched: Opus 5.5 82%, GPT-6.2 Sol 78%, Fable 5.2 81%, GPT-6.2 Astra 85%;
+Ben and Nathan agreed on 74%. Against the joint lists the figures are higher
+(81–87%), but the joint lists now include positions the agents found, so that
+comparison is partly circular; report the comparison with Nathan's lists as
+the main one. Six questions; a pilot.
 
 The steps below describe the fuller method this replaced.
 

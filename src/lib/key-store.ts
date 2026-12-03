@@ -43,9 +43,9 @@ async function decode(raw: string): Promise<Study> {
   const s = JSON.parse(raw) as Study;
   if (s.schema === 2 && s.inputVersion === LEGACY_INPUT_VERSION && !Object.keys(s.runs ?? {}).length) s.inputVersion = inputVersion;
   if (s.schema !== 2 || s.inputVersion !== inputVersion) throw new Error("The stored study uses different inputs or agent settings. Preserve it and start a new study before changing passages, instructions or agent configurations.");
-  // Joint lists committed to research/keys/references.json replace unlocked references.
+  // Joint lists committed to research/keys/references.json are the references; the file wins.
   for (const [q, value] of Object.entries(fileReferences)) {
-    if (!pools.some((p) => p.question === q) || s.references[q]?.frozenAt) continue;
+    if (!pools.some((p) => p.question === q)) continue;
     const at = "2026-12-03T00:00:00.000Z";
     const list = { ...validateSorting(q, value), done: true, savedAt: at, version: 1 };
     if (!complete(q, list)) { console.error(`Skipped committed ${q} joint list: incomplete`); continue; }
