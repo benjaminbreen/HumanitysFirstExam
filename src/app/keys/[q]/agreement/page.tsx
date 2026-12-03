@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { AgreementKey, AgreementTable } from "@/components/Agreement";
 import { PageTitle } from "@/components/PageTitle";
 import { currentCoder } from "@/lib/coding";
-import { agents, agentNames, comparison, dashboard, directionLabels, getPool, tally, type Sorting } from "@/lib/keys";
+import { agents, agentNames, agentTag, comparison, dashboard, directionLabels, getPool, tally, type Sorting } from "@/lib/keys";
 
 export const metadata: Metadata = { title: "Agreement", robots: { index: false } };
 export default async function AgreementPage({ params }: PageProps<"/keys/[q]/agreement">) {
@@ -13,15 +13,17 @@ export default async function AgreementPage({ params }: PageProps<"/keys/[q]/agr
   if (!(await currentCoder())) redirect(`/keys/${q.toLowerCase()}`);
   const d = await dashboard();
   const head = <PageTitle title={`${q}: agreement`}><p>{pool.text}</p></PageTitle>;
-  if (!d.human) return <>{head}<p>This opens when Ben and Nathan have both finished sorting. <Link href="/keys" className="text-modern hover:underline">See progress</Link>.</p></>;
+  if (!d.human) return <>{head}<p>This opens when sorting is closed. <Link href="/keys" className="text-modern hover:underline">See progress</Link>.</p></>;
   // No agent records are returned by this server accessor until every human reference locks.
   const c = await comparison(q), labels = directionLabels(q);
-  const lists: { who: string; tag: string; s: Sorting }[] = [{ who: "Ben", tag: "B", s: c.ben[q] }, { who: "Nathan", tag: "N", s: c.nathan[q] }];
-  const rows = [{ pair: "Ben and Nathan", t: tally(q, c.ben[q], c.nathan[q]) }];
+  // Only finished historian lists are compared (Ben, 3 Dec 2026).
+  const humans = ([["Ben", "B", c.ben[q]], ["Nathan", "N", c.nathan[q]]] as const).filter(([, , s]) => s).map(([who, tag, s]) => ({ who, tag, s: s! }));
+  const lists: { who: string; tag: string; s: Sorting }[] = [...humans];
+  const rows = humans.length === 2 ? [{ pair: "Ben and Nathan", t: tally(q, humans[0].s, humans[1].s) }] : [];
   if (c.runs) for (const a of agents) {
     const s = c.runs[a]!.sortings[q];
-    lists.push({ who: agentNames[a], tag: a === "opus" ? "O" : "S", s });
-    rows.push({ pair: `Ben and ${agentNames[a]}`, t: tally(q, c.ben[q], s) }, { pair: `Nathan and ${agentNames[a]}`, t: tally(q, c.nathan[q], s) });
+    lists.push({ who: agentNames[a], tag: agentTag(a), s });
+    for (const h of humans) rows.push({ pair: `${h.who} and ${agentNames[a]}`, t: tally(q, h.s, s) });
   }
   const at = (s: Sorting, tag: string, id: string) => {
     const i = s.categories.findIndex((cat) => cat.passages.includes(id));
@@ -29,7 +31,7 @@ export default async function AgreementPage({ params }: PageProps<"/keys/[q]/agr
   };
   return <>
     <p className="mb-4 text-[14px]"><Link href="/keys" className="text-modern hover:underline">← All questions</Link></p>{head}
-    <section className="-mt-6 mb-10"><AgreementTable rows={rows} /><AgreementKey />
+    <section className="-mt-6 mb-10">{humans.length < 2 && <p className="mb-3 text-[14.5px]">Only {humans[0]?.who}’s list was finished for this question, so there is no Ben–Nathan comparison here.</p>}{rows.length > 0 && <><AgreementTable rows={rows} /><AgreementKey /></>}
       <p className="mt-3 text-[14.5px]">{d.revealed ? <Link href={`/keys/${q.toLowerCase()}/review`} className="text-modern hover:underline">Check the agents →</Link> : <>The agents’ results stay hidden for now. <Link href={`/keys/${q.toLowerCase()}/reference`} className="text-modern hover:underline">Make the joint list →</Link></>}</p>
     </section>
     <section className="mb-10 overflow-x-auto"><h2 className="label mb-3">Each passage</h2><table className="w-full text-left text-[14px]"><thead><tr className="label border-b border-rule"><th className="py-2 pr-4 font-normal">Passage</th>{lists.map((l) => <th key={l.tag} className="py-2 pr-4 font-normal">{l.who}</th>)}</tr></thead><tbody>

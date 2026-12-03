@@ -14,7 +14,9 @@ report by the Cosmos demo day on 8 December: steps 3 and 4 may share one
 sitting, and Claude drafts the match tables in step 4 for the historians to
 accept or reject. On 3 December 2026 Ben changed the gate so the
 historians' comparison opens once Ben and Nathan have both finished, without
-waiting for the agent runs (step 1). The `/keys` app implements these stages; storage and run-import details
+waiting for the agent runs (step 1). Later on 3 December 2026 Ben and Nathan
+decided that Ben's two finished questions and Nathan's six are enough, and Ben
+added two agents (see below). The `/keys` app implements these stages; storage and run-import details
 are in [architecture](../../docs/architecture.md). This document remains the
 authority for the method.
 
@@ -24,11 +26,14 @@ Can two language models identify and distinguish the arguments in a supplied
 collection of historical passages about as well as two historians working
 independently?
 
-The four sorters are Ben Breen, Nathan Davies, Claude Opus 5.5 at **Medium**
-effort (`claude-opus-5-5`), and GPT-6.1 Sol at **Medium** effort
-(`gpt-6.1-sol`). Ben selected this pair on 17 October 2026 for an affordable
-configuration that could be used beyond the pilot. This replaces the earlier
-Astra selection and High-effort recommendation. `agents.json` records the
+The sorters are Ben Breen, Nathan Davies and four agents: Claude Opus 5.5 at
+**Medium** effort (`claude-opus-5-5`), GPT-6.2 Sol at **Medium** effort
+(`gpt-6.2-sol`), Claude Fable 5.2 at **Low** effort (`claude-fable-5-2`) and
+GPT-6.2 Astra at **Low** effort (`gpt-6.2-astra`). Ben selected Opus 5.5 and
+GPT-6.1 Sol, both at Medium, on 17 October 2026 for an affordable
+configuration that could be used beyond the pilot. On 3 December 2026 he
+replaced GPT-6.1 Sol with GPT-6.2 Sol and added Fable 5.2 and GPT-6.2 Astra at
+Low, making four agent comparisons. `agents.json` records the
 required identifiers and effort; the app rejects other configurations.
 Record the actual model and settings used; a name in a prompt is not a run
 record. The agents are evaluated separately against the historians. Agreement
@@ -91,11 +96,16 @@ identifier, actual Medium effort, other available settings, date, the full run
 prompt and original output. Preserve any later
 edits separately. Do not silently repair an output and score it as the original.
 
-Save and lock **all six questions for both historians before revealing either
-historian's categories or the comparison**. The agent runs use the fixed
+Save and lock the historians' lists before revealing either historian's
+categories or the comparison. On 3 December 2026 Ben and Nathan decided that
+Ben's two finished questions and Nathan's six are enough. Ben closes sorting
+in the app once every question has at least one finished list. The Ben–Nathan
+comparison then covers only the questions both finished; on the other four,
+the joint reference starts from Nathan's list and each agent is compared with
+Nathan alone. Ben's unfinished drafts are kept but not compared or used. The agent runs use the fixed
 prompt and passages above and receive nothing from the historians, so they
 may be made and imported after the historians' lists open (Ben, 3 December
-2026). No agent result is revealed before both agent runs are imported and all
+2026). No agent result is revealed before all four agent runs are imported and all
 six human references are locked. An agent run cannot be imported or replaced
 after agent results are revealed. If someone has already seen
 another list, record who saw what and when before sorting. Do not call that
@@ -168,8 +178,8 @@ six references first; then reveal the agents.
 
 ## 4. Reveal the agent comparisons and assess their definitions
 
-Once all six human-only references are locked, reveal both agents' lists and
-the Ben–Opus, Nathan–Opus, Ben–Sol and Nathan–Sol comparisons, using the
+Once all six human-only references are locked, reveal the agents' lists and
+each agent's comparison with each historian's finished lists, using the
 measures in step 2. Agent–agent agreement is optional and has no role in deciding
 which interpretation is supported.
 

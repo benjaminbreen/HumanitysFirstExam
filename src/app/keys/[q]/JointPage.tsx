@@ -15,7 +15,7 @@ export async function JointPage({ q, kind, error }: { q: string; kind: JointKind
   const title = kind === "reference" ? "joint list" : "final position key";
   const open = d.human && (kind === "reference" || (d.revealed && agents.every((a) => d.decisions[a]) && status.reviews?.every((r) => r.locked)));
   const head = <PageTitle title={`${q}: ${title}`}><p>{pool.text}</p></PageTitle>;
-  if (!open) return <>{head}<p>{kind === "reference" ? "This opens when Ben and Nathan have both finished sorting." : "This opens after the agent checks for this question are agreed and Ben has recorded whether to use each agent further."} <Link href="/keys" className="text-modern hover:underline">See progress</Link>.</p></>;
+  if (!open) return <>{head}<p>{kind === "reference" ? "This opens when sorting is closed." : "This opens after the agent checks for this question are agreed and Ben has recorded whether to use each agent further."} <Link href="/keys" className="text-modern hover:underline">See progress</Link>.</p></>;
   const doc = await jointFor(q, kind);
   return <>
     <p className="mb-4 text-[14px]"><Link href={`/keys/${q.toLowerCase()}/${kind === "reference" ? "agreement" : "review"}`} className="text-modern hover:underline">← {kind === "reference" ? "Ben vs Nathan" : "Agent check"}</Link></p>
@@ -27,7 +27,7 @@ export async function JointPage({ q, kind, error }: { q: string; kind: JointKind
       <p>Start from your joint list. Add a position only an agent found when you both agree the passages support it, and note which agent proposed it.</p>
     </>}</div>
     {!doc.started ? <form action={startJointAction} className="flex flex-wrap gap-3"><input type="hidden" name="q" value={q} /><input type="hidden" name="kind" value={kind} />
-      {kind === "reference" ? <><button name="from" value="ben" className="border border-rule px-3 py-1.5">Start from Ben’s list</button><button name="from" value="nathan" className="border border-rule px-3 py-1.5">Start from Nathan’s list</button></> : <button name="from" value="ben" className="border border-rule px-3 py-1.5">Start from the joint list</button>}
+      {kind === "reference" ? (["ben", "nathan"] as const).filter((h) => status[h === "ben" ? "benDone" : "nathanDone"]).map((h) => <button key={h} name="from" value={h} className="border border-rule px-3 py-1.5">Start from {h === "ben" ? "Ben" : "Nathan"}’s list</button>) : <button name="from" value="ben" className="border border-rule px-3 py-1.5">Start from the joint list</button>}
     </form> : <JointEditor q={q} kind={kind} passages={pool.passages} initial={doc} labels={directionLabels(q)} me={coder} max={MAX_POSITIONS} />}
   </>;
 }

@@ -3,7 +3,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rmdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { redis, storage } from "@/lib/coding";
-import { advance, agentConfig, emptySorting, instructions, pools, type Coder, type Study } from "./key-model";
+import { advance, emptySorting, instructions, pools, type Coder, type Study } from "./key-model";
 
 // One compare-and-set document makes the study's gates and approvals atomic.
 // Ben authorized revised passage pools before sorting on 28 October 2026.
@@ -13,7 +13,13 @@ const DIR = process.env.KEYS_DATA_DIR ?? path.join(process.cwd(), "research", "k
 const FILE = path.join(DIR, `study-v2-${STUDY_ID}.json`);
 const KEY = `keys:study:v2:${STUDY_ID}`;
 const HISTORY = path.join(DIR, "history", STUDY_ID);
-export const inputVersion = createHash("sha256").update(JSON.stringify({ instructions, pools, agentConfig })).digest("hex");
+// The fingerprint covers what the sorters received: instructions and passages.
+// Agent models and effort are checked on import instead, so adding agents
+// (Ben, 3 Dec 2026) does not orphan the stored study. Records saved under the
+// earlier fingerprint, which also hashed the two-agent configuration, load
+// unchanged and take the new fingerprint on their next save.
+export const inputVersion = createHash("sha256").update(JSON.stringify({ study: STUDY_ID, instructions, pools })).digest("hex");
+const LEGACY_INPUT_VERSION = "54467f360f46bbd0226ab31a6e9643f43548c2956a4ae5dcda092a6c9849f6bb";
 const missing = (e: unknown) => (e as NodeJS.ErrnoException).code === "ENOENT";
 async function fileText(file: string) {
   try { return await readFile(file, "utf8"); } catch (e) { if (missing(e)) return ""; throw e; }
@@ -34,6 +40,7 @@ async function initialStudy(): Promise<Study> {
 async function decode(raw: string): Promise<Study> {
   if (!raw) return initialStudy();
   const s = JSON.parse(raw) as Study;
+  if (s.schema === 2 && s.inputVersion === LEGACY_INPUT_VERSION && !Object.keys(s.runs ?? {}).length) s.inputVersion = inputVersion;
   if (s.schema !== 2 || s.inputVersion !== inputVersion) throw new Error("The stored study uses different inputs or agent settings. Preserve it and start a new study before changing passages, instructions or agent configurations.");
   return s;
 }

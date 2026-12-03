@@ -117,13 +117,31 @@ pages (`src/lib/data.ts`). The new workflow does not import the preparatory
 `src/lib/key-model.ts` defines the shared types, validation, gates and agreement
 calculations. `research/keys/instructions.json` is the exact shared instruction
 text, quoted in PROCEDURE.md and displayed to historians.
-`research/keys/agents.json` defines the two configurations: `opus` is
-`claude-opus-5-5` at Medium; `sol` is `gpt-6.1-sol` at Medium. UI names and
-import checks use this configuration. The preparation script supplies the
-instructions unchanged to agents. An input hash covers those instructions,
-all six pools and the agent configurations. A changed input hash requires a
-new study, not an edit to existing results. A stored study from the earlier Astra configuration is
-preserved and rejected, never relabeled as Sol.
+`research/keys/agents.json` defines the four configurations (Ben, 3 Dec 2026):
+`opus` is `claude-opus-5-5` at Medium, `sol` is `gpt-6.2-sol` at Medium,
+`fable` is `claude-fable-5-2` at Low and `astra` is `gpt-6.2-astra` at Low.
+UI names and import checks use this configuration. An input hash covers the
+study ID, the instructions and all six pools; agent models and effort are
+checked on import, not hashed, so adding an agent leaves the stored study
+readable. A study saved under the earlier hash, which also covered the
+two-agent configuration, loads unchanged if it holds no agent runs and takes
+the new hash on its next save. Any other changed input hash requires a new
+study. A stored study from the October Astra configuration is preserved and
+rejected.
+
+Sorting closes when both historians finish all six questions, or when Ben
+closes it once every question has at least one finished list (Ben and Nathan,
+3 Dec 2026). Only finished historian lists are returned to the other historian
+or compared; a joint reference can start only from a finished list.
+
+`scripts/run-key-agent.mjs <agent>` makes one agent run through the provider
+API (`ANTHROPIC_API_KEY` or `OPENAI_API_KEY` in `.env.local`). It sends the
+shared instructions, the output format and the six pools in one fresh request,
+saves `prompt.txt`, the raw `response.json`, the unedited `original.json` and
+an import `envelope.json` under `entries/runs/<agent>/<hash prefix>/`, refuses
+to overwrite, and prints only whether the structure is valid and token counts.
+Anthropic runs use the requested effort with default adaptive thinking and no
+refusal fallback, so no other model can answer.
 
 `src/lib/key-store.ts` saves the revised 117-passage study at Redis key
 `keys:study:v2:passages-20261028`, or locally at
@@ -169,9 +187,9 @@ The coordinator selects the actual model and Medium effort, preserves the
 session and prompt, and wraps the original response in its import envelope.
 Originals and envelopes are saved under `entries/runs/opus/` and
 `entries/runs/sol/`, without printing category content.
-Record the exact model identifier, `settings.effort: "medium"`, other available
+Record the exact model identifier, `settings.effort`, other available
 settings, date, exposure note, full prompt and unedited JSON response. The import
-rejects Astra, other models, missing effort and any effort other than Medium.
+rejects other models, missing effort and any effort other than the configured one.
 All six question sortings must be valid; duplicate placements or missing definitions are rejected without silently repairing the output.
 
 A coordinator imports each envelope with

@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { approveJoint, approveReview, getPool, recordDecision, saveJoint, saveReview, saveSorting, startJoint, type Agent, type DefinitionReview, type JointKind, type Sorting } from "@/lib/keys";
+import { approveJoint, approveReview, closeSorting, getPool, recordDecision, saveJoint, saveReview, saveSorting, startJoint, type Agent, type DefinitionReview, type JointKind, type Sorting } from "@/lib/keys";
 
 const qFrom = (f: FormData) => {
   const q = String(f.get("q") ?? "");
@@ -63,4 +63,7 @@ export async function withdrawReviewAction(form: FormData) {
 }
 export async function recordDecisionAction(form: FormData) {
   await formResult("/keys", () => recordDecision(String(form.get("agent")) as Agent, String(form.get("outcome")), String(form.get("reason") ?? "")));
+}
+export async function closeSortingAction() {
+  await formResult("/keys", () => closeSorting());
 }

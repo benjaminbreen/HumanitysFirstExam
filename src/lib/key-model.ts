@@ -6,7 +6,8 @@ export type Coder = "ben" | "nathan";
 export const agentConfig = agentConfigFile;
 export type Agent = keyof typeof agentConfig;
 export const agents = Object.keys(agentConfig) as Agent[];
-export const agentNames = Object.fromEntries(agents.map((a) => [a, `${agentConfig[a].name} (Medium)`])) as Record<Agent, string>;
+export const agentNames = Object.fromEntries(agents.map((a) => [a, `${agentConfig[a].name} (${agentConfig[a].effort[0].toUpperCase()}${agentConfig[a].effort.slice(1)})`])) as Record<Agent, string>;
+export const agentTag = (a: Agent) => agentConfig[a].name.replace(/^GPT-[\d.]+ /, "")[0];
 export const instructions = instructionsFile;
 export const MAX_POSITIONS = 15;
 export type Direction = "yes" | "no" | "other";
@@ -79,16 +80,19 @@ export function validateSorting(q: string, value: unknown): Sorting {
   return { categories, off: place(s.off), unclear: place(s.unclear), done: s.done === true, savedAt: "", version: 0 };
 }
 export const content = (s: Sorting) => JSON.stringify([s.categories, s.off, s.unclear]);
-// Ben, 3 Dec 2026: the historians' lists lock and their comparison opens once
-// both historians finish all six. Agent runs may still be imported afterwards;
-// agent results stay hidden until both runs are in and all six references lock.
-// The stored field keeps its name, independentLockedAt, so existing data loads unchanged.
-export const humansDone = (s: Study) => pools.every((p) => (["ben", "nathan"] as Coder[]).every((c) => s.sortings[c][p.question]?.done && complete(p.question, s.sortings[c][p.question])));
+// A historian's list counts only once it is marked finished and complete.
+export const finished = (s: Study, c: Coder, q: string) => Boolean(s.sortings[c][q]?.done && complete(q, s.sortings[c][q]));
+export const sharedQuestions = (s: Study) => pools.filter((p) => finished(s, "ben", p.question) && finished(s, "nathan", p.question)).map((p) => p.question);
+// Ben, 3 Dec 2026: sorting can close once every question has at least one
+// finished historian list. Questions both historians finished form the
+// Ben–Nathan comparison. Unfinished drafts stay stored but are not compared.
+export const humansDone = (s: Study) => pools.every((p) => finished(s, "ben", p.question) && finished(s, "nathan", p.question));
+export const canClose = (s: Study) => pools.every((p) => finished(s, "ben", p.question) || finished(s, "nathan", p.question));
 export const agentsIn = (s: Study) => agents.every((a) => s.runs[a] && pools.every((p) => s.runs[a]!.sortings[p.question]?.done && complete(p.question, s.runs[a]!.sortings[p.question])));
 export const allIndependentDone = (s: Study) => humansDone(s) && agentsIn(s);
 export const jointLocked = (q: string, f?: JointList) => Boolean(f?.frozenAt && complete(q, f) && f.agreed.ben?.version === f.version && f.agreed.nathan?.version === f.version);
 export const allReferencesLocked = (s: Study) => pools.every((p) => jointLocked(p.question, s.references[p.question]));
-export const humansOpen = (s: Study) => Boolean(s.humanOpenedAt && s.independentLockedAt && humansDone(s));
+export const humansOpen = (s: Study) => Boolean(s.humanOpenedAt && s.independentLockedAt && canClose(s));
 export const agentsOpen = (s: Study) => humansOpen(s) && Boolean(s.agentsRevealedAt) && allReferencesLocked(s) && agentsIn(s);
 export const reviewLocked = (r?: DefinitionReview) => Boolean(r?.frozenAt && r.agreed.ben?.version === r.version && r.agreed.nathan?.version === r.version);
 export const reviewsLocked = (s: Study, q: string) => agents.every((a) => reviewLocked(s.reviews[q]?.[a]));

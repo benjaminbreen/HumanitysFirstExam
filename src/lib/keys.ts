@@ -3,7 +3,7 @@ import { currentCoder, type Coder } from "@/lib/coding";
 import { inputVersion, readStudy, updateStudy } from "./key-store";
 import {
   agentConfig, agents, agentNames, agentsOpen, allIndependentDone, allReferencesLocked, allReviewsLocked,
-  complete, content, emptyJoint, emptyReview, emptySorting, getPool, humansOpen, instructions,
+  canClose, complete, content, emptyJoint, finished, sharedQuestions, emptyReview, emptySorting, getPool, humansOpen, instructions,
   jointLocked, pools, reviewCounts, reviewLocked, reviewsLocked, validateSorting,
   type Agent, type AgentRun, type DefinitionReview, type JointKind, type Sorting, type Study,
 } from "./key-model";
@@ -19,7 +19,7 @@ function version(actual: number, expected: number) {
   if (!Number.isSafeInteger(expected) || expected < 0 || actual !== expected) throw new Error("This version has changed. Reload before saving or agreeing.");
 }
 function requireHumans(s: Study) {
-  if (!humansOpen(s)) throw new Error("Ben and Nathan must both finish sorting first");
+  if (!humansOpen(s)) throw new Error("Sorting must be closed first");
 }
 function requireAgents(s: Study) {
   if (!agentsOpen(s)) throw new Error("Agent results stay hidden until both historians lock all six human references and both agent runs are imported");
@@ -48,7 +48,7 @@ export async function dashboard() {
     final: revealed ? (s.finals[p.question]?.frozenAt ? "Frozen" : s.finals[p.question]?.started ? "In progress" : "Not started") : null,
     reviews: revealed ? agents.map((a) => ({ agent: a, locked: reviewLocked(s.reviews[p.question]?.[a]) })) : null,
   }));
-  return { coder, status, independentLocked: Boolean(s.independentLockedAt), human, revealed,
+  return { coder, status, independentLocked: Boolean(s.independentLockedAt), human, revealed, canClose: canClose(s), shared: sharedQuestions(s),
     agentReceived: Object.fromEntries(agents.map((a) => [a, Boolean(s.runs[a])])) as Record<Agent, boolean>,
     referencesLocked: human ? pools.filter((p) => jointLocked(p.question, s.references[p.question])).length : 0,
     decisions: revealed ? s.decisions : {}, canDecide: revealed && allReviewsLocked(s),
@@ -76,7 +76,18 @@ export async function comparison(q?: string) {
   if (q) question(q);
   const s = await readStudy();
   requireHumans(s);
-  return { ben: s.sortings.ben, nathan: s.sortings.nathan, runs: agentsOpen(s) ? s.runs : null };
+  // Only finished lists are returned; unfinished drafts stay private to their author.
+  const done = (c: "ben" | "nathan") => Object.fromEntries(pools.filter((p) => finished(s, c, p.question)).map((p) => [p.question, s.sortings[c][p.question]])) as Record<string, Sorting | undefined>;
+  return { ben: done("ben"), nathan: done("nathan"), shared: sharedQuestions(s), runs: agentsOpen(s) ? s.runs : null };
+}
+// Ben closes sorting once every question has at least one finished list (Ben, 3 Dec 2026).
+export async function closeSorting() {
+  if ((await reader()) !== "ben") throw new Error("Ben closes sorting");
+  await updateStudy((s, now) => {
+    if (s.independentLockedAt) return;
+    if (!canClose(s)) throw new Error("Every question needs at least one finished list first");
+    s.independentLockedAt = now;
+  });
 }
 export async function jointFor(q: string, kind: JointKind) {
   await reader(); question(q);
@@ -90,6 +101,7 @@ export async function startJoint(q: string, kind: JointKind, from: Coder) {
     requireJoint(s, q, kind);
     const target = jointMap(s, kind);
     if (target[q]?.started) throw new Error("This list has already been started. Reload it.");
+    if (kind === "reference" && !finished(s, from, q)) throw new Error("That historian did not finish this question");
     const source = kind === "reference" ? s.sortings[from][q] : s.references[q];
     target[q] = { ...emptyJoint(), ...structuredClone(source), started: true, done: false, agreed: {}, frozenAt: null, savedAt: now, version: 1 };
   });
@@ -133,7 +145,7 @@ export async function importAgentRun(value: unknown) {
     typeof r.createdAt !== "string" || !Number.isFinite(Date.parse(r.createdAt)) || typeof r.exposureNote !== "string" || !r.exposureNote.trim() || r.exposureNote.length > 3000 ||
     typeof r.originalOutput !== "string" || r.originalOutput.length > 500000) throw new Error("Provide the current inputs, exact model, settings, date and independent-run provenance");
   if (r.model !== agentConfig[r.agent].model || r.settings.effort !== agentConfig[r.agent].effort) {
-    throw new Error(`This study requires ${agentConfig[r.agent].model} at medium effort. Preserve outputs from other configurations as separate records.`);
+    throw new Error(`This study requires ${agentConfig[r.agent].model} at ${agentConfig[r.agent].effort} effort. Preserve outputs from other configurations as separate records.`);
   }
   let raw;
   try { raw = JSON.parse(r.originalOutput); } catch { throw new Error("originalOutput must contain the exact JSON response, without markdown fences"); }

@@ -104,9 +104,10 @@ export default function MethodPage() {
             is used only if it agrees with each of them about as often as they agree with each other.
           </p>
           <p>
-            The pilot keys use {pools.reduce((n, pool) => n + pool.passages.length, 0)} supplied passages across six questions. Ben, Nathan, Opus 5.5 (Medium) and GPT-6.1 Sol (Medium) each
-            create positions and sort the passages independently under the same instructions. Direction and
-            argument grouping are measured separately. After all independent lists lock, only the human comparison opens. Ben and Nathan make and lock all six human reference
+            The pilot keys use {pools.reduce((n, pool) => n + pool.passages.length, 0)} supplied passages across six questions. Ben, Nathan and four agents (Opus 5.5 at Medium effort, GPT-6.2 Sol at Medium, Fable 5.2 at Low and GPT-6.2 Astra at Low) each
+            create positions and sort the passages independently under the same instructions. Nathan sorted all six questions and Ben two, so the
+            Ben–Nathan comparison covers those two. Direction and
+            argument grouping are measured separately. When sorting closes, only the human comparison opens. Ben and Nathan make and lock all six human reference
             lists before seeing any agent results. They then assess each agent’s category meanings against the
             references and preserve those references before making the final keys. Further use is decided
             separately for each agent, with historian checks.

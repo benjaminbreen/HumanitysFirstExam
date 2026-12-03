@@ -6,7 +6,8 @@ import path from "node:path";
 const instructions = JSON.parse(await readFile(new URL('../research/keys/instructions.json', import.meta.url), 'utf8'));
 const pools = JSON.parse(await readFile(new URL('../research/keys/pools.json', import.meta.url), 'utf8'));
 const agentConfig = JSON.parse(await readFile(new URL('../research/keys/agents.json', import.meta.url), 'utf8'));
-const inputVersion = createHash('sha256').update(JSON.stringify({ instructions, pools, agentConfig })).digest('hex');
+// Must match inputVersion in src/lib/key-store.ts.
+const inputVersion = createHash('sha256').update(JSON.stringify({ study: 'passages-20261028', instructions, pools })).digest('hex');
 const packet = {
   instructions, inputVersion, pools, agentConfig,
   outputFormat: 'Return one JSON object with exactly Q01, Q08, Q18, Q23, Q30 and Q39. Each value has categories (id, claim, reason, direction, passages), off, and unclear. Use short category IDs such as c1 and c2 (letters, digits, hyphens or underscores, at most 20 characters). Claims may have at most 600 characters and reasons at most 1200. Use direction values yes/no/other, including for Q18 Develops/Diminishes/Other, and the supplied passage IDs. No markdown fences.',
@@ -41,5 +42,5 @@ else {
       `Save the unedited response to ${path.join(outputDir, 'original.json')}, creating the directory if necessary. Do not overwrite an existing result. Keep categories and assignments out of chat and printed tool output; return only the saved path or a technical error.\n`;
     await writeFile(path.join(dir, `run-${agent}-setup.txt`), setup);
   }
-  process.stdout.write(`Prepared ${pools.length} questions for Opus 5.5 Medium and GPT-6.1 Sol Medium.\nInputs and prompts: ${dir}\nNo model runs were started.\n`);
+  process.stdout.write(`Prepared ${pools.length} questions for ${Object.values(agentConfig).map((c) => `${c.name} (${c.effort})`).join(', ')}.\nInputs and prompts: ${dir}\nNo model runs were started.\n`);
 }
