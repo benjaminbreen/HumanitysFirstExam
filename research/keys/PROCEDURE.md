@@ -29,8 +29,19 @@ which passages are on-topic. Claude merged their independent sortings into
 joint lists of four to six positions per question, and Ben accepted them with
 Nathan's delegation (`research/keys/references.json`). Each agent is scored
 against the joint lists and against each historian's original lists, so the
-Claude-drafted lists are not the only benchmark. The steps below describe the
-fuller method this replaced.
+Claude-drafted lists are not the only benchmark.
+
+Result (`scripts/score-key-agents.py`). Same yes/no/other on passages both
+treat as on-topic: against the joint lists, Opus 5.5 81% (73/90), GPT-6.2 Sol
+78% (65/83), Fable 5.2 80% (72/90), GPT-6.2 Astra 84% (68/81); against Nathan's
+original lists 82%, 78%, 81% and 85%. Ben and Nathan agreed on 74% (14/19).
+Same on-topic/off-topic call against the joint lists: 79–84%. Grouping
+agreement is low (12–23%) because the agents used 6–15 positions per question
+against the joint lists' 4–6, so it says little here. The Claude models score
+no higher than the GPT models against Nathan's untouched lists. Six questions;
+a pilot.
+
+The steps below describe the fuller method this replaced.
 
 ## What we are testing
 
