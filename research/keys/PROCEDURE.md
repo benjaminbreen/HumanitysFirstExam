@@ -60,8 +60,8 @@ New passages will be the real test. Where all or most agents disagreed:
 du Bois-Reymond (Q08) and Driesch (Q08) were again given positions of their
 own, Tocqueville (Q18) went to "both develops and diminishes", Shelley (Q39)
 was placed on-topic, and Poe (Q01) went Off. Ben then restored the
-du Bois-Reymond position and, agreeing with Nathan, put Driesch, Tocqueville
-(no machinery in the passage), Shelley and Poe Off and Bergson Unclear.
+du Bois-Reymond position and, agreeing with Nathan, put Driesch, Tocqueville, Smith
+(no machinery in either passage), Shelley and Poe Off and Bergson Unclear.
 
 The steps below describe the fuller method this replaced.
 
