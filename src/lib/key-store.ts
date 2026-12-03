@@ -3,7 +3,8 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rmdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { redis, storage } from "@/lib/coding";
-import { advance, emptySorting, instructions, pools, type Coder, type Study } from "./key-model";
+import { advance, emptySorting, instructions, parseRun, pools, type Coder, type Study } from "./key-model";
+import { fileRuns } from "./key-runs";
 
 // One compare-and-set document makes the study's gates and approvals atomic.
 // Ben authorized revised passage pools before sorting on 28 October 2026.
@@ -42,6 +43,13 @@ async function decode(raw: string): Promise<Study> {
   const s = JSON.parse(raw) as Study;
   if (s.schema === 2 && s.inputVersion === LEGACY_INPUT_VERSION && !Object.keys(s.runs ?? {}).length) s.inputVersion = inputVersion;
   if (s.schema !== 2 || s.inputVersion !== inputVersion) throw new Error("The stored study uses different inputs or agent settings. Preserve it and start a new study before changing passages, instructions or agent configurations.");
+  // Agent runs committed to research/keys/runs/ join the study until agent results are revealed.
+  for (const value of fileRuns) {
+    const agent = (value as { agent?: string }).agent as keyof Study["runs"];
+    if (s.runs[agent] || s.agentsRevealedAt) continue;
+    try { const run = parseRun(value, inputVersion); s.runs[run.agent] = { ...run, receivedAt: run.createdAt }; }
+    catch (e) { console.error(`Skipped committed ${agent} run: ${(e as Error).message}`); }
+  }
   return s;
 }
 export async function readStudy() { return decode(await rawStudy()); }

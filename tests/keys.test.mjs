@@ -134,6 +134,22 @@ test('a study saved under the earlier two-agent fingerprint loads with its sorti
     assert.equal(saved.inputVersion, h.store.inputVersion); assert.equal(saved.sortings.ben.Q08.categories[0].claim, 'BEN_Q08_SAVED');
   } finally { h.cleanup(); }
 });
+test('committed agent runs load without upload, stay hidden until joint lists lock, and all four real files pass', async () => {
+  const h = harness();
+  try {
+    h.fileRuns.push(...h.model.agents.map((a) => h.run(a)));
+    await h.as('ben', async () => { for (const p of h.model.pools) await h.keys.saveSorting(p.question, h.sorting(p.question), 0); });
+    await h.as('nathan', async () => { for (const p of h.model.pools) await h.keys.saveSorting(p.question, h.sorting(p.question), 0); });
+    assert.equal((await h.keys.comparison()).runs, null);
+    for (const p of h.model.pools) await h.lockReference(p.question);
+    assert.equal((await h.keys.dashboard()).revealed, true);
+    assert.match(JSON.stringify((await h.keys.comparison()).runs), /HIDDEN_ASTRA_CLAIM/);
+    for (const a of h.model.agents) {
+      const real = JSON.parse(fs.readFileSync(path.join(__dirname, `../research/keys/runs/${a}.json`), 'utf8'));
+      assert.doesNotThrow(() => h.model.parseRun(real, h.store.inputVersion), a);
+    }
+  } finally { h.cleanup(); }
+});
 test('compare-and-set prevents lost edits and approvals of an unseen version', async () => {
   const h = harness();
   try {

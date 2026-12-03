@@ -3,7 +3,7 @@ import { currentCoder, type Coder } from "@/lib/coding";
 import { inputVersion, readStudy, updateStudy } from "./key-store";
 import {
   agentConfig, agents, agentNames, agentsOpen, allIndependentDone, allReferencesLocked, allReviewsLocked,
-  canClose, complete, content, emptyJoint, finished, sharedQuestions, emptyReview, emptySorting, getPool, humansOpen, instructions,
+  canClose, complete, content, parseRun, emptyJoint, finished, sharedQuestions, emptyReview, emptySorting, getPool, humansOpen, instructions,
   jointLocked, pools, reviewCounts, reviewLocked, reviewsLocked, validateSorting,
   type Agent, type AgentRun, type DefinitionReview, type JointKind, type Sorting, type Study,
 } from "./key-model";
@@ -135,34 +135,12 @@ export async function approveJoint(q: string, kind: JointKind, expected: number,
   });
 }
 
-// This is the only ingestion path for independent runs. It is called by the
-// token-authenticated import endpoint, never by a historian-facing upload form.
+// Upload path for runs not committed to research/keys/runs/ (token-authenticated endpoint).
 export async function importAgentRun(value: unknown) {
-  if (!value || typeof value !== "object") throw new Error("Invalid run");
-  const r = value as AgentRun;
-  if (!agents.includes(r.agent) || r.inputVersion !== inputVersion || r.instructionsVersion !== instructions.version || r.independent !== true ||
-    typeof r.model !== "string" || !r.model.trim() || r.model.length > 200 || !r.settings || Array.isArray(r.settings) || typeof r.settings !== "object" ||
-    typeof r.createdAt !== "string" || !Number.isFinite(Date.parse(r.createdAt)) || typeof r.exposureNote !== "string" || !r.exposureNote.trim() || r.exposureNote.length > 3000 ||
-    typeof r.originalOutput !== "string" || r.originalOutput.length > 500000) throw new Error("Provide the current inputs, exact model, settings, date and independent-run provenance");
-  if (r.model !== agentConfig[r.agent].model || r.settings.effort !== agentConfig[r.agent].effort) {
-    throw new Error(`This study requires ${agentConfig[r.agent].model} at ${agentConfig[r.agent].effort} effort. Preserve outputs from other configurations as separate records.`);
-  }
-  let raw;
-  try { raw = JSON.parse(r.originalOutput); } catch { throw new Error("originalOutput must contain the exact JSON response, without markdown fences"); }
-  if (!raw || typeof raw !== "object" || Object.keys(raw).length !== pools.length) throw new Error("The original output must contain exactly the six question sortings");
-  const sortings: Record<string, Sorting> = {};
-  for (const p of pools) {
-    // Q18's instructions name its directions Develops/Diminishes; accept those words for yes/no.
-    const given = raw[p.question];
-    const words: Record<string, string> = { develops: "yes", diminishes: "no" };
-    const sorting = validateSorting(p.question, p.question === "Q18" && Array.isArray(given?.categories)
-      ? { ...given, categories: given.categories.map((c: { direction?: string }) => ({ ...c, direction: words[String(c.direction).toLowerCase()] ?? c.direction })) } : given);
-    if (!complete(p.question, sorting)) throw new Error(`The original ${p.question} sorting is incomplete or invalid; preserve it and obtain a qualifying run`);
-    sortings[p.question] = { ...sorting, done: true, version: 1, savedAt: r.createdAt };
-  }
+  const run = parseRun(value, inputVersion);
   await updateStudy((s, now) => {
-    if (s.runs[r.agent] || s.agentsRevealedAt) throw new Error("This agent run is already recorded or agent results have been revealed. Original runs cannot be replaced.");
-    s.runs[r.agent] = { agent: r.agent, model: r.model.trim(), settings: r.settings, createdAt: r.createdAt, inputVersion, instructionsVersion: instructions.version, independent: true, exposureNote: r.exposureNote, originalOutput: r.originalOutput, sortings, receivedAt: now };
+    if (s.runs[run.agent] || s.agentsRevealedAt) throw new Error("This agent run is already recorded or agent results have been revealed. Original runs cannot be replaced.");
+    s.runs[run.agent] = { ...run, receivedAt: now };
   });
 }
 export async function reviewFor(q: string) {

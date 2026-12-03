@@ -143,6 +143,11 @@ to overwrite, and prints only whether the structure is valid and token counts.
 Anthropic runs use the requested effort with default adaptive thinking and no
 refusal fallback, so no other model can answer.
 
+The four runs from 3 Dec 2026 are committed as `research/keys/runs/<agent>.json`
+(`src/lib/key-runs.ts`). The app adds them to the stored study on read, with
+the same checks as an upload, and keeps them hidden until all six joint lists
+lock. The upload endpoint remains for later runs.
+
 `src/lib/key-store.ts` saves the revised 117-passage study at Redis key
 `keys:study:v2:passages-20261028`, or locally at
 `research/keys/entries/study-v2-passages-20261028.json` (ignored by Git).

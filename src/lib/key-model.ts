@@ -134,3 +134,30 @@ export function kappa(dirs: [string, string][]) {
   for (const c of new Set(dirs.flat())) pe += dirs.filter(([a]) => a === c).length / n * dirs.filter(([, b]) => b === c).length / n;
   return pe === 1 ? null : (po - pe) / (1 - pe);
 }
+
+// Checks one saved agent run and returns its sortings. Q18's instructions name
+// its directions Develops/Diminishes, so those words are read as yes/no.
+export function parseRun(value: unknown, inputVersion: string): Omit<AgentRun, "receivedAt"> {
+  if (!value || typeof value !== "object") throw new Error("Invalid run");
+  const r = value as AgentRun;
+  if (!agents.includes(r.agent) || r.inputVersion !== inputVersion || r.instructionsVersion !== instructions.version || r.independent !== true ||
+    typeof r.model !== "string" || !r.model.trim() || r.model.length > 200 || !r.settings || Array.isArray(r.settings) || typeof r.settings !== "object" ||
+    typeof r.createdAt !== "string" || !Number.isFinite(Date.parse(r.createdAt)) || typeof r.exposureNote !== "string" || !r.exposureNote.trim() || r.exposureNote.length > 3000 ||
+    typeof r.originalOutput !== "string" || r.originalOutput.length > 500000) throw new Error("Provide the current inputs, exact model, settings, date and independent-run provenance");
+  if (r.model !== agentConfig[r.agent].model || r.settings.effort !== agentConfig[r.agent].effort) {
+    throw new Error(`This study requires ${agentConfig[r.agent].model} at ${agentConfig[r.agent].effort} effort.`);
+  }
+  let raw;
+  try { raw = JSON.parse(r.originalOutput); } catch { throw new Error("originalOutput must contain the exact JSON response, without markdown fences"); }
+  if (!raw || typeof raw !== "object" || Object.keys(raw).length !== pools.length) throw new Error("The original output must contain exactly the six question sortings");
+  const words: Record<string, string> = { develops: "yes", diminishes: "no" };
+  const sortings: Record<string, Sorting> = {};
+  for (const p of pools) {
+    const given = raw[p.question];
+    const sorting = validateSorting(p.question, p.question === "Q18" && Array.isArray(given?.categories)
+      ? { ...given, categories: given.categories.map((c: { direction?: string }) => ({ ...c, direction: words[String(c.direction).toLowerCase()] ?? c.direction })) } : given);
+    if (!complete(p.question, sorting)) throw new Error(`The ${p.question} sorting is incomplete or invalid`);
+    sortings[p.question] = { ...sorting, done: true, version: 1, savedAt: r.createdAt };
+  }
+  return { agent: r.agent, model: r.model.trim(), settings: r.settings, createdAt: r.createdAt, inputVersion, instructionsVersion: instructions.version, independent: true, exposureNote: r.exposureNote, originalOutput: r.originalOutput, sortings };
+}
