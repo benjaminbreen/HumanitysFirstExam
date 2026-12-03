@@ -26,10 +26,10 @@ export default async function KeysPage({ searchParams }: PageProps<"/keys">) {
   if (!coder) return <>{intro}<SignIn next="/keys" error={Boolean(error)} /></>;
   const d = await dashboard();
   const c = d.human ? await comparison() : null;
-  // Pool only questions where both lists in a pair exist; the row says which.
+  // Pool only questions where both lists in a pair exist.
   const pooled = (pair: string, a: (Sorting | undefined)[], b: (Sorting | undefined)[]) => {
     const qs = pools.map((p, i) => ({ q: p.question, x: a[i], y: b[i] })).filter((r) => r.x && r.y);
-    return { pair: `${pair} (${qs.length === pools.length ? "all six" : qs.map((r) => r.q).join(", ")})`, t: addTallies(qs.map((r) => tally(r.q, r.x!, r.y!))) };
+    return { pair, t: addTallies(qs.map((r) => tally(r.q, r.x!, r.y!))) };
   };
   const rows = c ? [pooled("Ben and Nathan", pools.map((p) => c.ben[p.question]), pools.map((p) => c.nathan[p.question]))] : [];
   if (c?.runs) for (const a of agents) for (const human of ["ben", "nathan"] as const) rows.push(pooled(`${coders[human].split(" ")[0]} and ${agentNames[a]}`, pools.map((p) => c[human][p.question]), pools.map((p) => c.runs![a]!.sortings[p.question])));
@@ -54,7 +54,7 @@ export default async function KeysPage({ searchParams }: PageProps<"/keys">) {
       })}</tbody>
     </table></div>
     <p className="mt-4 text-[14px]">Agents: {agents.map((a) => `${agentNames[a]} ${d.agentReceived[a] ? "finished" : "not run yet"}`).join("; ")}.</p>
-    {d.human && <section className="mt-10"><h2 className="label mb-3">Agreement, pooled over the questions both lists cover</h2><AgreementTable rows={rows} /><AgreementKey /></section>}
+    {d.human && <section className="mt-10"><h2 className="label mb-3">Agreement</h2><AgreementTable rows={rows} /><AgreementKey /></section>}
     {d.revealed && <section className="mt-10 max-w-3xl"><h2 className="label mb-3 border-b border-rule pb-2">Further use</h2>
       <p className="mb-4 text-[14.5px]">Decide whether to use each agent on the other 34 questions. Keys an agent drafts later are still checked by Ben and Nathan.</p>
       {agents.map((a) => <div key={a} className="mb-6"><h3 className="mb-2 text-[16px]">{agentNames[a]}</h3>{d.decisions[a] ? <p className="whitespace-pre-wrap text-[15px]">{d.decisions[a]!.outcome}: {d.decisions[a]!.reason}</p> : coder === "ben" && d.canDecide ? <form action={recordDecisionAction} className="space-y-2">

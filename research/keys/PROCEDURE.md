@@ -1,8 +1,8 @@
 # Position keys: the current procedure
 
-**Agreed plan, 17 October 2026.** Ben asked for this version to be fixed in
-writing after the methodology discussion that day. This is the authoritative
-procedure for making and validating the pilot position keys. It replaces the
+This is the working method for the pilot position keys, first written down on
+17 October 2026. It is a guide for a three-month exploratory project, not a
+contract: Ben can change it directly, and small deviations need no paperwork. It replaces the
 earlier three-sorter version of this file and the retired 60-item passage
 check. Earlier protocols are records, not alternative instructions.
 

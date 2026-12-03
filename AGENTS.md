@@ -1,6 +1,13 @@
 # Humanity's First Exam — rules for agents
 
-## Read this first: who decided what
+## Read this first: this is a sprint
+
+This is a three-month exploratory project (Ben, 3 Dec 2026). Favour simple,
+quick changes over formal process. Don't add gates, provenance records,
+labels or documentation that Ben didn't ask for. When a choice is small,
+make it and say so in a line. Record only the main research decisions.
+
+## Who decided what
 
 This repo is edited by many AI sessions. Their drafts must never be mistaken
 for decisions. Every statement in the docs is one of three kinds:
@@ -30,20 +37,12 @@ inputs. Do not load the study procedure, researcher discussions, repository
 history or prior categories into a sorting run. The methodology and provenance
 instructions are for the coordinator, not part of the sorting prompt.
 
-**Current position-key method:** for development or coordination, read
-`research/keys/PROCEDURE.md` before working on keys or `/keys`. Ben fixed the four-sorter procedure on 17 Oct
-2026: two historians and agents (since 3 Dec 2026: Opus 5.5 Medium, GPT-6.2 Sol Medium, Fable 5.2 Low, GPT-6.2 Astra Low); independent
-sorting; two agreement measures; a human-only reference; review of each agent's category meanings;
-then the final key. All four receive the same written sorting instructions.
-Only the Ben–Nathan comparison is revealed before all six human-only references
-lock; all agent results stay hidden until then and until both agent runs are imported. Further use of an agent is
-decided after the review, with no threshold set in advance (Ben, 28 Oct 2026). This file
-records the decision; PROCEDURE.md gives the
-steps. The working plan links to it. Older protocols and the current app
-are not alternative authorities. The app implements the study-wide gates;
-`docs/architecture.md` records its storage, run-import and verification details. Do not resume the retired passage check or the
-earlier three-sorter method. Keep later changes in the existing procedure
-and record Ben's or Nathan's instruction; do not create competing plans.
+**Position keys:** `research/keys/PROCEDURE.md` describes the method and
+`docs/architecture.md` the app. In short: Ben, Nathan and four agents (Opus 5.5
+Medium, GPT-6.2 Sol Medium, Fable 5.2 Low, GPT-6.2 Astra Low) sort the same
+passages under the same instructions; Ben and Nathan compare their lists and
+agree a joint list per question before seeing the agents' results; then they
+check the agents against it. Ben can change any of this directly.
 
 ## Premise
 

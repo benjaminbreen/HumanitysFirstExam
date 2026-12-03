@@ -152,7 +152,11 @@ export async function importAgentRun(value: unknown) {
   if (!raw || typeof raw !== "object" || Object.keys(raw).length !== pools.length) throw new Error("The original output must contain exactly the six question sortings");
   const sortings: Record<string, Sorting> = {};
   for (const p of pools) {
-    const sorting = validateSorting(p.question, raw[p.question]);
+    // Q18's instructions name its directions Develops/Diminishes; accept those words for yes/no.
+    const given = raw[p.question];
+    const words: Record<string, string> = { develops: "yes", diminishes: "no" };
+    const sorting = validateSorting(p.question, p.question === "Q18" && Array.isArray(given?.categories)
+      ? { ...given, categories: given.categories.map((c: { direction?: string }) => ({ ...c, direction: words[String(c.direction).toLowerCase()] ?? c.direction })) } : given);
     if (!complete(p.question, sorting)) throw new Error(`The original ${p.question} sorting is incomplete or invalid; preserve it and obtain a qualifying run`);
     sortings[p.question] = { ...sorting, done: true, version: 1, savedAt: r.createdAt };
   }
