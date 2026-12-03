@@ -47,6 +47,20 @@ Ben and Nathan agreed on 74%. Against the joint lists the figures are higher
 comparison is partly circular; report the comparison with Nathan's lists as
 the main one. Six questions; a pilot.
 
+Assignment test, 3 Dec 2026 (`scripts/run-key-assign.mjs`,
+`scripts/score-key-assign.py`, outputs in `research/keys/assign/`). Ben asked
+whether agents group more reliably when given the positions. Each agent got
+the third-draft joint positions (ID, direction, claim, reason; no notes) and
+placed each passage in one, or in Off, Unclear or a new position. All four
+put 90–91% of passages in the same position as the joint lists, against
+24–34% grouping agreement when they made their own categories; agents agreed
+with each other on 89–96%. The test favours the agents: the positions were
+written from these passages, and four came from the agents' earlier runs.
+New passages will be the real test. Where all or most agents disagreed:
+du Bois-Reymond (Q08) and Driesch (Q08) were again given positions of their
+own, Tocqueville (Q18) went to "both develops and diminishes", Shelley (Q39)
+was placed on-topic, and Poe (Q01) went Off.
+
 The steps below describe the fuller method this replaced.
 
 ## What we are testing
