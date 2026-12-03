@@ -146,7 +146,9 @@ refusal fallback, so no other model can answer.
 The four runs from 3 Dec 2026 are committed as `research/keys/runs/<agent>.json`
 (`src/lib/key-runs.ts`). The app adds them to the stored study on read, with
 the same checks as an upload, and keeps them hidden until all six joint lists
-lock. The upload endpoint remains for later runs.
+lock. The upload endpoint remains for later runs. The six joint lists Ben accepted
+on 3 Dec 2026 are in `research/keys/references.json` and load the same way, as
+locked references; with them and the four runs in place, agent results open.
 
 `src/lib/key-store.ts` saves the revised 117-passage study at Redis key
 `keys:study:v2:passages-20261028`, or locally at

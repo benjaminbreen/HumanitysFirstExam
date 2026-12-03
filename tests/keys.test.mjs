@@ -150,6 +150,20 @@ test('committed agent runs load without upload, stay hidden until joint lists lo
     }
   } finally { h.cleanup(); }
 });
+test('committed joint lists load locked and open the agents; the real file is complete', async () => {
+  const h = harness();
+  try {
+    const real = JSON.parse(fs.readFileSync(path.join(__dirname, '../research/keys/references.json'), 'utf8')).lists;
+    for (const p of h.model.pools) assert.ok(h.model.complete(p.question, h.model.validateSorting(p.question, real[p.question])), p.question);
+    Object.assign(h.fileReferences, real);
+    h.fileRuns.push(...h.model.agents.map((a) => h.run(a)));
+    await h.as('nathan', async () => { for (const p of h.model.pools) await h.keys.saveSorting(p.question, h.sorting(p.question), 0); });
+    await h.as('ben', () => h.keys.closeSorting());
+    const d = await h.keys.dashboard();
+    assert.equal(d.referencesLocked, 6); assert.equal(d.revealed, true);
+    assert.equal((await h.keys.reviewFor('Q39')).reference.categories.length, 5);
+  } finally { h.cleanup(); }
+});
 test('compare-and-set prevents lost edits and approvals of an unseen version', async () => {
   const h = harness();
   try {

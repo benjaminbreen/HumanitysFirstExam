@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 export function harness(storage = 'file') {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'hfe-keys-test-'));
   let coder = 'ben';
-  const data = new Map(), history = [], modules = new Map(), fileRuns = [];
+  const data = new Map(), history = [], modules = new Map(), fileRuns = [], fileReferences = {};
   const transport = {
     storage,
     currentCoder: async () => coder,
@@ -37,7 +37,7 @@ export function harness(storage = 'file') {
     m.require = (id) => {
       if (id === 'server-only') return {};
       if (id === '@/lib/coding') return transport;
-      if (id === './key-runs') return { fileRuns };
+      if (id === './key-runs') return { fileRuns, fileReferences };
       if (id.startsWith('@/')) return load(path.join('src', id.slice(2)) + '.ts');
       if (id.startsWith('.') && !path.extname(id)) return load(path.resolve(path.dirname(filename), id + '.ts'));
       return originalRequire(id);
@@ -65,5 +65,5 @@ export function harness(storage = 'file') {
   function review() {
     return { ...model.emptyReview(), reference: { k1: { status: 'recovered', matches: ['k1'], note: 'Same conclusion and reason.' } }, categories: { k1: { status: 'supported', note: 'Passages support the stated argument.' } }, notes: 'Checked against the saved human reference.' };
   }
-  return { temp, data, history, fileRuns, model, store, keys, sorting, run, as, finishIndependent, lockReference, review, cleanup: () => fs.rmSync(temp, { recursive: true, force: true }) };
+  return { temp, data, history, fileRuns, fileReferences, model, store, keys, sorting, run, as, finishIndependent, lockReference, review, cleanup: () => fs.rmSync(temp, { recursive: true, force: true }) };
 }

@@ -7,3 +7,7 @@ import fable from "../../research/keys/runs/fable.json";
 import astra from "../../research/keys/runs/astra.json";
 
 export const fileRuns: unknown[] = [opus, sol, fable, astra];
+
+// Joint lists accepted by Ben on 3 Dec 2026 (Nathan delegated). They load as locked references.
+import references from "../../research/keys/references.json";
+export const fileReferences: Record<string, unknown> = references.lists;

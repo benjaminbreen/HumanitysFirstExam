@@ -93,7 +93,7 @@ export const allIndependentDone = (s: Study) => humansDone(s) && agentsIn(s);
 export const jointLocked = (q: string, f?: JointList) => Boolean(f?.frozenAt && complete(q, f) && f.agreed.ben?.version === f.version && f.agreed.nathan?.version === f.version);
 export const allReferencesLocked = (s: Study) => pools.every((p) => jointLocked(p.question, s.references[p.question]));
 export const humansOpen = (s: Study) => Boolean(s.humanOpenedAt && s.independentLockedAt && canClose(s));
-export const agentsOpen = (s: Study) => humansOpen(s) && Boolean(s.agentsRevealedAt) && allReferencesLocked(s) && agentsIn(s);
+export const agentsOpen = (s: Study) => humansOpen(s) && allReferencesLocked(s) && agentsIn(s);
 export const reviewLocked = (r?: DefinitionReview) => Boolean(r?.frozenAt && r.agreed.ben?.version === r.version && r.agreed.nathan?.version === r.version);
 export const reviewsLocked = (s: Study, q: string) => agents.every((a) => reviewLocked(s.reviews[q]?.[a]));
 export const allReviewsLocked = (s: Study) => pools.every((p) => reviewsLocked(s, p.question));

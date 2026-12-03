@@ -20,6 +20,18 @@ added two agents (see below). The `/keys` app implements these stages; storage a
 are in [architecture](../../docs/architecture.md). This document remains the
 authority for the method.
 
+## What was done, 3 December 2026
+
+Nathan sorted all six questions and Ben two (Q01, Q39). On those two, they gave
+the same yes/no/other answer on 14 of 19 passages both treated as on-topic
+(74%), against a 70% bar Ben and Nathan set; most other differences were about
+which passages are on-topic. Claude merged their independent sortings into
+joint lists of four to six positions per question, and Ben accepted them with
+Nathan's delegation (`research/keys/references.json`). Each agent is scored
+against the joint lists and against each historian's original lists, so the
+Claude-drafted lists are not the only benchmark. The steps below describe the
+fuller method this replaced.
+
 ## What we are testing
 
 Can two language models identify and distinguish the arguments in a supplied

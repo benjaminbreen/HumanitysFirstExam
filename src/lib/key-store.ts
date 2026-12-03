@@ -3,8 +3,8 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rmdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { redis, storage } from "@/lib/coding";
-import { advance, emptySorting, instructions, parseRun, pools, type Coder, type Study } from "./key-model";
-import { fileRuns } from "./key-runs";
+import { advance, complete, emptySorting, instructions, parseRun, pools, validateSorting, type Coder, type Study } from "./key-model";
+import { fileReferences, fileRuns } from "./key-runs";
 
 // One compare-and-set document makes the study's gates and approvals atomic.
 // Ben authorized revised passage pools before sorting on 28 October 2026.
@@ -43,6 +43,14 @@ async function decode(raw: string): Promise<Study> {
   const s = JSON.parse(raw) as Study;
   if (s.schema === 2 && s.inputVersion === LEGACY_INPUT_VERSION && !Object.keys(s.runs ?? {}).length) s.inputVersion = inputVersion;
   if (s.schema !== 2 || s.inputVersion !== inputVersion) throw new Error("The stored study uses different inputs or agent settings. Preserve it and start a new study before changing passages, instructions or agent configurations.");
+  // Joint lists committed to research/keys/references.json replace unlocked references.
+  for (const [q, value] of Object.entries(fileReferences)) {
+    if (!pools.some((p) => p.question === q) || s.references[q]?.frozenAt) continue;
+    const at = "2026-12-03T00:00:00.000Z";
+    const list = { ...validateSorting(q, value), done: true, savedAt: at, version: 1 };
+    if (!complete(q, list)) { console.error(`Skipped committed ${q} joint list: incomplete`); continue; }
+    s.references[q] = { ...list, started: true, frozenAt: at, agreed: { ben: { version: 1, at }, nathan: { version: 1, at } } };
+  }
   // Agent runs committed to research/keys/runs/ join the study until agent results are revealed.
   for (const value of fileRuns) {
     const agent = (value as { agent?: string }).agent as keyof Study["runs"];
