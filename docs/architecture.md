@@ -1,10 +1,8 @@
 # Architecture
 
-What exists in the code and data. It describes; it does not decide. The current
-position-key method is [PROCEDURE.md](../research/keys/PROCEDURE.md), fixed by
-Ben on 17 October 2026. The wider benchmark plan is in
-[the working plan](proposals/2026-09-28-benchmark-method.md); decisions are in
-AGENTS.md. The `/keys` app implements the four-sorter workflow below. The
+What exists in the code and data. It describes; it does not decide. The method
+is [method.md](method.md); decisions are in AGENTS.md. How the six pilot keys
+were made is recorded in [PROCEDURE.md](../research/keys/PROCEDURE.md). The `/keys` app implements the four-sorter workflow below. The
 claim and coding records below are the DEPENDENCE pilot's, not the current design.
 
 The site and the dataset share one set of files. The site reads them, and the

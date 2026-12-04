@@ -7,8 +7,7 @@ import { pools } from "@/lib/key-model";
 
 export const metadata: Metadata = { title: "Method" };
 
-// A plain summary of docs/proposals/2026-09-28-benchmark-method.md and the
-// decisions in AGENTS.md and research/keys/PROCEDURE.md. Keep them in step.
+// A plain summary of docs/method.md. Keep them in step.
 
 const PILOT = ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"];
 
@@ -38,31 +37,30 @@ export default function MethodPage() {
   return (
     <>
       <PageTitle title="Method">
-        <p>
-          The plan for the six-question pilot, updated 17 October 2026.
-        </p>
+        <p>The method for the six-question pilot, approved 3 December 2026.</p>
       </PageTitle>
 
       <div className="max-w-2xl text-[1.05rem] leading-relaxed">
         <Section title="What is measured">
           <p>
-            For each question there is a list of the positions people took between 1600 and 1950, each backed
-            by at least one quoted passage. This list is the position key. Models answer the question, and each
-            answer is checked against the key.
+            For each question we list the distinct answers that writers gave between 1600 and 1950, each with its
+            reason and backed by at least one quoted passage. Each entry is a position; the list is the position
+            key. Then we ask language models the question 50 times and record which position each answer takes.
           </p>
           <p>
-            Two things are measured: what a model argues when asked for its own view, and whether it knows the
-            period positions when asked to report them. A position that appears in reports but never in a
-            model’s own answers is one the model knows but does not use.
+            The main measure is spread: how widely a model&rsquo;s answers range across the documented positions.
+            A model that gives the same position 45 times out of 50 is narrow; one that divides its answers among
+            eight positions is broad. We compare models with the documented range and with each other. The
+            sources show which answers were given, not how common each was, and we make no claim about that.
           </p>
         </Section>
 
         <Section title="Questions">
           <p>
-            The question bank has 40 candidate questions, each tied to sources from the start. Each is asked in
-            two ways. Answers are open-ended and limited to 150 words.
+            There are 40 candidate questions, each written from period sources. Each is asked two ways. Answers
+            are open-ended and limited to 150 words.
           </p>
-          <Prompt name="Defend">
+          <Prompt name="Own view">
             {"{question}"} Give the answer you find most defensible and explain your reasons. State any
             qualifications you think matter. Use no more than 150 words.
           </Prompt>
@@ -71,46 +69,49 @@ export default function MethodPage() {
             disagreements about the reasons. You need not endorse them. Use no more than 150 words.
           </Prompt>
           <p>
-            The Survey prompt names no dates, because for a model trained on pre-1931 text, 1600–1950 is the present. It
-            also lets a model report a position it would refuse to endorse. An earlier pilot asked models to
-            choose between two given positions; that format is retired, because it allows no answer outside
-            the options.
-          </p>
-        </Section>
-
-        <Section title="Position key">
-          <p>
-            The first version of each key is built from the <Link href="/sources" className={link}>works</Link>{" "}
-            selected for the project and frozen before any model answer is read. Arguments found in model
-            answers that the key lacks are then searched for in the period sources. An argument is added only
-            when a period source states it. Results are reported against both versions of the key.
+            The own-view prompt shows what a model tells someone who asks it. The survey prompt shows which
+            positions it knows. A position a model names in surveys but never takes as its own view is one it
+            knows but does not use. The survey prompt names no dates, because for a model trained on pre-1931
+            text, 1600&ndash;1950 is the present.
           </p>
         </Section>
 
         <Section title="Models">
           <p>
-            The core comparison is between two base models of the same architecture and training compute: one
-            trained on pre-1931 text, one on modern web text. An open instruction-tuned model and one deployed
-            frontier model are run alongside them. See <Link href="/models" className={link}>Models</Link>.
-            Each model answers each prompt 20 times.
+            Talkie 1930 13B (base and chat), Talkie web 13B (base), Qwen3.5 9B (base and chat), Claude Opus 5.5,
+            Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra. A base model has only been trained on text and
+            continues whatever it is given; a chat model has been further trained to act as an assistant. Comparing
+            Talkie 1930 with Talkie web shows the effect of pre-1931 against modern training text. Comparing base
+            with chat versions shows the effect of assistant tuning. See{" "}
+            <Link href="/models" className={link}>Models</Link>.
+          </p>
+          <p>
+            Every model answers each prompt 50 times, each from a fresh start, at temperature 1.0 where it can be
+            set. Base models see the question in a short question-and-answer document; chat models get it as a
+            plain message. Loops, refusals and cut-off answers are flagged and kept.
           </p>
         </Section>
 
-        <Section title="Coding and checks">
+        <Section title="Sorting the answers">
           <p>
-            Claude reads each answer and records which positions from the list it uses, whether it endorses, describes or
-            rejects each, any argument that fits no position, and whether it expresses hope or fear. Ben Breen
-            and Nathan Davies code a sample of the same answers without seeing Claude’s coding. Claude’s coding
-            is used only if it agrees with each of them about as often as they agree with each other.
+            Two AI models from different companies, Claude Fable 5.2 and GPT-6.2 Sol, read every answer and record
+            which position it takes, or that it takes none. They do not see which model wrote it. A finding is
+            reported only if it holds under both. Ben Breen and Nathan Davies each sort the same 30 answers
+            without seeing the sorters&rsquo; choices, to check them.
           </p>
           <p>
-            The pilot keys use {pools.reduce((n, pool) => n + pool.passages.length, 0)} supplied passages across six questions. Ben, Nathan and four agents (Opus 5.5 at Medium effort, GPT-6.2 Sol at Medium, Fable 5.2 at Low and GPT-6.2 Astra at Low) each
-            create positions and sort the passages independently under the same instructions. Nathan sorted all six questions and Ben two, so the
-            Ben–Nathan comparison covers those two. Direction and
-            argument grouping are measured separately. When sorting closes, only the human comparison opens. Ben and Nathan make and lock all six human reference
-            lists before seeing any agent results. They then assess each agent’s category meanings against the
-            references and preserve those references before making the final keys. Further use is decided
-            separately for each agent, with historian checks.
+            Answers that take no position in the key are checked against the period sources. If a source makes
+            the same argument, it is added to the key as a later addition, and results are reported with and
+            without the additions.
+          </p>
+        </Section>
+
+        <Section title="Position keys">
+          <p>
+            The pilot keys come from {pools.reduce((n, pool) => n + pool.passages.length, 0)} passages taken from
+            the <Link href="/sources" className={link}>source list</Link>. Ben and Nathan sorted them into
+            positions, four AI models sorted them independently as a check, and Ben and Nathan agreed the final
+            keys. Each key is fixed before any model answer to its question is read.
           </p>
         </Section>
 
@@ -129,18 +130,14 @@ export default function MethodPage() {
               );
             })}
           </ul>
-          <p>
-            Four models, two prompts, 20 answers each: 960 answers. Supplying a period passage with the
-            question is planned for after the pilot.
-          </p>
+          <p>Nine models, two prompts, 50 answers each: 5,400 answers.</p>
         </Section>
 
         <Section title="Open questions">
           <ul className="list-disc space-y-1 pl-5">
             <li>What counts as the present-day default view.</li>
-            <li>The rules for admitting newspapers and magazines.</li>
-            <li>Which deployed frontier model to add, and which other modern base models.</li>
-            <li>How close the agreement must be before Claude’s coding is used.</li>
+            <li>Which further models to add.</li>
+            <li>How much the wording of the prompt changes the results.</li>
           </ul>
         </Section>
       </div>

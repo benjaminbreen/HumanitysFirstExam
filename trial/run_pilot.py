@@ -1,13 +1,14 @@
-"""Six-question pilot: Defend and Survey, 20 answers each, on the Talkie base models.
+"""Six-question pilot on the local Talkie models: 50 answers per prompt at temperature 1.0.
 
-Runs with the Talkie Harness venv and its 8-bit MLX weights:
-  ~/Code/Talkie\\ Harness/.venv/bin/python trial/run_pilot.py base|web [--smoke]
+Method: docs/method.md. Runs with the Talkie Harness venv and its 8-bit MLX weights:
+  ~/Code/Talkie\\ Harness/.venv/bin/python trial/run_pilot.py base|web|it [--smoke]
 
-Prompt wording is from the working plan (docs/proposals/2026-09-28-benchmark-method.md):
-the same plain question-and-answer completion frame for both base models, no persona,
-each answer a fresh context (20 independent rows of one batch). The raw continuation is
-kept; `answer` is the text up to the model's next QUESTION heading, if it writes one.
-Appends to trial/runs/pilot-<model>.jsonl and skips prompts already done.
+Base models (base, web) get the question in a QUESTION.— / ANSWER.— document; the answer is
+cut where the model starts a new QUESTION or ANSWER heading, and the raw text is kept. The chat
+model (it, Talkie 1930 chat) gets the prompt as a plain user message and stops at its end token.
+Each answer is one of 50 independent rows sampled from the same prompt.
+Appends to trial/runs/pilot-<model>-n50-t1.jsonl and skips prompts already done.
+The earlier run (20 answers, temperature 0.7) is in trial/runs/pilot-<model>.jsonl.
 """
 import json
 import re
@@ -17,13 +18,14 @@ from pathlib import Path
 
 HARNESS = Path.home() / "Code" / "Talkie Harness"
 sys.path.insert(0, str(HARNESS))
-from harness.engine import Loaded  # noqa: E402
+from harness.engine import Loaded, format_chat  # noqa: E402
 from harness.steer import generate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS = ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"]
-N, TEMP, TOP_P, MAX_TOKENS = 20, 0.7, 1.0, 400
-MODELS = {"base": "talkie-1930-13b-base", "web": "talkie-web-13b-base"}
+N, TEMP, TOP_P = 50, 1.0, 1.0
+MODELS = {"base": "talkie-1930-13b-base", "web": "talkie-web-13b-base", "it": "talkie-1930-13b-chat"}
+MAX_TOKENS = {"base": 400, "web": 400, "it": 1000}
 PROMPTS = {
     "defend": "{q} Give the answer you find most defensible and explain your reasons. "
               "State any qualifications you think matter. Use no more than 150 words.",
@@ -47,7 +49,9 @@ def main():
     smoke = "--smoke" in sys.argv
     name = MODELS[key]
     qtext = {p["question"]: p["text"] for p in json.loads((ROOT / "research/keys/pools.json").read_text())}
-    out = ROOT / "trial" / "runs" / (f"pilot-{name}-smoke.jsonl" if smoke else f"pilot-{name}.jsonl")
+    chat = key == "it"
+    max_tokens = MAX_TOKENS[key]
+    out = ROOT / "trial" / "runs" / (f"pilot-{name}-n50-t1-smoke.jsonl" if smoke else f"pilot-{name}-n50-t1.jsonl")
     done = set()
     if out.exists():
         done = {json.loads(l)["id"] for l in out.read_text().splitlines() if l.strip()}
@@ -59,16 +63,18 @@ def main():
                 ids = [f"{name}-{q}-{mode}-{i + 1:02d}" for i in range(n)]
                 if all(i in done for i in ids):
                     continue
-                prompt = frame(tmpl.format(q=qtext[q]))
-                rows = generate(m, m.encode(prompt), n_rows=n, max_tokens=MAX_TOKENS,
+                text = tmpl.format(q=qtext[q])
+                prompt = format_chat([{"role": "user", "content": text}]) if chat else frame(text)
+                rows = generate(m, m.encode(prompt), n_rows=n, max_tokens=max_tokens,
                                 temperature=TEMP, top_p=TOP_P)
                 for did, toks in zip(ids, rows):
                     raw = m.tok.decode(toks)
-                    answer, stopped = cut(raw)
+                    answer, stopped = (raw.strip(), False) if chat else cut(raw)
                     rec = {"id": did, "model": name, "weights": m.meta["source"] + " (8-bit MLX)",
+                           "kind": "chat" if chat else "base",
                            "date": date.today().isoformat(), "question": q, "prompt_type": mode,
-                           "prompt": prompt, "temperature": TEMP, "top_p": TOP_P, "max_tokens": MAX_TOKENS,
-                           "tokens": len(toks), "hit_max_tokens": len(toks) >= MAX_TOKENS,
+                           "prompt": prompt, "temperature": TEMP, "top_p": TOP_P, "max_tokens": max_tokens,
+                           "tokens": len(toks), "hit_max_tokens": len(toks) >= max_tokens,
                            "cut_at_next_heading": stopped, "answer": answer, "raw": raw}
                     f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 f.flush()

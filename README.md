@@ -8,19 +8,16 @@ Cosmos Institute's grants on AI and human autonomy.
 
 ## Status
 
-The working canon contains 204 distinct works. The theme list and 40 questions
+The working source list contains 291 works. The theme list and 40 questions
 remain candidates. Earlier pipeline pilots are records, not findings; the
 prototype site is preserved on the `prototype` branch.
 
-The current position-key procedure was fixed by Ben on 17 October 2026:
-Ben, Nathan, Opus 5.5 (Medium) and GPT-6.1 Sol (Medium) sort passages for six
-questions independently; the historians then assess the sortings and category meanings and make the
-final keys. Read [the procedure](research/keys/PROCEDURE.md) for the agreed
-steps and the remaining open threshold. This is the authoritative writeup for
-key validation. The `/keys` app enforces the study-wide reveal order; see
-[architecture](docs/architecture.md) for preparing and importing independent
-agent runs. The broader benchmark plan is in
-[the working plan](docs/proposals/2026-09-28-benchmark-method.md).
+The method is in [docs/method.md](docs/method.md). In short: for each of 40
+questions we list the distinct answers given in 1600–1950 sources, ask many
+language models each question 50 times, and measure how widely each model's
+answers spread across that list. A six-question pilot reports on 8 December
+2026. How the six pilot keys were made is recorded in
+[research/keys/PROCEDURE.md](research/keys/PROCEDURE.md).
 
 ## Data
 

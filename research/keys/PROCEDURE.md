@@ -1,24 +1,12 @@
-# Position keys: the current procedure
+# Position keys for the six pilot questions: how they were made
 
-This is the working method for the pilot position keys, first written down on
-17 October 2026. It is a guide for a three-month exploratory project, not a
-contract: Ben can change it directly, and small deviations need no paperwork. It replaces the
-earlier three-sorter version of this file and the retired 60-item passage
-check. Earlier protocols are records, not alternative instructions.
+A record. The current method is [docs/method.md](../../docs/method.md).
 
-The procedure is fixed, with the ordering and shared instructions clarified
-after Ben supplied Opus's review on 17 October 2026. On 28 October 2026 Ben
-dropped the advance evaluation rule: further use is decided after the review
-(step 5). On 20 November 2026 Ben cut the historians' work so the pilot can
-report by the Cosmos demo day on 8 December: steps 3 and 4 may share one
-sitting, and Claude drafts the match tables in step 4 for the historians to
-accept or reject. On 3 December 2026 Ben changed the gate so the
-historians' comparison opens once Ben and Nathan have both finished, without
-waiting for the agent runs (step 1). Later on 3 December 2026 Ben and Nathan
-decided that Ben's two finished questions and Nathan's six are enough, and Ben
-added two agents (see below). The `/keys` app implements these stages; storage and run-import details
-are in [architecture](../../docs/architecture.md). This document remains the
-authority for the method.
+The six keys (Q01, Q08, Q18, Q23, Q30, Q39) were made between 17 October and
+3 December 2026 by Ben, Nathan and four AI sorters, following the steps below.
+Ben cut the steps back on 20 November and 3 December 2026 to meet the Cosmos
+demo day on 8 December. The `/keys` app implements the steps; storage and
+import details are in [architecture](../../docs/architecture.md).
 
 ## What was done, 3 December 2026
 
