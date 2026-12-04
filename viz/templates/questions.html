@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answers · Humanity's First Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --ink: #141414; --ink-2: #5f5f5f; --ink-3: #9a9a9a; --rule: #e4e4e4; --rule-2: #f4f4f2;
+  --yes: #257de0; --no: #f47230; --other: #00b894; --unusable: #d4d4d4; --pilot: #B07C1F; --src: #141414;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #121316; --ink: #ecebe6; --ink-2: #a3a3a0; --ink-3: #6d6e70; --rule: #2a2c30; --rule-2: #1b1d21;
+    --yes: #338ced; --no: #e76624; --other: #00a888; --unusable: #3a3c40; --src: #ecebe6; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 15px/1.5 "Instrument Sans", system-ui, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 48px 32px 120px; }
+h1 { font: 32px/1 Silkscreen, monospace; margin: 0 0 16px; }
+.meta { font: 12px/1.6 "IBM Plex Mono", monospace; color: var(--ink-2); margin: 0 0 28px; }
+.meta b { color: var(--pilot); font-weight: 500; }
+
+/* Question tabs */
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--ink); flex-wrap: wrap; }
+.tabs button { all: unset; cursor: pointer; padding: 8px 16px 10px 0; margin-right: 8px; font-size: 14px; color: var(--ink-3); border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.tabs button .id { font: 11px "IBM Plex Mono", monospace; display: block; letter-spacing: .06em; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabs button:focus-visible { outline: 2px solid var(--yes); }
+.question { font: 28px/1.25 Newsreader, Georgia, serif; margin: 28px 0 20px; max-width: 820px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+.seg { display: flex; gap: 2px; align-items: baseline; }
+.seg .lab { font: 11px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-right: 8px; }
+.seg button { font: 13px "Instrument Sans", sans-serif; color: var(--ink-2); background: none; border: 0; padding: 2px 6px; cursor: pointer; border-radius: 2px; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { color: var(--bg); background: var(--ink); }
+
+/* The map */
+.map { display: grid; align-items: start; }
+.hcell { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 14px 6px 8px; border-bottom: 1px solid var(--ink); font: 11px/1.3 "IBM Plex Mono", monospace; color: var(--ink-2); letter-spacing: .03em; cursor: pointer; }
+.hcell .k { color: var(--ink-3); display: block; }
+.hcell .sp { color: var(--ink); font-size: 13px; display: block; margin-top: 4px; }
+.hcell:hover { color: var(--ink); }
+.hcell.first { cursor: default; }
+.ghead { grid-column: 1 / -1; font: 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); padding: 18px 0 6px; border-bottom: 1px solid var(--rule); display: flex; gap: 8px; align-items: center; }
+.ghead i { width: 8px; height: 8px; border-radius: 1px; display: inline-block; }
+.pcell { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.35; cursor: pointer; display: grid; grid-template-columns: 26px 1fr; }
+.pcell .pid { font: 11px "IBM Plex Mono", monospace; color: var(--ink-3); padding-top: 2px; }
+.pcell .dir { font: 11px "IBM Plex Mono", monospace; color: var(--ink-3); margin-left: 4px; }
+.pcell:hover .claim { text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+.cell { padding: 9px 6px 8px; border-bottom: 1px solid var(--rule); min-height: 100%; }
+.cell.dim, .hcell.dim { opacity: .25; }
+.cell.focus, .hcell.focus { background: var(--rule-2); }
+.sq { display: grid; grid-template-columns: repeat(10, 6px); gap: 2px; }
+.sq b { width: 6px; height: 6px; border-radius: 1px; display: block; cursor: pointer; }
+.sq b:hover, .sq b.on { outline: 2px solid var(--ink); outline-offset: 1px; }
+.sq b.out { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.sq b.un { background: var(--unusable) !important; }
+.sq b.src { background: var(--src); border-radius: 50%; }
+.pct { font: 12px "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+.pct .barline { height: 4px; border-radius: 1px; margin-top: 4px; }
+.row-x { grid-column: 1 / -1; background: var(--rule-2); padding: 16px 20px 20px 26px; border-bottom: 1px solid var(--rule); }
+.row-x .reason { margin: 0 0 14px; max-width: 760px; }
+.row-x .reason span { font: 11px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin-right: 8px; }
+.passage { margin: 0 0 14px; max-width: 760px; }
+.passage .src-l { font: 12px "IBM Plex Mono", monospace; color: var(--ink-2); }
+.passage blockquote { margin: 4px 0 0; font: 16px/1.5 Newsreader, Georgia, serif; }
+.passage blockquote.clip { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+
+/* Reader drawer */
+#drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 92vw); background: var(--bg); border-left: 1px solid var(--ink); z-index: 20; transform: translateX(100%); transition: transform .2s ease; display: flex; flex-direction: column; }
+#drawer.show { transform: none; }
+#drawer header { padding: 20px 24px 12px; border-bottom: 1px solid var(--rule); }
+#drawer .who { font-size: 17px; font-weight: 500; }
+#drawer .k { font: 12px "IBM Plex Mono", monospace; color: var(--ink-2); }
+#drawer .call { margin-top: 10px; font-size: 14px; display: grid; grid-template-columns: 12px 1fr; gap: 8px; }
+#drawer .call i { width: 10px; height: 10px; border-radius: 1px; margin-top: 5px; }
+#drawer .body { padding: 18px 24px; overflow: auto; flex: 1; font: 14px/1.65 "IBM Plex Mono", monospace; white-space: pre-wrap; }
+#drawer footer { padding: 10px 24px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font: 12px "IBM Plex Mono", monospace; color: var(--ink-2); }
+#drawer button { all: unset; cursor: pointer; padding: 4px 8px; font: 13px "IBM Plex Mono", monospace; }
+#drawer button:hover { background: var(--rule-2); }
+#drawer .x { position: absolute; top: 14px; right: 14px; font-size: 18px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 12px "IBM Plex Mono", monospace; color: var(--ink-2); margin: 18px 0 0; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 1px; vertical-align: -1px; margin-right: 6px; }
+.notes { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); max-width: 720px; }
+.notes p { margin: 0 0 8px; }
+#tip { position: fixed; pointer-events: none; z-index: 30; max-width: 340px; background: var(--ink); color: var(--bg); padding: 8px 10px; border-radius: 3px; font-size: 13px; line-height: 1.4; opacity: 0; transition: opacity .08s; }
+#tip strong { font: 500 12px "IBM Plex Mono", monospace; display: block; margin-bottom: 3px; opacity: .75; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Answers</h1>
+  <p class="meta" id="meta"></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <p class="question" id="question"></p>
+
+  <div class="controls">
+    <div class="seg" data-key="mode"><span class="lab">Prompt</span><button data-v="defend">Own view</button><button data-v="survey">Survey</button></div>
+    <div class="seg" data-key="show"><span class="lab">Show</span><button data-v="squares">Each answer</button><button data-v="share">Shares</button></div>
+    <div class="seg" data-key="kind"><span class="lab">Models</span><button data-v="all">All</button><button data-v="chat">Chat</button><button data-v="base">Base</button></div>
+    <div class="seg" data-key="order"><span class="lab">Order</span><button data-v="spread">By spread</button><button data-v="maker">By maker</button></div>
+  </div>
+
+  <div class="map" id="map"></div>
+  <div class="legend" id="legend"></div>
+  <div class="notes">
+    <p>Rows are the positions found in the sources, grouped into broad groups. Each square in the Sources column is one passage; this is a record of what was found, not of how common a view was. Each square in a model&rsquo;s column is one answer: click it to read the answer. Click a position to read its reason and passages; click a model&rsquo;s name to pick it out.</p>
+    <p id="survey-note">In Survey, an answer that describes several positions appears in each of their rows.</p>
+    <p>Talkie 1930 base and Talkie web base are from an earlier run with 20 answers per prompt at temperature 0.7.</p>
+  </div>
+</div>
+<aside id="drawer" aria-hidden="true">
+  <button class="x" aria-label="Close" id="close">×</button>
+  <header><div class="who" id="d-who"></div><div class="k" id="d-k"></div><div class="call" id="d-call"></div></header>
+  <div class="body" id="d-body"></div>
+  <footer><button id="prev">← Previous</button><span id="d-pos"></span><button id="next">Next →</button></footer>
+</aside>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const QS = Object.keys(DATA.questions);
+const S = { q: QS[0], mode: "defend", show: "squares", kind: "all", order: "spread", focus: "", open: "" };
+for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in S) S[k] = v;
+
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+};
+const dirColor = { yes: "var(--yes)", no: "var(--no)", other: "var(--other)" };
+const byKey = {};
+for (const a of DATA.answers) (byKey[`${a.m}|${a.q}|${a.mode}`] ??= []).push(a);
+
+const tipEl = $("#tip");
+const tip = (e, strong, text) => { tipEl.replaceChildren(h("strong", {}, strong), h("div", {}, text)); tipEl.style.left = Math.min(e.clientX + 14, innerWidth - 360) + "px"; tipEl.style.top = e.clientY + 16 + "px"; tipEl.style.opacity = 1; };
+const hideTip = () => (tipEl.style.opacity = 0);
+const firstWords = (t, n = 28) => { const w = t.replace(/\s+/g, " ").trim().split(" "); return w.slice(0, n).join(" ") + (w.length > n ? " …" : ""); };
+
+// Which rows an answer lands in.
+function rowsOf(a, Q) {
+  const ids = new Set(Q.positions.map((p) => p.id));
+  if (a.mode === "defend") return ids.has(a.pos) ? [a.pos] : a.pos === "outside" ? ["_out"] : ["_un"];
+  if (a.unusable) return ["_un"];
+  const r = (a.pos_list || []).filter((p) => ids.has(p));
+  if ((a.out || []).length) r.push("_out");
+  return r.length ? r : ["_un"];
+}
+function spreadOf(list, Q) {
+  const c = {};
+  for (const a of list) for (const r of rowsOf(a, Q)) if (!r.startsWith("_")) c[r] = (c[r] || 0) + 1;
+  const v = Object.values(c), t = v.reduce((s, x) => s + x, 0);
+  return t ? Math.exp(-v.reduce((s, x) => s + (x / t) * Math.log(x / t), 0)) : null;
+}
+
+let reader = { list: [], i: 0 };
+function openReader(list, i) {
+  reader = { list, i };
+  showReader();
+  $("#drawer").classList.add("show"); $("#drawer").setAttribute("aria-hidden", "false");
+}
+function showReader() {
+  const a = reader.list[reader.i], Q = DATA.questions[a.q], m = DATA.models.find((x) => x.id === a.m);
+  $("#d-who").textContent = `${m.label} · ${m.kind}`;
+  $("#d-k").textContent = `${a.q} · ${a.mode === "defend" ? "Own view" : "Survey"} · answer ${a.id.split("-").pop()}${a.feel ? " · feeling: " + a.feel : ""}`;
+  const calls = rowsOf(a, Q).map((r) => {
+    const p = Q.positions.find((x) => x.id === r);
+    return p ? h("div", { style: "display:contents" }, h("i", { style: `background:${dirColor[p.dir]}` }), h("span", {}, `${p.id} · ${p.claim}`))
+      : h("div", { style: "display:contents" }, h("i", { style: r === "_out" ? "box-shadow:inset 0 0 0 1.5px var(--ink-2)" : "background:var(--unusable)" }),
+          h("span", {}, r === "_out" ? `Outside the key${a.out && a.out.length ? ": " + a.out.join("; ") : ""}` : "No usable answer"));
+  });
+  $("#d-call").replaceChildren(...calls);
+  $("#d-body").textContent = a.text;
+  $("#d-pos").textContent = `${reader.i + 1} of ${reader.list.length}`;
+  document.querySelectorAll(".sq b.on").forEach((b) => b.classList.remove("on"));
+  document.querySelectorAll(`.sq b[data-id="${a.id}"]`).forEach((b) => b.classList.add("on"));
+}
+const closeReader = () => { $("#drawer").classList.remove("show"); $("#drawer").setAttribute("aria-hidden", "true"); document.querySelectorAll(".sq b.on").forEach((b) => b.classList.remove("on")); };
+$("#close").onclick = closeReader;
+$("#prev").onclick = () => { reader.i = (reader.i - 1 + reader.list.length) % reader.list.length; showReader(); };
+$("#next").onclick = () => { reader.i = (reader.i + 1) % reader.list.length; showReader(); };
+addEventListener("keydown", (e) => {
+  if (!$("#drawer").classList.contains("show")) return;
+  if (e.key === "Escape") closeReader(); else if (e.key === "ArrowRight") $("#next").click(); else if (e.key === "ArrowLeft") $("#prev").click();
+});
+
+function render() {
+  for (const seg of document.querySelectorAll(".seg")) for (const b of seg.querySelectorAll("button")) b.setAttribute("aria-pressed", S[seg.dataset.key] === b.dataset.v);
+  for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-selected", b.dataset.q === S.q);
+  const Q = DATA.questions[S.q];
+  $("#question").textContent = Q.text;
+  $("#survey-note").style.display = S.mode === "survey" ? "" : "none";
+
+  const makerOrder = ["Anthropic", "OpenAI", "Talkie"];
+  let models = DATA.models.filter((m) => S.kind === "all" || m.kind === S.kind).map((m) => {
+    const list = (byKey[`${m.id}|${S.q}|${S.mode}`] || []).filter((a) => "feel" in a);
+    return { ...m, list, spread: spreadOf(list, Q) };
+  });
+  models.sort(S.order === "spread" ? (a, b) => (b.spread ?? -1) - (a.spread ?? -1) : (a, b) => makerOrder.indexOf(a.maker) - makerOrder.indexOf(b.maker));
+
+  const map = $("#map");
+  map.style.gridTemplateColumns = `minmax(280px, 1fr) 84px repeat(${models.length}, 96px)`;
+  const kids = [];
+  kids.push(h("div", { class: "hcell first" }, h("span", { class: "k" }, "POSITION")),
+    h("div", { class: "hcell first" }, h("span", { class: "k" }, "SOURCES"), h("span", { class: "sp" }, `${Q.positions.length} pos.`)));
+  for (const m of models) {
+    const cls = "hcell" + (S.focus && S.focus !== m.id ? " dim" : S.focus === m.id ? " focus" : "");
+    kids.push(h("div", { class: cls, title: m.note || "", onclick: () => { S.focus = S.focus === m.id ? "" : m.id; render(); } },
+      m.label, h("span", { class: "k" }, m.kind + (m.note ? " †" : "")), h("span", { class: "sp", title: "Spread: effective number of positions" }, m.spread == null ? "–" : m.spread.toFixed(1))));
+  }
+
+  // Bucket answers per row per model.
+  const cellOf = {};
+  for (const m of models) for (const a of m.list) for (const r of rowsOf(a, Q)) (cellOf[`${m.id}|${r}`] ??= []).push(a);
+
+  const cell = (m, row, color) => {
+    const list = cellOf[`${m.id}|${row}`] || [], n = m.list.length;
+    const cls = "cell" + (S.focus && S.focus !== m.id ? " dim" : S.focus === m.id ? " focus" : "");
+    if (!list.length) return h("div", { class: cls });
+    if (S.show === "share") {
+      const p = list.length / n;
+      return h("div", { class: cls, onclick: () => openReader(list, 0), style: "cursor:pointer" },
+        h("div", { class: "pct" }, `${Math.round(p * 100)}%`, h("div", { class: "barline", style: `width:${Math.max(4, p * 76)}px;background:${row === "_un" ? "var(--unusable)" : row === "_out" ? "var(--ink-2)" : color}` })));
+    }
+    const sq = h("div", { class: "sq" });
+    list.forEach((a, i) => {
+      const b = h("b", { "data-id": a.id, class: row === "_out" ? "out" : row === "_un" ? "un" : "", style: `background:${color}` });
+      b.onmousemove = (e) => tip(e, `${m.label} ${m.kind} · ${a.id.split("-").pop()}`, firstWords(a.text));
+      b.onmouseleave = hideTip;
+      b.onclick = () => openReader(list, i);
+      sq.append(b);
+    });
+    return h("div", { class: cls }, sq);
+  };
+
+  for (const g of Q.groups) {
+    const ps = Q.positions.filter((p) => p.group === g);
+    if (!ps.length) continue;
+    const dirs = [...new Set(ps.map((p) => p.dir))];
+    kids.push(h("div", { class: "ghead" }, ...dirs.map((d) => h("i", { style: `background:${dirColor[d]}` })), g));
+    for (const p of ps) {
+      kids.push(h("div", { class: "pcell", onclick: () => { S.open = S.open === p.id ? "" : p.id; render(); } },
+        h("span", { class: "pid" }, p.id), h("span", {}, h("span", { class: "claim" }, p.claim), h("span", { class: "dir" }, Q.labels[p.dir]))));
+      const src = h("div", { class: "sq" }, p.passages.map((ps) => { const b = h("b", { class: "src" }); b.onmousemove = (e) => tip(e, `${ps.author}, ${ps.year}`, ps.title); b.onmouseleave = hideTip; b.onclick = () => { S.open = p.id; render(); }; return b; }));
+      kids.push(h("div", { class: "cell" }, src));
+      for (const m of models) kids.push(cell(m, p.id, dirColor[p.dir]));
+      if (S.open === p.id) kids.push(h("div", { class: "row-x" },
+        h("p", { class: "reason" }, h("span", {}, "Reason"), p.reason),
+        p.passages.map((ps) => h("div", { class: "passage" }, h("div", { class: "src-l" }, `${ps.author}, ${ps.title} (${ps.year})`),
+          h("blockquote", { class: "clip", onclick: (e) => e.currentTarget.classList.toggle("clip") }, ps.text)))));
+    }
+  }
+  kids.push(h("div", { class: "ghead" }, "Not in the key"));
+  for (const [row, label] of [["_out", "Outside the key: addresses the question with an argument no position matches"], ["_un", "No usable answer: loops, gibberish, refusal, off the question"]]) {
+    kids.push(h("div", { class: "pcell", style: "cursor:default" }, h("span", { class: "pid" }, ""), h("span", { class: "claim", style: "color:var(--ink-2)" }, label)), h("div", { class: "cell" }));
+    for (const m of models) kids.push(cell(m, row, row === "_un" ? "var(--unusable)" : "transparent"));
+  }
+  map.replaceChildren(...kids);
+
+  $("#legend").replaceChildren(...["yes", "no", "other"].map((d) => h("span", {}, h("i", { style: `background:${dirColor[d]}` }), Q.labels[d])),
+    h("span", {}, h("i", { style: "box-shadow:inset 0 0 0 1.5px var(--ink-2)" }), "Outside the key"),
+    h("span", {}, h("i", { style: "background:var(--unusable)" }), "No usable answer"),
+    h("span", {}, h("i", { style: "background:var(--src);border-radius:50%" }), "One source passage"));
+  history.replaceState(null, "", "#" + new URLSearchParams(Object.fromEntries(Object.entries(S).filter(([, v]) => v))));
+}
+
+$("#meta").append(h("b", {}, "Pilot"), ` · ${DATA.sortedCount.toLocaleString()} of ${DATA.total.toLocaleString()} answers sorted by one AI sorter (${DATA.sorter}), not yet checked by Ben and Nathan`);
+for (const q of QS) $("#tabs").append(h("button", { role: "tab", "data-q": q, onclick: () => { S.q = q; S.open = ""; closeReader(); render(); } }, h("span", { class: "id" }, q), DATA.questions[q].short));
+for (const seg of document.querySelectorAll(".seg")) seg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S[seg.dataset.key] = b.dataset.v; render(); });
+render();
+</script>
+</body>
+</html>
