@@ -376,3 +376,16 @@ to search for works under Ben's 20 Nov entry rule: 131 suggestions, 119 works.
 They are listed as proposals in the canon candidates file, with quotations in
 `research/canon-candidates/additions.json`. Searches are logged in the
 harness's search log under this project.
+
+## Six-question pilot answers, Talkie base models, 3 December 2026
+
+`trial/run_pilot.py` (Talkie Harness venv, 8-bit MLX weights). Q01, Q08,
+Q18, Q23, Q30, Q39; Defend and Survey in the working plan's wording, in a
+`QUESTION.—… ANSWER.—` completion frame, no persona; 20 answers each at
+temperature 0.7, 400-token cap. 240 answers per model in
+`trial/runs/pilot-talkie-1930-13b-base.jsonl` and
+`pilot-talkie-web-13b-base.jsonl`. Every answer ran to the cap; `answer` is
+cut at the model's next QUESTION/ANSWER heading when it wrote one (148
+Talkie 1930, 38 Talkie web) and `raw` keeps the whole continuation. Median
+answer length 252 words (1930) and 350 (web), against a 150-word request.
+A rough repeat check flags 12 and 22 answers with looping text. Not yet coded.
