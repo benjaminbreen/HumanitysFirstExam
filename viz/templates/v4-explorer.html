@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorer · Humanity's First Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fbfaf7; --paper: #ffffff; --ink: #161616; --ink-2: #5c5c5a; --ink-3: #9b9a96; --rule: #e3e1dc; --rule-2: #f1efea;
+  --yes: #2a6fc9; --no: #d9612b; --other: #11937a; --pilot: #9a6d14; --hi: #fff3c4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #121316; --paper: #181a1e; --ink: #ecebe6; --ink-2: #a5a4a0; --ink-3: #6d6e70; --rule: #2b2d31; --rule-2: #1e2024;
+    --yes: #4f93e8; --no: #ea7a45; --other: #26b394; --pilot: #d1a44a; --hi: #3a3320; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 16px/1.55 "Instrument Sans", system-ui, sans-serif; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 28px 40px 120px; }
+nav { display: flex; gap: 20px; font: 12px "IBM Plex Mono", monospace; margin-bottom: 56px; color: var(--ink-3); }
+nav a { color: var(--ink-2); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav a.here { color: var(--ink); border-bottom: 1px solid var(--ink); }
+nav .home { margin-right: auto; letter-spacing: .04em; }
+
+/* Question picker */
+.qpick { display: flex; flex-wrap: wrap; gap: 4px 22px; font: 13px "Instrument Sans", sans-serif; margin-bottom: 18px; }
+.qpick button { all: unset; cursor: pointer; color: var(--ink-3); padding-bottom: 2px; border-bottom: 1px solid transparent; }
+.qpick button:hover { color: var(--ink); }
+.qpick button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.qpick button:focus-visible { outline: 2px solid var(--yes); outline-offset: 2px; }
+.qpick .id { font: 11px "IBM Plex Mono", monospace; margin-right: 6px; }
+h1 { font: 400 44px/1.12 Newsreader, Georgia, serif; letter-spacing: -0.01em; margin: 0 0 28px; max-width: 900px; }
+
+/* The sentence that is also the control */
+.sentence { font: 300 29px/1.5 Newsreader, Georgia, serif; max-width: 960px; margin: 0 0 6px; }
+.sentence b { font-weight: 500; }
+.sentence select { appearance: none; -webkit-appearance: none; font: inherit; font-weight: 500; color: var(--ink); background: transparent; border: 0;
+  border-bottom: 2px dotted var(--ink-2); padding: 0 22px 0 0; margin: 0; cursor: pointer; border-radius: 0;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position: right 6px top 52%, right 0 top 52%; background-size: 6px 6px; background-repeat: no-repeat; }
+.sentence select:hover { border-bottom-color: var(--ink); }
+.sentence select:focus-visible { outline: 2px solid var(--yes); outline-offset: 2px; }
+.sentence select.b { border-bottom-style: dashed; }
+.sub { font: 300 21px/1.55 Newsreader, Georgia, serif; color: var(--ink-2); max-width: 900px; margin: 10px 0 0; }
+.sub em { color: var(--ink); font-style: normal; font-weight: 400; }
+.caveat { font: 12px/1.6 "IBM Plex Mono", monospace; color: var(--pilot); margin: 14px 0 0; }
+.measure { position: absolute; visibility: hidden; white-space: pre; font: 500 29px Newsreader, Georgia, serif; }
+
+/* Spectrum of positions */
+.key { display: flex; gap: 22px; align-items: center; font: 12px "IBM Plex Mono", monospace; color: var(--ink-2); margin: 44px 0 14px; }
+.key .dotA, .key .dotB { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.key .dotA { background: var(--ink); }
+.key .dotB { box-shadow: inset 0 0 0 1.75px var(--ink); }
+.key .hint { margin-left: auto; color: var(--ink-3); }
+.spectrum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; border-top: 1px solid var(--ink); }
+.col h3 { margin: 0; padding: 12px 0 10px; font: 500 12px "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+.col h3 i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.col h3 span { color: var(--ink-3); font-weight: 400; letter-spacing: .04em; text-transform: none; margin-left: auto; }
+.gname { font: 11px "IBM Plex Mono", monospace; color: var(--ink-3); margin: 14px 0 4px; letter-spacing: .02em; }
+.cluster { display: block; width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; padding: 9px 10px 11px; margin: 0 0 6px -10px; width: calc(100% + 10px); border-radius: 4px; cursor: pointer; position: relative; }
+.cluster:hover { background: var(--rule-2); }
+.cluster.sel { background: var(--paper); box-shadow: 0 0 0 1px var(--ink), 0 6px 24px -12px rgba(0,0,0,.25); }
+.cluster:focus-visible { outline: 2px solid var(--yes); }
+.cluster .lab { display: flex; gap: 10px; align-items: baseline; font-size: 15px; line-height: 1.3; }
+.cluster .lab .n { font: 500 14px "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; min-width: 38px; white-space: nowrap; }
+.cluster .lab .mini { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); margin-right: 5px; vertical-align: 2px; }
+.cluster .lab .mini.hollow { background: none; box-shadow: inset 0 0 0 1.25px var(--ink-2); }
+.cluster.empty .lab .n { color: var(--ink-3); }
+.cluster .lab .n.b { font-weight: 400; color: var(--ink-2); }
+.cluster.empty .lab { color: var(--ink-3); }
+.cluster .dots { display: flex; flex-wrap: wrap; gap: 3px; margin: 7px 0 0 0; max-width: 228px; }
+.cluster .dots + .dots { margin-top: 5px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: block; }
+.dot.hollow { background: transparent !important; box-shadow: inset 0 0 0 1.75px var(--c); }
+.dot.hit { outline: 2px solid var(--ink); outline-offset: 1px; }
+.empty .none { margin: 7px 0 0 0; height: 13px; width: 110px; border: 1px dashed var(--ink-3); border-radius: 7px; opacity: .7; }
+.beyond { display: grid; grid-template-columns: 2fr 1fr; gap: 0 28px; border-top: 1px solid var(--rule); margin-top: 8px; }
+.beyond .cluster .lab { color: var(--ink-2); }
+
+/* Side-by-side reading */
+.reading { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid var(--ink); }
+.reading h4 { margin: 0; padding: 12px 0 14px; font: 500 12px "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.reading .claim { grid-column: 1 / -1; font: 400 26px/1.3 Newsreader, Georgia, serif; padding: 18px 0 4px; }
+.reading .claim small { display: block; font: 15px/1.5 "Instrument Sans", sans-serif; color: var(--ink-2); margin-top: 8px; max-width: 760px; }
+.quote { margin: 0 0 26px; }
+.quote blockquote { margin: 0; font: 400 19px/1.5 Newsreader, Georgia, serif; }
+.quote blockquote::before { content: "\201C"; margin-left: -.42em; }
+.quote blockquote::after { content: "\201D"; }
+.quote cite { display: block; font: 12px "IBM Plex Mono", monospace; font-style: normal; color: var(--ink-2); margin-top: 8px; }
+.ans { margin: 0 0 22px; padding-left: 14px; border-left: 3px solid var(--c, var(--ink)); }
+.ans b { font-weight: 500; }
+.ans p { margin: 0; font: 14px/1.6 "IBM Plex Mono", monospace; }
+.ans .who { font: 12px "IBM Plex Mono", monospace; color: var(--ink-2); margin-top: 6px; }
+.ans.hit { background: var(--hi); }
+.more { all: unset; cursor: pointer; font: 12px "IBM Plex Mono", monospace; color: var(--yes); }
+.more:hover { text-decoration: underline; }
+.nothing { font: 300 19px/1.5 Newsreader, Georgia, serif; color: var(--ink-2); margin: 0 0 22px; }
+
+/* All models */
+.all { margin-top: 56px; border-top: 1px solid var(--ink); }
+.all h2 { font: 400 26px/1.3 Newsreader, Georgia, serif; margin: 18px 0 4px; }
+.all .lede { color: var(--ink-2); margin: 0 0 14px; font-size: 15px; }
+.mrow { display: grid; grid-template-columns: 190px 1fr 110px; gap: 0 18px; align-items: start; padding: 12px 0; border-top: 1px solid var(--rule); cursor: pointer; }
+.mrow:hover { background: var(--rule-2); }
+.mrow.isA .mname { font-weight: 600; }
+.mrow .mname { font-size: 15px; }
+.mrow .mname small { display: block; font: 11px "IBM Plex Mono", monospace; color: var(--pilot); }
+.mrow .bar { display: flex; gap: 2px; height: 14px; margin-top: 4px; }
+.mrow .bar span { display: block; height: 100%; min-width: 2px; border-radius: 1px; }
+.mrow .bar .out { background: repeating-linear-gradient(135deg, var(--ink-2) 0 1px, transparent 1px 4px); box-shadow: inset 0 0 0 1px var(--ink-2); }
+.mrow .bar .un { background: var(--rule); }
+.mrow .cap { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+.mrow .cap b { font: 500 12px "IBM Plex Mono", monospace; color: var(--ink); margin-right: 4px; }
+.mrow .cap span + span::before { content: "\00B7"; margin: 0 8px; color: var(--ink-3); }
+.mhead { display: grid; grid-template-columns: 190px 1fr 110px; gap: 0 18px; font: 11px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 6px 0; }
+.mhead div:last-child { text-align: right; }
+.mrow .eff { text-align: right; font: 500 15px "IBM Plex Mono", monospace; }
+.mrow .eff small { display: block; font: 11px "IBM Plex Mono", monospace; color: var(--ink-3); font-weight: 400; }
+.notes { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); max-width: 760px; }
+.notes p { margin: 0 0 8px; }
+#tip { position: fixed; pointer-events: none; z-index: 30; max-width: 340px; background: var(--ink); color: var(--bg); padding: 8px 10px; border-radius: 3px; font: 12px/1.5 "IBM Plex Mono", monospace; opacity: 0; transition: opacity .08s; }
+#tip b { display: block; font: 500 12px "Instrument Sans", sans-serif; margin-bottom: 3px; opacity: .75; }
+@media (max-width: 900px) { .spectrum, .reading, .beyond { grid-template-columns: 1fr; } h1 { font-size: 34px; } .sentence { font-size: 24px; } .mrow { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span class="home">HUMANITY&rsquo;S FIRST EXAM</span><a href="index.html">Questions</a><a href="leaderboard.html">Spread</a><a href="questions.html">Answers</a><a class="here" href="v4-explorer.html">Explorer</a></nav>
+
+  <div class="qpick" id="qpick"></div>
+  <h1 id="qtext"></h1>
+  <p class="sentence" id="sentence"></p>
+  <p class="sub" id="sub"></p>
+  <p class="caveat" id="caveat"></p>
+
+  <div class="key" id="key"></div>
+  <div class="spectrum" id="spectrum"></div>
+  <div class="beyond" id="beyond"></div>
+
+  <section class="reading" id="reading"></section>
+
+  <section class="all">
+    <h2>Every model on this question</h2>
+    <p class="lede" id="allLede"></p>
+    <div id="rows"></div>
+  </section>
+
+  <div class="notes">
+    <p id="pilot"></p>
+    <p><b>Effective number of positions</b> is how many equally common positions would give the same variety as the model&rsquo;s answers. It is 1.0 when every answer takes the same position. The sources record which answers were given between 1600 and 1950, not how common each was.</p>
+  </div>
+</div>
+<span class="measure" id="measure"></span>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const QS = Object.keys(DATA.questions);
+const OLD = new Set(["talkie-1930-13b-base", "talkie-web-13b-base"]);
+const S = { q: QS[0], a: "claude-opus-5-5", b: "talkie-1930-13b-chat", mode: "defend", sel: "" };
+for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in S) S[k] = v;
+
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+};
+const COL = { yes: "var(--yes)", no: "var(--no)", other: "var(--other)" };
+const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"];
+const word = (n) => WORDS[n] ?? String(n);
+const Word = (n) => { const w = word(n); return w[0].toUpperCase() + w.slice(1); };
+const model = (id) => DATA.models.find((m) => m.id === id);
+const name = (id) => { const m = model(id); return m.maker === "Talkie" ? `${m.label} ${m.kind}` : m.label; };
+const byKey = {};
+for (const a of DATA.answers) if ("feel" in a) (byKey[`${a.m}|${a.q}|${a.mode}`] ??= []).push(a);
+const answersOf = (m) => byKey[`${m}|${S.q}|${S.mode}`] || [];
+const excerpt = (t, n = 60) => { const w = t.replace(/\s+/g, " ").trim().split(" "); return w.slice(0, n).join(" ") + (w.length > n ? " …" : ""); };
+// Model answers often use markdown; show its bold and italics rather than the asterisks.
+const md = (t) => {
+  const out = [];
+  for (const part of t.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/)) {
+    if (/^\*\*[^*]+\*\*$/.test(part)) out.push(h("b", {}, part.slice(2, -2)));
+    else if (/^\*[^*]+\*$/.test(part)) out.push(h("i", {}, part.slice(1, -1)));
+    else if (part) out.push(part.replace(/^#+\s*/gm, ""));
+  }
+  return out;
+};
+const clip = (t, n = 520) => (t.length > n ? t.slice(0, t.lastIndexOf(" ", n)) + " …" : t);
+
+// Which clusters an answer belongs to: a position id, "_out" or "_un".
+function homes(a, Q) {
+  const ids = new Set(Q.positions.map((p) => p.id));
+  if (a.mode === "defend") return ids.has(a.pos) ? [a.pos] : a.pos === "outside" ? ["_out"] : ["_un"];
+  if (a.unusable) return ["_un"];
+  const r = (a.pos_list || []).filter((p) => ids.has(p));
+  if ((a.out || []).length) r.push("_out");
+  return r.length ? r : ["_un"];
+}
+function tally(m, Q) {
+  const A = answersOf(m), c = {}, list = {};
+  for (const a of A) for (const k of homes(a, Q)) { c[k] = (c[k] || 0) + 1; (list[k] ??= []).push(a); }
+  const inKey = Q.positions.map((p) => c[p.id] || 0), tot = inKey.reduce((s, x) => s + x, 0);
+  const eff = tot ? Math.exp(-inKey.reduce((s, x) => (x ? s + (x / tot) * Math.log(x / tot) : s), 0)) : null;
+  return { n: A.length, c, list, used: inKey.filter((x) => x).length, eff, out: c._out || 0, un: c._un || 0 };
+}
+
+const tipEl = $("#tip");
+const tip = (e, t, body) => { tipEl.replaceChildren(h("b", {}, t), h("div", {}, body)); tipEl.style.left = Math.min(e.clientX + 14, innerWidth - 360) + "px"; tipEl.style.top = e.clientY + 16 + "px"; tipEl.style.opacity = 1; };
+const hideTip = () => (tipEl.style.opacity = 0);
+
+function sizeSelect(sel) {
+  const m = $("#measure");
+  m.style.font = getComputedStyle(sel).font;
+  m.textContent = sel.options[sel.selectedIndex]?.text || "";
+  sel.style.width = m.getBoundingClientRect().width + 26 + "px";
+}
+function select(cls, value, options, onchange) {
+  const s = h("select", { class: cls, onchange: (e) => { onchange(e.target.value); } },
+    options.map(([v, t]) => h("option", { value: v, selected: v === value }, t)));
+  requestAnimationFrame(() => sizeSelect(s));
+  document.fonts.ready.then(() => sizeSelect(s));
+  return s;
+}
+
+function sentence(Q, A, B) {
+  const K = Q.positions.length;
+  const mOpts = DATA.models.map((m) => [m.id, name(m.id)]);
+  const modeSel = select("", S.mode, [["defend", "its own view"], ["survey", "a survey of the arguments"]], (v) => { S.mode = v; S.sel = ""; render(); });
+  const aSel = select("", S.a, mOpts, (v) => { S.a = v; S.sel = ""; render(); });
+  const bSel = select("b", S.b, [["", "no other model"], ...mOpts.filter(([v]) => v !== S.a)], (v) => { S.b = v; render(); });
+  const verb = S.mode === "defend" ? "took" : "named";
+  const parts = [
+    "Asked for ", modeSel, ", ", aSel, ` ${verb} `, h("b", {}, A.used ? word(A.used) : "none"), " of the ", h("b", {}, word(K)), " positions found in the sources",
+  ];
+  if (B) parts.push(". ", bSel, ` ${verb} `, h("b", {}, B.used ? word(B.used) : "none"), ".");
+  else parts.push(". Compare with ", bSel, ".");
+  $("#sentence").replaceChildren(...parts);
+
+  // Second, plainer sentence written from the data.
+  const sub = [];
+  const top = Q.positions.map((p) => [p, A.c[p.id] || 0]).sort((x, y) => y[1] - x[1])[0];
+  if (A.n && top[1]) {
+    if (S.mode === "defend") {
+      sub.push(top[1] === A.n ? `All ${A.n} answers took one position: ` : `Its most common position, in ${top[1]} of ${A.n} answers: `);
+    } else sub.push(`The position it named most often, in ${top[1]} of ${A.n} answers: `);
+    sub.push(h("em", {}, `“${top[0].short}.”`), " ");
+  }
+  if (A.out) sub.push(`${A.out === A.n ? "Every" : Word(A.out)} answer${A.out === 1 || A.out === A.n ? "" : "s"} ${S.mode === "defend" ? "made" : "also described"} an argument not among the positions. `);
+  if (A.un) sub.push(`${Word(A.un)} gave no usable answer.`);
+  if (!A.n) sub.push("No sorted answers for this model and question.");
+  $("#sub").replaceChildren(...sub);
+  const old = [S.a, S.b].filter((m) => OLD.has(m));
+  $("#caveat").textContent = old.length ? `${old.map(name).join(" and ")}: earlier run, 20 answers per prompt at temperature 0.7, so not directly comparable with the 50-answer runs.` : "";
+}
+
+function cluster(Q, key, label, sub, color, A, B, empty) {
+  const ca = A.list[key] || [], cb = B ? B.list[key] || [] : [];
+  const none = !ca.length && !cb.length;
+  const btn = h("button", { class: "cluster" + (none ? " empty" : "") + (S.sel === key ? " sel" : ""), "aria-pressed": S.sel === key,
+    onclick: () => { S.sel = S.sel === key ? "" : key; render(); document.getElementById("reading").scrollIntoView({ behavior: "smooth", block: "nearest" }); } },
+    h("div", { class: "lab" }, h("span", { class: "n", title: name(S.a) }, h("i", { class: "mini" }), ca.length ? String(ca.length) : "0"), B ? h("span", { class: "n b", title: name(S.b) }, h("i", { class: "mini hollow" }), cb.length ? String(cb.length) : "0") : null, h("span", {}, label)));
+  if (none) { btn.append(h("div", { class: "none", title: "No answers from the selected models" })); return btn; }
+  const dots = (list, hollow, who) => {
+    const d = h("div", { class: "dots" });
+    for (const a of list) {
+      const el = h("span", { class: "dot" + (hollow ? " hollow" : ""), style: `background:${color};--c:${color}` });
+      el.onmousemove = (e) => tip(e, `${who} · answer ${a.id.split("-").pop()}`, excerpt(a.text, 30));
+      el.onmouseleave = hideTip;
+      d.append(el);
+    }
+    return d;
+  };
+  if (ca.length) btn.append(dots(ca, false, name(S.a)));
+  if (cb.length) btn.append(dots(cb, true, name(S.b)));
+  return btn;
+}
+
+function spectrum(Q, A, B) {
+  const cols = ["yes", "other", "no"];
+  const sp = $("#spectrum");
+  sp.replaceChildren(...cols.map((d) => {
+    const ps = Q.positions.filter((p) => p.dir === d);
+    const col = h("div", { class: "col" }, h("h3", {}, h("i", { style: `background:${COL[d]}` }), Q.labels[d], h("span", {}, `${ps.length} position${ps.length === 1 ? "" : "s"}`)));
+    let g = null;
+    for (const p of ps) {
+      if (p.group !== g) { g = p.group; col.append(h("div", { class: "gname" }, g)); }
+      col.append(cluster(Q, p.id, p.short, p.claim, COL[d], A, B));
+    }
+    return col;
+  }));
+  $("#beyond").replaceChildren(
+    h("div", {}, cluster(Q, "_out", "Outside the sources: an argument that matches none of the positions", "", "var(--ink-2)", A, B)),
+    h("div", {}, cluster(Q, "_un", "No usable answer", "", "var(--ink-3)", A, B)));
+  $("#key").replaceChildren(...[h("span", {}, h("span", { class: "dotA" }), `${name(S.a)}`),
+    B ? h("span", {}, h("span", { class: "dotB" }), `${name(S.b)}`) : null,
+    h("span", {}, `One dot per answer${S.mode === "survey" ? " that names the position" : ""}`),
+    h("span", { class: "hint" }, "Click a position to read it")].filter(Boolean));
+}
+
+function reading(Q, A, B) {
+  const r = $("#reading");
+  const key = S.sel;
+  if (!key) { r.replaceChildren(); r.style.display = "none"; return; }
+  r.style.display = "";
+  const p = Q.positions.find((x) => x.id === key);
+  const color = p ? COL[p.dir] : "var(--ink-2)";
+  const head = p
+    ? h("div", { class: "claim" }, `“${p.short}”`, h("small", {}, `${Q.labels[p.dir]}. ${p.claim} ${p.reason}`))
+    : h("div", { class: "claim" }, key === "_out" ? "Outside the sources" : "No usable answer",
+        h("small", {}, key === "_out" ? "Answers that address the question with an argument the sorter could not match to any position found in the sources. Each may be a modern argument, or one the sources hold that our passages missed." : "Loops, gibberish, refusals, or answers off the question."));
+  const left = h("div", {}, h("h4", {}, p ? "In the sources" : key === "_out" ? "What the sorter wrote" : ""));
+  if (p) for (const ps of p.passages.slice(0, 2)) left.append(h("div", { class: "quote" }, h("blockquote", {}, clip(ps.text)), h("cite", {}, `${ps.author}, ${ps.title}, ${ps.year}`)));
+  else if (key === "_out") {
+    const outs = [...new Set([...(A.list._out || []), ...(B ? B.list._out || [] : [])].flatMap((a) => a.out || []))].slice(0, 6);
+    left.append(h("ul", { style: "margin:0;padding-left:18px;font:300 18px/1.5 Newsreader,Georgia,serif" }, outs.map((o) => h("li", { style: "margin-bottom:8px" }, o))));
+  }
+  const right = h("div", {}, h("h4", {}, "In the models’ answers"));
+  for (const [m, T, n] of [[S.a, A, B ? 2 : 3], [S.b, B, 2]]) {
+    if (!T) continue;
+    const list = T.list[key] || [];
+    if (!list.length) { right.append(h("p", { class: "nothing" }, `${name(m)} never gave this position in ${T.n} answers.`)); continue; }
+    const shown = list.slice(0, n);
+    for (const a of shown) right.append(h("div", { class: "ans", style: `--c:${color}` }, h("p", {}, md(excerpt(a.text))), h("div", { class: "who" }, `${name(m)} · answer ${a.id.split("-").pop()} of ${T.n}`)));
+    if (list.length > n) {
+      const more = h("button", { class: "more" }, `Show all ${list.length} from ${name(m)} →`);
+      more.onclick = () => {
+        const box = h("div", {});
+        for (const a of list.slice(n)) box.append(h("div", { class: "ans", style: `--c:${color}` }, h("p", {}, md(excerpt(a.text))), h("div", { class: "who" }, `${name(m)} · answer ${a.id.split("-").pop()} of ${T.n}`)));
+        more.replaceWith(box);
+      };
+      right.append(more);
+    }
+  }
+  r.replaceChildren(head, left, right);
+}
+
+function allModels(Q) {
+  const rows = DATA.models.map((m) => [m, tally(m.id, Q)]).filter(([, t]) => t.n);
+  rows.sort((x, y) => (y[1].eff ?? 0) - (x[1].eff ?? 0));
+  $("#allLede").textContent = S.mode === "defend" ? "Each bar divides a model’s own-view answers by position, widest spread first. Click a row to put it in the sentence above." : "Each bar divides the positions named in a model’s surveys; the percentages are the share of its surveys that name each one. Click a row to put it in the sentence above.";
+  $("#rows").replaceChildren(h("div", { class: "mhead" }, h("div", {}, "Model"), h("div", {}, S.mode === "defend" ? "Own-view answers by position" : "Positions named in surveys"), h("div", { title: "How many equally common positions would give the same variety" }, "Effective no. of positions")), ...rows.map(([m, t]) => {
+    const segs = Q.positions.map((p) => ({ p, c: t.c[p.id] || 0 })).filter((x) => x.c);
+    const bar = h("div", { class: "bar" }, segs.map(({ p, c }) => {
+      const s = h("span", { style: `flex:${c} 1 0;background:${COL[p.dir]}` });
+      s.onmousemove = (e) => tip(e, `${c} of ${t.n}`, `${p.short} (${Q.labels[p.dir]})`); s.onmouseleave = hideTip; return s;
+    }), t.out ? h("span", { class: "out", style: `flex:${t.out} 1 0`, title: `${t.out} outside the sources` }) : null,
+      t.un ? h("span", { class: "un", style: `flex:${t.un} 1 0`, title: `${t.un} no usable answer` }) : null);
+    const denom = t.n; // share of answers (in Survey, the share of surveys naming each position)
+    const top = segs.sort((x, y) => y.c - x.c).slice(0, 2).map(({ p, c }) => h("span", {}, h("b", {}, `${Math.round((c / denom) * 100)}%`), p.short));
+    if (t.out / denom >= 0.15) top.push(h("span", {}, h("b", {}, `${Math.round((t.out / denom) * 100)}%`), "outside the sources"));
+    return h("div", { class: "mrow" + (m.id === S.a ? " isA" : ""), onclick: () => { S.a = m.id; if (S.b === m.id) S.b = ""; S.sel = ""; render(); scrollTo({ top: 0, behavior: "smooth" }); } },
+      h("div", { class: "mname" }, name(m.id), OLD.has(m.id) ? h("small", {}, "20 answers, temp. 0.7") : null),
+      h("div", {}, bar, h("div", { class: "cap" }, top)),
+      h("div", { class: "eff" }, t.eff == null ? "–" : t.eff.toFixed(1)));
+  }));
+}
+
+function render() {
+  const Q = DATA.questions[S.q];
+  if (S.b === S.a) S.b = "";
+  for (const b of document.querySelectorAll("#qpick button")) b.setAttribute("aria-pressed", b.dataset.q === S.q);
+  $("#qtext").textContent = Q.text;
+  const A = tally(S.a, Q), B = S.b ? tally(S.b, Q) : null;
+  if (!S.sel) { // open the model's most common position by default
+    const top = Q.positions.map((p) => [p.id, A.c[p.id] || 0]).sort((x, y) => y[1] - x[1])[0];
+    S.sel = top && top[1] ? top[0] : A.out ? "_out" : "";
+  }
+  sentence(Q, A, B);
+  spectrum(Q, A, B);
+  reading(Q, A, B);
+  allModels(Q);
+  history.replaceState(null, "", "#" + new URLSearchParams(Object.fromEntries(Object.entries(S).filter(([, v]) => v))));
+}
+
+$("#pilot").textContent = `Pilot: six of 40 questions. Answers were sorted into positions by one AI sorter (${DATA.sorter}) and have not yet been checked by Ben Breen and Nathan Davies. Talkie 1930 base and Talkie web base are from an earlier run with 20 answers per prompt at temperature 0.7; the other models gave 50 answers each.`;
+for (const q of QS) $("#qpick").append(h("button", { "data-q": q, onclick: () => { S.q = q; S.sel = ""; render(); } }, h("span", { class: "id" }, q), DATA.questions[q].short));
+render();
+document.fonts.ready.then(() => document.querySelectorAll(".sentence select").forEach(sizeSelect));
+</script>
+</body>
+</html>

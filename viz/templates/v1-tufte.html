@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the answers fall · Humanity's First Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #fffff8; --ink: #111111; --ink-2: #555555; --ink-3: #8c8c8c; --hair: #d8d8cf; --faint: #f1f1e6; --accent: #8A2D22;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --paper: #151513; --ink: #ecebe4; --ink-2: #b0afa7; --ink-3: #7a7973; --hair: #34342f; --faint: #1f1f1c; --accent: #d9826f; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 17px/1.5 Newsreader, "ET Book", Palatino, Georgia, serif; font-optical-sizing: auto; }
+.page { max-width: 1240px; margin: 0 auto; padding: 56px 40px 120px; }
+.main { width: 860px; }
+h1 { font-weight: 400; font-size: 34px; line-height: 1.15; margin: 0 0 14px; font-style: italic; }
+.lede { font-size: 19px; max-width: 700px; margin: 0 0 10px; }
+.status { font-size: 15px; color: var(--ink-2); max-width: 700px; margin: 0 0 28px; }
+.status .pilot { font-variant: small-caps; letter-spacing: .04em; color: var(--accent); }
+.mode { font-size: 15px; color: var(--ink-2); margin: 0 0 40px; }
+.mode a { color: var(--ink-2); text-decoration: none; cursor: pointer; border-bottom: 1px solid transparent; }
+.mode a:hover { color: var(--ink); }
+.mode a.on { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* Every table shares the same column grid. */
+table { border-collapse: collapse; width: 860px; font-variant-numeric: tabular-nums lining-nums; table-layout: fixed; }
+col.c-pos { width: 236px; } col.c-dir { width: 64px; } col.c-src { width: 52px; } col.c-m { width: 72px; }
+th { font-weight: 400; font-size: 13px; line-height: 1.2; color: var(--ink-2); text-align: right; vertical-align: bottom; padding: 0 8px 6px 0; }
+th.l { text-align: left; }
+th .k { display: block; font-style: italic; color: var(--ink-3); }
+th .mk { display: block; color: var(--ink-3); font-size: 12px; }
+thead tr:last-child th { border-bottom: 1px solid var(--ink); }
+td { padding: 3px 8px 3px 0; text-align: right; vertical-align: top; font-size: 15px; line-height: 1.3; }
+td.pos { text-align: left; padding-right: 10px; }
+td.dir { text-align: left; font-variant: small-caps; letter-spacing: .03em; color: var(--ink-3); font-size: 14px; }
+td.src { color: var(--ink-2); }
+tr.group td { padding-top: 12px; font-style: italic; color: var(--ink-3); font-size: 13.5px; text-align: left; }
+tr.p { cursor: pointer; }
+tr.p:hover td, tr.p.sel td { background: var(--faint); }
+tr.p.sel td.pos { box-shadow: inset 2px 0 0 var(--ink); padding-left: 6px; }
+.cnt { display: flex; align-items: center; gap: 5px; padding-left: 8px; }
+.n { display: block; min-width: 18px; text-align: right; margin-left: auto; }
+.n.top { font-weight: 600; }
+.n.zero { color: transparent; }
+.bar { display: block; height: 3px; background: var(--ink-3); border-radius: 0; }
+td.m:has(.top) .bar { background: var(--ink); }
+td.m { cursor: pointer; }
+td.m:hover .n { text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 3px; }
+tr.rest td { color: var(--ink-2); font-style: italic; }
+tr.rest td.m, tr.rest td.src { font-style: normal; }
+tr.rest:first-of-type td { }
+tr.sep td { border-top: 1px solid var(--hair); padding-top: 5px; }
+tr.foot td { border-top: 1px solid var(--ink); padding-top: 6px; font-size: 14px; color: var(--ink-2); }
+tr.foot td.pos { font-style: italic; }
+tr.foot2 td { font-size: 14px; color: var(--ink-3); }
+
+section.q { position: relative; margin: 0 0 64px; }
+section.q h2 { font-weight: 400; font-size: 23px; line-height: 1.25; margin: 0 0 4px; max-width: 760px; }
+section.q h2 .id { font-size: 14px; color: var(--ink-3); font-variant: small-caps; letter-spacing: .06em; margin-right: 10px; vertical-align: 3px; }
+section.q .qsub { font-size: 14px; color: var(--ink-3); font-style: italic; margin: 0 0 16px; }
+
+/* Margin notes */
+.note { position: absolute; left: 900px; width: 300px; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.note .lab { font-variant: small-caps; letter-spacing: .05em; color: var(--ink-3); font-size: 13px; }
+.note p { margin: 0 0 8px; }
+.note .claim { font-size: 15px; }
+.note blockquote { margin: 6px 0 12px; padding-left: 10px; border-left: 1px solid var(--hair); color: var(--ink-2); }
+.note blockquote .who { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 3px; font-style: italic; }
+.note .ans { color: var(--ink-2); }
+.note .close { float: right; cursor: pointer; color: var(--ink-3); font-size: 16px; line-height: 1; }
+.note .close:hover { color: var(--ink); }
+
+/* Summary table */
+.summary { margin: 0 0 64px; }
+.summary h2 { font-weight: 400; font-size: 23px; margin: 0 0 4px; }
+.summary .qsub { font-size: 14px; color: var(--ink-3); font-style: italic; margin: 0 0 16px; max-width: 700px; }
+.summary table { width: 860px; }
+.summary col.c-model { width: 172px; } .summary col.c-q { width: 78px; } .summary col.c-mean { width: 60px; }
+.summary td.l { text-align: left; }
+.summary td .k { color: var(--ink-3); font-style: italic; font-size: 13.5px; }
+.spark { display: inline-block; vertical-align: middle; }
+
+.colophon { width: 760px; font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--hair); padding-top: 12px; }
+.colophon p { margin: 0 0 8px; }
+sup { font-size: 10px; }
+
+@media (max-width: 1220px) {
+  .note { position: static; width: auto; max-width: 860px; margin: 12px 0 0; padding: 12px 14px; background: var(--faint); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+ <div class="main">
+  <h1>Where the answers fall</h1>
+  <p class="lede">Six questions about humans and machines. For each, the positions that writers took between 1600 and 1950, and how many of each model&rsquo;s answers took each position.</p>
+  <p class="status" id="status"></p>
+  <p class="mode">Answers asked for: <a data-mode="defend">the model&rsquo;s own view</a> &middot; <a data-mode="survey">a survey of the arguments people have made</a></p>
+  <div id="summary"></div>
+  <div id="qs"></div>
+  <div class="colophon">
+   <p>Each number is a count of answers. Under own view, every answer is counted once, in the position its main argument takes. Under survey, an answer is counted in every position it describes, so a column can sum to more than the number of answers. The thin rule under a count is its share of that model&rsquo;s answers.</p>
+   <p><i>Sources</i> counts the passages found for each position. It records what was found, not how common a view was.</p>
+   <p><i>Spread</i> is the effective number of positions a model used: the number of equally common positions that would give the same variety. It is 1.0 when every answer takes one position. Answers outside the key and unusable answers are left out of it; a dash means none of the model&rsquo;s answers took a position in the key.</p>
+   <p>Click a position for its claim, reason and passages. Click a count to read the answers behind it.</p>
+  </div>
+ </div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const QS = Object.keys(DATA.questions);
+const S = { mode: new URLSearchParams(location.hash.slice(1)).get("mode") === "survey" ? "survey" : "defend" };
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+};
+const SHORT = {
+  "claude-opus-5-5": ["Opus 5.5", "chat", "Claude"], "claude-fable-5-2": ["Fable 5.2", "chat", "Claude"], "gpt-6.2-sol": ["Sol", "chat", "GPT-6.2"],
+  "gpt-6.2-astra": ["Astra", "chat", "GPT-6.2"], "talkie-1930-13b-chat": ["1930", "chat", "Talkie"],
+  "talkie-1930-13b-base": ["1930", "base*", "Talkie"], "talkie-web-13b-base": ["web", "base*", "Talkie"],
+};
+const fullName = (id) => `${SHORT[id][2]} ${SHORT[id][0]}`;
+const M = DATA.models;
+const byKey = {};
+for (const a of DATA.answers) if ("feel" in a) (byKey[`${a.m}|${a.q}|${a.mode}`] ??= []).push(a);
+
+// Which rows an answer counts in: position ids, "_out", "_un".
+function rowsOf(a, ids) {
+  if (a.mode === "defend") return ids.has(a.pos) ? [a.pos] : a.pos === "outside" ? ["_out"] : ["_un"];
+  if (a.unusable) return ["_un"];
+  const r = [...new Set((a.pos_list || []).filter((p) => ids.has(p)))];
+  if ((a.out || []).length) r.push("_out");
+  return r.length ? r : ["_un"];
+}
+function table(q) {
+  const Q = DATA.questions[q], ids = new Set(Q.positions.map((p) => p.id));
+  const cells = {}, n = {}, spread = {};
+  for (const m of M) {
+    const A = byKey[`${m.id}|${q}|${S.mode}`] || [];
+    n[m.id] = A.length;
+    for (const a of A) for (const r of rowsOf(a, ids)) (cells[`${m.id}|${r}`] ??= []).push(a);
+    const v = Q.positions.map((p) => (cells[`${m.id}|${p.id}`] || []).length), t = v.reduce((s, x) => s + x, 0);
+    spread[m.id] = t ? Math.exp(-v.reduce((s, x) => (x ? s + (x / t) * Math.log(x / t) : s), 0)) : null;
+  }
+  return { Q, cells, n, spread };
+}
+const fmt = (x) => (x == null ? "–" : x.toFixed(1));
+const words = (t, k) => { const w = t.replace(/\*\*|__|`|^#+\s*/gm, "").replace(/\s+/g, " ").trim().split(" "); return w.slice(0, k).join(" ") + (w.length > k ? " …" : ""); };
+
+function colgroup(nModels) {
+  return h("colgroup", {}, h("col", { class: "c-pos" }), h("col", { class: "c-dir" }), h("col", { class: "c-src" }), Array.from({ length: nModels }, () => h("col", { class: "c-m" })));
+}
+function head() {
+  return h("thead", {}, h("tr", {}, h("th", { class: "l" }, "Position"), h("th", { class: "l" }, ""), h("th", {}, "Sources"),
+    M.map((m) => h("th", {}, h("span", { class: "mk" }, SHORT[m.id][2]), SHORT[m.id][0], h("span", { class: "k" }, SHORT[m.id][1])))));
+}
+
+let openNote = null;
+function showNote(section, row, content) {
+  if (openNote) openNote.remove();
+  section.querySelectorAll("tr.sel").forEach((r) => r.classList.remove("sel"));
+  if (row) row.classList.add("sel");
+  const note = h("aside", { class: "note" }, h("span", { class: "close", title: "Close", onclick: () => { note.remove(); openNote = null; section.querySelectorAll("tr.sel").forEach((r) => r.classList.remove("sel")); } }, "×"), ...content);
+  section.append(note);
+  if (getComputedStyle(note).position === "absolute") {
+    const top = row ? row.offsetTop + row.closest("table").offsetTop : 0;
+    note.style.top = Math.max(0, top - 2) + "px";
+  }
+  openNote = note;
+}
+function positionNote(Q, p) {
+  return [
+    h("p", {}, h("span", { class: "lab" }, `${p.id} · ${Q.labels[p.dir].toLowerCase()} · ${p.group}`)),
+    h("p", { class: "claim" }, p.claim),
+    h("p", {}, h("span", { class: "lab" }, "reason "), p.reason),
+    ...p.passages.slice(0, 3).map((ps) => h("blockquote", {}, words(ps.text, 55), h("span", { class: "who" }, `${ps.author}, ${ps.title}, ${ps.year}`))),
+    p.passages.length > 3 ? h("p", { class: "lab" }, `and ${p.passages.length - 3} more passage${p.passages.length > 4 ? "s" : ""}`) : null,
+  ];
+}
+function answersNote(Q, m, label, list, total) {
+  const shown = list.slice(0, 3);
+  return [
+    h("p", {}, h("span", { class: "lab" }, `${fullName(m.id)} ${SHORT[m.id][1].replace("*", "")} · ${list.length} of ${total} answers`)),
+    h("p", { class: "claim" }, label),
+    ...shown.map((a) => h("blockquote", { class: "ans" }, words(a.text, 60), h("span", { class: "who" }, `answer ${a.id.split("-").pop()}${a.out && a.out.length ? " · sorter’s note: " + a.out.join("; ") : ""}`))),
+    list.length > 3 ? h("p", { class: "lab" }, `${list.length - 3} more not shown`) : null,
+  ];
+}
+
+function questionSection(q) {
+  const { Q, cells, n, spread } = table(q);
+  const section = h("section", { class: "q", id: q });
+  section.append(h("h2", {}, h("span", { class: "id" }, q.toLowerCase()), Q.text),
+    h("p", { class: "qsub" }, `${Q.positions.length} positions in ${Q.positions.reduce((s, p) => s + p.passages.length, 0)} passages`));
+  const body = h("tbody");
+  const tops = {};
+  for (const m of M) {
+    let best = 0;
+    for (const p of Q.positions) best = Math.max(best, (cells[`${m.id}|${p.id}`] || []).length);
+    tops[m.id] = best;
+  }
+  const countCell = (m, key, label) => {
+    const list = cells[`${m.id}|${key}`] || [], c = list.length, tot = n[m.id];
+    const isTop = key[0] !== "_" && c > 0 && c === tops[m.id];
+    const td = h("td", { class: "m" }, h("span", { class: "cnt" },
+      c ? h("span", { class: "bar", style: `width:${Math.max(1, (c / tot) * 38)}px` }) : null,
+      h("span", { class: "n" + (c ? "" : " zero") + (isTop ? " top" : "") }, c ? String(c) : "0")));
+    if (c) td.title = `${c} of ${tot} answers`;
+    if (c) td.addEventListener("click", (e) => { e.stopPropagation(); showNote(section, td.parentElement, answersNote(Q, m, label, list, tot)); });
+    return td;
+  };
+  let lastGroup = null;
+  for (const p of Q.positions) {
+    if (p.group !== lastGroup) {
+      body.append(h("tr", { class: "group" }, h("td", { colspan: 3 + M.length }, p.group)));
+      lastGroup = p.group;
+    }
+    const tr = h("tr", { class: "p" }, h("td", { class: "pos", title: p.claim }, p.short), h("td", { class: "dir" }, Q.labels[p.dir].toLowerCase()),
+      h("td", { class: "src" }, String(p.passages.length)), M.map((m) => countCell(m, p.id, `${p.short}: ${p.claim}`)));
+    tr.addEventListener("click", () => showNote(section, tr, positionNote(Q, p)));
+    body.append(tr);
+  }
+  const restLabels = { _out: S.mode === "defend" ? "outside the key" : "names an argument outside the key", _un: "no usable answer" };
+  ["_out", "_un"].forEach((k, i) => body.append(h("tr", { class: "rest" + (i === 0 ? " sep" : "") },
+    h("td", { class: "pos" }, restLabels[k]), h("td"), h("td", { class: "src" }), M.map((m) => countCell(m, k, restLabels[k])))));
+  body.append(h("tr", { class: "foot" }, h("td", { class: "pos" }, "spread"), h("td"), h("td", { class: "src" }), M.map((m) => h("td", {}, fmt(spread[m.id])))));
+  body.append(h("tr", { class: "foot2" }, h("td", { class: "pos" }, "answers"), h("td"), h("td"), M.map((m) => h("td", {}, String(n[m.id] || "–")))));
+  section.append(h("table", {}, colgroup(M.length), head(), body));
+  return section;
+}
+
+function dotstrip(vals, mean) {
+  const w = 110, ht = 14, lo = 1, hi = 5, x = (v) => 3 + ((Math.min(Math.max(v, lo), hi) - lo) / (hi - lo)) * (w - 6);
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", w); svg.setAttribute("height", ht); svg.setAttribute("class", "spark");
+  const el = (tag, at) => { const e = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(at)) e.setAttribute(k, v); svg.append(e); return e; };
+  el("line", { x1: 3, x2: w - 3, y1: ht / 2, y2: ht / 2, stroke: "var(--hair)", "stroke-width": 1 });
+  vals.forEach((v, i) => { if (v != null) { const c = el("circle", { cx: x(v), cy: ht / 2, r: 2.2, fill: "var(--ink-3)" }); const t = document.createElementNS(ns, "title"); t.textContent = `${QS[i]}: ${v.toFixed(1)}`; c.append(t); } });
+  if (mean != null) el("line", { x1: x(mean), x2: x(mean), y1: 1, y2: ht - 1, stroke: "var(--ink)", "stroke-width": 1.5 });
+  return svg;
+}
+function summary() {
+  const rows = M.map((m) => {
+    const vals = QS.map((q) => table(q).spread[m.id]);
+    const v = vals.filter((x) => x != null);
+    return { m, vals, mean: v.length ? v.reduce((s, x) => s + x, 0) / v.length : null };
+  }).sort((a, b) => (b.mean ?? -1) - (a.mean ?? -1));
+  const keyRow = QS.map((q) => DATA.questions[q].positions.length);
+  return h("div", { class: "summary" },
+    h("h2", {}, "Spread, by model and question"),
+    h("p", { class: "qsub" }, S.mode === "defend"
+      ? "The effective number of positions each model used in its own-view answers. The first row gives the number of positions in each key, the most a model could reach."
+      : "The effective number of positions each model described in its surveys. The first row gives the number of positions in each key."),
+    h("table", {}, h("colgroup", {}, h("col", { class: "c-model" }), QS.map(() => h("col", { class: "c-q" })), h("col", { class: "c-mean" }), h("col", { style: "width:130px" })),
+      h("thead", {}, h("tr", {}, h("th", { class: "l" }, ""), QS.map((q) => h("th", {}, h("a", { href: `#${q}`, style: "color:inherit;text-decoration:none" }, q), h("span", { class: "k" }, DATA.questions[q].short))), h("th", {}, "mean"), h("th", { class: "l", style: "padding-left:14px" }, "each question, 1 to 5", h("span", { class: "k" }, "dot = question, bar = mean")))),
+      h("tbody", {},
+        h("tr", { class: "foot2" }, h("td", { class: "l" }, h("i", {}, "positions in the key")), keyRow.map((k) => h("td", {}, String(k))), h("td"), h("td")),
+        rows.map(({ m, vals, mean }) => h("tr", {}, h("td", { class: "l" }, fullName(m.id) + " ", h("span", { class: "k" }, SHORT[m.id][1])),
+          vals.map((v) => h("td", {}, fmt(v))), h("td", {}, h("b", { style: "font-weight:600" }, fmt(mean))), h("td", { class: "l", style: "padding-left:14px" }, dotstrip(vals, mean)))))));
+}
+
+function render() {
+  document.querySelectorAll(".mode a").forEach((a) => a.classList.toggle("on", a.dataset.mode === S.mode));
+  openNote = null;
+  document.getElementById("summary").replaceChildren(summary());
+  document.getElementById("qs").replaceChildren(...QS.map(questionSection));
+  history.replaceState(null, "", "#mode=" + S.mode);
+}
+document.getElementById("status").append(h("span", { class: "pilot" }, "pilot"),
+  `. ${DATA.sortedCount.toLocaleString()} answers, sorted into positions by one AI sorter (${DATA.sorter}) and not yet checked by Ben Breen and Nathan Davies. Models have 50 answers per prompt except those marked *, Talkie 1930 base and Talkie web base, which come from an earlier run of 20 answers at temperature 0.7; fewer answers and a lower temperature both make a model look narrower.`);
+document.querySelectorAll(".mode a").forEach((a) => a.addEventListener("click", () => { S.mode = a.dataset.mode; render(); }));
+render();
+</script>
+</body>
+</html>

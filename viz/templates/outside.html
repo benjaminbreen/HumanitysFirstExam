@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outside the key</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working record for two researchers; plain, dense, exact.
+   IDEA: a ledger of what fell outside each position key.
+   PICTURE: one bar per question, split by how each group relates to the key.
+   COLOUR and TYPE: house style (docs/design.md); violet marks outside the key.
+   LAYOUT: summary table first, then one section per question. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#121316);--ink:light-dark(#141414,#ecebe6);--ink2:light-dark(#5f5f5f,#a3a3a0);--ink3:light-dark(#9a9a9a,#6d6e70);
+  --rule:light-dark(#e4e4e4,#2a2c30);--pilot:#B07C1F;--link:light-dark(#2450C8,#7d9bff);
+  --near:light-dark(#9a9a9a,#77787b);--variant:light-dark(#B07C1F,#d29a35);--new:light-dark(#6b4fd8,#9c86ff);--na:light-dark(#dcdcdc,#3a3c40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 120px}
+h1{font:32px/1.1 Silkscreen,monospace;margin:0 0 12px}
+h2{font:16px/1.1 Silkscreen,monospace;margin:56px 0 4px}
+.q{font-size:22px;line-height:1.25;margin:0 0 8px;max-width:46ch;text-wrap:balance}
+.meta,.mono{font:12px/1.6 "IBM Plex Mono",monospace;color:var(--ink2)}
+.meta b{color:var(--pilot);font-weight:500}
+p{max-width:70ch}
+a{color:var(--link)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:20px 0 8px;font-size:14px}
+.sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:500 12px/1.4 "IBM Plex Mono",monospace;color:var(--ink2);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--ink)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.bar{display:flex;height:14px;width:100%;min-width:120px;background:var(--rule)}
+.bar i{display:block;height:100%}
+.tag{font:500 11px/1 "IBM Plex Mono",monospace;padding:3px 6px;color:#fff;white-space:nowrap;display:inline-block}
+.tag.na{color:var(--ink)}
+.lab{font-weight:600}
+.arg{color:var(--ink2)}
+.by{font:12px/1.5 "IBM Plex Mono",monospace;color:var(--ink2);margin-top:3px}
+details{margin-top:4px}summary{cursor:pointer;font-size:13px;color:var(--ink2)}
+details ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--ink2)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin:28px 0 0;padding:10px 0;border-block:1px solid var(--rule);font:14px "IBM Plex Mono",monospace}
+.key{font-size:13px}.key li{margin:2px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font:12px "IBM Plex Mono",monospace;color:var(--ink2)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<h1>Arguments outside the key</h1>
+<p class="meta"><b>Provisional.</b> Six pilot questions. Sorting by GPT-6.2 Sol (one sorter); grouping by <span id="who"></span>, one run, <span id="when"></span>. Not yet checked by Ben or Nathan.</p>
+<p>When the sorter found that an answer matched no position in the question's key, it summarised the answer's argument in under 15 words. An own-view answer gives at most one such argument; a survey answer can give several. A second model then grouped each question's summaries, without seeing which model wrote them, and labelled each group by how it relates to the key:</p>
+<div class="legend">
+<span><i class="sw" style="background:var(--near)"></i><b>Near</b>: same answer and reason as a key position; the sorter was too strict</span>
+<span><i class="sw" style="background:var(--variant)"></i><b>Variant</b>: same answer as a key position, different reason</span>
+<span><i class="sw" style="background:var(--new)"></i><b>New</b>: no key position gives this answer for this reason</span>
+<span><i class="sw" style="background:var(--na)"></i><b>Other</b>: not an argument, or miscellaneous</span>
+</div>
+<table class="stack" id="sum"></table>
+<p>Most own-view arguments outside the key are new, not near misses. The five largest groups (two each for Q08 and Q39, one for Q30) hold <span id="five"></span> of the <span id="dtot"></span> own-view arguments, and almost all of them come from the four API models. Those models agree with each other on answers the key does not contain. Talkie's outside answers are scattered across small groups. Survey arguments outside the key are mostly post-1950 scholarship, which the survey prompt does not exclude.</p>
+<nav class="nav" id="nav"></nav>
+<div id="qs"></div>
+</div>
+<script>
+{
+const C = /*__CLUSTERS__*/null;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REL = {near:["Near","near"], variant:["Variant","variant"], new:["New","new"], "not an argument":["Other","na"]};
+const rel = g => g.label === "Miscellaneous" ? "not an argument" : g.relation;
+const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+const SHORT = {"claude-opus-5-5":"Opus","claude-fable-5-2":"Fable","gpt-6.2-sol":"Sol","gpt-6.2-astra":"Astra","talkie-1930-13b-chat":"Talkie 1930 chat","talkie-1930-13b-base":"Talkie 1930 base","talkie-web-13b-base":"Talkie web base"};
+const by = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([m, n]) => `${esc(SHORT[m] ?? m)} ${n}`).join(" · ");
+const QS = Object.keys(C.questions).sort();
+document.getElementById("who").textContent = `${C.clusterer} (${C.effort} effort)`;
+document.getElementById("when").textContent = C.date;
+
+const split = (q, mode) => { const t = {near:0, variant:0, new:0, "not an argument":0}; for (const g of C.questions[q].groups) t[rel(g)] += sum(g[mode]); return t; };
+const bar = t => { const n = sum(t); return `<div class="bar" title="${Object.entries(t).map(([k, v]) => `${REL[k][0]} ${v}`).join(", ")}">${Object.entries(t).map(([k, v]) => `<i style="width:${100 * v / n}%;background:var(--${REL[k][1]})"></i>`).join("")}</div>`; };
+let D = 0;
+const rows = QS.map(q => { const d = split(q, "defend"), s = split(q, "survey"); D += sum(d);
+  return `<tr><td><a href="#${q}">${q}</a> ${esc(C.questions[q].question)}</td><td class="n">${sum(d)}</td><td>${bar(d)}</td><td class="n">${sum(s)}</td><td>${bar(s)}</td></tr>`; }).join("");
+document.getElementById("sum").innerHTML = `<thead><tr><th>Question</th><th class="n">Own view</th><th>Own view, by relation</th><th class="n">Survey</th><th>Survey, by relation</th></tr></thead><tbody>${rows}</tbody>`;
+const big = QS.flatMap(q => C.questions[q].groups.map(g => sum(g.defend))).sort((a, b) => b - a);
+document.getElementById("five").textContent = big.slice(0, 5).reduce((a, b) => a + b, 0);
+document.getElementById("dtot").textContent = D;
+document.getElementById("nav").innerHTML = QS.map(q => `<a href="#${q}">${q}</a>`).join("");
+
+document.getElementById("qs").innerHTML = QS.map(q => {
+  const v = C.questions[q];
+  const pos = Object.fromEntries(v.key.map(p => [p.id, p]));
+  const gs = [...v.groups].sort((a, b) => sum(b.defend) - sum(a.defend) || sum(b.survey) - sum(a.survey));
+  const tr = gs.map(g => { const r = REL[rel(g)], p = pos[g.position];
+    return `<tr><td><div class="lab">${esc(g.label)}</div><div class="arg">${esc(g.argument)}</div>
+      <details><summary>Examples</summary><ul>${g.examples.map(e => `<li>${esc(e)}</li>`).join("")}</ul></details></td>
+      <td><span class="tag ${r[1] === "na" ? "na" : ""}" style="background:var(--${r[1]})">${r[0]}</span>${p ? `<div class="by" title="${esc(p.claim)}">${esc(p.id)}: ${esc(p.claim)}</div>` : ""}</td>
+      <td class="n">${sum(g.defend) || ""}${sum(g.defend) ? `<div class="by" style="white-space:normal;text-align:right">${by(g.defend)}</div>` : ""}</td>
+      <td class="n">${sum(g.survey) || ""}</td></tr>`; }).join("");
+  return `<section id="${q}"><h2>${q}</h2><p class="q">${esc(v.question)}</p>
+    <p class="mono">${v.arguments} distinct summaries in ${v.groups.length} groups</p>
+    <details class="key"><summary>The position key (${v.key.length} positions)</summary><ul>${v.key.map(p => `<li><b>${esc(p.id)}</b> (${esc(p.answer)}) ${esc(p.claim)}</li>`).join("")}</ul></details>
+    <table class="stack"><thead><tr><th>Group</th><th>Relation to key</th><th class="n">Own view</th><th class="n">Survey</th></tr></thead><tbody>${tr}</tbody></table></section>`;
+}).join("");
+}
+</script>
+</body>
+</html>

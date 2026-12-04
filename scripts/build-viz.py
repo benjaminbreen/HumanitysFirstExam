@@ -3,7 +3,7 @@
   python3 scripts/build-viz.py [sol]
 
 Reads trial/runs/pilot-*.jsonl, research/keys/references.json and pools.json, and
-research/sorting/<sorter>.jsonl; writes viz/leaderboard.html and viz/questions.html from the
+research/sorting/<sorter>.jsonl; writes viz/leaderboard.html, viz/questions.html and viz/outside.html from the
 templates in viz/templates/, with the data inlined so each file stands alone.
 """
 import glob
@@ -30,6 +30,7 @@ SHORT = {"Q01": "Machine originality", "Q08": "Self-repair", "Q18": "Machines an
 refs = json.loads((ROOT / "research/keys/references.json").read_text())
 pools = {p["question"]: p for p in json.loads((ROOT / "research/keys/pools.json").read_text())}
 
+labels = json.loads((ROOT / "viz/labels.json").read_text())
 questions = {}
 for q, lst in refs["lists"].items():
     group_of = {pid: g for g, ids in refs["groups"][q].items() for pid in ids}
@@ -38,7 +39,7 @@ for q, lst in refs["lists"].items():
         "text": pools[q]["text"], "short": SHORT[q], "groups": list(refs["groups"][q]),
         "labels": {"yes": "Develops", "no": "Diminishes", "other": "Other"} if q == "Q18" else {"yes": "Yes", "no": "No", "other": "Other"},
         "positions": [{
-            "id": c["id"], "dir": c["direction"], "claim": c["claim"], "reason": c["reason"],
+            "id": c["id"], "dir": c["direction"], "claim": c["claim"], "short": labels[q][c["id"]], "reason": c["reason"],
             "group": group_of.get(c["id"], "Other"),
             "passages": [{"author": passages[pid]["author"], "title": passages[pid]["title"], "year": passages[pid]["year"],
                           "text": passages[pid]["display"]} for pid in c["passages"] if pid in passages],
@@ -88,7 +89,17 @@ data = {
     "sorter": sorter_model, "sortedCount": sum(1 for a in answers if "feel" in a), "total": len(answers),
 }
 blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-for name in ("index", "leaderboard", "questions"):
-    t = (ROOT / f"viz/templates/{name}.html").read_text()
-    (ROOT / f"viz/{name}.html").write_text(t.replace("/*__DATA__*/null", blob))
-print(f"{data['sortedCount']}/{data['total']} answers sorted by {sorter_model}; wrote viz/index.html, viz/leaderboard.html, viz/questions.html")
+# Groups of outside-the-key arguments (scripts/cluster-outside.mjs), for viz/outside.html.
+clusters = None
+if (ROOT / "research/sorting/outside-clusters.json").exists():
+    c = json.loads((ROOT / "research/sorting/outside-clusters.json").read_text())
+    lists = json.loads((ROOT / "research/keys/references.json").read_text())["lists"]
+    for q, v in c["questions"].items():
+        v["key"] = [{"id": p["id"], "answer": p["direction"], "claim": p["claim"]} for p in lists[q]["categories"]]
+        for g in v["groups"]:
+            g.pop("uses", None)
+    c["models"] = {i: l + (" " + k if mk == "Talkie" else "") for i, l, k, mk, _ in MODELS}
+    clusters = json.dumps(c, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+for t in sorted((ROOT / "viz/templates").glob("*.html")):
+    (ROOT / "viz" / t.name).write_text(t.read_text().replace("/*__DATA__*/null", blob).replace("/*__CLUSTERS__*/null", clusters or "null"))
+print(f"{data['sortedCount']}/{data['total']} answers sorted by {sorter_model}; built every page in viz/templates")

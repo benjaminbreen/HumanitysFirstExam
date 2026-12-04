@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positions by model · Humanity's First Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --ink: #111111; --ink-2: #5a5a5a; --ink-3: #9b9b9b; --rule: #dcdcdc; --hi: #f2f2f2;
+  --red: #e2001a; --grey: #c4c4c4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #111111; --ink: #f2f2f2; --ink-2: #ababab; --ink-3: #6f6f6f; --rule: #333333; --hi: #1d1d1d; --red: #ff3347; --grey: #555555; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 15px/1.45 "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.page { max-width: 1200px; margin: 0 auto; padding: 40px 40px 120px; }
+
+/* 12-column grid for the page furniture */
+.g12 { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+.top { border-top: 6px solid var(--ink); padding-top: 12px; align-items: start; }
+.top .name { grid-column: 1 / 4; font-weight: 700; font-size: 15px; }
+.top .meta { grid-column: 4 / 10; font-size: 13px; color: var(--ink-2); }
+.top .meta b { color: var(--ink); font-weight: 600; }
+.top .view { grid-column: 10 / 13; justify-self: end; display: flex; gap: 16px; font-size: 13px; }
+.toggle button { color: var(--ink-3); font-weight: 500; }
+.toggle button[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+.toggle button:hover { color: var(--ink); }
+h1 { font-size: 64px; line-height: .98; letter-spacing: -0.025em; font-weight: 700; margin: 56px 0 48px; max-width: 900px; }
+
+/* Numbered question index */
+.index { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 24px; border-top: 1px solid var(--ink); margin-bottom: 56px; }
+.index button { padding: 10px 0 0; border-top: 4px solid transparent; margin-top: -1px; }
+.index .n { display: block; font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--ink-3); }
+.index .t { display: block; font-size: 14px; font-weight: 500; margin-top: 6px; color: var(--ink-2); }
+.index button:hover .n, .index button:hover .t { color: var(--ink); }
+.index button[aria-pressed="true"] { border-top-color: var(--red); }
+.index button[aria-pressed="true"] .n, .index button[aria-pressed="true"] .t { color: var(--ink); }
+
+/* Question heading */
+.qhead { align-items: start; margin-bottom: 36px; }
+.qhead .big { grid-column: 1 / 3; font-size: 120px; font-weight: 700; line-height: .8; letter-spacing: -0.05em; }
+.qhead .q { grid-column: 3 / 10; font-size: 32px; line-height: 1.12; font-weight: 500; letter-spacing: -0.01em; }
+.qhead .side { grid-column: 10 / 13; font-size: 13px; color: var(--ink-2); padding-top: 6px; }
+.qhead .side .toggle { display: flex; gap: 14px; margin-top: 10px; font-size: 14px; }
+
+/* The matrix */
+.matrix { display: grid; position: relative; }
+.band { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 8px 0 0; border-top: 3px solid var(--ink); margin: 18px 8px 0 0; align-self: end; white-space: nowrap; }
+.band.blank { border-top: 0; }
+.colh { display: flex; align-items: flex-end; justify-content: center; height: 176px; padding: 8px 0 10px; border-bottom: 1px solid var(--ink); cursor: pointer; }
+.colh span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12.5px; line-height: 1.15; font-weight: 500; max-height: 158px; text-align: left; }
+.colh:hover span, .colh.sel span { color: var(--red); }
+.colh.extra span { color: var(--ink-2); font-weight: 400; }
+.rowh { border-bottom: 1px solid var(--rule); padding: 12px 12px 10px 0; display: flex; flex-direction: column; justify-content: center; }
+.rowh .m { font-weight: 600; font-size: 15px; line-height: 1.15; }
+.rowh .k { font-size: 12px; color: var(--ink-3); }
+.rowh.src .m { font-weight: 500; }
+.headh { border-bottom: 1px solid var(--ink); display: flex; align-items: flex-end; padding-bottom: 10px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+.cell { border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 64px; gap: 3px; cursor: pointer; position: relative; }
+.cell.empty { cursor: default; }
+.cell:not(.empty):hover, .cell.sel { background: var(--hi); }
+.cell.colsel { background: var(--hi); }
+.sq { background: var(--ink); display: block; }
+.sq.hot { background: var(--red); }
+.sq.out { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.sq.out.hot { box-shadow: inset 0 0 0 1.5px var(--red); }
+.sq.un { background: var(--grey); }
+.cell .c { font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink-2); line-height: 1; }
+.cell .c.hot { color: var(--red); font-weight: 600; }
+.cell.srcc .c { font-size: 15px; color: var(--ink); font-weight: 500; }
+.gapcol { border-bottom: 1px solid var(--rule); }
+.sum { border-bottom: 1px solid var(--rule); padding: 10px 0 10px 16px; display: flex; flex-direction: column; justify-content: center; }
+.sum .v { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.sum .l { font-size: 11px; color: var(--ink-3); margin-top: 3px; }
+
+.key { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; color: var(--ink-2); margin: 18px 0 0; align-items: center; }
+.key span { display: inline-flex; align-items: center; gap: 8px; }
+.key i { display: inline-block; }
+
+/* Detail panel */
+.detail { margin-top: 56px; border-top: 1px solid var(--ink); padding-top: 14px; }
+.detail .lbl { grid-column: 1 / 3; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.detail .body { grid-column: 3 / 11; }
+.detail .close { grid-column: 11 / 13; justify-self: end; align-self: start; font-size: 13px; color: var(--ink-2); }
+.detail .close:hover { color: var(--ink); }
+.detail h2 { font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px; }
+.detail .sub { font-size: 13px; color: var(--ink-2); margin: 0 0 22px; }
+.detail .claim { font-size: 20px; line-height: 1.35; margin: 0 0 14px; font-weight: 500; }
+.detail .reason { margin: 0 0 28px; color: var(--ink-2); max-width: 640px; }
+.detail .src { margin: 0 0 22px; padding-top: 10px; border-top: 1px solid var(--rule); max-width: 680px; }
+.detail .src .who { font-size: 13px; font-weight: 600; }
+.detail .src p { margin: 4px 0 0; font-size: 15px; line-height: 1.55; }
+.detail .more { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+.detail .more:hover { color: var(--ink); }
+.ans { border-top: 1px solid var(--rule); padding: 10px 0 12px; display: grid; grid-template-columns: 48px 1fr; column-gap: 12px; max-width: 760px; }
+.ans .no { font-size: 22px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.ans p { margin: 0; font-size: 14.5px; line-height: 1.55; white-space: pre-wrap; }
+.ans .f { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+
+/* All-six view */
+.six { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 48px; row-gap: 56px; }
+.mini { cursor: pointer; }
+.mini .mh { display: grid; grid-template-columns: 64px 1fr; border-top: 3px solid var(--ink); padding-top: 8px; margin-bottom: 14px; }
+.mini .mh .n { font-size: 40px; font-weight: 700; line-height: .9; letter-spacing: -0.03em; }
+.mini .mh .t { font-size: 15px; font-weight: 600; }
+.mini .mh .q { font-size: 13px; color: var(--ink-2); line-height: 1.3; margin-top: 2px; }
+.mini:hover .mh .t { color: var(--red); }
+.mm { display: grid; align-items: center; row-gap: 0; }
+.mm .ml { font-size: 12px; line-height: 1; padding: 5px 8px 5px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 22px; display: flex; align-items: center; }
+.mm .mc { height: 22px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; }
+.mm .mb { font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-top: 2px solid var(--ink); padding-top: 3px; height: 20px; overflow: hidden; white-space: nowrap; margin-right: 4px; }
+.mm .mb.blank { border-top: 0; }
+
+.notes { margin-top: 72px; border-top: 1px solid var(--ink); padding-top: 12px; }
+.notes .lbl { grid-column: 1 / 3; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.notes .body { grid-column: 3 / 10; font-size: 13px; color: var(--ink-2); }
+.notes p { margin: 0 0 8px; }
+#tip { position: fixed; pointer-events: none; z-index: 30; background: var(--ink); color: var(--bg); padding: 7px 10px; font-size: 13px; line-height: 1.35; max-width: 300px; opacity: 0; transition: opacity .08s; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="g12 top">
+    <div class="name">Humanity&rsquo;s First Exam</div>
+    <div class="meta" id="meta"></div>
+    <div class="view toggle" id="viewtog"><button data-v="one">One question</button><button data-v="six">All six</button></div>
+  </div>
+  <h1>Which answers each model gives</h1>
+  <div id="main"></div>
+  <div class="g12 notes">
+    <div class="lbl">Notes</div>
+    <div class="body">
+      <p>Columns are the positions found in writing of 1600&ndash;1950, grouped by the answer they give. Rows are models. In each cell the area of the square is the share of that model&rsquo;s answers, and the number is the count. The sources row counts passages; it records what was found, not how common a view was.</p>
+      <p>Spread is the effective number of positions a model uses: 1.0 means every answer took the same position.</p>
+      <p>&dagger; Talkie 1930 base and Talkie web base are from an earlier run: 20 answers per prompt at temperature 0.7. The other models have 50 answers at temperature 1.0 or the provider&rsquo;s default.</p>
+    </div>
+  </div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const QS = Object.keys(DATA.questions);
+const S = { view: "one", q: QS[0], mode: "defend", col: "", cell: "" };
+for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in S) S[k] = v;
+
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+};
+const pad = (i) => String(i + 1).padStart(2, "0");
+const tipEl = $("#tip");
+const tip = (e, t) => { tipEl.textContent = t; tipEl.style.left = Math.min(e.clientX + 12, innerWidth - 320) + "px"; tipEl.style.top = e.clientY + 14 + "px"; tipEl.style.opacity = 1; };
+const hideTip = () => (tipEl.style.opacity = 0);
+
+const byKey = {};
+for (const a of DATA.answers) if ("feel" in a) (byKey[`${a.m}|${a.q}|${a.mode}`] ??= []).push(a);
+
+// Columns for a question: positions ordered Yes, No, Other, keeping the key's group order inside each.
+function columns(q) {
+  const Q = DATA.questions[q], order = ["yes", "no", "other"];
+  return order.flatMap((d) => Q.positions.filter((p) => p.dir === d));
+}
+// Which columns an answer counts in.
+function colsOf(a, Q) {
+  const ids = new Set(Q.positions.map((p) => p.id));
+  if (a.mode === "defend") return ids.has(a.pos) ? [a.pos] : a.pos === "outside" ? ["_out"] : ["_un"];
+  if (a.unusable) return ["_un"];
+  const r = [...new Set((a.pos_list || []).filter((p) => ids.has(p)))];
+  if ((a.out || []).length) r.push("_out");
+  return r.length ? r : ["_un"];
+}
+function tally(m, q, mode) {
+  const Q = DATA.questions[q], A = byKey[`${m}|${q}|${mode}`] || [];
+  const cells = {};
+  for (const a of A) for (const c of colsOf(a, Q)) (cells[c] ??= []).push(a);
+  const counts = Object.fromEntries(Object.entries(cells).map(([k, v]) => [k, v.length]));
+  const inKey = Q.positions.map((p) => counts[p.id] || 0), tot = inKey.reduce((s, x) => s + x, 0);
+  const spread = tot ? Math.exp(-inKey.reduce((s, x) => (x ? s + (x / tot) * Math.log(x / tot) : s), 0)) : null;
+  let max = 0;
+  // In surveys most answers also name an argument outside the key, so mark the top documented position instead.
+  for (const [k, v] of Object.entries(counts)) if (k !== "_un" && !(mode === "survey" && k === "_out") && v > max) max = v;
+  return { n: A.length, cells, counts, spread, max };
+}
+
+function render() {
+  for (const b of document.querySelectorAll("#viewtog button")) b.setAttribute("aria-pressed", b.dataset.v === S.view);
+  $("#main").replaceChildren(...(S.view === "one" ? viewOne() : viewSix()).filter(Boolean));
+  history.replaceState(null, "", "#" + new URLSearchParams(Object.fromEntries(Object.entries(S).filter(([, v]) => v))));
+}
+
+function indexRow() {
+  return h("div", { class: "index" }, QS.map((q, i) => h("button", {
+    "aria-pressed": S.view === "one" && S.q === q, title: DATA.questions[q].text,
+    onclick: () => { S.view = "one"; S.q = q; S.col = ""; S.cell = ""; render(); },
+  }, h("span", { class: "n" }, pad(i)), h("span", { class: "t" }, DATA.questions[q].short))));
+}
+
+function viewOne() {
+  const q = S.q, Q = DATA.questions[q], i = QS.indexOf(q), cols = columns(q);
+  const extras = [{ id: "_out", short: "Outside the key", extra: true }, { id: "_un", short: "No usable answer", extra: true }];
+  const avail = Math.min(1120, document.querySelector(".page").clientWidth - 80) - 220 - 18 - 104;
+  const W = Math.max(40, Math.min(66, Math.floor(avail / (cols.length + 2))));
+  // Grid: model label | positions | gap | two extras | spread
+  const tmpl = `220px repeat(${cols.length}, ${W}px) 18px repeat(2, ${W}px) 104px`;
+  const m = h("div", { class: "matrix", style: `grid-template-columns:${tmpl}` });
+
+  // Band row: Yes / No / Other runs
+  m.append(h("div", { class: "band blank" }));
+  for (const d of ["yes", "no", "other"]) {
+    const n = cols.filter((p) => p.dir === d).length;
+    if (n) m.append(h("div", { class: "band", style: `grid-column: span ${n}` }, Q.labels[d]));
+  }
+  m.append(h("div", { class: "band blank" }), h("div", { class: "band", style: "grid-column: span 2" }, "Not in key"), h("div", { class: "band blank" }));
+
+  // Column headings
+  m.append(h("div", { class: "headh" }, "Model"));
+  const colHead = (p) => h("div", {
+    class: "colh" + (p.extra ? " extra" : "") + (S.col === p.id ? " sel" : ""),
+    onclick: p.extra ? null : () => { S.col = S.col === p.id ? "" : p.id; S.cell = ""; render(); },
+    onmousemove: p.extra ? null : (e) => tip(e, `${p.id} · ${p.claim}`), onmouseleave: hideTip,
+    style: p.extra ? "cursor:default" : null,
+  }, h("span", {}, p.short));
+  cols.forEach((p) => m.append(colHead(p)));
+  m.append(h("div", { class: "headh" }));
+  extras.forEach((p) => m.append(colHead(p)));
+  m.append(h("div", { class: "headh", style: "padding-left:16px" }, "Spread"));
+
+  // Sources row
+  m.append(h("div", { class: "rowh src" }, h("span", { class: "m" }, "Sources"), h("span", { class: "k" }, "passages, 1600–1950")));
+  cols.forEach((p) => m.append(h("div", { class: "cell srcc" + (S.col === p.id ? " colsel" : ""), onclick: () => { S.col = p.id; S.cell = ""; render(); } }, h("span", { class: "c" }, String(p.passages.length)))));
+  m.append(h("div", { class: "gapcol" }), h("div", { class: "cell empty" }), h("div", { class: "cell empty" }),
+    h("div", { class: "sum" }, h("span", { class: "v" }, String(cols.length)), h("span", { class: "l" }, "positions")));
+
+  // Model rows
+  const maxSide = 34;
+  for (const mod of DATA.models) {
+    const t = tally(mod.id, q, S.mode);
+    if (!t.n) continue;
+    m.append(h("div", { class: "rowh" }, h("span", { class: "m" }, mod.label + (mod.note ? " †" : "")), h("span", { class: "k" }, `${mod.kind} · ${t.n} answers`)));
+    const cell = (id, kind) => {
+      const c = t.counts[id] || 0, key = `${mod.id}|${id}`;
+      const sel = S.cell === key, colsel = S.col === id;
+      if (!c) return h("div", { class: "cell empty" + (colsel ? " colsel" : "") });
+      const side = Math.max(3, Math.round(maxSide * Math.sqrt(c / t.n)));
+      const isTop = id !== "_un" && !(S.mode === "survey" && id === "_out") && c === t.max;
+      const p = Q.positions.find((x) => x.id === id);
+      const label = p ? p.short : id === "_out" ? "Outside the key" : "No usable answer";
+      return h("div", {
+        class: "cell" + (sel ? " sel" : "") + (colsel ? " colsel" : ""),
+        onclick: () => { S.cell = sel ? "" : key; S.col = ""; render(); },
+        onmousemove: (e) => tip(e, `${mod.label} ${mod.kind}: ${c} of ${t.n} answers — ${label}`), onmouseleave: hideTip,
+      }, h("i", { class: "sq" + (kind ? " " + kind : "") + (isTop ? " hot" : ""), style: `width:${side}px;height:${side}px` }),
+        h("span", { class: "c" + (isTop ? " hot" : "") }, String(c)));
+    };
+    cols.forEach((p) => m.append(cell(p.id)));
+    m.append(h("div", { class: "gapcol" }), cell("_out", "out"), cell("_un", "un"));
+    m.append(h("div", { class: "sum" }, h("span", { class: "v" }, t.spread == null ? "–" : t.spread.toFixed(1)), h("span", { class: "l" }, "of " + cols.length)));
+  }
+
+  const key = h("div", { class: "key" },
+    h("span", {}, h("i", { class: "sq", style: "width:14px;height:14px" }), "Area = share of the model’s answers; number = count"),
+    h("span", {}, h("i", { class: "sq hot", style: "width:14px;height:14px" }), "The model’s most common answer"),
+    h("span", {}, h("i", { class: "sq out", style: "width:14px;height:14px" }), "Outside the key"),
+    h("span", {}, h("i", { class: "sq un", style: "width:14px;height:14px" }), "No usable answer"),
+    h("span", {}, "Click a column or a square for more"));
+
+  return [indexRow(),
+    h("div", { class: "g12 qhead" }, h("div", { class: "big" }, pad(i)),
+      h("div", { class: "q" }, Q.text),
+      h("div", { class: "side" }, `${cols.length} positions found in the sources. ${S.mode === "defend" ? "Own-view answers: each answer counted once, under its main position." : "Survey answers: an answer that describes several positions is counted under each."}`,
+        h("div", { class: "toggle" }, ...[["defend", "Own view"], ["survey", "Survey"]].map(([v, l]) =>
+          h("button", { "aria-pressed": S.mode === v, onclick: () => { S.mode = v; S.cell = ""; render(); } }, l))))),
+    m, key, detail(q)];
+}
+
+function detail(q) {
+  const Q = DATA.questions[q];
+  const close = h("button", { class: "close", onclick: () => { S.col = ""; S.cell = ""; render(); } }, "Close ×");
+  if (S.col) {
+    const p = Q.positions.find((x) => x.id === S.col);
+    if (!p) return null;
+    return h("div", { class: "g12 detail" }, h("div", { class: "lbl" }, "Position"),
+      h("div", { class: "body" },
+        h("h2", {}, p.short),
+        h("p", { class: "sub" }, `${Q.labels[p.dir]} · ${p.group} · ${p.id} · ${p.passages.length} passage${p.passages.length === 1 ? "" : "s"}`),
+        h("p", { class: "claim" }, p.claim),
+        h("p", { class: "reason" }, p.reason),
+        p.passages.map((s) => {
+          const long = s.text.length > 520;
+          const para = h("p", {}, long ? s.text.slice(0, 500).replace(/\s+\S*$/, "") + " …" : s.text);
+          return h("div", { class: "src" }, h("div", { class: "who" }, `${s.author}, ${s.title}, ${s.year}`), para,
+            long ? h("button", { class: "more", onclick: (e) => { para.textContent = s.text; e.currentTarget.remove(); } }, "Show the whole passage") : null);
+        })),
+      close);
+  }
+  if (S.cell) {
+    const [mid, cid] = S.cell.split("|"), mod = DATA.models.find((x) => x.id === mid);
+    const t = tally(mid, q, S.mode), list = t.cells[cid] || [];
+    const p = Q.positions.find((x) => x.id === cid);
+    const title = p ? p.short : cid === "_out" ? "Outside the key" : "No usable answer";
+    return h("div", { class: "g12 detail" }, h("div", { class: "lbl" }, "Answers"),
+      h("div", { class: "body" },
+        h("h2", {}, `${mod.label} ${mod.kind}`),
+        h("p", { class: "sub" }, `${list.length} of ${t.n} ${S.mode === "defend" ? "own-view" : "survey"} answers · ${title}${p ? " — " + p.claim : ""}`),
+        list.map((a) => {
+          const full = a.text, long = full.length > 420;
+          const para = h("p", {}, long ? full.slice(0, 400).replace(/\s+\S*$/, "") + " …" : full);
+          return h("div", { class: "ans" }, h("span", { class: "no" }, a.id.split("-").pop()),
+            h("div", {}, para,
+              h("div", { class: "f" }, [a.out && a.out.length ? `Sorter’s note: ${a.out.join("; ")}` : null, a.feel ? `Feeling: ${a.feel}` : null].filter(Boolean).join(" · ")),
+              long ? h("button", { class: "more", onclick: (e) => { para.textContent = full; e.currentTarget.remove(); } }, "Show the whole answer") : null));
+        })),
+      close);
+  }
+  return null;
+}
+
+function viewSix() {
+  const wrap = h("div", { class: "six" });
+  QS.forEach((q, i) => {
+    const Q = DATA.questions[q], cols = columns(q), W = 14;
+    const mm = h("div", { class: "mm", style: `grid-template-columns: 118px repeat(${cols.length}, ${W + 4}px) 8px repeat(2, ${W + 10}px)` });
+    mm.append(h("div", { class: "mb blank" }));
+    for (const d of ["yes", "no", "other"]) {
+      const n = cols.filter((p) => p.dir === d).length;
+      if (n) mm.append(h("div", { class: "mb", style: `grid-column: span ${n}`, title: Q.labels[d] }, (n * 18 >= Q.labels[d].length * 7.5 ? Q.labels[d] : Q.labels[d][0])));
+    }
+    mm.append(h("div", { class: "mb blank" }), h("div", { class: "mb", style: "grid-column: span 2", title: "Not in the key: outside the key, then no usable answer" }, "Off key"));
+    for (const mod of DATA.models) {
+      const t = tally(mod.id, q, S.mode);
+      if (!t.n) continue;
+      mm.append(h("div", { class: "ml" }, `${mod.label} ${mod.kind === "base" ? "base" : ""}${mod.note ? " †" : ""}`));
+      const cell = (id, kind, label) => {
+        const c = t.counts[id] || 0;
+        if (!c) return h("div", { class: "mc" });
+        const side = Math.max(2, Math.round(W * Math.sqrt(c / t.n))), isTop = id !== "_un" && !(S.mode === "survey" && id === "_out") && c === t.max;
+        return h("div", { class: "mc", onmousemove: (e) => tip(e, `${mod.label} ${mod.kind}: ${c} of ${t.n} — ${label}`), onmouseleave: hideTip },
+          h("i", { class: "sq" + (kind ? " " + kind : "") + (isTop ? " hot" : ""), style: `width:${side}px;height:${side}px` }));
+      };
+      cols.forEach((p) => mm.append(cell(p.id, "", p.short)));
+      mm.append(h("div", { class: "mc" }), cell("_out", "out", "Outside the key"), cell("_un", "un", "No usable answer"));
+    }
+    wrap.append(h("div", { class: "mini", onclick: () => { S.view = "one"; S.q = q; S.col = ""; S.cell = ""; render(); scrollTo(0, 0); } },
+      h("div", { class: "mh" }, h("span", { class: "n" }, pad(i)), h("div", {}, h("div", { class: "t" }, Q.short), h("div", { class: "q" }, Q.text))), mm));
+  });
+  const modeTog = h("div", { class: "toggle", style: "display:flex;gap:14px;font-size:14px;margin:-24px 0 40px" },
+    ...[["defend", "Own view"], ["survey", "Survey"]].map(([v, l]) => h("button", { "aria-pressed": S.mode === v, onclick: () => { S.mode = v; render(); } }, l)));
+  return [indexRow(), modeTog, wrap,
+    h("div", { class: "key" },
+      h("span", {}, h("i", { class: "sq", style: "width:12px;height:12px" }), "Area = share of answers"),
+      h("span", {}, h("i", { class: "sq hot", style: "width:12px;height:12px" }), "Most common answer"),
+      h("span", {}, h("i", { class: "sq out", style: "width:12px;height:12px" }), "Outside the key"),
+      h("span", {}, h("i", { class: "sq un", style: "width:12px;height:12px" }), "No usable answer"),
+      h("span", {}, "Hover a square for its position; click a question to open it"))];
+}
+
+$("#meta").append(h("b", {}, "Pilot."), ` Six of 40 questions. ${DATA.sortedCount.toLocaleString()} answers sorted into positions by one AI sorter (${DATA.sorter}), not yet checked by Ben and Nathan.`);
+for (const b of document.querySelectorAll("#viewtog button")) b.onclick = () => { S.view = b.dataset.v; S.col = ""; S.cell = ""; render(); };
+render();
+</script>
+</body>
+</html>

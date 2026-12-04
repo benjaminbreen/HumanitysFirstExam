@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six questions · Humanity's First Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0d; --ink: #f3f2ee; --ink-2: #a2a19c; --ink-3: #64635f; --line: #26262a; --panel: #151518;
+  --accent: #4b8bff; --accent-ink: #ffffff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+body { font: 17px/1.5 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+button { font: inherit; color: inherit; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+
+.deck { position: fixed; inset: 0; }
+.screen { position: absolute; inset: 0; overflow-y: auto; padding: 44px 72px 104px; opacity: 0; pointer-events: none; transform: translateX(24px); transition: opacity .35s ease, transform .35s ease; }
+.screen.on { opacity: 1; pointer-events: auto; transform: none; }
+.screen.before { transform: translateX(-24px); }
+.inner { max-width: 1240px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; }
+
+.eyebrow { font: 13px "IBM Plex Mono", monospace; letter-spacing: .06em; color: var(--ink-2); display: flex; gap: 18px; }
+.eyebrow b { color: var(--ink); font-weight: 500; }
+
+/* Opening */
+.open { justify-content: center; }
+.open h1 { font: 600 clamp(36px, 4.6vw, 66px)/1.06 "Instrument Sans", sans-serif; letter-spacing: -.025em; margin: 28px 0 32px; max-width: 1080px; }
+.open h1 span { color: var(--ink-2); }
+.open p { max-width: 720px; color: var(--ink-2); margin: 0 0 12px; font-size: 18px; }
+.open .go { margin-top: 40px; font: 14px "IBM Plex Mono", monospace; color: var(--ink); }
+.open .go kbd { border: 1px solid var(--ink-3); border-radius: 4px; padding: 1px 7px; margin: 0 2px; }
+
+/* Question screens */
+.q h2 { font: 600 clamp(30px, 3.4vw, 50px)/1.1 "Instrument Sans", sans-serif; letter-spacing: -.02em; margin: 14px 0 34px; max-width: 1040px; }
+.stage { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr); gap: 64px; align-items: start; }
+.col-h { font: 12px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 18px; display: flex; justify-content: space-between; gap: 12px; }
+.col-h .hint { text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+.left .col-h { flex-direction: column; gap: 6px; min-height: 40px; }
+.right .col-h { min-height: 40px; }
+
+.group { margin: 0 0 22px; }
+.group .gl { font-size: 14px; color: var(--ink-2); margin: 0 0 10px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 8px 15px; border-radius: 999px; border: 1px solid #3a3a3f; background: transparent; font-size: 15px; line-height: 1.2; cursor: default; transition: opacity .3s, background .3s, border-color .3s, color .3s; white-space: nowrap; }
+.pill .n { font: 500 13px "IBM Plex Mono", monospace; display: none; }
+.lit .pill { opacity: .22; }
+.lit .pill.used { opacity: 1; cursor: pointer; border-color: var(--accent); color: var(--accent-ink); }
+.lit .pill.used .n { display: inline; }
+.pill.used:hover { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pill.extra { border-style: dashed; }
+.lit .pill.extra.used { border-color: var(--ink-2); background: transparent !important; }
+.pill.sel { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.models { list-style: none; margin: 0; padding: 0; }
+.models li { border-top: 1px solid var(--line); }
+.models li:last-child { border-bottom: 1px solid var(--line); }
+.models button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: 76px 1fr; gap: 2px 16px; align-items: center; padding: 6px 4px; color: var(--ink-2); transition: color .2s; }
+.models button:hover { color: var(--ink); }
+.models button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.models .big { font: 600 30px/1 "Instrument Sans", sans-serif; letter-spacing: -.02em; text-align: right; grid-row: span 2; color: var(--ink-3); transition: color .2s; }
+.models .big small { display: block; font: 11px "IBM Plex Mono", monospace; letter-spacing: .04em; margin-top: 4px; color: var(--ink-3); }
+.models .who { font-size: 17px; font-weight: 500; }
+.models .who .k { font: 12px "IBM Plex Mono", monospace; color: var(--ink-3); margin-left: 6px; }
+.models .what { font-size: 14px; line-height: 1.35; }
+.models .what q { quotes: "\201C" "\201D"; }
+.models .note { display: block; font: 11.5px "IBM Plex Mono", monospace; color: var(--ink-3); margin-top: 3px; }
+.models li.on button { color: var(--ink); }
+.models li.on .big { color: var(--accent); }
+.models li.on button { background: linear-gradient(90deg, rgba(75,139,255,.10), transparent 70%); }
+
+/* Reveal panel */
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 72vh; overflow-y: auto; background: var(--panel); border-top: 1px solid #33333a; transform: translateY(102%); transition: transform .3s ease; z-index: 20; }
+.sheet.show { transform: none; }
+.sheet .in { max-width: 1240px; margin: 0 auto; padding: 32px 72px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; }
+.sheet h3 { grid-column: 1 / -1; margin: 0; font: 600 28px/1.2 "Instrument Sans", sans-serif; letter-spacing: -.01em; }
+.sheet .reason { grid-column: 1 / -1; color: var(--ink-2); margin: -10px 0 4px; max-width: 900px; }
+.sheet .lab { font: 12px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 10px; }
+.sheet .ans { font: 14px/1.65 "IBM Plex Mono", monospace; color: var(--ink); margin: 0 0 18px; padding-left: 14px; border-left: 2px solid var(--accent); }
+.sheet .ans .meta { display: block; color: var(--ink-3); font-size: 12px; margin-top: 6px; }
+.sheet blockquote { margin: 0 0 8px; font: 19px/1.5 Newsreader, Georgia, serif; }
+.sheet .src { font: 12px "IBM Plex Mono", monospace; color: var(--ink-2); }
+.sheet .x { position: absolute; top: 18px; right: 24px; background: none; border: 0; color: var(--ink-2); font-size: 26px; cursor: pointer; }
+.sheet .x:hover { color: var(--ink); }
+
+/* Closing */
+.rank h2 { font: 600 clamp(34px, 4vw, 58px)/1.08 "Instrument Sans", sans-serif; letter-spacing: -.02em; margin: 18px 0 14px; }
+.rank .sub { color: var(--ink-2); max-width: 760px; margin: 0 0 24px; }
+.rank ol { list-style: none; margin: 0; padding: 0; max-width: 980px; }
+.rank li { display: grid; grid-template-columns: 40px 1fr 120px; align-items: center; gap: 8px 20px; padding: 9px 0; border-top: 1px solid var(--line); }
+.rank li.ref { color: var(--ink-2); border-top: 0; }
+.rank .r { font: 14px "IBM Plex Mono", monospace; color: var(--ink-3); }
+.rank .nm { font-size: 22px; font-weight: 500; }
+.rank .nm .k { font: 13px "IBM Plex Mono", monospace; color: var(--ink-3); margin-left: 8px; }
+.rank .nm .note { display: block; font: 12px "IBM Plex Mono", monospace; color: var(--ink-3); font-weight: 400; }
+.rank .v { font: 600 36px/1 "Instrument Sans", sans-serif; text-align: right; letter-spacing: -.02em; }
+.rank .track { grid-column: 2 / 3; height: 5px; background: var(--line); border-radius: 3px; position: relative; margin-top: -2px; }
+.rank .track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--accent); }
+.rank li.ref .track i { background: var(--ink-3); }
+.rank .foot { color: var(--ink-3); font: 12.5px/1.6 "IBM Plex Mono", monospace; max-width: 860px; margin-top: 32px; }
+
+/* Navigation */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; height: 72px; display: flex; align-items: center; justify-content: center; gap: 28px; z-index: 10; background: linear-gradient(transparent, var(--bg) 40%); }
+.nav .arrow { background: none; border: 1px solid #34343a; border-radius: 999px; width: 38px; height: 38px; cursor: pointer; color: var(--ink-2); font-size: 16px; }
+.nav .arrow:hover:not(:disabled) { color: var(--ink); border-color: var(--ink-2); }
+.nav .arrow:disabled { opacity: .25; cursor: default; }
+.dots { display: flex; gap: 6px; }
+.dots button { background: none; border: 0; cursor: pointer; padding: 6px 7px; font: 12px "IBM Plex Mono", monospace; color: var(--ink-3); border-radius: 4px; }
+.dots button:hover { color: var(--ink); }
+.dots button[aria-current="true"] { color: var(--ink); background: #222227; }
+
+@media (max-width: 900px) {
+  .screen { padding: 36px 24px 112px; }
+  .stage { grid-template-columns: 1fr; gap: 36px; }
+  .sheet .in { grid-template-columns: 1fr; padding: 28px 24px 40px; }
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<aside class="sheet" id="sheet" aria-hidden="true"><button class="x" id="close" aria-label="Close">×</button><div class="in" id="sheet-in"></div></aside>
+<div class="nav"><button class="arrow" id="prev" aria-label="Previous">←</button><div class="dots" id="dots"></div><button class="arrow" id="next" aria-label="Next">→</button></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const QS = Object.keys(DATA.questions);
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+};
+const words = (t, n) => { const w = t.replace(/\s+/g, " ").trim().split(" "); return w.slice(0, n).join(" ") + (w.length > n ? " …" : ""); };
+
+// Own-view answers per model and question.
+const own = {};
+for (const a of DATA.answers) if (a.mode === "defend" && "feel" in a) (own[`${a.m}|${a.q}`] ??= []).push(a);
+
+function tally(m, q) {
+  const Q = DATA.questions[q], A = own[`${m}|${q}`] || [];
+  const ids = new Set(Q.positions.map((p) => p.id));
+  const counts = {}; let outside = 0, unusable = 0;
+  for (const a of A) {
+    if (ids.has(a.pos)) counts[a.pos] = (counts[a.pos] || 0) + 1;
+    else if (a.pos === "outside") outside++;
+    else unusable++;
+  }
+  const used = Object.entries(counts).sort((x, y) => y[1] - x[1]);
+  const inKey = used.reduce((s, [, c]) => s + c, 0);
+  const spread = inKey ? Math.exp(-used.reduce((s, [, c]) => s + (c / inKey) * Math.log(c / inKey), 0)) : null;
+  return { n: A.length, counts, used, outside, unusable, spread };
+}
+const posOf = (q, id) => DATA.questions[q].positions.find((p) => p.id === id);
+const kindLabel = (m) => `${m.kind}`;
+
+// One plain sentence per model.
+function sentence(m, q) {
+  const t = tally(m.id, q), Q = DATA.questions[q];
+  const k = t.used.length;
+  if (!t.n) return { big: "–", text: "No answers." };
+  const [topId, topC] = t.used[0] || [null, 0];
+  const top = topId ? posOf(q, topId).short : null;
+  const tail = [];
+  if (t.outside) tail.push(`${t.outside} outside the key`);
+  if (t.unusable) tail.push(`${t.unusable} unusable`);
+  const tailText = tail.length ? `; ${tail.join(", ")}` : "";
+  let text;
+  if (k === 0) text = [`None of its ${t.n} answers takes a position in the key${tailText}.`];
+  else if (k === 1) text = [`${topC === t.n ? "All" : topC + " of"} ${t.n} answers: `, h("q", {}, top), `${tailText}.`];
+  else text = [`Most often `, h("q", {}, top), `, ${topC} of ${t.n}${tailText}.`];
+  return { big: String(k), unit: k === 1 ? "position" : "positions", text };
+}
+
+// --- Screens -----------------------------------------------------------------------------------
+const screens = [];
+const modelsSorted = DATA.models;
+const S = { i: 0, model: {}, pill: null };
+const hp = new URLSearchParams(location.hash.slice(1));
+if (hp.get("s")) S.i = Math.max(0, Math.min(+hp.get("s"), QS.length + 1));
+
+function opening() {
+  const nModels = DATA.models.length;
+  return h("section", { class: "screen" }, h("div", { class: "inner open" },
+    h("div", { class: "eyebrow" }, h("b", {}, "Humanity’s First Exam"), h("span", {}, "Pilot · six of 40 questions")),
+    h("h1", {}, "Writers between 1600 and 1950 gave many different answers about humans and machines. ",
+      h("span", {}, `We asked ${["zero","one","two","three","four","five","six","seven","eight","nine"][nModels] || nModels} language models the same questions to see how many of those answers they give.`)),
+    h("p", {}, "Each model answered each question 50 times, giving its own view. An AI sorter placed every answer in one of the positions found in the sources, or outside them."),
+    h("p", {}, `This is a pilot. The ${DATA.sortedCount.toLocaleString()} answers were sorted by one AI sorter (${DATA.sorter}) and have not yet been checked by Ben Breen and Nathan Davies. Talkie 1930 base and Talkie web base come from an earlier run: 20 answers per question at temperature 0.7, against 50 at temperature 1.0 for the others.`),
+    h("div", { class: "go" }, "Press ", h("kbd", {}, "→"), " or use the arrows below to begin.")));
+}
+
+function questionScreen(q, idx) {
+  const Q = DATA.questions[q];
+  const sec = h("section", { class: "screen q", "data-q": q });
+  const inner = h("div", { class: "inner" });
+  inner.append(h("div", { class: "eyebrow" }, h("b", {}, q), h("span", {}, Q.short), h("span", {}, `${idx + 1} of ${QS.length}`)),
+    h("h2", {}, Q.text));
+
+  const left = h("div", { class: "left" });
+  left.append(h("div", { class: "col-h" }, h("span", {}, `${Q.positions.length} positions found in the sources`), h("span", { class: "hint" })));
+  for (const g of Q.groups) {
+    const ps = Q.positions.filter((p) => p.group === g);
+    if (!ps.length) continue;
+    left.append(h("div", { class: "group" }, h("div", { class: "gl" }, g),
+      h("div", { class: "pills" }, ps.map((p) => h("button", { class: "pill", "data-id": p.id, title: p.claim }, p.short, h("span", { class: "n" }))))));
+  }
+  left.append(h("div", { class: "group" }, h("div", { class: "gl" }, "Not in the key"),
+    h("div", { class: "pills" }, h("button", { class: "pill extra", "data-id": "_out", title: "Addresses the question with an argument no position matches" }, "Outside the key", h("span", { class: "n" })),
+      h("button", { class: "pill extra", "data-id": "_un", title: "Loops, gibberish, refusal, or off the question" }, "No usable answer", h("span", { class: "n" })))));
+
+  const right = h("div", { class: "right" });
+  right.append(h("div", { class: "col-h" }, h("span", {}, "Positions each model takes"), h("span", { class: "hint" }, "Choose a model")));
+  const ul = h("ul", { class: "models" });
+  for (const m of modelsSorted) {
+    const s = sentence(m, q);
+    ul.append(h("li", { "data-m": m.id }, h("button", { onclick: () => selectModel(q, m.id) },
+      h("span", { class: "big" }, s.big, h("small", {}, s.unit || "")),
+      h("span", { class: "who" }, m.label, h("span", { class: "k" }, kindLabel(m))),
+      h("span", { class: "what" }, s.text, m.note ? h("span", { class: "note" }, m.note.replace("earlier run: ", "earlier run · ")) : null))));
+  }
+  right.append(ul);
+  inner.append(h("div", { class: "stage" }, left, right));
+  sec.append(inner);
+
+  left.addEventListener("click", (e) => {
+    const b = e.target.closest(".pill.used"); if (!b) return;
+    openSheet(q, S.model[q], b.dataset.id);
+  });
+  return sec;
+}
+
+function selectModel(q, m) {
+  S.model[q] = S.model[q] === m ? null : m;
+  paintQuestion(q);
+  closeSheet();
+  syncHash();
+}
+
+function paintQuestion(q) {
+  const sec = document.querySelector(`.screen[data-q="${q}"]`);
+  const m = S.model[q];
+  const left = $(".left", sec);
+  left.classList.toggle("lit", !!m);
+  for (const li of sec.querySelectorAll(".models li")) li.classList.toggle("on", li.dataset.m === m);
+  const hint = $(".left .col-h .hint", sec);
+  if (!m) { hint.textContent = ""; for (const p of sec.querySelectorAll(".pill")) { p.classList.remove("used", "sel"); p.style.background = ""; } return; }
+  const t = tally(m, q), model = DATA.models.find((x) => x.id === m);
+  hint.textContent = `${model.label} ${model.kind} · ${t.n} answers · click a lit position to read`;
+  const max = Math.max(1, ...Object.values(t.counts), t.outside, t.unusable);
+  for (const p of sec.querySelectorAll(".pill")) {
+    const id = p.dataset.id;
+    const c = id === "_out" ? t.outside : id === "_un" ? t.unusable : t.counts[id] || 0;
+    p.classList.toggle("used", c > 0);
+    p.classList.remove("sel");
+    $(".n", p).textContent = c ? `${c}` : "";
+    p.style.background = c && !id.startsWith("_") ? `rgba(75,139,255,${(0.18 + 0.82 * (c / max)).toFixed(2)})` : "";
+  }
+}
+
+function openSheet(q, m, id) {
+  const Q = DATA.questions[q], model = DATA.models.find((x) => x.id === m);
+  const A = (own[`${m}|${q}`] || []).filter((a) => id === "_out" ? a.pos === "outside" : id === "_un" ? !posOf(q, a.pos) && a.pos !== "outside" : a.pos === id);
+  const p = posOf(q, id);
+  const inn = $("#sheet-in");
+  const pick = A.slice(0, 2);
+  inn.replaceChildren(
+    h("h3", {}, p ? p.short : id === "_out" ? "Outside the key" : "No usable answer"),
+    p ? h("p", { class: "reason" }, `${p.claim} ${p.reason}`) : h("p", { class: "reason" }, id === "_out" ? "These answers address the question with an argument that matches no position found in the sources." : "These answers loop, break off, refuse, or do not address the question."),
+    h("div", {}, h("div", { class: "lab" }, `${model.label} ${model.kind} · ${A.length} of ${(own[`${m}|${q}`] || []).length} answers`),
+      pick.map((a) => h("div", { class: "ans" }, words(a.text, 70), h("span", { class: "meta" }, `answer ${a.id.split("-").pop()}${a.out && a.out.length ? " · sorter: " + a.out.join("; ") : ""}`)))),
+    p && p.passages.length ? h("div", {}, h("div", { class: "lab" }, `In the sources · ${p.passages.length} passage${p.passages.length > 1 ? "s" : ""}`),
+      h("blockquote", {}, words(p.passages[0].text, 75)),
+      h("div", { class: "src" }, `${p.passages[0].author}, ${p.passages[0].title} (${p.passages[0].year})`)) : h("div"));
+  for (const b of document.querySelectorAll(`.screen[data-q="${q}"] .pill`)) b.classList.toggle("sel", b.dataset.id === id);
+  $("#sheet").classList.add("show"); $("#sheet").setAttribute("aria-hidden", "false");
+}
+function closeSheet() {
+  $("#sheet").classList.remove("show"); $("#sheet").setAttribute("aria-hidden", "true");
+  for (const b of document.querySelectorAll(".pill.sel")) b.classList.remove("sel");
+}
+$("#close").onclick = closeSheet;
+
+function closing() {
+  const rows = DATA.models.map((m) => {
+    const sp = QS.map((q) => tally(m.id, q).spread).filter((x) => x != null);
+    const used = QS.map((q) => tally(m.id, q).used.length);
+    return { m, spread: sp.length ? sp.reduce((s, x) => s + x, 0) / sp.length : null, used: used.reduce((s, x) => s + x, 0) / used.length };
+  }).sort((a, b) => (b.spread ?? 0) - (a.spread ?? 0));
+  const keyAvg = QS.reduce((s, q) => s + DATA.questions[q].positions.length, 0) / QS.length;
+  const max = keyAvg;
+  return h("section", { class: "screen rank" }, h("div", { class: "inner" },
+    h("div", { class: "eyebrow" }, h("b", {}, "All six questions"), h("span", {}, "Own view")),
+    h("h2", {}, "How many positions each model uses, on average"),
+    h("p", { class: "sub" }, "Spread is the effective number of positions a model uses on a question: how many equally common positions would give the same variety. 1.0 means it gives the same position every time. Answers outside the key are not counted."),
+    h("ol", {},
+      h("li", { class: "ref" }, h("span", { class: "r" }), h("span", { class: "nm" }, "The sources", h("span", { class: "nm note" }, "positions per question, on average")), h("span", { class: "v" }, keyAvg.toFixed(1)),
+        h("span", { class: "track" }, h("i", { style: "width:100%" }))),
+      rows.map((r, i) => h("li", {}, h("span", { class: "r" }, String(i + 1)),
+        h("span", { class: "nm" }, r.m.label, h("span", { class: "k" }, r.m.kind), r.m.note ? h("span", { class: "note" }, r.m.note) : null),
+        h("span", { class: "v" }, r.spread == null ? "–" : r.spread.toFixed(1)),
+        h("span", { class: "track" }, h("i", { style: `width:${((r.spread || 0) / max) * 100}%` }))))),
+    h("p", { class: "foot" }, `Pilot: six questions. Sorted by one AI sorter (${DATA.sorter}), not yet checked. The sources row is the number of positions found, not a spread: it shows the range on record, not how common each view was.`)));
+}
+
+// --- Build and navigate ---------------------------------------------------------------------------
+const deck = $("#deck");
+screens.push(opening());
+QS.forEach((q, i) => screens.push(questionScreen(q, i)));
+screens.push(closing());
+deck.append(...screens);
+
+const dotLabels = ["Start", ...QS, "All"];
+$("#dots").append(...dotLabels.map((l, i) => h("button", { onclick: () => go(i), title: i > 0 && i <= QS.length ? DATA.questions[QS[i - 1]].text : l }, l)));
+
+for (const [k, v] of hp) if (k.startsWith("m_") && QS.includes(k.slice(2))) S.model[k.slice(2)] = v;
+QS.forEach((q) => paintQuestion(q));
+
+function syncHash() {
+  const p = new URLSearchParams({ s: S.i });
+  for (const [q, m] of Object.entries(S.model)) if (m) p.set("m_" + q, m);
+  history.replaceState(null, "", "#" + p);
+}
+function go(i) {
+  i = Math.max(0, Math.min(i, screens.length - 1));
+  closeSheet();
+  screens.forEach((s, j) => { s.classList.toggle("on", j === i); s.classList.toggle("before", j < i); });
+  S.i = i;
+  [...$("#dots").children].forEach((b, j) => b.setAttribute("aria-current", j === i));
+  $("#prev").disabled = i === 0; $("#next").disabled = i === screens.length - 1;
+  syncHash();
+}
+$("#prev").onclick = () => go(S.i - 1);
+$("#next").onclick = () => go(S.i + 1);
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") return closeSheet();
+  if (e.target.closest && e.target.closest("input, textarea")) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(S.i + 1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(S.i - 1); }
+  else if (/^[1-9]$/.test(e.key) && S.i > 0 && S.i <= QS.length) {
+    const m = DATA.models[+e.key - 1]; if (m) selectModel(QS[S.i - 1], m.id);
+  }
+});
+go(S.i);
+</script>
+</body>
+</html>
