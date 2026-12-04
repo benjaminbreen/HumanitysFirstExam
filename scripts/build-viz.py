@@ -78,13 +78,17 @@ for f in glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl")):
             a["feel"] = s.get("feeling")
         answers.append(a)
 
+bank = json.loads((ROOT / "data/questions.json").read_text())["questions"]
+themes = sorted(json.loads((ROOT / "data/themes.json").read_text())["themes"], key=lambda t: t["order"])
 data = {
+    "bank": [{"id": q["id"], "theme": q["theme"], "question": q["question"]} for q in bank],
+    "themes": [{"slug": t["slug"], "name": t["name"], "question": t["question"], "summary": t["summary"]} for t in themes],
     "models": [{"id": i, "label": l, "kind": k, "maker": mk, "note": n} for i, l, k, mk, n in MODELS],
     "questions": questions, "answers": answers,
     "sorter": sorter_model, "sortedCount": sum(1 for a in answers if "feel" in a), "total": len(answers),
 }
 blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-for name in ("leaderboard", "questions"):
+for name in ("index", "leaderboard", "questions"):
     t = (ROOT / f"viz/templates/{name}.html").read_text()
     (ROOT / f"viz/{name}.html").write_text(t.replace("/*__DATA__*/null", blob))
-print(f"{data['sortedCount']}/{data['total']} answers sorted by {sorter_model}; wrote viz/leaderboard.html, viz/questions.html")
+print(f"{data['sortedCount']}/{data['total']} answers sorted by {sorter_model}; wrote viz/index.html, viz/leaderboard.html, viz/questions.html")

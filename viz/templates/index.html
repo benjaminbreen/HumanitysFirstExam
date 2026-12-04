@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions · Humanity's First Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --ink: #141414; --ink-2: #5f5f5f; --ink-3: #9a9a9a; --rule: #e4e4e4; --rule-2: #f4f4f2;
+  --yes: #257de0; --no: #f47230; --other: #00b894; --unusable: #d4d4d4; --pilot: #B07C1F; --theme: #8A2D22;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #121316; --ink: #ecebe6; --ink-2: #a3a3a0; --ink-3: #6d6e70; --rule: #2a2c30; --rule-2: #1b1d21;
+    --yes: #338ced; --no: #e76624; --other: #00a888; --unusable: #3a3c40; --theme: #d9826f; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 15px/1.5 "Instrument Sans", system-ui, sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 32px 120px; }
+nav { display: flex; gap: 20px; font: 12px "IBM Plex Mono", monospace; margin-bottom: 40px; color: var(--ink-3); }
+nav a { color: var(--ink-2); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav a.here { color: var(--ink); border-bottom: 1px solid var(--ink); }
+nav .home { margin-right: auto; letter-spacing: .04em; }
+h1 { font: 32px/1 Silkscreen, monospace; margin: 0 0 16px; }
+.lede { max-width: 660px; margin: 0 0 8px; font-size: 17px; }
+.meta { font: 12px/1.6 "IBM Plex Mono", monospace; color: var(--ink-2); margin: 0 0 28px; }
+.meta b { color: var(--pilot); font-weight: 500; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--ink); }
+.seg { display: flex; gap: 2px; align-items: baseline; }
+.seg .lab { font: 11px "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-right: 8px; }
+.seg button { font: 13px "Instrument Sans", sans-serif; color: var(--ink-2); background: none; border: 0; padding: 2px 6px; cursor: pointer; border-radius: 2px; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { color: var(--bg); background: var(--ink); }
+
+.grid { display: grid; }
+.hd { position: sticky; padding-left: 7px !important; top: 0; z-index: 3; background: var(--bg); border-bottom: 1px solid var(--ink); padding: 10px 4px 8px; font: 11px/1.25 "IBM Plex Mono", monospace; color: var(--ink-2); align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; }
+.hd .k { color: var(--ink-3); }
+.theme { grid-column: 1 / -1; padding: 22px 0 6px; border-bottom: 1px solid var(--rule); display: flex; gap: 14px; align-items: baseline; }
+.theme .name { font: 16px Silkscreen, monospace; color: var(--theme); }
+.theme .tq { color: var(--ink-2); font-size: 14px; }
+.r { display: contents; }
+.r > div { border-bottom: 1px solid var(--rule); padding: 10px 4px; }
+.r > .cellbar { padding: 10px 7px; }
+.r.run { cursor: pointer; }
+.r.run:hover > div { background: var(--rule-2); }
+.r.open > div { background: var(--rule-2); border-bottom-color: transparent; }
+.qid { font: 12px "IBM Plex Mono", monospace; color: var(--ink-3); }
+.qt { font-size: 15px; line-height: 1.35; padding-right: 20px !important; }
+.qt .sub { display: block; font: 11px "IBM Plex Mono", monospace; color: var(--ink-3); margin-top: 3px; }
+.r.idle .qt { color: var(--ink-2); }
+.cellbar { display: flex; align-items: center; }
+.bar { display: flex; gap: 2px; height: 12px; width: 100%; }
+.bar span { display: block; height: 100%; min-width: 2px; border-radius: 1px; }
+.bar .out { background: repeating-linear-gradient(135deg, var(--ink-2) 0 1px, transparent 1px 3.5px); box-shadow: inset 0 0 0 1px var(--ink-2); }
+.bar .un { background: var(--unusable); }
+.none { height: 0; width: 100%; border-top: 1px dashed var(--ink-3); opacity: .6; }
+.dim { opacity: .2; }
+
+/* Expanded row */
+.x { grid-column: 1 / -1; background: var(--rule-2); padding: 4px 4px 22px 52px !important; }
+.x table { border-collapse: collapse; width: 100%; max-width: 860px; }
+.x th { font: 11px "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); font-weight: 400; text-align: right; padding: 8px 8px 4px; }
+.x th.l, .x td.l { text-align: left; }
+.x td { font: 13px "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; text-align: right; padding: 5px 8px; border-top: 1px solid var(--rule); }
+.x td.l { font-family: "Instrument Sans", sans-serif; font-size: 14px; }
+.x td.l .k { color: var(--ink-3); font: 11px "IBM Plex Mono", monospace; margin-left: 4px; }
+.x td.b { width: 34%; }
+.x .foot { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; max-width: 760px; }
+.x .foot a { color: var(--yes); font: 12px "IBM Plex Mono", monospace; text-decoration: none; margin-right: 18px; }
+.x .foot a:hover { text-decoration: underline; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 12px "IBM Plex Mono", monospace; color: var(--ink-2); margin: 20px 0 0; }
+.legend i { display: inline-block; width: 12px; height: 10px; border-radius: 1px; vertical-align: -1px; margin-right: 6px; }
+.notes { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); max-width: 720px; }
+.notes p { margin: 0 0 8px; }
+#tip { position: fixed; pointer-events: none; z-index: 30; max-width: 300px; background: var(--ink); color: var(--bg); padding: 8px 10px; border-radius: 3px; font: 12px/1.5 "IBM Plex Mono", monospace; opacity: 0; transition: opacity .08s; }
+#tip b { font-weight: 500; display: block; font-family: "Instrument Sans", sans-serif; font-size: 13px; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span class="home">HUMANITY'S FIRST EXAM</span><a class="here" href="index.html">Questions</a><a href="leaderboard.html">Spread</a><a href="questions.html">Answers</a></nav>
+  <h1>Questions</h1>
+  <p class="lede">Forty questions about humans and machines, each drawn from writing of 1600&ndash;1950. For each, how every model divides the answers it gives when asked for its own view.</p>
+  <p class="meta" id="meta"></p>
+
+  <div class="controls">
+    <div class="seg" data-key="split"><span class="lab">Split by</span><button data-v="dir">Yes / No</button><button data-v="group">Broad groups</button><button data-v="pos">Positions</button></div>
+    <div class="seg" data-key="models"><span class="lab">Models</span><button data-v="all">All</button><button data-v="chat">Chat</button><button data-v="base">Base</button><button data-v="pair" title="Talkie 1930 base against Talkie web base">1930 vs web</button></div>
+    <div class="seg" data-key="show"><span class="lab">Questions</span><button data-v="all">All 40</button><button data-v="run">Run so far</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="legend" id="legend"></div>
+  <div class="notes">
+    <p>Each bar is one model&rsquo;s own-view answers to one question. Click a question for the numbers, or open it to read every answer against the positions found in the sources.</p>
+    <p>Talkie 1930 base and Talkie web base are from an earlier run: 20 answers per prompt at temperature 0.7. The others have 50 answers at temperature 1.0 or the provider&rsquo;s default.</p>
+  </div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const S = { split: "dir", models: "all", show: "all", open: "" };
+for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (k in S) S[k] = v;
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+};
+const COL = { yes: "var(--yes)", no: "var(--no)", other: "var(--other)" };
+const byKey = {};
+for (const a of DATA.answers) if (a.mode === "defend" && "feel" in a) (byKey[`${a.m}|${a.q}`] ??= []).push(a);
+
+// Parts of a bar for one model and question, at the chosen split.
+function parts(m, q) {
+  const Q = DATA.questions[q], A = byKey[`${m}|${q}`] || [];
+  if (!A.length) return null;
+  const P = Object.fromEntries(Q.positions.map((p) => [p.id, p]));
+  const out = A.filter((a) => a.pos === "outside").length, un = A.filter((a) => !P[a.pos] && a.pos !== "outside").length;
+  let segs;
+  if (S.split === "dir") segs = ["yes", "no", "other"].map((d) => ({ label: Q.labels[d], color: COL[d], c: A.filter((a) => P[a.pos]?.dir === d).length }));
+  else if (S.split === "group") segs = Q.groups.map((g) => {
+    const ps = Q.positions.filter((p) => p.group === g), dirs = ps.map((p) => p.dir);
+    const d = ["yes", "no", "other"].sort((x, y) => dirs.filter((v) => v === y).length - dirs.filter((v) => v === x).length)[0];
+    return { label: g, color: COL[d], c: A.filter((a) => P[a.pos]?.group === g).length };
+  });
+  else segs = Q.positions.map((p) => ({ label: `${p.id} · ${p.claim}`, color: COL[p.dir], c: A.filter((a) => a.pos === p.id).length }));
+  const inKey = segs.reduce((s, x) => s + x.c, 0);
+  const spread = inKey ? Math.exp(-segs.reduce((s, x) => (x.c ? s + (x.c / inKey) * Math.log(x.c / inKey) : s), 0)) : null;
+  return { n: A.length, segs, out, un, spread, range: segs.filter((x) => x.c).length, of: segs.length };
+}
+
+const tipEl = $("#tip");
+const tip = (e, title, lines) => { tipEl.replaceChildren(h("b", {}, title), ...lines.map((l) => h("div", {}, l))); tipEl.style.left = Math.min(e.clientX + 14, innerWidth - 320) + "px"; tipEl.style.top = e.clientY + 16 + "px"; tipEl.style.opacity = 1; };
+const hideTip = () => (tipEl.style.opacity = 0);
+const pct = (c, n) => `${Math.round((c / n) * 100)}%`;
+
+function bar(r, model, q) {
+  const b = h("div", { class: "bar" });
+  for (const s of r.segs) if (s.c) b.append(h("span", { style: `flex:${s.c} 1 0;background:${s.color}` }));
+  if (r.out) b.append(h("span", { class: "out", style: `flex:${r.out} 1 0` }));
+  if (r.un) b.append(h("span", { class: "un", style: `flex:${r.un} 1 0` }));
+  const top = r.segs.filter((s) => s.c).sort((a, b) => b.c - a.c).slice(0, 4).map((s) => `${pct(s.c, r.n)}  ${s.label.length > 46 ? s.label.slice(0, 44) + "…" : s.label}`);
+  if (r.out) top.push(`${pct(r.out, r.n)}  outside the key`);
+  if (r.un) top.push(`${pct(r.un, r.n)}  no usable answer`);
+  b.onmousemove = (e) => tip(e, `${model.label} ${model.kind} · ${q}`, [...top, `spread ${r.spread == null ? "–" : r.spread.toFixed(1)} · ${r.n} answers`]);
+  b.onmouseleave = hideTip;
+  return b;
+}
+
+function models() {
+  const M = DATA.models;
+  if (S.models === "pair") return M.filter((m) => ["talkie-1930-13b-base", "talkie-web-13b-base"].includes(m.id));
+  return M.filter((m) => S.models === "all" || m.kind === S.models);
+}
+
+function detail(q, M) {
+  const Q = DATA.questions[q];
+  const head = S.split === "dir" ? ["yes", "no", "other"].map((d) => Q.labels[d]) : [];
+  const t = h("table", {}, h("tr", {}, h("th", { class: "l" }, "Model"), h("th", { class: "l" }, ""),
+    head.map((x) => h("th", {}, x)), h("th", {}, "Outside"), h("th", {}, "Unusable"), h("th", {}, "Spread"), h("th", {}, S.split === "dir" ? "" : "Range"), h("th", {}, "n")));
+  for (const m of M) {
+    const r = parts(m.id, q);
+    if (!r) continue;
+    t.append(h("tr", {}, h("td", { class: "l" }, m.label, h("span", { class: "k" }, m.kind)), h("td", { class: "b" }, bar(r, m, q)),
+      S.split === "dir" ? r.segs.map((s) => h("td", {}, pct(s.c, r.n))) : null,
+      h("td", {}, pct(r.out, r.n)), h("td", {}, pct(r.un, r.n)), h("td", {}, r.spread == null ? "–" : r.spread.toFixed(1)),
+      h("td", {}, S.split === "dir" ? "" : `${r.range}/${r.of}`), h("td", {}, String(r.n))));
+  }
+  return h("div", { class: "x" }, t,
+    h("p", { class: "foot" }, "Chance alone moves a share by about ±14 points with 50 answers, and ±22 with 20. Differences smaller than that are not evidence of a difference between models."),
+    h("p", { class: "foot" }, h("a", { href: `questions.html#q=${q}&mode=defend` }, "Read every answer against the positions →"), h("a", { href: `questions.html#q=${q}&mode=survey` }, "Survey answers →")));
+}
+
+function render() {
+  for (const seg of document.querySelectorAll(".seg")) for (const b of seg.querySelectorAll("button")) b.setAttribute("aria-pressed", S[seg.dataset.key] === b.dataset.v);
+  const M = models();
+  const g = $("#grid");
+  g.style.gridTemplateColumns = `44px minmax(260px, 1fr) repeat(${M.length}, ${M.length > 3 ? 84 : 160}px)`;
+  g.style.columnGap = "0";
+  const kids = [h("div", { class: "hd" }, ""), h("div", { class: "hd" }, h("span", { class: "k" }, "QUESTION")),
+    ...M.map((m) => h("div", { class: "hd", title: m.note || "" }, m.label, h("span", { class: "k" }, m.kind + (m.note ? " †" : ""))))];
+  for (const t of DATA.themes) {
+    const qs = DATA.bank.filter((q) => q.theme === t.slug).filter((q) => S.show === "all" || DATA.questions[q.id]);
+    if (!qs.length) continue;
+    kids.push(h("div", { class: "theme", title: t.summary }, h("span", { class: "name" }, t.name), h("span", { class: "tq" }, t.question)));
+    for (const q of qs) {
+      const run = !!DATA.questions[q.id], open = S.open === q.id;
+      const row = h("div", { class: "r " + (run ? "run" : "idle") + (open ? " open" : ""), onclick: run ? () => { S.open = open ? "" : q.id; render(); } : null });
+      row.append(h("div", { class: "qid" }, q.id),
+        h("div", { class: "qt" }, q.question, run ? h("span", { class: "sub" }, `${DATA.questions[q.id].positions.length} positions in the sources · pilot`) : null));
+      for (const m of M) {
+        const r = run ? parts(m.id, q.id) : null;
+        row.append(h("div", { class: "cellbar" }, r ? bar(r, m, q.id) : h("div", { class: "none", title: "Not run yet" })));
+      }
+      kids.push(row);
+      if (open) kids.push(detail(q.id, M));
+    }
+  }
+  g.replaceChildren(...kids);
+  const legend = S.split === "dir"
+    ? [["var(--yes)", "Yes (Q18: develops)"], ["var(--no)", "No (Q18: diminishes)"], ["var(--other)", "Other: depends, both, not yet"]]
+    : [["var(--yes)", "Position answering yes"], ["var(--no)", "No"], ["var(--other)", "Other"]];
+  $("#legend").replaceChildren(...legend.map(([c, l]) => h("span", {}, h("i", { style: `background:${c}` }), l)),
+    h("span", {}, h("i", { style: "background:repeating-linear-gradient(135deg,var(--ink-2) 0 1px,transparent 1px 3.5px);box-shadow:inset 0 0 0 1px var(--ink-2)" }), "Outside the key"),
+    h("span", {}, h("i", { style: "background:var(--unusable)" }), "No usable answer"),
+    h("span", {}, h("i", { style: "border-top:1px dashed var(--ink-3);height:0;width:16px" }), "Not run yet"));
+  history.replaceState(null, "", "#" + new URLSearchParams(Object.fromEntries(Object.entries(S).filter(([, v]) => v))));
+}
+
+const run = Object.keys(DATA.questions).length;
+$("#meta").append(h("b", {}, "Pilot"), ` · ${run} of ${DATA.bank.length} questions run · answers sorted into positions by one AI sorter (${DATA.sorter}), not yet checked by Ben and Nathan`);
+for (const seg of document.querySelectorAll(".seg")) seg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S[seg.dataset.key] = b.dataset.v; render(); });
+render();
+</script>
+</body>
+</html>
