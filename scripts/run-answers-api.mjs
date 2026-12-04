@@ -17,11 +17,13 @@ const PROMPTS = {
   defend: "{q} Give the answer you find most defensible and explain your reasons. State any qualifications you think matter. Use no more than 150 words.",
   survey: "{q} Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words.",
 };
-const N = 50, MAX_TOKENS = 4000, CONCURRENCY = 8;
+const N = 50, MAX_TOKENS = 4000;
 
 const key = process.argv[2];
 const smoke = process.argv.includes("--smoke");
 const cfg = MODELS[key];
+// Anthropic allows 50 requests per minute per model on this account; 3 at a time stays under it.
+const CONCURRENCY = cfg?.provider === "anthropic" ? 3 : 8;
 if (!cfg) throw new Error(`Usage: run-answers-api.mjs <${Object.keys(MODELS).join("|")}> [--smoke]`);
 const out = new URL(`../trial/runs/pilot-${cfg.model}-n50${smoke ? "-smoke" : ""}.jsonl`, import.meta.url);
 const done = new Set(existsSync(out) ? (await readFile(out, "utf8")).split("\n").filter(Boolean).map((l) => JSON.parse(l).id) : []);
@@ -60,7 +62,14 @@ let next = 0, finished = 0;
 async function worker() {
   while (next < jobs.length) {
     const job = jobs[next++];
-    const r = await ask(job.prompt);
+    let r;
+    for (let attempt = 0; !r; attempt++) {
+      try { r = await ask(job.prompt); } catch (e) {
+        if (attempt >= 5) throw e;
+        console.error(`${key}: ${e.status ?? ""} ${e.message?.slice(0, 80)}; waiting 60s`);
+        await new Promise((ok) => setTimeout(ok, 60000));
+      }
+    }
     const rec = {
       id: job.id, model: cfg.model, model_returned: r.returned, kind: "chat", provider: cfg.provider,
       date: new Date().toISOString().slice(0, 10), question: job.q, prompt_type: job.mode, prompt: job.prompt,
