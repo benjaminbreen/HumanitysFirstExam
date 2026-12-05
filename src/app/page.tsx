@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FaceToggle } from "@/components/FaceToggle";
 import { QuestionList } from "@/components/QuestionList";
 import { PieLegend } from "@/components/Pie";
-import { Status } from "@/components/Status";
+import { PassageGrid } from "@/components/PassageGrid";
 import { ThemeCards, ThemeControls, type View } from "@/components/ThemeIndex";
 import { isThemeSort, questions, themeSorts, themes } from "@/lib/data";
 import { resultQuestionIds, sorter } from "@/lib/results";
@@ -17,8 +17,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
   return (
     <div className="flex flex-col">
-      <div className="contents lg:mb-16 lg:grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      <div className="contents lg:mb-16 lg:grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_27rem] lg:items-start">
         <div className="mb-12 max-w-[38rem] lg:mb-0">
+          <h1 className="mb-6 text-[28px] leading-[1.12] font-medium tracking-[-0.02em] sm:text-[34px]">
+            How can we measure the epistemological range of AI against humanity&rsquo;s past?
+          </h1>
           <p className="text-[1.05rem] leading-relaxed sm:text-[1.15rem]">
             When you ask a language model questions about human autonomy, how
             many of the positions that actual humans have historically taken do
@@ -46,15 +49,15 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             </Link>
           </p>
         </div>
-        <div className="order-last mt-16 lg:order-none lg:mt-0">
-          <Status />
+        <div className="mb-16 lg:mb-0">
+          <PassageGrid />
         </div>
       </div>
 
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <h1 className="font-pixel text-[32px] leading-none sm:text-[40px]">
+        <h2 className="font-pixel text-[32px] leading-none sm:text-[40px]">
           <FaceToggle>Themes</FaceToggle>
-        </h1>
+        </h2>
         <ThemeControls view={view} sort={sort} />
       </div>
 

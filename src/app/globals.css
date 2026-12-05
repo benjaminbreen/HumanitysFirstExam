@@ -42,6 +42,11 @@
   --ans-other: var(--nopos);
   --ans-outside: var(--offkey);
   --ans-unusable: color-mix(in oklab, var(--ink) 11%, var(--bg));
+  /* Home page passage grid; checked for colour-blind separation. */
+  --grid-frontier: #2450c8;
+  --grid-talkie: #c2366b;
+  --grid-none: #e8a514;
+  --grid-empty: #ececea;
 }
 
 /* The heading face toggle: pixel (default) or blackletter. */
@@ -76,6 +81,10 @@
     --sustains: #4fbdb1;
     --offkey: #a597e0;
     --nopos: #5e5e64;
+    --grid-frontier: #6d8bf0;
+    --grid-talkie: #de5f93;
+    --grid-none: #c9921c;
+    --grid-empty: #26282d;
     --fear: #b98ad8;
     --hope: #e0b44a;
     --ambivalent: #bea48c;
@@ -100,6 +109,10 @@
   --sustains: #4fbdb1;
   --offkey: #a597e0;
   --nopos: #5e5e64;
+  --grid-frontier: #6d8bf0;
+  --grid-talkie: #de5f93;
+  --grid-none: #c9921c;
+  --grid-empty: #26282d;
   --fear: #b98ad8;
   --hope: #e0b44a;
   --ambivalent: #bea48c;
@@ -211,3 +224,12 @@ body {
 .v-sustains { --cv: var(--sustains); }
 .v-offkey { --cv: var(--offkey); }
 .v-none { --cv: var(--nopos); }
+
+/* Hovering a legend entry in the passage grid picks out its squares. */
+.passage-grid a { transition: opacity 0.12s; }
+.passage-grid:has([data-legend="frontier"]:hover) a:not([data-kind="frontier"]),
+.passage-grid:has([data-legend="talkie"]:hover) a:not([data-kind="talkie"]),
+.passage-grid:has([data-legend="none"]:hover) a:not([data-kind="none"]),
+.passage-grid:has([data-legend="empty"]:hover) a:not([data-kind="empty"]) {
+  opacity: 0.15;
+}

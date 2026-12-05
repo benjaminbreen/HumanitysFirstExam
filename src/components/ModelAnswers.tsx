@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AnswerFlow } from "@/components/AnswerFlow";
 import { Pie, pieLabel } from "@/components/Pie";
 import {
   clusterer,
@@ -145,7 +146,7 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
       <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-3">
         <p className="max-w-[40rem] text-[15px] leading-relaxed text-ink-soft">
           {mode === "defend"
-            ? "Each model was asked for its own answer, 50 times. Each answer is sorted into the one position it argues. The pie shows how a model's answers divide; the dots show the share of its answers that took each position."
+            ? "Each model was asked for its own answer, 50 times, and each answer was sorted into the position it argues. The lines run from each model to the positions its answers took, as thick as the share of its answers. The table below gives the counts."
             : "Each model was asked to describe the arguments people have made, 50 times. One answer can describe several positions, so the dots show the share of answers that mention each."}
           <span className="mt-1 block font-mono text-[12px] text-provisional">
             Pilot. Sorted by one AI sorter ({sorter}), not yet checked by the authors. With 50 answers a share is uncertain by about ±14 points.
@@ -153,6 +154,12 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
         </p>
         <Toggle mode={mode} href={href} />
       </div>
+
+      {mode === "defend" && (
+        <div className="mt-10 mb-14">
+          <AnswerFlow q={q} id="flow" />
+        </div>
+      )}
 
       <div className="mt-8">
         <div className={`${cols} hidden lg:grid`}>

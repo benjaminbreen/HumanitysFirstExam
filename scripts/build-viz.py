@@ -81,6 +81,7 @@ for f in glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl")):
 
 bank = json.loads((ROOT / "data/questions.json").read_text())["questions"]
 stances = json.loads((ROOT / "data/stances.json").read_text())["stances"]
+works = {w["id"]: w for w in json.loads((ROOT / "data/works.json").read_text())["works"]}
 
 
 def tally(qid):  # as the site's question list counts them: yes, no, and everything else as other
@@ -95,6 +96,9 @@ data = {
     "themes": [{"slug": t["slug"], "name": t["name"], "question": t["question"], "summary": t["summary"]} for t in themes],
     "models": [{"id": i, "label": l, "kind": k, "maker": mk, "note": n} for i, l, k, mk, n in MODELS],
     "questions": questions, "answers": answers,
+    # one row per source passage, for the hero grid (hero-mockups.html)
+    "sources": [{"q": x["question"], "a": works[x["work"]]["authorShort"], "t": works[x["work"]]["title"], "y": works[x["work"]]["year"]}
+                for x in stances if x["work"] in works],
     "sorter": sorter_model, "sortedCount": sum(1 for a in answers if "feel" in a), "total": len(answers),
 }
 blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -110,5 +114,7 @@ if (ROOT / "research/sorting/outside-clusters.json").exists():
     c["models"] = {i: l + (" " + k if mk == "Talkie" else "") for i, l, k, mk, _ in MODELS}
     clusters = json.dumps(c, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 for t in sorted((ROOT / "viz/templates").glob("*.html")):
-    (ROOT / "viz" / t.name).write_text(t.read_text().replace("/*__DATA__*/null", blob).replace("/*__CLUSTERS__*/null", clusters or "null"))
+    results = (ROOT / "data/results.json").read_text() if (ROOT / "data/results.json").exists() else "null"  # scripts/build-results.py
+    (ROOT / "viz" / t.name).write_text(t.read_text().replace("/*__DATA__*/null", blob).replace("/*__CLUSTERS__*/null", clusters or "null")
+                                       .replace("/*__RESULTS__*/null", results.replace("</", "<\\/")))
 print(f"{data['sortedCount']}/{data['total']} answers sorted by {sorter_model}; built every page in viz/templates")

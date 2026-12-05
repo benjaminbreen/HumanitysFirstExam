@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero mockup · Humanity's First Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff; --ink: #121212; --ink-soft: #55555c; --ink-faint: #8c8c93; --line: #e6e6e3;
+  /* hero colours, checked for colour-blind separation (dataviz validator) */
+  --c-frontier: #2450c8; --c-talkie: #c2366b; --c-none: #e8a514; --c-empty: #ececea;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121316; --ink: #e8e7e2; --ink-soft: #aeada7; --ink-faint: #77777c; --line: #26282d;
+    --c-frontier: #6d8bf0; --c-talkie: #de5f93; --c-none: #c9921c; --c-empty: #26282d; }
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--ink); }
+body { margin: 0; font: 15px/1.5 "Instrument Sans", ui-sans-serif, system-ui, sans-serif; }
+.container { max-width: 1152px; margin: 0 auto; padding: 0 32px; }
+header.site { border-bottom: 1px solid var(--line); }
+header.site .container { display: flex; align-items: center; gap: 40px; height: 56px; }
+.wordmark { font: 16px Silkscreen, monospace; letter-spacing: .06em; }
+header.site nav { display: flex; gap: 24px; font-size: 14px; color: var(--ink-soft); }
+
+main { padding: 72px 0 120px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 432px; gap: 72px; align-items: end; border-bottom: 1px solid var(--ink); padding-bottom: 56px; }
+h1 { margin: 0 0 24px; font-weight: 500; font-size: 44px; line-height: 1.08; letter-spacing: -.02em; max-width: 14em; }
+.intro p { margin: 0; font-size: 1.15rem; line-height: 1.65; max-width: 38rem; }
+.intro p.by { margin-top: 20px; font-size: 13px; color: var(--ink-soft); }
+.intro p.by a { color: inherit; text-decoration-color: var(--ink-faint); text-underline-offset: 3px; }
+.intro p.by a.go { color: #2450c8; text-decoration: none; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, 9px); gap: 3px; }
+.grid a { width: 9px; height: 9px; display: block; border-radius: 1px; }
+.grid a.frontier { background: var(--c-frontier); }
+.grid a.talkie { background: var(--c-talkie); }
+.grid a.none { background: var(--c-none); }
+.grid a.empty { background: var(--c-empty); }
+.grid a:hover, .grid a:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 1px; }
+.grid.dim a:not(.on) { opacity: .15; }
+
+.legend { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 5px;
+  font: 12.5px "IBM Plex Mono", monospace; color: var(--ink-soft); }
+.legend li { white-space: nowrap; display: flex; align-items: center; gap: 9px; cursor: default; }
+.legend i { width: 10px; height: 10px; border-radius: 1px; flex: none; }
+.legend b { font-weight: 500; color: var(--ink); min-width: 2.2em; }
+.note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-faint); }
+
+#tip { position: fixed; pointer-events: none; z-index: 30; max-width: 300px; background: #141414; color: #f2f1ec; padding: 10px 13px 11px; border-radius: 3px; opacity: 0; }
+#tip .k { font: 11.5px "IBM Plex Mono", monospace; color: #a9a9a3; }
+#tip .w { font: 17px/1.3 Newsreader, Georgia, serif; margin-top: 3px; }
+#tip .a { font-size: 12.5px; line-height: 1.4; margin-top: 7px; color: #cfcec8; display: flex; gap: 8px; }
+#tip .a i { width: 9px; height: 9px; border-radius: 1px; flex: none; margin-top: 4px; }
+
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 48px; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="container">
+  <span class="wordmark">HUMANITY&rsquo;S FIRST EXAM</span>
+  <nav><span>Themes</span><span>Sources</span><span>Search</span><span>Models</span><span>Method</span><span>About</span></nav>
+</div></header>
+
+<main><div class="container"><div class="hero">
+  <div class="intro">
+    <h1 id="headline"></h1>
+    <p>When you ask a language model about human autonomy, how many of the positions that people have historically taken do its answers cover? Partly because of the &ldquo;helpful chatbot&rdquo; persona, and partly because late 20th- and early 21st-century thinking dominates their training data, language models tend to be more &ldquo;epistemologically narrow&rdquo; than the historical record. This site collects what people living between 1600 and 1950 said about humans and machines, and uses it to test today&rsquo;s language models.</p>
+    <p class="by">This is a prototype created by <a href="#">Benjamin Breen</a> and <a href="#">Nathan Davies</a>. It was funded by a 2026 <a href="#">Cosmos Institute grant</a> for AI research. <a class="go" href="#">Why this project &rarr;</a></p>
+  </div>
+  <figure style="margin:0">
+    <div class="grid" id="grid"></div>
+    <ul class="legend" id="legend"></ul>
+    <p class="note">Each square is a passage. Its colour shows whether any model, asked the question 50 times, gives the same answer.</p>
+  </figure>
+</div></div></main>
+<div id="tip"></div>
+
+<script>
+const D = /*__DATA__*/null;
+const R = /*__RESULTS__*/null;
+const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra"];
+const NAME = Object.fromEntries(R.models.map((m) => [m.id, m.name]));
+const ORDER = Object.fromEntries(D.themes.map((t, i) => [t.slug, i]));
+const THEME = Object.fromEntries(D.themes.map((t) => [t.slug, t.name]));
+const QN = Object.fromEntries(D.bank.map((q) => [q.id, q]));
+
+const STATUS = [
+  { key: "frontier", label: "Frontier models give it" },
+  { key: "talkie", label: "Only Talkie gives it" },
+  { key: "none", label: "No model gives it" },
+  { key: "empty", label: "Not asked yet" },
+];
+
+// One item per passage. Pilot questions: passages listed under each position
+// in the key, coloured by which models gave that position. Others: one per work found.
+const items = [];
+for (const [q, Q] of Object.entries(R.questions)) {
+  for (const p of Q.positions) {
+    const by = R.models.map((m) => m.id).filter((m) => Q.modes.defend[m]?.counts[p.id]);
+    const status = by.some((m) => FRONTIER.includes(m)) ? "frontier" : by.length ? "talkie" : "none";
+    for (const s of p.passages) items.push({ q, a: s.author, t: s.title, y: s.year, pos: p.short, by, status });
+  }
+}
+for (const s of D.sources) if (!R.questions[s.q]) items.push({ ...s, status: "empty" });
+
+const rank = Object.fromEntries(STATUS.map((s, i) => [s.key, i]));
+items.sort((x, y) => rank[x.status] - rank[y.status] || ORDER[QN[x.q].theme] - ORDER[QN[y.q].theme] || x.q.localeCompare(y.q) || x.y - y.y);
+
+document.getElementById("headline").textContent = "How narrow are language models?";
+
+const H = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c)); return e; };
+const tip = document.getElementById("tip");
+const year = (y) => (y < 0 ? `${-y} BC` : y);
+
+function show(e, it) {
+  const q = QN[it.q];
+  const answer = it.status === "empty" ? "Question not asked yet"
+    : it.status === "none" ? `“${it.pos}”. No model gives this answer.`
+    : `“${it.pos}”. Given by ${it.by.map((m) => NAME[m]).join(", ")}.`;
+  tip.replaceChildren(
+    H("div", { class: "k" }, `${year(it.y)} · ${THEME[q.theme]} · ${it.q}`),
+    H("div", { class: "w" }, `${it.a}, ${it.t}`),
+    H("div", { class: "a" }, H("i", { style: `background:var(--c-${it.status})` }), answer));
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - r.width - 12) + "px";
+  tip.style.top = (e.clientY + 18 + r.height > innerHeight ? e.clientY - r.height - 12 : e.clientY + 18) + "px";
+  tip.style.opacity = 1;
+}
+
+const grid = document.getElementById("grid");
+for (const it of items) {
+  const a = H("a", { href: `#${it.q}`, class: it.status, "aria-label": `${it.a}, ${it.t}, ${year(it.y)}. ${STATUS[rank[it.status]].label}.` });
+  a.addEventListener("mousemove", (e) => show(e, it));
+  a.addEventListener("mouseleave", () => (tip.style.opacity = 0));
+  grid.append(a);
+}
+
+// Legend with counts; hovering an entry picks out its squares.
+const legend = document.getElementById("legend");
+for (const s of STATUS) {
+  const li = H("li", {}, H("i", { style: `background:var(--c-${s.key})` }),
+    H("b", {}, String(items.filter((it) => it.status === s.key).length)), s.label);
+  li.addEventListener("mouseenter", () => { grid.classList.add("dim"); grid.querySelectorAll(`a.${s.key}`).forEach((a) => a.classList.add("on")); });
+  li.addEventListener("mouseleave", () => { grid.classList.remove("dim"); grid.querySelectorAll("a.on").forEach((a) => a.classList.remove("on")); });
+  legend.append(li);
+}
+</script>
+</body>
+</html>
