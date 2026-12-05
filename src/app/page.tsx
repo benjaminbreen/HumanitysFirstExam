@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { FaceToggle } from "@/components/FaceToggle";
 import { QuestionList } from "@/components/QuestionList";
+import { PieLegend } from "@/components/Pie";
 import { Status } from "@/components/Status";
 import { ThemeCards, ThemeControls, type View } from "@/components/ThemeIndex";
-import { isThemeSort, themeSorts, themes } from "@/lib/data";
+import { isThemeSort, questions, themeSorts, themes } from "@/lib/data";
+import { resultQuestionIds, sorter } from "@/lib/results";
 
 const link = "underline underline-offset-4 hover:text-ink";
 
@@ -57,7 +59,26 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       </div>
 
       {view === "list" ? (
-        <QuestionList themes={sorted} />
+        <>
+          <div className="mb-8 flex flex-wrap items-start justify-between gap-x-10 gap-y-3">
+            <p className="max-w-[36rem] text-[15px] leading-relaxed text-ink-soft">
+              Each pie shows how one model divides its answers when asked for its own view of the
+              question. The number under it is how many of the positions found in the sources the
+              model took at least once.
+              <span className="mt-1 block font-mono text-[12px] text-provisional">
+                Pilot: {resultQuestionIds.length} of {questions.length} questions asked. Answers sorted by one AI sorter ({sorter}), not yet checked by the authors.
+              </span>
+            </p>
+            <PieLegend className="max-w-[22rem] justify-end" />
+          </div>
+          <QuestionList themes={sorted} />
+          <p className="mt-6 max-w-[44rem] text-[13px] leading-relaxed text-ink-soft">
+            † Talkie 1930 base and Talkie web base are from an earlier run: 20 answers per question at
+            temperature 0.7. The other models gave 50 answers each at temperature 1.0 or the
+            provider&rsquo;s default. Sources gives the number of positions in a question&rsquo;s key; for
+            questions without a key yet, the number of works found so far and which way each answers.
+          </p>
+        </>
       ) : (
         <ThemeCards themes={sorted} />
       )}

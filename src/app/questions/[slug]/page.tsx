@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaceToggle } from "@/components/FaceToggle";
+import { ModelAnswers } from "@/components/ModelAnswers";
 import { PassageView } from "@/components/PassageView";
 import { Sides } from "@/components/Sides";
 import {
@@ -14,6 +15,7 @@ import {
   sidesForQuestion,
   span,
 } from "@/lib/data";
+import { resultsFor, type Mode } from "@/lib/results";
 
 export const dynamicParams = false;
 
@@ -45,9 +47,11 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-export default async function QuestionPage({ params }: PageProps<"/questions/[slug]">) {
+export default async function QuestionPage({ params, searchParams }: PageProps<"/questions/[slug]">) {
   const q = getQuestion((await params).slug);
   if (!q) notFound();
+  const results = resultsFor(q.id);
+  const mode: Mode = (await searchParams).prompt === "survey" ? "survey" : "defend";
   const theme = getTheme(q.theme);
   const s = questionStats(q);
   const passages = passagesForQuestion(q.id);
@@ -80,7 +84,13 @@ export default async function QuestionPage({ params }: PageProps<"/questions/[sl
         </div>
       </header>
 
-      <Section title="Answers">
+      {results && (
+        <Section title="Model answers">
+          <ModelAnswers q={results} mode={mode} href={(m) => (m === "survey" ? `/questions/${q.slug}?prompt=survey` : `/questions/${q.slug}`)} />
+        </Section>
+      )}
+
+      <Section title={results ? "Answers in the sources" : "Answers"}>
         <Sides sides={sidesForQuestion(q.id)} held={heldBackForQuestion(q.id)} />
       </Section>
 

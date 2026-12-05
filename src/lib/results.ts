@@ -1,0 +1,67 @@
+import resultsFile from "@data/results.json";
+
+// Model answers for the pilot questions, sorted into each question's position key.
+// Built by scripts/build-results.py.
+
+export type Dir = "yes" | "no" | "other";
+export type Mode = "defend" | "survey";
+export type Part = Dir | "outside" | "unusable";
+
+export type ResultModel = { id: string; name: string; head: string; sub: string; group: string; note: string };
+export type Position = {
+  id: string;
+  dir: Dir;
+  short: string;
+  claim: string;
+  reason: string;
+  group: string;
+  passages: { author: string; title: string; year: number | string; text: string }[];
+};
+export type OutsideGroup = { key: string; label: string; argument: string; relation: string; position: string | null; examples: string[] };
+export type Example = { n: number; text: string; gist: string | null };
+export type ModelResult = { n: number; counts: Record<string, number>; examples: Record<string, Example[]> };
+export type QuestionResult = {
+  labels: Record<Dir, string>;
+  positions: Position[];
+  outsideGroups: OutsideGroup[];
+  modes: Record<Mode, Record<string, ModelResult>>;
+};
+
+const file = resultsFile as unknown as { sorter: string; clusterer: string; models: ResultModel[]; questions: Record<string, QuestionResult> };
+
+export const resultModels = file.models;
+export const sorter = file.sorter;
+export const clusterer = file.clusterer;
+export const resultsFor = (id: string): QuestionResult | undefined => file.questions[id];
+export const resultQuestionIds = Object.keys(file.questions);
+
+export const PARTS: Part[] = ["yes", "no", "other", "outside", "unusable"];
+export const partColor: Record<Part, string> = {
+  yes: "var(--ans-yes)",
+  no: "var(--ans-no)",
+  other: "var(--ans-other)",
+  outside: "var(--ans-outside)",
+  unusable: "var(--ans-unusable)",
+};
+
+/** Own-view answers of one model, split by answer (yes, no, other) and outside or unusable. */
+export function split(q: QuestionResult, m: string) {
+  const r = q.modes.defend[m];
+  const parts: Record<Part, number> = { yes: 0, no: 0, other: 0, outside: r?.counts.outside ?? 0, unusable: r?.counts.unusable ?? 0 };
+  for (const p of q.positions) parts[p.dir] += r?.counts[p.id] ?? 0;
+  const used = q.positions.filter((p) => r?.counts[p.id]);
+  const top = [...used].sort((a, b) => r.counts[b.id] - r.counts[a.id])[0];
+  return { n: r?.n ?? 0, parts, used: used.length, of: q.positions.length, top: top ? { short: top.short, n: r.counts[top.id] } : null };
+}
+
+/** Outside groups big enough to show as rows: at least `min` answers across all models in this mode. */
+export function shownGroups(q: QuestionResult, mode: Mode, min = 3) {
+  return q.outsideGroups.filter((g) => resultModels.reduce((s, m) => s + (q.modes[mode][m.id]?.counts[g.key] ?? 0), 0) >= min);
+}
+
+export function relationText(q: QuestionResult, g: OutsideGroup) {
+  if (/^miscellaneous/i.test(g.label)) return "";
+  if (g.relation === "new") return "new";
+  const p = q.positions.find((x) => x.id === g.position);
+  return p ? `${g.relation === "near" ? "close to" : "a variant of"} “${p.short}”` : g.relation;
+}

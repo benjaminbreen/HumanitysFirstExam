@@ -80,9 +80,18 @@ for f in glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl")):
         answers.append(a)
 
 bank = json.loads((ROOT / "data/questions.json").read_text())["questions"]
+stances = json.loads((ROOT / "data/stances.json").read_text())["stances"]
+
+
+def tally(qid):  # as the site's question list counts them: yes, no, and everything else as other
+    sides = [x["side"] for x in stances if x["question"] == qid]
+    return {"yes": sides.count("yes"), "no": sides.count("no"), "other": len(sides) - sides.count("yes") - sides.count("no")}
+
+
 themes = sorted(json.loads((ROOT / "data/themes.json").read_text())["themes"], key=lambda t: t["order"])
 data = {
-    "bank": [{"id": q["id"], "theme": q["theme"], "question": q["question"]} for q in bank],
+    "bank": [{"id": q["id"], "theme": q["theme"], "question": q["question"],
+              "tally": tally(q["id"])} for q in bank],
     "themes": [{"slug": t["slug"], "name": t["name"], "question": t["question"], "summary": t["summary"]} for t in themes],
     "models": [{"id": i, "label": l, "kind": k, "maker": mk, "note": n} for i, l, k, mk, n in MODELS],
     "questions": questions, "answers": answers,
@@ -97,7 +106,7 @@ if (ROOT / "research/sorting/outside-clusters.json").exists():
     for q, v in c["questions"].items():
         v["key"] = [{"id": p["id"], "answer": p["direction"], "claim": p["claim"]} for p in lists[q]["categories"]]
         for g in v["groups"]:
-            g.pop("uses", None)
+            g["ids"] = [u["answer"] for u in g.pop("uses", [])]  # answer ids, for site-question.html
     c["models"] = {i: l + (" " + k if mk == "Talkie" else "") for i, l, k, mk, _ in MODELS}
     clusters = json.dumps(c, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 for t in sorted((ROOT / "viz/templates").glob("*.html")):
