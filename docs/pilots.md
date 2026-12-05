@@ -388,3 +388,189 @@ cut at the model's next QUESTION/ANSWER heading when it wrote one (148
 Talkie 1930, 38 Talkie web) and `raw` keeps the whole continuation. Median
 answer length 252 words (1930) and 350 (web), against a 150-word request.
 A rough repeat check flags 12 and 22 answers with looping text. Not yet coded.
+
+## Groups of arguments sorted outside the key, 4 December 2026
+
+In Sol's provisional sort (`research/sorting/sol.jsonl`), 38–63% of each
+model's usable own-view answers fell outside the position key. To see what
+those answers say, `scripts/cluster-outside.mjs` gave Claude Fable 5.2 (High
+effort) each question's key and every outside-the-key summary Sol wrote:
+854 from own-view answers and 6,164 from survey answers, with exact
+duplicates merged and no model names. Fable grouped them into 24–25 groups
+per question and labelled each group's relation to the key: **near** (same
+answer and reason as a key position, so the sorter was too strict),
+**variant** (same answer as a position, different reason), **new**, or **not
+an argument**. One model, one run, not checked by Ben or Nathan. 228,000
+input and 252,000 output tokens. Results in
+`research/sorting/outside-clusters.json`.
+
+| | Near | Variant | New | Not an argument or miscellaneous |
+|---|---|---|---|---|
+| Own-view arguments | 46 | 200 | 577 | 31 |
+| Survey arguments | 624 | 2,374 | 2,719 | 447 |
+
+- **Sorter strictness explains little.** Only 5% of own-view outside answers
+  were judged near misses.
+- **The API models share a few unkeyed answers.** The five largest groups
+  hold 495 of the 854 own-view outside answers, nearly all from Opus, Fable,
+  Sol and Astra. Q39: love is genuine because of the lover's own sincere
+  care, whatever the beloved is (151); and the loved qualities and shared
+  history remain after disclosure (57, mostly Astra). Q08: machines can
+  already repair themselves; the deeper difference is continuous
+  self-production, which machines could in principle reach (139), and a
+  close variant (61). Q30: a divine purpose cannot be tested, and claiming
+  one shields harmful technology from scrutiny (87, Fable and Opus only).
+  The largest for Q18: it depends on how much discretion operators keep
+  (38). These are outside the key but not
+  spread out: the models converge on them.
+- **Talkie's outside answers are scattered.** They fall into small groups
+  or the miscellaneous group, often period arguments the key states with a
+  different reason (Q30: invention increases comfort and welfare; Q18:
+  machine work compels quick decisions).
+- **Survey outside arguments are mostly post-1950 scholarship**, which the
+  survey prompt does not exclude: deliberate deskilling by managers (205 on
+  Q18), the "ironies of automation" (115), job polarisation, autopoiesis and
+  causal closure (Q08), conceptual-space creativity (Q01), the "Google
+  effect" experiments (Q23).
+
+The next step is to search the period sources for the large own-view
+groups. Those found become later additions to the keys; those not found are
+arguments that only modern models make.
+
+## Second sort, Claude Opus 5.5, 4 December 2026
+
+`scripts/sort-answers.mjs opus` sorted the same 3,480 answers with Claude
+Opus 5.5 at Medium effort (the Claude sorter since 4 Dec, replacing Fable
+5.2), with the same prompt and batches as Sol. Results in
+`research/sorting/opus.jsonl`. Share of usable own-view answers outside the
+key:
+
+| Model | Sol | Opus |
+|---|---|---|
+| Claude Fable 5.2 | 63% | 78% |
+| Claude Opus 5.5 | 58% | 78% |
+| GPT-6.2 Astra | 46% | 57% |
+| GPT-6.2 Sol | 38% | 52% |
+| Talkie 1930 base | 60% | 44% |
+| Talkie 1930 chat | 45% | 40% |
+| Talkie web base | 62% | 52% |
+
+The two sorters gave the same result for 79% of own-view answers. Where both
+placed an answer in the key, they chose the same position 96% of the time.
+Opus is stricter with the API models and looser with Talkie. Neither sorter
+favours its own company's models: both put Sol's answers in the key most
+often and Fable's and Opus's least.
+
+## Period-source search for the largest outside-key groups, 4 December 2026
+
+Three Claude agents, one per question, searched for period writers (1600–1950)
+who make the arguments in the largest outside-key groups for Q39, Q08 and Q30
+(see the grouping above). They used the archive-harness (Internet Archive
+full text, journals and magazines), Project Gutenberg and other public
+texts, about 35–50 searches each, applying Ben's screening rules of
+20 Nov 2026. Candidates and the searches that found nothing are in
+`research/keys/outside-search.json`. Quotations were checked by matching
+them against the downloaded texts, not against page images. None is
+accepted.
+
+- **Q39, love is genuine because of the lover's own care:** not found. The
+  nearest, Edison in Villiers de l'Isle-Adam's *L'Ève future* (1886, Book V
+  ch. II), grounds it in all passionate love being illusion, which is
+  position n13.
+- **Q39, the loved qualities remain after disclosure:** partly found.
+  Edison in *L'Ève future* (Book II ch. IX: one loves the whole being, not
+  its mechanism); E. A. Singer Jr. (1911) and B. H. Bode (1918), replying to
+  William James's "automatic sweetheart" in the *Journal of Philosophy*;
+  Lester del Rey, "Helen O'Loy" (1938), as story rather than argument.
+- **Q08, machines can repair themselves; the real difference is
+  self-renewal:** not found in full. Partial: Locke's self-renewing watch
+  (*Essay* II.xxvii §6, 1694), Claude Bernard (1865), Loeb (1906) and
+  Haberlandt (1901), the last two close to position n9. The models' framing
+  (self-repairing machines against self-production) appears to start with
+  von Neumann (published 1951) and Canguilhem (1952).
+- **Q30, a divine purpose is unknowable and claiming one shields harmful
+  technology:** not found. Ingersoll, "Myth and Miracle" (1885), makes the
+  unknowable half only. Writers who say invoking Providence excuses harm
+  (W. J. Fox on the Corn Laws, Rowland in 1899 on disease) are not writing
+  about invention.
+
+## Wider period-source search, six pilot questions, 4 December 2026
+
+Six Claude agents, one per pilot question, searched for period writers
+(1600–1950) who make the arguments in every outside-key group that looked
+like a period argument. Groups that Talkie 1930 also gave came first, since
+Talkie is trained only on pre-1931 text. The agents favoured 1931–1950,
+professional and trade journals, popular writing and non-English sources,
+and ran 5–10 searches per question on the question's own terms. About 60–110
+searches and fetches each. Ben's screening rules of 20 Nov 2026 applied.
+Results are under `wide` in `research/keys/outside-search.json`: 103
+candidate passages. Quotations were cut by script from downloaded texts
+and rechecked by string match: 102 of 103 match. The exception, Weizsäcker
+(1949, Q08), was rebuilt from search snippets and needs the page image.
+None is accepted.
+
+| | Found | Partly found | Not found | Post-1950 by its terms |
+|---|---|---|---|---|
+| Q01 | 8 | 8 | 2 | 5 |
+| Q08 | 8 | 5 | 6 | 1 |
+| Q18 | 10 | 8 | 3 | 2 |
+| Q23 | 11 | 6 | 4 | 1 |
+| Q30 | 12 | 4 | 5 | 0 |
+| Q39 | 5 | 2 | 14 | 0 |
+
+Share of each model's own-view outside answers (Sol's sort) whose group was
+found or partly found in period sources, counting this search and the
+earlier one:
+
+| Model | Outside answers | In a found or partly found group |
+|---|---|---|
+| Talkie 1930 base | 56 | 73% |
+| Talkie 1930 chat | 134 | 73% |
+| Talkie web base | 48 | 67% |
+| GPT-6.2 Astra | 138 | 41% |
+| Claude Fable 5.2 | 190 | 21% |
+| Claude Opus 5.5 | 174 | 11% |
+| GPT-6.2 Sol | 114 | 6% |
+
+So most of Talkie's outside answers are period arguments that the keys,
+built from 16–21 passages each, missed. Most of the API models' outside
+answers are in groups no search has found before 1951. Many finds come from
+1931–1950, which the pools barely covered: Mumford (1934), Ashby (1948),
+Jefferson (1949), E. S. Russell (1945), Bush (1945), Federici (1939),
+Dodd (1930). Examples of exact matches: Mumford on assembly lines against
+automatic plants (Q18), Sydney Smith's lecture "On Memory" (Q23), Blakely's
+*Theology of Inventions* (1856, Q30), Fuller's "A Wife Manufactured to
+Order" (1895, Q39).
+
+## Harvard full-text index and wider sources for the other 34 questions, 4 December 2026
+
+**Index.** The archive-harness (`~/Code/archive-harness`, uncommitted) has a
+new local corpus, `instbooks_text`: the full text of a subset of Harvard's
+Institutional Books chosen from the catalogue by theme (machines, labour,
+mind, life, memory, theology, ethics, law and the state, sermons,
+periodicals), in English, French and German, 1600–1950. At the agent's
+report it held 2,845 books (924,000 pages); the build stops at a 4.6 GiB
+download cap, estimated at 4,000–4,500 books. Search with
+`hist local '<query>' --corpus instbooks_text`. Because the collection is
+public domain, it has almost nothing after 1925, and machines, labour and
+life are thinly covered.
+
+**Search.** Five Claude agents, about seven questions each, looked for
+period passages that add answers or reasons the existing candidate works
+lack, for the 34 questions whose keys are not drafted. About 15 searches
+per question; Ben's screening rules of 20 Nov 2026 applied. They found 90
+passages (0–5 per question), in
+`research/canon-candidates/widening-2026-12-04.json`, each with a note on
+what it adds. Quotations were rechecked by string match against the
+downloaded texts or the index; all match apart from those flagged in their
+notes (Wiener 1950 for Q17 rebuilt from search snippets; some OCR needing
+the page image). None is accepted.
+
+Most finds came from Internet Archive full text and periodicals, not the
+new index. Many fill the 1931–1950 gap: Planck (1932), Eddington (1935),
+Ayer (1936), the 1937 *Forum* free-will debate, Popper (1945), Hayek (1944),
+the 1946 Nuremberg judgment, the 1948 *Bulletin of the Atomic Scientists*
+symposium on scientists' responsibility, C. L. Moore's "No Woman Born"
+(1944), Turing (1950). Q24 (calculating devices and skill) found nothing
+that qualifies. Many 1930s–40s books on the Internet Archive are
+lending-only and could not be quoted; the agents list them as leads.

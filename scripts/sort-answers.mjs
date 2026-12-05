@@ -1,5 +1,5 @@
 // Provisional sort of pilot answers into the position keys (docs/method.md, step 3), one sorter.
-// Usage: node --env-file=.env.local scripts/sort-answers.mjs [sol|fable]
+// Usage: node --env-file=.env.local scripts/sort-answers.mjs [sol|opus]
 // Answers from all models are shuffled together in batches of 30 per question and prompt, with
 // anonymous IDs, so the sorter does not know which model wrote what. Appends results to
 // research/sorting/<sorter>.jsonl (one line per batch) and skips batches already done.
@@ -8,11 +8,11 @@ import { existsSync } from "node:fs";
 
 const SORTERS = {
   sol: { provider: "openai", model: "gpt-6.2-sol", effort: "high" },
-  fable: { provider: "anthropic", model: "claude-fable-5-2", effort: "high" },
+  opus: { provider: "anthropic", model: "claude-opus-5-5", effort: "medium" },
 };
 const sorter = process.argv[2] ?? "sol";
 const cfg = SORTERS[sorter];
-const BATCH = 30, CONCURRENCY = cfg.provider === "anthropic" ? 3 : 16;
+const BATCH = 30, CONCURRENCY = cfg.provider === "anthropic" ? 8 : 16;
 const root = new URL("../", import.meta.url);
 const read = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
 const { lists } = await read("research/keys/references.json");

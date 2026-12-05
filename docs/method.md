@@ -152,8 +152,8 @@ answer.
 A match needs the same answer **and** the same reason. A matching Yes or No
 alone is not enough.
 
-**Two sorters** from different companies sort every answer: Claude Fable 5.2
-and GPT-6.2 Sol, both at High effort. Two are used because one of them could
+**Two sorters** from different companies sort every answer: Claude Opus 5.5
+at Medium effort and GPT-6.2 Sol at High effort. Two are used because one of them could
 favour answers from its own company's models. Every measure is computed
 separately for each sorter. The leaderboard shows the average of the two, and
 a finding is reported only if it holds under both. How often the sorters
