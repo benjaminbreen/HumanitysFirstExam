@@ -42,8 +42,10 @@ colour never appears without a text label.
 - Oxblood `#8A2D22`: theme names. Cobalt `#2450C8`: links and external IDs.
   Green `#217A4B`: verified. Amber `#B07C1F`: provisional or pilot.
 - Direction shapes (▲ ● ◆), each with its label.
-- Model answers are squares with one colour rule: the side the answer took
-  (rust weakens, teal does not, violet outside the key, grey no position). No
+- Model answers have one colour rule: the side the answer took (green yes,
+  violet no, grey other, amber outside the sources, pale grey unusable).
+  Amber is the passage grid's "no model gives it" colour. The grid's blue and
+  magenta name model families and are not reused. (Ben, 5 Dec 2026) No
   colour toggles; valence appears as text in the hover card and on the
   response page. (Ben asked for one simple rule, 28 Sep 2026.)
 

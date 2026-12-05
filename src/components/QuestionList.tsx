@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Pie, pieLabel } from "@/components/Pie";
+import { Pie, PieLegend, pieLabel } from "@/components/Pie";
 import { Chevron, summaryClass } from "@/components/Row";
 import { Sides } from "@/components/Sides";
 import { heldBackForQuestion, questionStats, questionsForTheme, sidesForQuestion, type Theme } from "@/lib/data";
@@ -17,7 +17,7 @@ const ABBR: Record<string, string> = {
 };
 
 function Sources({ id, r }: { id: string; r?: QuestionResult }) {
-  const cls = "num block font-mono text-[11.5px] leading-normal whitespace-nowrap text-ink-faint";
+  const cls = "num block font-mono text-[11.5px] leading-normal text-ink-faint";
   if (r) {
     const c = (d: string) => r.positions.filter((p) => p.dir === d).length;
     return (
@@ -58,15 +58,15 @@ function PieCell({ r, m, small = false }: { r: QuestionResult; m: (typeof result
 export function QuestionList({ themes }: { themes: Theme[] }) {
   return (
     <div>
-      <div className={`${cols} hidden lg:grid`}>
-        <span />
-        <span />
-        <span />
+      {/* The legend and model names stay in view on wide screens. */}
+      <div className="bg-bg lg:sticky lg:top-0 lg:z-10 lg:pt-3">
+      <div className={`${cols} items-end`}>
+        <PieLegend className="col-span-full mb-2 pb-1.5 lg:col-span-3" />
         {[...new Set(resultModels.map((m) => m.group))].map((g) => (
           <span key={g} style={{ gridColumn: `span ${resultModels.filter((m) => m.group === g).length}` }}
-            className="label mx-2 mb-2 border-b border-line pb-1.5 text-center text-[10.5px] text-ink-faint">{g}</span>
+            className="label mx-2 mb-2 hidden border-b border-line pb-1.5 text-center text-[10.5px] text-ink-faint lg:block">{g}</span>
         ))}
-        <span />
+        <span className="hidden lg:block" />
       </div>
       <div className={`${cols} items-end border-b border-rule pb-2.5`}>
         <span className="label">No.</span>
@@ -79,6 +79,7 @@ export function QuestionList({ themes }: { themes: Theme[] }) {
           </span>
         ))}
         <span />
+      </div>
       </div>
       {themes.map((theme) => (
         <ol key={theme.slug} className="border-b border-rule last:border-b-0">

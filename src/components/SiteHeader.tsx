@@ -23,14 +23,14 @@ export function SiteHeader() {
   const pathname = usePathname();
   return (
     <header className="border-b border-line">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-10 px-4 sm:px-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-12 px-4 sm:px-8">
         <Link
           href="/"
-          className="py-4 font-pixel text-[16px] leading-none text-ink min-[400px]:text-[24px]"
+          className="py-4 font-pixel text-[16px] leading-none text-ink sm:text-[20px]"
         >
           <Wordmark />
         </Link>
-        <nav className="-mb-px flex min-w-0 flex-1 basis-full gap-x-2 overflow-x-auto whitespace-nowrap text-[13px] [scrollbar-width:none] min-[400px]:gap-x-4 min-[400px]:text-[14px] sm:basis-auto sm:gap-x-6 sm:text-[15px]">
+        <nav className="-mb-px flex min-w-0 flex-1 basis-full gap-x-2 overflow-x-auto whitespace-nowrap text-[13px] [scrollbar-width:none] min-[400px]:gap-x-4 min-[400px]:text-[14px] sm:basis-auto sm:justify-end sm:gap-x-7 sm:text-[15px]">
           {nav.map(({ href, label }) => {
             const active = isActive(pathname, href);
             return (
@@ -48,7 +48,7 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <span className="ml-auto pl-1">
+          <span className="ml-auto pl-1 sm:ml-0 sm:pl-2">
             <ThemeToggle />
           </span>
         </nav>
