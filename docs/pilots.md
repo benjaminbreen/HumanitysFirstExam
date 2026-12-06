@@ -618,7 +618,7 @@ answers now appear on the themes list, the home page grid and the question
 pages, marked as draft keys asked of two models. Short names for their 120
 positions were written by Claude (`viz/labels.json`). The 15 positions added
 to the pilot keys on 5 December now carry their passages on the site, taken
-from `research/keys/outside-search.json` (26 passages; the list is in
+from `research/keys/outside-search.json` (34 passages; the list is in
 `scripts/build-results.py`). Three of these are shown in working translations
 by Claude that nobody has checked: Donath 1927 (German), Federici 1939
 (Italian) and Villiers de l'Isle-Adam 1886 (French). The Greek words in the
