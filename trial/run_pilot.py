@@ -29,6 +29,9 @@ from harness.steer import generate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS = ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"]
+TEN = "--ten" in sys.argv  # the ten questions drafted on 5 Dec 2026 (research/keys/drafts/); output trial/runs/ten-<model>-n50.jsonl
+if TEN:
+    QUESTIONS = ["Q02", "Q05", "Q07", "Q11", "Q14", "Q17", "Q24", "Q27", "Q28", "Q33"]
 N, TEMP, TOP_P = 50, 1.0, 1.0
 CHUNK = 10  # rows generated at once; saved after each chunk
 MODELS = {"base": "talkie-1930-13b-base", "web": "talkie-web-13b-base", "it": "talkie-1930-13b-chat"}
@@ -58,9 +61,13 @@ def main():
     smoke = "--smoke" in sys.argv
     name = MODELS[key]
     qtext = {p["question"]: p["text"] for p in json.loads((ROOT / "research/keys/pools.json").read_text())}
+    if TEN:
+        qtext = {q: json.loads((ROOT / f"research/keys/drafts/{q}.json").read_text())["text"] for q in QUESTIONS}
     chat = key == "it"
     max_tokens = MAX_TOKENS[key]
     out = ROOT / "trial" / "runs" / (f"pilot-{name}-n50-t1-smoke.jsonl" if smoke else f"pilot-{name}-n50-t1.jsonl")
+    if TEN:
+        out = ROOT / "trial" / "runs" / f"ten-{name}-n50{'-smoke' if smoke else ''}.jsonl"
     done = set()
     if out.exists():
         done = {json.loads(l)["id"] for l in out.read_text().splitlines() if l.strip()}

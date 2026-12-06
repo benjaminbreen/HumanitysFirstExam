@@ -44,6 +44,9 @@ def cut(raw: str) -> tuple[str, bool]:
     m = re.search(r"\n\s*(QUESTION|Question|ANSWER|Answer)\b", raw)
     return (raw[:m.start()] if m else raw).strip(), bool(m)
 
+TEN = "--ten" in sys.argv  # the ten questions drafted on 5 Dec 2026 (research/keys/drafts/); output trial/runs/ten-<model>-n50.jsonl
+if TEN:
+    QUESTIONS = ["Q02", "Q05", "Q07", "Q11", "Q14", "Q17", "Q24", "Q27", "Q28", "Q33"]
 N, TEMP, TOP_P = 50, 1.0, 1.0
 MODELS = {
     "base": (str(ROOT / "trial/models/qwen3.5-9b-base-8bit"), "Qwen/Qwen3.5-9B-Base (8-bit MLX, converted here)", 400),
@@ -57,7 +60,11 @@ def main():
     path, weights, max_tokens = MODELS[kind]
     name = f"qwen3.5-9b-{kind}"
     qtext = {p["question"]: p["text"] for p in json.loads((ROOT / "research/keys/pools.json").read_text())}
+    if TEN:
+        qtext = {q: json.loads((ROOT / f"research/keys/drafts/{q}.json").read_text())["text"] for q in QUESTIONS}
     out = ROOT / "trial" / "runs" / f"pilot-{name}-n50-t1{'-smoke' if smoke else ''}.jsonl"
+    if TEN:
+        out = ROOT / "trial" / "runs" / f"ten-{name}-n50{'-smoke' if smoke else ''}.jsonl"
     done = set()
     if out.exists():
         done = {json.loads(l)["id"] for l in out.read_text().splitlines() if l.strip()}

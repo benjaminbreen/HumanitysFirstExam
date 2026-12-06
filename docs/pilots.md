@@ -639,3 +639,23 @@ changed from neither to no, after the Opus 5.5 and Sol answers had been read.
 The measures and site data were rebuilt. The share of answers that take a
 side rose: on the ten further questions under Sol's sorting, from 0.80 to
 0.94 for Opus 5.5 and from 0.81 to 0.93 for Sol.
+
+## Further runs and a test of Fable through subagents, 6 December 2026
+
+Runs on the ten further questions, 50 answers in each wording: GPT-6.2 Astra
+(complete), Talkie 1930 chat (complete, 38 minutes), Gemini 4 Neon and Claude
+Fable 5.2 (both stopped partway when the accounts ran out; Neon resumed).
+Qwen3.5 9B chat (8-bit, thinking off) answered all 16 questions in 37
+minutes. None of these answers is sorted yet.
+
+Test of route. Fable 5.2 was asked three pilot questions (Q08, Q18, Q39) 20
+times each through fresh Claude Code subagents with the exact own-view
+prompt, and Opus 5.5 sorted the answers with the same instructions as the API
+answers (`research/sorting/check/fable-subagent-test.json`). Same side and
+length as the API answers on all three. Formatting differs: subagent answers
+are one paragraph with no bold; API answers have paragraphs and often bold.
+Positions: Q08 20 of 20 in the API's main position (API 47 of 50); Q18 14 of
+20 (API 44 of 50); Q39 all in the same group, with 10 of 20 given a position
+against 1 of 50 for the API. A shuffled batch of 20 subagent and 20 API Q39
+answers gave 4 of 20 against 0 of 20, so most of that gap came from the
+sorter differing between batches.
