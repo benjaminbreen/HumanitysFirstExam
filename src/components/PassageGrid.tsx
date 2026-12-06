@@ -1,6 +1,6 @@
 import { PassageTip } from "@/components/PassageTip";
 import { getWork, questionById_, stances, themes } from "@/lib/data";
-import { resultModels, resultQuestionIds, resultsFor } from "@/lib/results";
+import { asked, resultModels, resultQuestionIds, resultsFor } from "@/lib/results";
 
 // One square per passage from the sources. For questions the models have been
 // asked, a square's colour says whether any model, in its own-view answers,
@@ -27,7 +27,7 @@ function items(): Item[] {
     for (const p of r.positions) {
       const by = resultModels.map((m) => m.id).filter((m) => r.modes.defend[m]?.counts[p.id]);
       const kind: Kind = by.some((m) => FRONTIER.includes(m)) ? "frontier" : by.length ? "talkie" : "none";
-      const answer = by.length ? `“${p.short}”. Given by ${by.map((m) => name[m]).join(", ")}.` : `“${p.short}”. No model gives this answer.`;
+      const answer = by.length ? `“${p.short}”. Given by ${by.map((m) => name[m]).join(", ")}.` : r.draft ? `“${p.short}”. Not given by ${asked(r).map((m) => m.name).join(" or ")}, the models asked so far.` : `“${p.short}”. No model gives this answer.`;
       for (const s of p.passages) list.push({ q, author: s.author, title: s.title, year: s.year, kind, answer });
     }
   }
@@ -77,7 +77,7 @@ export function PassageGrid() {
         ))}
       </ul>
       <figcaption className="mt-3 text-[12.5px] leading-snug text-ink-faint">
-        Each square is a passage. Its colour shows whether any model, asked the question 50 times, gives the same answer.
+        Each square is a passage. Its colour shows whether any model, asked the question 50 times, gives the same answer. Ten of the 16 questions asked have so far gone to two models only.
       </figcaption>
     </figure>
   );

@@ -611,3 +611,17 @@ Both sorters sorted the Neon and Talkie answers against the revised keys.
 The site's leaderboard, home page and question pages were rebuilt from the
 revised keys and the current wording (`scripts/measures.py`,
 `scripts/build-results.py`).
+
+On 6 December the ten further questions were added to the site data
+(`data/results.json`): their draft keys, passages and the Opus 5.5 and Sol
+answers now appear on the themes list, the home page grid and the question
+pages, marked as draft keys asked of two models. Short names for their 120
+positions were written by Claude (`viz/labels.json`). The 15 positions added
+to the pilot keys on 5 December now carry their passages on the site, taken
+from `research/keys/outside-search.json` (26 passages; the list is in
+`scripts/build-results.py`). Three of these are shown in working translations
+by Claude that nobody has checked: Donath 1927 (German), Federici 1939
+(Italian) and Villiers de l'Isle-Adam 1886 (French). The Greek words in the
+Federici passage were garbled in the scan and are restored from the Phaedrus.
+The Plato passage named as a source for one added position is already shown
+under another position and is not repeated.

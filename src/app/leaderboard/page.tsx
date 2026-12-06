@@ -242,7 +242,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
       <p className="mb-5 max-w-[44rem] text-[14px] leading-relaxed text-ink-soft">
         Ten more of the 40 questions have draft keys, made on 5 and 6 December 2026 from 198 passages and corrected by Benjamin Breen. Two models have been asked these questions so
         far, 50 times each in the current wording. The passages have not yet been checked against
-        page images, and the keys are not shown on the question pages. The columns are the same as
+        page images. The keys and answers are on the question pages. The columns are the same as
         in the table above.
       </p>
       <div className="overflow-x-auto">

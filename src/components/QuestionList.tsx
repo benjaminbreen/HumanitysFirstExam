@@ -13,7 +13,7 @@ const cols =
   "grid grid-cols-[2.5rem_1fr_1rem] items-center gap-x-4 sm:grid-cols-[2.5rem_1fr_10rem_1rem] lg:grid-cols-[2.5rem_1fr_10.5rem_repeat(8,3.9rem)_1rem] lg:gap-x-0";
 const ABBR: Record<string, string> = {
   "talkie-1930-13b-base": "T30b", "talkie-1930-13b-chat": "T30c", "talkie-web-13b-base": "Tweb",
-  "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra",
+  "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra", "gemini-4-neon": "Neon",
 };
 
 function Sources({ id, r }: { id: string; r?: QuestionResult }) {
@@ -45,6 +45,7 @@ function Sources({ id, r }: { id: string; r?: QuestionResult }) {
 
 function PieCell({ r, m, small = false }: { r: QuestionResult; m: (typeof resultModels)[number]; small?: boolean }) {
   const s = split(r, m.id);
+  if (!s.n) return <span title={`${m.name}: not asked yet`} className="font-mono text-[11px] text-ink-faint">{small ? "" : "–"}</span>;
   return (
     <span className="flex flex-col items-center gap-1">
       <Pie parts={s.parts} n={s.n} r={small ? 9 : 15} label={pieLabel(m.name, s)} />

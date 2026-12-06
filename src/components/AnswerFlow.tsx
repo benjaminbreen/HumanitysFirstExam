@@ -1,4 +1,4 @@
-import { partColor, resultModels, type QuestionResult } from "@/lib/results";
+import { asked, partColor, type QuestionResult } from "@/lib/results";
 
 // Where each model's own-view answers go: a line from the model to each
 // position its answers took, as thick as the share of its answers. Answers
@@ -9,7 +9,7 @@ type Target = { key: string; label: string; color: string; outside?: boolean; co
 
 function targets(q: QuestionResult): Target[] {
   const c = (m: string, k: string) => q.modes.defend[m]?.counts[k] ?? 0;
-  const total = (f: (m: string) => number) => resultModels.reduce((s, m) => s + f(m.id), 0);
+  const total = (f: (m: string) => number) => asked(q).reduce((s, m) => s + f(m.id), 0);
   const groups = q.outsideGroups.filter((g) => !/^miscellaneous/i.test(g.label) && total((m) => c(m, g.key)) >= 5);
   const list: Target[] = [
     ...q.positions.map((p) => ({ key: p.id, label: p.short, color: partColor[p.dir], count: (m: string) => c(m, p.id) })),
@@ -33,20 +33,20 @@ function Figure({ q, id, wide }: { q: QuestionResult; id: string; wide: boolean 
   const T = targets(q);
   const W = wide ? 680 : 360, LX = wide ? 150 : 70, RX = wide ? 330 : 126, rowR = wide ? 27 : 24, maxW = wide ? 15 : 10;
   const font = wide ? 14 : 12, mfont = wide ? 12.5 : 10.5, maxChars = wide ? 44 : 35;
-  const h = Math.max(T.length * rowR, resultModels.length * 34) + 4;
-  const ly = (i: number) => 12 + i * ((h - 24) / (resultModels.length - 1));
+  const h = Math.max(T.length * rowR, asked(q).length * 34) + 4;
+  const ly = (i: number) => 12 + i * ((h - 24) / Math.max(1, asked(q).length - 1));
   const ry = (j: number) => 12 + j * ((h - 24) / Math.max(1, T.length - 1));
   const mid = (LX + RX) / 2;
   const css = [
     `#${id} .l{opacity:.5;transition:opacity .12s}`,
-    ...resultModels.map((_, i) => `#${id}:has(.m${i}:hover) .l{opacity:.06}#${id}:has(.m${i}:hover) .l.m${i}{opacity:.9}`),
+    ...asked(q).map((_, i) => `#${id}:has(.m${i}:hover) .l{opacity:.06}#${id}:has(.m${i}:hover) .l.m${i}{opacity:.9}`),
     ...T.map((_, j) => `#${id}:has(.t${j}:hover) .l{opacity:.06}#${id}:has(.t${j}:hover) .l.t${j}{opacity:.9}`),
   ].join("");
   return (
     <svg id={id} viewBox={`0 0 ${W} ${h}`} width={W} height={h} className="block h-auto max-w-full overflow-visible" role="img"
       aria-label="Lines from each model to the positions its answers took">
       <style>{css}</style>
-      {resultModels.map((m, i) => {
+      {asked(q).map((m, i) => {
         const r = q.modes.defend[m.id];
         return T.map((t, j) => {
           const n = t.count(m.id);
@@ -61,15 +61,15 @@ function Figure({ q, id, wide }: { q: QuestionResult; id: string; wide: boolean 
           );
         });
       })}
-      {resultModels.map((m, i) => (
+      {asked(q).map((m, i) => (
         <g key={m.id} className={`m${i}`}>
           <rect x={0} y={ly(i) - 12} width={LX + 8} height={24} fill="transparent" />
-          <text x={LX - 9} y={ly(i) + mfont * 0.36} fontSize={mfont} textAnchor="end" className="fill-ink font-mono">{(wide ? LONG : SHORT)[m.id]}</text>
+          <text x={LX - 9} y={ly(i) + mfont * 0.36} fontSize={mfont} textAnchor="end" className="fill-ink font-mono">{(wide ? LONG : SHORT)[m.id] ?? m.name}</text>
           <circle cx={LX} cy={ly(i)} r={3.2} className="fill-ink" />
         </g>
       ))}
       {T.map((t, j) => {
-        const total = resultModels.reduce((s, m) => s + t.count(m.id), 0);
+        const total = asked(q).reduce((s, m) => s + t.count(m.id), 0);
         const label = t.label.length > maxChars ? `${t.label.slice(0, maxChars - 1)}…` : t.label;
         return (
           <g key={t.key} className={`t${j}`}>
@@ -86,13 +86,13 @@ function Figure({ q, id, wide }: { q: QuestionResult; id: string; wide: boolean 
 }
 
 export function AnswerFlow({ q, id }: { q: QuestionResult; id: string }) {
-  const never = q.positions.filter((p) => !resultModels.some((m) => q.modes.defend[m.id]?.counts[p.id])).length;
+  const never = q.positions.filter((p) => !asked(q).some((m) => q.modes.defend[m.id]?.counts[p.id])).length;
   return (
     <figure className="m-0">
       <div className="hidden sm:block"><Figure q={q} id={`${id}-w`} wide /></div>
       <div className="sm:hidden"><Figure q={q} id={`${id}-n`} wide={false} /></div>
       <figcaption className="mt-5 flex flex-wrap items-baseline gap-x-8 gap-y-2 text-[14px] text-ink-soft">
-        {never > 0 && <span>{never} of the {q.positions.length} positions in the sources were taken by no model.</span>}
+        {never > 0 && <span>{never} of the {q.positions.length} positions in the sources were taken by no model{q.draft ? " asked" : ""}.</span>}
         <span className="flex flex-wrap gap-x-4 font-mono text-[11.5px]">
           {(["yes", "no", "other"] as const).map((d) => (
             <span key={d} className="inline-flex items-center gap-1.5">

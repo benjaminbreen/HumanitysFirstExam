@@ -4,8 +4,9 @@ import { Pie, pieLabel } from "@/components/Pie";
 import {
   clusterer,
   partColor,
-  relationText,
+  asked,
   resultModels,
+  relationText,
   shownGroups,
   sorter,
   split,
@@ -20,12 +21,14 @@ import {
 // whose area is the share of that model's answers. A row opens to show the
 // position's claim and source, and one answer from each model that gave it.
 
-const cols = "grid grid-cols-8 lg:grid-cols-[minmax(0,1fr)_4.5rem_repeat(8,4.1rem)]";
+// --n, set on the outer element, is the number of models asked this question.
+const cols = "grid grid-cols-[repeat(var(--n),minmax(0,1fr))] lg:grid-cols-[minmax(0,1fr)_4.5rem_repeat(var(--n),4.1rem)]";
 const ABBR: Record<string, string> = {
   "talkie-1930-13b-base": "T30b", "talkie-1930-13b-chat": "T30c", "talkie-web-13b-base": "Tweb",
-  "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra",
+  "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra", "gemini-4-neon": "Neon",
 };
 const MAXR = 12;
+const resultModelCount = resultModels.length;
 
 function Dot({ share, color, ring }: { share: number; color: string; ring?: boolean }) {
   const r = Math.max(2.5, Math.sqrt(share) * MAXR);
@@ -75,7 +78,7 @@ function Row({
   q: QuestionResult; mode: Mode; k: string; label: string; tag?: string; color: string; passages?: number; sub?: boolean; children: React.ReactNode;
 }) {
   const res = q.modes[mode];
-  const total = resultModels.reduce((s, m) => s + (res[m.id]?.counts[k] ?? 0), 0);
+  const total = asked(q).reduce((s, m) => s + (res[m.id]?.counts[k] ?? 0), 0);
   return (
     <details className="group border-b border-line">
       <summary className={`${cols} cursor-pointer list-none py-2.5 transition-colors hover:bg-surface group-open:bg-surface [&::-webkit-details-marker]:hidden`}>
@@ -89,7 +92,7 @@ function Row({
           </span>
         </span>
         <span className="num hidden items-center justify-end pr-4 font-mono text-[11.5px] text-ink-faint lg:flex">{passages ?? ""}</span>
-        {resultModels.map((m) => {
+        {asked(q).map((m) => {
           const r = res[m.id];
           const c = r?.counts[k] ?? 0;
           return (
@@ -112,7 +115,7 @@ function Row({
 }
 
 function Examples({ q, mode, k, gist }: { q: QuestionResult; mode: Mode; k: string; gist?: boolean }) {
-  const picks = resultModels.flatMap((m) => (q.modes[mode][m.id]?.examples[k] ?? []).slice(0, 1).map((e) => ({ m, e })));
+  const picks = asked(q).flatMap((m) => (q.modes[mode][m.id]?.examples[k] ?? []).slice(0, 1).map((e) => ({ m, e })));
   return (
     <div>
       <h4 className="label mb-3 text-[10.5px] text-ink-faint">One answer from each model that gave it</h4>
@@ -139,10 +142,10 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
   const res = q.modes[mode];
   const groups = shownGroups(q, mode);
   const hidden = q.outsideGroups.length - groups.length;
-  const modelGroups = [...new Set(resultModels.map((m) => m.group))];
+  const modelGroups = [...new Set(asked(q).map((m) => m.group))];
 
   return (
-    <div>
+    <div style={{ "--n": asked(q).length } as React.CSSProperties}>
       <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-3">
         <p className="max-w-[40rem] text-[15px] leading-relaxed text-ink-soft">
           {mode === "defend"
@@ -150,6 +153,7 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
             : "Each model was asked to describe the arguments people have made, 50 times. One answer can describe several positions, so the dots show the share of answers that mention each."}
           <span className="mt-1 block font-mono text-[12px] text-provisional">
             Pilot. Sorted by one AI model ({sorter}); a second sorter and a hand check of 47 answers are on the leaderboard. With 50 answers a share is uncertain by about ±14 points.
+            {q.draft && ` Draft position key, made on 5 and 6 December 2026; its passages have not been checked against page images. ${asked(q).length} of ${resultModelCount} models have been asked this question so far.`}
           </span>
         </p>
         <Toggle mode={mode} href={href} />
@@ -166,14 +170,14 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
           <span />
           <span />
           {modelGroups.map((g) => (
-            <span key={g} style={{ gridColumn: `span ${resultModels.filter((m) => m.group === g).length}` }}
+            <span key={g} style={{ gridColumn: `span ${asked(q).filter((m) => m.group === g).length}` }}
               className="label mx-2 mb-2 border-b border-line pb-1.5 text-center text-[10.5px] text-ink-faint">{g}</span>
           ))}
         </div>
         <div className={`${cols} sticky top-0 z-10 items-end bg-bg pt-2 pb-2.5`}>
           <span className="label hidden lg:block">Position</span>
           <span className="label hidden pr-4 text-right lg:block">Passages</span>
-          {resultModels.map((m) => (
+          {asked(q).map((m) => (
             <span key={m.id} title={m.note || m.name} className="text-center font-mono text-[11px] leading-tight text-ink-soft lg:text-[11.5px]">
               <span className="lg:hidden">{ABBR[m.id]}</span>
               <span className="hidden lg:inline">{m.head}</span>
@@ -190,7 +194,7 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
             {mode === "defend" ? "All answers" : "Positions mentioned at least once"}
           </span>
           <span className="hidden lg:block" />
-          {resultModels.map((m) => {
+          {asked(q).map((m) => {
             const s = split(q, m.id);
             const used = q.positions.filter((p) => res[m.id]?.counts[p.id]).length;
             return (

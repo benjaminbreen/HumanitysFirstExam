@@ -22,6 +22,8 @@ export type Example = { n: number; text: string; gist: string | null };
 export type ModelResult = { n: number; counts: Record<string, number>; examples: Record<string, Example[]> };
 export type QuestionResult = {
   labels: Record<Dir, string>;
+  /** A draft key (5–6 Dec 2026); only some models have been asked. */
+  draft: boolean;
   positions: Position[];
   outsideGroups: OutsideGroup[];
   modes: Record<Mode, Record<string, ModelResult>>;
@@ -34,6 +36,9 @@ export const sorter = file.sorter;
 export const clusterer = file.clusterer;
 export const resultsFor = (id: string): QuestionResult | undefined => file.questions[id];
 export const resultQuestionIds = Object.keys(file.questions);
+
+/** The models that have answers to this question. */
+export const asked = (q: QuestionResult) => resultModels.filter((m) => q.modes.defend[m.id]?.n || q.modes.survey[m.id]?.n);
 
 export const PARTS: Part[] = ["yes", "no", "other", "outside", "unusable"];
 export const partColor: Record<Part, string> = {

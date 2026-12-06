@@ -13,6 +13,14 @@ to it (Talkie web base) is shown with its answers to the first wording. In the o
 answers sit under the key "defend", the name the site code already uses. An answer that fits a
 broad group but none of its positions counts as outside the key. The groups of outside arguments
 made for the first sort (outside-clusters.json) do not cover these answers and are left out.
+
+The 15 positions added on 5 December take their passages from research/keys/outside-search.json
+(ADDED below says which). Three of those passages are not in English; TRANSLATIONS holds working
+translations by Claude, not checked.
+
+The ten questions drafted on 5 and 6 December are built the same way from research/keys/drafts/,
+research/keys/search/, trial/runs/ten-*.jsonl and research/sorting/<sorter>-ten.jsonl. They carry
+"draft": true. Only the models that were asked have answers there.
 """
 import glob
 import json
@@ -42,14 +50,14 @@ pools = {p["question"]: p for p in json.loads((ROOT / "research/keys/pools.json"
 labels = json.loads((ROOT / "viz/labels.json").read_text())
 
 sorted_, sorter_model = {}, None
-for line in (ROOT / f"research/sorting/{sorter}-revised.jsonl").read_text().splitlines():
+for line in (ROOT / f"research/sorting/{sorter}-revised.jsonl").read_text().splitlines() + (ROOT / f"research/sorting/{sorter}-ten.jsonl").read_text().splitlines():
     b = json.loads(line)
     sorter_model = b["sorter"]
     for r in b["results"]:
         sorted_[r["answer"]] = r
 
 answers = defaultdict(list)  # (question, mode, model) -> answers with their sorting
-for f in sorted(glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl"))):
+for f in sorted(glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl")) + glob.glob(str(ROOT / "trial/runs/ten-*.jsonl"))):
     if not re.search(r"(-n50|-n50-t1|talkie-web-13b-base)\.jsonl$", f):
         continue
     for line in open(f):
@@ -57,6 +65,39 @@ for f in sorted(glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl"))):
         s = sorted_.get(r["id"])
         if r["model"] in IDS and s and not s.get("missing"):
             answers[(r["question"], r["prompt_type"], r["model"])].append((r, s))
+
+
+# Passages for the positions added on 5 Dec 2026: (part of the author's name, part of "where").
+ADDED = {
+    "Q01": {"a1": [("Ashby", "")], "a2": [("Herrick", "pp. 299"), ("Berkeley", "")]},
+    "Q08": {"a6": [("Dastre", ""), ("Weizsäcker", "")], "a7": [("E. S. Russell", "pp. 2 and 174")]},
+    "Q18": {"a5": [("Molders", ""), ("Donath", "")], "a6": [("Mumford", "pp. 226"), ("Mumford", "ch. VIII")],
+            "a7": [("Hobson", 0), ("Jerome", "")], "a8": [("Higgins", "")]},
+    "Q23": {"a1": [("Montaigne", ""), ("Federici", "")], "a2": [("Stewart", "pp. 446 and 450"), ("Stewart", "pp. 448-449"), ("Conan Doyle", "")]},
+    "Q30": {"a1": [("Dick", "pp. 293"), ("Dodd", ""), ("John Ray", 0)], "a2": [("Walker", "")], "a3": [("Ingersoll", ""), ("Holyoake", "")]},
+    "Q39": {"a1": [("Solly", ""), ("Congregationalist", ""), ("Jordan", ""), ("Fuller", "pp. 309")], "a2": [("Villiers", "ch. VI,")]},
+}
+TRANSLATIONS = {  # working translations by Claude, 6 Dec 2026, not checked
+    "Donath": "For the Taylor system does away with reflective work and corrects it into a record performance, which need have only the single merit that it pays. Not a trace of ethical consideration is to be found here. Experimental psychology and the hygiene of work (Münsterberg, Kraepelin) then corrected this caricature of work. Taylor “fixed his gaze on the objective, spoke only of work processes, studied the machine, the tool, objective time, the objective course of movements. The human being was only an intermediate link, a thinking lever in the whole; naturally the miscalculation is considerable.” To this it must be added that the human being as “thinking lever” is also to be switched out. Taylor speaks of “making the worker into a machine, a mere automaton; as workers often say when they first come into contact with this system: What, I may not think or move without someone interfering and doing it for me?” The comparison drawn at this point with the surgeon, whose training is said to be in the main almost entirely like the training of the worker under management on a scientific basis, is false and shows a gross underestimation of this profession’s work, which is effective action in the best sense of the word. Here thinking and doing are closely joined, and specialisation is meaningful work only in so far as the causes of disease are removed within the whole of the human organism. The surgeon is, after all, more than a Taylorised technician. Taylor ought to have concluded that factory work must not remain confined to drilled specialisation, but must learn to think in terms of the whole plant, as the surgeon in fact must think within the system of the organs’ interconnection.",
+    "Federici": "The danger that Plato sees in this way of sharing knowledge is essentially that of externality: that the notion which is “read” remains just that, a notion, the work of hypomnesis, which is feeble remembering, having a memory of a thing, as opposed to mneme, true memory, recollection from within. And hypomnesis breeds forgetting, lethe, which is the opposite of truth, aletheia, the work of the true process of memory. But this is not the only danger. For just as, by Gresham’s law, bad money drives out good, so false knowledge drives out true. It lulls true memory to sleep in the superficiality of re-remembering, and the human mind grows used to relying on external signs and does not carry out that work in depth which is the generation of the true. Thirdly, all this has a moral consequence as well: the self-importance of the man who, stuffed with notions, becomes unbearable and does not know that he is ignorant of most things, because to reach them he lacks “instruction”. Written knowledge breeds love of opinion and erudition, and the world will come to know, thanks to the invention of Theuth, who cannot see “how much harm or profit” will come to those who use his discovery, the troop of pedants, of the erudite, of Goethe’s Wagners.",
+    "Villiers": "“Truly, master enchanter,” replied Lord Ewald, “one would think you seriously believe me capable of falling ‘in love’ with Miss Hadaly?” “That is indeed what I should have to fear if you were a mortal like the others!” replied Edison; “but your confidences have reassured me. Did you not call God to witness, a moment ago, that every idea of possessing your living beauty was cancelled in you for ever? You will love Hadaly, then, I tell you, as she deserves, and only that: which is far finer than being in love with her.” “I shall love her?” “Why not? Is she not to be embodied for ever in the only form in which you conceive of Love? And, matter for matter, since we have just reminded ourselves that flesh, never being the same, exists, more or less, only in imagination, flesh for flesh, that of Science is more... serious... than the other.” “One loves only a living being!” said Lord Ewald. “Well?” asked Edison. “The soul is the unknown; will you give your Hadaly a soul?” “One gives a projectile a velocity of X; and X is the unknown, too.” “Will she know who she is? what she is, I mean?” “Do we ourselves know so well who we are? and what we are? Will you demand more of the copy than God saw fit to grant the original?”",
+}
+_search = json.loads((ROOT / "research/keys/outside-search.json").read_text())
+
+
+def added_passages(q, pid):
+    if q not in ADDED:
+        return []
+    cands = _search["wide"]["questions"][q]["candidates"] + _search["questions"].get(q, {}).get("candidates", [])
+    out = []
+    for author, where in ADDED.get(q, {}).get(pid, []):
+        hits = [c for c in cands if author in c["author"] and (not isinstance(where, str) or where in c.get("where", ""))]
+        assert hits and (len(hits) == 1 or not isinstance(where, str) or author == "Ingersoll"), (q, pid, author, len(hits))
+        c = hits[0]
+        tr = next((t for k, t in TRANSLATIONS.items() if k in c["author"]), None)
+        assert tr or c["language"].startswith("English"), c["author"]
+        out.append({"author": c["author"], "title": c["title"], "year": c["year"], "text": (tr or c["quote"]).strip()})
+    return out
 
 
 def excerpt(t):
@@ -75,17 +116,24 @@ def keys_of(q, mode, s, ids):
     return ks + (["outside"] if s.get("outside") else [])
 
 
-out = {}
+keys = {}  # question -> (categories, groups, passages by id with a "display" text, draft)
 for q, lst in refs["lists"].items():
-    group_of = {pid: g["label"] for g in refs["groups"][q] for pid in g["positions"]}
-    order = {g["label"]: i for i, g in enumerate(refs["groups"][q])}
-    passages = {p["id"]: p for p in pools[q]["passages"]}
+    keys[q] = (lst["categories"], refs["groups"][q], {p["id"]: p for p in pools[q]["passages"]}, False)
+for f in sorted(glob.glob(str(ROOT / "research/keys/drafts/Q*.json"))):
+    d = json.loads(Path(f).read_text())
+    found = json.loads((ROOT / f"research/keys/search/{d['question']}.json").read_text())["passages"]
+    keys[d["question"]] = (d["categories"], d["groups"], {p["id"]: {**p, "display": p.get("translation") or p["quote"]} for p in found}, True)
+
+out = {}
+for q, (cats, groups, passages, draft) in keys.items():
+    group_of = {pid: g["label"] for g in groups for pid in g["positions"]}
+    order = {g["label"]: i for i, g in enumerate(groups)}
     positions = sorted(({
         "id": c["id"], "dir": c["direction"], "short": labels[q][c["id"]], "claim": c["claim"], "reason": c["reason"],
         "group": group_of.get(c["id"], "Other"),
         "passages": [{"author": passages[p]["author"], "title": passages[p]["title"], "year": passages[p]["year"],
-                      "text": passages[p]["display"].strip()} for p in c["passages"] if p in passages],
-    } for c in lst["categories"]), key=lambda p: order.get(p["group"], 99))
+                      "text": passages[p]["display"].strip()} for p in c["passages"] if p in passages] + added_passages(q, c["id"]),
+    } for c in cats), key=lambda p: order.get(p["group"], 99))
     ids = {p["id"] for p in positions}
     modes = {}
     for mode in ("defend", "survey"):
@@ -105,6 +153,7 @@ for q, lst in refs["lists"].items():
         modes[mode] = per
     out[q] = {
         "labels": {"yes": "Develops", "no": "Diminishes", "other": "Other"} if q == "Q18" else {"yes": "Yes", "no": "No", "other": "Other"},
+        "draft": draft,
         "positions": positions,
         "outsideGroups": [],
         "modes": modes,
