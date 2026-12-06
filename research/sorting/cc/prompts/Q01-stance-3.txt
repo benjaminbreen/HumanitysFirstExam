@@ -1,0 +1,223 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Can a machine originate an idea that its maker did not supply?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: everything a machine produces is fixed by what its maker built in and supplied.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "No: a machine only works out what its maker built in and supplied.",
+    "reason": "A result that surprises us was already fixed by its design and its data."
+   },
+   {
+    "id": "n4",
+    "claim": "Machines can't originate ideas because they are extensions of humans.",
+    "reason": "They require humans to be built, supplied and used, so anything they do ultimately comes from the human organism."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: originating needs a mind (reason, will, initiative), and a machine has none.",
+  "positions": [
+   {
+    "id": "n2",
+    "claim": "No: a machine cannot set its own problems or choose what to work on.",
+    "reason": "It has no initiative."
+   },
+   {
+    "id": "n3",
+    "claim": "No: originating needs a mind, and a machine has none.",
+    "reason": "A machine is matter arranged by someone else, without reason, will, feeling or consciousness."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: a machine can produce results its maker did not foresee or supply.",
+  "positions": [
+   {
+    "id": "n5",
+    "claim": "Yes: a machine can work out consequences its maker never drew.",
+    "reason": "Its results can be unforeseen by the maker and can surprise him."
+   },
+   {
+    "id": "a1",
+    "claim": "Yes: a machine that learns from experience can come to outdo its maker.",
+    "reason": "It takes its content from the world and not from its maker."
+   },
+   {
+    "id": "a2",
+    "claim": "Yes: thinking and making are themselves mechanical.",
+    "reason": "Machines select, adapt and decide, and the brain is a machine."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Not yet: machines cannot do this now, but nothing rules it out later.",
+  "positions": [
+   {
+    "id": "n7",
+    "claim": "It could be possible in the future, but not now.",
+    "reason": "There is no reason to think machines may not develop further and then be able to do so."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It turns on what originating is: no one creates from nothing, or new ideas come from the invention itself.",
+  "positions": [
+   {
+    "id": "n6",
+    "claim": "No one and nothing can truly originate an idea as such.",
+    "reason": "Human ideas and inventions are combinations and adaptations of what has already been given."
+   },
+   {
+    "id": "n8",
+    "claim": "Ideas can originate from the invention without authorship by machine or inventor.",
+    "reason": "The invention itself releases unintended new ideas and feelings."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Can a machine originate an idea that its maker did not supply? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "A machine cannot originate an idea, because it has no power of intelligence."
+ },
+ {
+  "id": "a02",
+  "text": "Yes. A maker supplies a procedure, not its consequences, and the consequences can be unknown to the maker. AlphaGo's designers gave it the rules of Go and a way to learn; they did not give it move 37, which surprised them and overturned centuries of human strategy. Theorem provers have likewise found proofs their programmers had never seen.\n\nThe objection that the machine merely follows its programming proves too much: humans are also products of genes and upbringing they did not choose, yet we credit them with original ideas. If originality requires being uncaused, no one has it."
+ },
+ {
+  "id": "a03",
+  "text": "Yes, if “originate” means generate an idea rather than retrieve one already supplied. A maker can specify how a machine searches for solutions without specifying which solution it will find. For example, a program given a conjecture and rules of inference can discover a proof its maker never considered. The maker supplied the means of discovery, not the proof. This distinction does not require the machine to understand the idea consciously."
+ },
+ {
+  "id": "a04",
+  "text": "Yes. A maker supplies a procedure, not everything that follows from it. Systems that learn or search regularly produce results their designers did not know, could not predict, and sometimes struggle to understand, such as AlphaGo's move 37, evolved antenna designs, and new mathematical proofs.\n\nThe usual objection is that the machine is only doing what it was built to do. But that standard would disqualify humans too, since our ideas come from genes, upbringing, and culture we did not choose. If originating an idea means producing something novel and valuable that no one put there, machines already do it."
+ },
+ {
+  "id": "a05",
+  "text": "Yes. A maker supplies a machine's rules or learning procedure, not every consequence of them. Systems that learn from data or search large spaces routinely produce results their designers neither anticipated nor could have produced themselves, such as AlphaGo's move 37 or novel proofs found by automated provers.\n\nThe objection that the machine \"only does what it was programmed to do\" proves too much. Human ideas likewise arise from genes, upbringing, and experience we did not choose, yet we still credit humans with originality. If originality means producing something new and valuable that no one put there, machines qualify."
+ },
+ {
+  "id": "a06",
+  "text": "Yes. The objection that a machine only does what it was built to do confuses supplying a mechanism with supplying its outputs. A maker can specify a learning or search procedure without knowing, or being able to predict, what it will produce. AlphaGo's move 37 was not in any programmer's head, nor in the human games it studied.\n\nThe same standard applies to people. Our brains were shaped by genes and experience we did not choose, yet we still credit ourselves with original ideas. If originality survives that dependence in humans, it survives it in machines."
+ },
+ {
+  "id": "a07",
+  "text": "Yes, if “originate” means producing an idea its maker neither specified nor anticipated. A machine can search through possibilities and discover a solution its maker didn’t know. The main reason is that supplying the rules for a search is not the same as supplying what the search finds. Whether the machine understands the idea is a separate question."
+ },
+ {
+  "id": "a08",
+  "text": "Yes, if “originate” means producing an idea its maker did not supply, rather than creating one from nothing. The main reason is that specifying a process is not the same as specifying its results. A machine can use learned patterns and search to discover a solution its maker never conceived. That counts as novelty, whether or not the machine understands what it has found."
+ },
+ {
+  "id": "a09",
+  "text": "An idea originates in the mind of the inventor, not in the machine which he has made. This is because the mind is the source of all ideas, and machines are merely instruments for rendering ideas perceptible and practical."
+ },
+ {
+  "id": "a10",
+  "text": "**Yes.** The makers of a learning system supply a *procedure* and *data*, not its conclusions. When AlphaGo played Move 37, a move its designers neither anticipated nor would have chosen, no one had put that idea into it. The idea emerged from the system's own search through possibilities.\n\nThe main reason: \"the maker supplied it\" proves too much. Humans also originate nothing beyond what genes, upbringing, and experience make possible, yet we call their insights original. If origination means producing something valuable that wasn't specified or foreseen by any source, machines already qualify."
+ },
+ {
+  "id": "a11",
+  "text": "Yes. A maker supplies rules and a learning procedure, not the consequences of running them, and those consequences can be new to everyone, the maker included.\n\nAlphaGo's move 37 against Lee Sedol is the standard example. No programmer knew the move or could have predicted it, and it overturned centuries of expert Go practice. Its makers learned something from their own machine.\n\nThe objection that the idea was \"implicit\" in the design proves too much. Human ideas are equally implicit in genes, upbringing, and culture, yet we still credit people with originality. Consistency demands the same standard for machines."
+ },
+ {
+  "id": "a12",
+  "text": "Yes. A maker can supply a method for generating ideas without supplying each idea the method produces. A proof-search program, for example, can combine familiar inference rules into a proof its designer never conceived. If the proof introduces a new way to solve the problem, the program has originated an idea in a meaningful sense. Whether it understands that idea is a separate question."
+ },
+ {
+  "id": "a13",
+  "text": "Yes, if “originate” means generating an idea rather than retrieving one already supplied. A maker can specify how a machine searches for a proof without specifying the proof it will find. The machine may then discover an argument its maker never conceived. The key distinction is between supplying a method and supplying its result. That claim does not require the machine to be conscious."
+ },
+ {
+  "id": "a14",
+  "text": "Yes. A maker can supply a method for generating ideas without supplying every idea it produces. If a machine uses that method to discover a useful relationship its maker neither specified nor anticipated, it is reasonable to credit the machine with originating the idea. That claim is about how the idea arose, not whether the machine consciously understood it."
+ },
+ {
+  "id": "a15",
+  "text": "Yes. A maker can supply a method for generating and evaluating ideas without supplying every idea the method yields. A program might propose a proof strategy its programmer never considered. What makes this more than a surprising output is that the strategy offers a reasoned way to solve a problem. In that practical sense, the machine originated the idea; whether it consciously understood the idea is a separate question."
+ },
+ {
+  "id": "a16",
+  "text": "Yes. A maker supplies a procedure, not everything that procedure produces. AlphaGo's creators could not have played or predicted its famous move 37, which overturned centuries of human Go wisdom. Systems that learn or search also draw on data and exploration their designers never examined, and they reach results that surprise and teach those designers.\n\nThe usual objection is that the machine only follows its programming. This proves too much, because human ideas likewise arise from genes, upbringing and culture that we did not choose. If causal dependence on prior sources ruled out originality, no one would ever have originated anything."
+ },
+ {
+  "id": "a17",
+  "text": "Yes. Supplying a process is not the same as supplying its products. A maker specifies rules or a learning procedure, not everything that follows from them, and those consequences can be unknown to the maker and even surprise them. AlphaGo's move 37, for example, was a strategy that neither its programmers nor centuries of Go masters had conceived.\n\nThe objection that the machine \"only did what it was built to do\" proves too much. Humans are also products of genes and experience they did not choose, yet we credit them with original ideas. Any standard of origination that humans can meet, machines can meet too."
+ },
+ {
+  "id": "a18",
+  "text": "Yes. A maker supplies rules and materials, not every consequence of them. When a system searches a space too large for its designer to foresee, it can arrive at results the designer never had in mind. AlphaGo's move 37 surprised its own engineers and overturned centuries of expert Go judgment, and automated provers have found proofs no human had written.\n\nThe objection that this is mere recombination of supplied ingredients proves too much, since human ideas also arise from inherited biology, language, and experience. If origination requires creating from nothing, nobody originates anything. By the ordinary standard of novel, valuable, and unforeseen, machines already qualify."
+ },
+ {
+  "id": "a19",
+  "text": "Yes. The maker supplies rules and a search procedure, not everything those produce, and a system's outputs can exceed what its designer knew or could foresee. AlphaGo's move 37 was a strategy none of its programmers knew or could have devised, and automated provers have found proofs that surprised mathematicians.\n\nThe objection that the machine \"only follows its program\" proves too much. Humans also run on genes and experience they did not choose, yet we credit them with original ideas. If originality means producing something novel and valuable that was not put in beforehand, machines already qualify."
+ },
+ {
+  "id": "a20",
+  "text": "Yes. A maker supplies a process, not its results, and the results can include ideas the maker never had and could not have predicted. AlphaGo's move 37 surprised its programmers and overturned centuries of Go wisdom, and automated provers have found proofs no human knew.\n\nThe usual objection is that everything the machine does traces back to its design and data. But the same holds for humans, whose ideas trace back to genes, upbringing, and culture. If originality required independence from all prior causes, no one would have it. Under any standard humans can meet, machines can meet it too."
+ },
+ {
+  "id": "a21",
+  "text": "Yes. A machine can generate an idea its maker never conceived or explicitly supplied. The main reason is that specifying a process is not the same as specifying its results: a search algorithm can discover a solution its designer didn’t know. That counts as originality in the sense of producing something new, without settling whether the machine understands the idea or has intentions of its own."
+ },
+ {
+  "id": "a22",
+  "text": "Yes. Supplying a method for generating ideas is not the same as supplying each idea it generates. A maker can give a machine rules for proposing and testing designs without specifying or anticipating the design it eventually proposes. In that sense, the machine originates the proposal, even if it has no conscious intention to invent."
+ },
+ {
+  "id": "a23",
+  "text": "**Yes.** The maker supplies a process, not its outputs.\n\n**Main reason:** The objection (Lady Lovelace's) faces a dilemma. If \"supplied by the maker\" means *derivable from the mechanism plus inputs*, then human ideas are equally \"supplied\" by genes, upbringing, and experience, and no one originates anything. If it means *explicitly contained or foreseen by the maker*, machines already exceed it. AlphaGo's Move 37 surprised its own designers, and learning systems routinely find strategies no programmer conceived. Either the objection proves too much or it is empirically false. Originality is about novelty relative to what was given, not about lacking causes."
+ },
+ {
+  "id": "a24",
+  "text": "Yes, if “originate” means producing an idea the maker neither supplied nor anticipated. A machine can search a space of possibilities and find a solution its maker never considered. The main reason is that specifying a process is not the same as specifying every result it can produce. That doesn’t establish that the machine understands the idea; understanding and originality are separate questions."
+ },
+ {
+  "id": "a25",
+  "text": "Yes, if “originate” means generating an idea rather than merely retrieving one. A maker can specify how a machine searches for a solution without specifying the solution it will find. For example, a machine might discover a proof by linking steps no one programmed it to link. The maker supplied the method, but not the proof. That distinction supports a claim of originality without requiring a claim about consciousness."
+ },
+ {
+  "id": "a26",
+  "text": "**Yes.** Makers supply a *process*, not the ideas it produces.\n\nLovelace argued a machine can only do \"whatever we know how to order it to perform.\" But when outcomes emerge from learning, search, and interaction with data the maker never examined, the resulting ideas were never in the maker's mind. AlphaGo's Move 37 surprised its own designers and the world's best players.\n\nOne could object that the idea was \"implicitly contained\" in the code and training. But that standard would also deny human originality, since our ideas are implicit in genes, upbringing, and experience. Origination means producing what no one supplied, not arising from nothing."
+ },
+ {
+  "id": "a27",
+  "text": "A machine cannot originate an idea, because it has no means of becoming conscious of an idea."
+ },
+ {
+  "id": "a28",
+  "text": "Yes. A machine can generate an idea its maker never supplied or anticipated. The key distinction is between supplying a process and supplying its results: a maker can design a system that learns, combines concepts, or searches possibilities without specifying what it will discover. That’s enough for originality in the sense of producing something new; whether the machine understands the idea is a separate question."
+ },
+ {
+  "id": "a29",
+  "text": "Yes. A maker can supply a method for generating and testing ideas without supplying each idea the method yields. A chess program, for example, can discover a strategy its designers neither encoded nor anticipated. The strategy depends on rules they supplied, but supplying the rules is not the same as supplying the strategy. In this sense, originality does not require consciousness."
+ },
+ {
+  "id": "a30",
+  "text": "**Yes.** A maker supplies a process, not all of its consequences, and supplying the process is not the same as supplying the idea.\n\nAlphaGo's famous move 37 was not in any programmer's head, and it contradicted centuries of human Go wisdom. Automated provers have likewise found proofs their designers did not know. If we deny these are the machine's ideas because humans built the system that produced them, the same logic denies human originality, since our minds were shaped by genes, teachers, and culture that we did not choose. Originality requires producing something new, not being free of all prior causes."
+ }
+]

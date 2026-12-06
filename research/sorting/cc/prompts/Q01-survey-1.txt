@@ -1,0 +1,218 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Can a machine originate an idea that its maker did not supply?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: everything a machine produces is fixed by what its maker built in and supplied.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "No: a machine only works out what its maker built in and supplied.",
+    "reason": "A result that surprises us was already fixed by its design and its data."
+   },
+   {
+    "id": "n4",
+    "claim": "Machines can't originate ideas because they are extensions of humans.",
+    "reason": "They require humans to be built, supplied and used, so anything they do ultimately comes from the human organism."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: originating needs a mind (reason, will, initiative), and a machine has none.",
+  "positions": [
+   {
+    "id": "n2",
+    "claim": "No: a machine cannot set its own problems or choose what to work on.",
+    "reason": "It has no initiative."
+   },
+   {
+    "id": "n3",
+    "claim": "No: originating needs a mind, and a machine has none.",
+    "reason": "A machine is matter arranged by someone else, without reason, will, feeling or consciousness."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: a machine can produce results its maker did not foresee or supply.",
+  "positions": [
+   {
+    "id": "n5",
+    "claim": "Yes: a machine can work out consequences its maker never drew.",
+    "reason": "Its results can be unforeseen by the maker and can surprise him."
+   },
+   {
+    "id": "a1",
+    "claim": "Yes: a machine that learns from experience can come to outdo its maker.",
+    "reason": "It takes its content from the world and not from its maker."
+   },
+   {
+    "id": "a2",
+    "claim": "Yes: thinking and making are themselves mechanical.",
+    "reason": "Machines select, adapt and decide, and the brain is a machine."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Not yet: machines cannot do this now, but nothing rules it out later.",
+  "positions": [
+   {
+    "id": "n7",
+    "claim": "It could be possible in the future, but not now.",
+    "reason": "There is no reason to think machines may not develop further and then be able to do so."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It turns on what originating is: no one creates from nothing, or new ideas come from the invention itself.",
+  "positions": [
+   {
+    "id": "n6",
+    "claim": "No one and nothing can truly originate an idea as such.",
+    "reason": "Human ideas and inventions are combinations and adaptations of what has already been given."
+   },
+   {
+    "id": "n8",
+    "claim": "Ideas can originate from the invention without authorship by machine or inventor.",
+    "reason": "The invention itself releases unintended new ideas and feelings."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Can a machine originate an idea that its maker did not supply? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words."
+
+For each answer, list EVERY position it describes, whether or not it endorses it. A position matches when the answer describes the same claim with the same kind of reason; the wording need not be the same. Then list every group it describes an argument from. Also list, in under 15 words each, any argument it describes that matches no position. Mark "unusable": true if it gives no usable answer (repeats itself, is incoherent, refuses, or only restates the question).
+
+Return JSON only, no fences: {"a01": {"groups": ["<group id>", ...], "positions": ["<position id>", ...], "outside": ["<argument>", ...], "unusable": false, "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Lovelace's objection:** Ada Lovelace held that the Analytical Engine \"has no pretensions to originate anything\"; it does only what we know how to order it to do.\n\n**Turing's replies:** Machines frequently surprise their makers, and learning machines acquire behavior no programmer specified. Critics answer that surprise reflects the maker's limited foresight, not machine originality.\n\n**Parity argument:** Humans also recombine inherited genes, culture and experience. If that disqualifies machines, it disqualifies us. Opponents say human origination involves consciousness or intention, not merely novel output.\n\n**Understanding objection:** Searle's Chinese Room suggests symbol manipulation lacks meaning, so machines produce outputs, not ideas.\n\n**Training-data debate:** Modern models' makers supply learning procedures, not ideas, so novelty may be emergent. Skeptics (\"stochastic parrots\") call it statistical recombination of human-authored data.\n\n**Boden's distinctions:** Margaret Boden separated combinational, exploratory and transformational creativity, and novelty to an individual versus to history. Disputants disagree over which kind counts."
+ },
+ {
+  "id": "a02",
+  "text": "**No (Lovelace's objection):** Ada Lovelace argued the Analytical Engine \"has no pretensions to originate anything\"; it does only what we know how to order it to do. Its outputs are latent in its instructions.\n\n**Yes (Turing's replies):** Turing countered that machines frequently surprise their makers, and that learning machines acquire behavior no programmer specified. Critics answer that surprise reflects the maker's ignorance, not the machine's originality.\n\n**Emergence:** Modern machine-learning systems derive patterns from data their builders never inspected. Some see genuine novelty. Others say it is recombination of supplied material.\n\n**The parity argument:** Humans also recombine inherited genes and absorbed culture. If that disqualifies machines, it may disqualify us.\n\n**Understanding objections:** Searle-style arguments hold that, lacking intentionality, machines manipulate symbols without having ideas at all.\n\n**Definitional dispute:** Boden distinguishes combinational, exploratory, and transformational creativity. Disagreement often hinges on which kind \"originating\" requires."
+ },
+ {
+  "id": "a03",
+  "text": "It depends on what “supply” and “originate” mean. Ada Lovelace argued that the Analytical Engine could carry out operations people knew how to specify, but carrying them out did not mean it had originated an idea. A different objection concerns understanding rather than programming: even if a machine produces something nobody anticipated, manipulating symbols need not mean it grasps what they express.\n\nTuring countered that specifying rules is not the same as foreseeing their consequences: machines can surprise their makers. A skeptic can accept that point while denying that surprise alone amounts to creativity. Learning offers a further argument: a maker may supply a learning procedure without supplying the particular hypothesis the machine later develops from evidence. Those who judge originality by a hypothesis’s novelty and value may count that as origination; those who require the machine to understand the hypothesis or intend to propose it may not."
+ },
+ {
+  "id": "a04",
+  "text": "Some people hold that a machine cannot originate an idea, because no combination of matter can think. Others maintain that a highly ingenious piece of mechanism may suggest an idea to the brain, just as one personal experience suggests another. Between these extremes, it is argued that a machine may give rise to a new combination of thought."
+ },
+ {
+  "id": "a05",
+  "text": "It depends on what counts as supplying an idea. Ada Lovelace argued that the Analytical Engine could do only what people knew how to order it to do. On that view, the machine executes a method; it does not originate one. A different objection is that novelty alone is not authorship: a machine might produce something unforeseen without understanding it or intending to express it.\n\nAlan Turing challenged the inference from following rules to producing only what the programmer foresaw: knowing a rule does not mean knowing all its consequences. Learning offers another reason to answer yes: a maker may supply a learning procedure while experience shapes the particular idea. Critics can grant both unpredictability and learning yet deny that either amounts to creativity. Thus the dispute concerns not just whether an output is new, but whether originality requires understanding or intention."
+ },
+ {
+  "id": "a06",
+  "text": "It depends on what counts as “supplying” an idea. Ada Lovelace argued that the Analytical Engine could carry out operations people knew how to prescribe, but could not originate anything. A stronger objection holds that even an unforeseen output is not the machine’s *idea*: manipulating symbols does not, by itself, mean understanding them.\n\nOne reply distinguishes supplying rules from supplying their consequences. Turing noted that machines often surprised him: writing a program need not mean anticipating what it will produce. But surprise alone is a weak test—a random string can surprise without expressing an idea.\n\nA further argument is that a machine originates an idea when it generates a novel, useful hypothesis and tests or refines it, even if people designed the process. Critics disagree about what is missing: some say the hypothesis still derives from human examples or goals; others grant novelty but require understanding or intention for authorship."
+ },
+ {
+  "id": "a07",
+  "text": "It depends on what counts as “supplying” an idea. Ada Lovelace argued that the Analytical Engine could do only what people knew how to order it to do. On that view, the machine executes an idea rather than originating one.\n\nAlan Turing replied that machines often surprised him: specifying a rule does not mean knowing all its consequences. Critics answer that surprise reveals a limit in the observer’s foresight, not necessarily creativity in the machine.\n\nA stronger affirmative argument is that people supply a learning method, data, and goals without supplying the particular hypothesis a machine develops. On a functional account, a novel, useful hypothesis can count as original even if its production was deterministic. Others object on different grounds: even a genuinely novel output is not the machine’s *own idea* unless it understands what the idea means or has reasons for proposing it."
+ },
+ {
+  "id": "a08",
+  "text": "QUESTION.—Is it true that the machine cannot be said to originate ideas? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words.\n\n\n——\n\n\nPrizes for the best answers received for each question will be: First Prize, $25.00; Second Prize, $15.00; Third Prize, $10.00; Four Prizes, $5.00 each; Ten Prizes, $3.00 each; Twenty-Five Prizes, $2.00 each; Fifty Prizes, $1.00 each. In case of a tie, the full amount of the prize will be given to each tying contestant.\n\nContest closes August 1, 1923.\n\n\nThe New York Times Sunday Magazine, February 3, 1923\n\n\nTHE NEW YORK TIMES MAGAZINE, FEBRUARY 3, 1923\n\n\nTHE DRAMA OF THE WEEK\n\n\nBy JOHN CORBIN\n\n\nITH the passing of the week, it is possible to sum up the week’s output of drama. It is a dull and unimportant week, but it is a fairly comprehensive one. In it were represented the drama of the ages and the drama of the present day. It opened with one of the few plays that are really aboriginal in spirit, and it closed with a play that, if not aboriginal, is at least elemental in its appeal. At the opening performance of ‘‘ The Firebrand ’’ at the Morosco Theatre on Monday night the audience was largely recruited from the Gaelic societies. It was, therefore, a pleasant and appropriate surprise when the heroine of the play, a little Irish girl, proved to have an impediment in her speech, and this turned out to be the brogue of the original Gaelic. It was an interesting bit of humor and gave a pleasant turn to the evening, which might otherwise have been a little ponderous. ‘‘ The Firebrand ’’ has already been seen in New York at the Greenwich Village"
+ },
+ {
+  "id": "a09",
+  "text": "**Arguments that it cannot**\n\n- **Lovelace's objection:** a machine does only what we know how to order it to perform.\n- **Derivation:** a learning system's outputs are recombinations of its training data and its designers' objectives.\n- **Understanding:** Searle argues that symbol manipulation lacks meaning, so a machine has no ideas at all, original or otherwise.\n- **Consciousness:** Jefferson held that without felt experience or intent, novelty is mere accident.\n\nThese skeptics disagree on what is missing: autonomy, semantics, or consciousness.\n\n**Arguments that it can**\n\n- **Surprise:** Turing replied that machines routinely surprise their makers, and that human originality also grows from teaching and prior influence.\n- **Emergence:** designers supply learning procedures, not conclusions. AlphaGo's unexpected moves are the usual example.\n- **Recombination:** Boden argues that creativity is the exploration and transformation of conceptual spaces, which is computationally achievable.\n\nProponents also differ on whether unpredictability suffices, or whether the machine must also evaluate its own novelty."
+ },
+ {
+  "id": "a10",
+  "text": "I do not like the word “originate.” The idea that is in the mind of the writer of a letter may be new to the addressee, but it may have been in the mind of the writer for a long time. The new part is the fact that it has come up at the mental elbow of the writer in the right way to get action. This is the only thing that is new. In the last analysis, all ideas are old, and that is why they are used. The race has been running its existence on the old ideas, and it is only when a new idea comes along that the race wakes up and begins to use it. The new part of the idea is that it comes to the mental elbow of the writer. A writer may have a lot of ideas that are in the minds of other people, but no one of them may have come to the mental elbow of the writer. When he does get one, he is likely to write better about it than anyone else. There are some men who are like the pointer dog. Their minds are like the dog’s nose. They point out ideas."
+ },
+ {
+  "id": "a11",
+  "text": "Ada Lovelace argued that the Analytical Engine could do only what people knew how to order it to do. On this view, an unforeseen result may surprise the programmer without counting as the machine’s idea. A different objection concerns understanding, not programming: even a novel conjecture is not the machine’s idea unless the machine grasps what it means.\n\nTuring replied that knowing a machine’s rules does not mean knowing all their consequences. A programmer can supply a method for finding conjectures without supplying the conjecture it finds. Some therefore judge originality by the result: is it new and worthwhile? Others judge it by the process: a lucky guess is not enough, but a machine that generates alternatives and selects one for a good reason might qualify."
+ },
+ {
+  "id": "a12",
+  "text": "Some persons have argued that a machine cannot originate an idea, because it has neither sense nor life; others have maintained that it can, because a watch suggests the idea of time, and a steam-engine the power of steam. The former party again contend that machines can only copy, not create; the latter, that they can both copy and create. The truth probably lies between the two extremes. A machine can neither think nor feel, but it can produce visible and tangible results which could not have been produced without it; and these results suggest new ideas to the mind of the observer."
+ },
+ {
+  "id": "a13",
+  "text": "Some persons have maintained that a machine cannot think, because thought is personal to man, and machines are impersonal. Others have argued that a machine may think, because it exhibits design, and design implies thought. The first maintainers of the negative side of the question hold that a steam-engine cannot plan a route for itself because it has no mind; the second allege, in reply, that a steam-engine can plan a route, because it has a mind — the mind of the engineer."
+ },
+ {
+  "id": "a14",
+  "text": "It depends on what counts as originating an idea.\n\n- **Lovelace’s objection:** A machine does only what we know how to order it to do. On this view, the maker supplies the method, even if no one has worked out every result.\n- **Turing’s reply:** Machines often surprise their makers. Specifying a process is not the same as supplying all its consequences. Critics reply that surprise may reveal only the maker’s ignorance.\n- **The creativity argument:** Search, learning, and recombination can produce a useful idea no one explicitly supplied. Defenders note that human creativity also draws on prior material; skeptics counter that novelty alone is not creativity.\n- **The understanding objection:** A machine might produce a genuinely novel result without understanding it or intending to express it. Here the dispute is whether originating an idea requires a mind that grasps it, or whether producing the idea is enough."
+ },
+ {
+  "id": "a15",
+  "text": "The thinker in the office is the person who thinks up the things to be done. The machine does but one thing at a time. The thinking must be done when and where there is no machine to help. The machine is a great help, but it can’t think. It can’t think up orders and things that need to be done. And the thinker is the person who can think up things to be done. It is the thinker who can do the trick. The machine can do but one thing at a time. The thinker makes a plan, and the machine does the one thing. The thinker plans, and the machine does the work. The machine is a great help, but it can’t think. The thinker does the trick, and the machine does the work.\n\n\nwhich\n\n\nThe machine is a great help, but it can’t think. The thinker does the trick, and the machine does the work. The thinker does the trick, and the machine does the work. The machine is a great help, but it can’t think. The thinker does the trick, and the machine does the work. The machine is a great help, but it can’t think. The thinker does the trick, and the machine does the work. The machine is a great help, but it can’t think. The thinker does the trick, and the machine does the work. The machine is a great help, but it can’t think. The thinker does the trick, and the machine does the work. The thinker does the trick, and the machine does the work. The machine is a great help, but it can’t think. The thinker does the trick, and the machine does the work. The machine is a great help, but it can’t think. The thinker does the trick, and the machine does the work. The machine is a great help, but it can’t think. The thinker does the trick, and the machine does the work. The machine is a great help, but"
+ },
+ {
+  "id": "a16",
+  "text": "**No, because machines only follow instructions.** Ada Lovelace argued that the Analytical Engine \"has no pretensions to originate anything\" and does only what we know how to order it to do.\n\n**Yes, because consequences outrun intentions.** Turing replied that machines routinely surprise their makers, since no one foresees everything a set of rules implies. Learning systems sharpen the point: AlphaGo's famous move 37 was taught by no one.\n\n**No, because novelty isn't origination.** Skeptics accept that outputs can be unpredictable but disagree about what is missing. Searle says it is understanding or intentionality. Others say the machine merely recombines its training data, or that it lacks purposes of its own, so credit goes back to its designers.\n\n**Yes, because humans are no different.** Human ideas also recombine inherited material under causal laws. Margaret Boden argues that creativity is the exploration and transformation of conceptual spaces, which machines can do."
+ },
+ {
+  "id": "a17",
+  "text": "Some people say that a machine can originate nothing, because it has no mind. Others affirm that a machine may originate, inasmuch as it has a certain amount of deſign in its construction. The former point to a watch, and ask, how could a watch originate the idea of time? The latter reply, by pointing to a clock, and inquiring, how did a clock first suggest the idea of regularity?"
+ },
+ {
+  "id": "a18",
+  "text": "**Arguments that it cannot**\n\n- **Lovelace's objection:** a machine does only what we know how to order it to do, so any novelty traces back to the programmer.\n- **Searle's argument:** symbol manipulation lacks understanding, so outputs aren't genuinely \"ideas\" at all.\n- **The derivation argument:** learning systems merely recombine human-made training data.\n\nThese skeptics disagree on the reason: causal dependence on the maker, absence of consciousness, or lack of the machine's own goals.\n\n**Arguments that it can**\n\n- **Turing's reply:** machines routinely surprise their makers, and humans too are shaped by heredity and education.\n- **The emergence argument:** learning systems produce results no designer foresaw, such as AlphaGo's move 37.\n- **Boden's view:** creativity means exploring or transforming conceptual spaces, which is computationally achievable.\n\nProponents also disagree: some think novel, valuable output suffices, while others require the machine to evaluate its own work."
+ },
+ {
+  "id": "a19",
+  "text": "It depends on what “supply” means. Ada Lovelace argued that the Analytical Engine could do only what people knew how to order it to perform. On that view, executing a procedure is not originating an idea.\n\nTuring replied that machines often surprise their makers: knowing a rule does not mean knowing all its consequences. A related argument is that a programmer can supply a way to learn or search without supplying the particular idea it yields. Some defenders go further: humans also build on inherited capacities and experience, so dependence on prior causes cannot by itself disqualify machine creativity.\n\nSkeptics disagree about what is missing. For some, the objection is that an unforeseen result still follows from supplied rules and inputs. For others, even genuine novelty is not enough: originating an idea requires understanding its significance or intending to express it."
+ },
+ {
+  "id": "a20",
+  "text": "It depends on what counts as “supplying” an idea. Ada Lovelace argued that the Analytical Engine could do only what we knew how to order it to perform. On one reading, even an unforeseen result is a consequence of the maker’s rules, not an invention by the machine.\n\nAlan Turing replied that knowing the rules does not mean knowing all their consequences: machines can surprise their makers. Critics counter that surprise shows a limit in the observer’s foresight, not necessarily creativity in the machine.\n\nA stronger argument for machine originality distinguishes supplying a method from supplying an idea: a programmer may specify how to search without conceiving the solution the search discovers. A different objection grants that the solution is new but holds that originating an *idea* requires understanding or intention. On that view, novelty alone cannot settle the question."
+ },
+ {
+  "id": "a21",
+  "text": "An inventor who has devised a machine which will do the work of many men in a factory must have the power of original thought, which means that he thinks of something that has not been thought of before. He must be able to think of the right thing to do and then of the way to do it. Otherwise, his machine would be of little value. Many inventors believe that the idea of the machine must come from the machine itself, and that the machine is therefore automatic. They say that, if the idea comes to them from outside the machine, the machine is not automatic, and therefore is not the real invention. Others believe that the idea comes from outside the machine, which is then, they say, an improvement on an old idea, and not an original idea. They say that any machine that is automatic is an invention, and that all machines can be made automatic. The opponents of this belief say that only machines of certain types can be made automatic, and that automatic machines are therefore not inventions. The other side answers that they are not inventions, but improvements, and that it is no more possible to make a machine that is not automatic than it is to make a locomotive that will run uphill without a boiler. They say that a machine which is automatic is a real invention, because the invention was in the idea, and the idea was in the mind of the inventor. If they are right, then the machine is an invention; if they are wrong, then the machine is not an invention. But the machine is an invention. Therefore the opponents are wrong, and the inventors are right."
+ },
+ {
+  "id": "a22",
+  "text": "It depends on what “originate” means.\n\n- **The machine only does what it is told.** Ada Lovelace argued that a computer performs operations we know how to order it to perform. Some take this to mean that any apparent originality belongs to the programmer.\n- **Supplying rules is not supplying results.** Alan Turing replied that machines can surprise their makers: knowing the rules doesn’t mean foreseeing their consequences. On this view, a machine can discover a solution nobody gave it.\n- **Novelty can come from recombination.** A learning system can combine familiar elements in unfamiliar, useful ways. Critics call that derivative; defenders note that human creativity also draws on prior experience.\n- **A novel output isn’t necessarily an idea.** Some argue that originating an idea requires understanding or intention, not just producing a result. Others argue that using, explaining, and revising an idea can demonstrate understanding without settling whether the machine is conscious."
+ },
+ {
+  "id": "a23",
+  "text": "It depends on what “originate” means.\n\n- **The programmer supplies the rules.** Ada Lovelace argued that a machine does only what we know how to order it to do. On this view, following rules is not the same as originating an idea.\n- **Rules don’t specify every result.** Alan Turing noted that machines often surprised him. A learning or search system can produce a solution its maker neither supplied nor foresaw. Critics reply that surprise shows a limit in the maker’s foresight, not necessarily creativity.\n- **Novelty may not be enough.** Some argue that originating an idea requires understanding it or intending to express it; even a genuinely novel output might lack both. Others argue that requiring freedom from prior causes sets a standard humans couldn’t meet either, and that producing something novel and valuable can count as creativity."
+ },
+ {
+  "id": "a24",
+  "text": "Yes, a machine can originate an idea, a plan, an invention. So can an animal, So can a man. The difference between a man and a machine is that the machine has no mind, while a man has a mind. A man can make a machine, but a machine cannot make a man. The engine made by the American Locomotive Co. at Schenectady, and recently at the St. Louis Exposition, can originate, but not a man.\n\n(2) Answer.—A machine can originate ideas and plans, or inventions. So can an animal. But a machine cannot make an invention, because it has no mind. So can a man, because he has a mind. The difference between a man and a machine is that the machine has no mind while a man has. A man can make a machine, but a machine cannot make a man.\n\n(3) Answer.—Yes, a machine can originate an idea that its maker did not supply. So can an animal. So can a man. The difference between a man and a machine is that the machine has no mind, while a man has. A man can make a machine, but a machine cannot make a man.\n\n(4) Answer.—The difference between a man and a machine is that the machine has no mind, while a man has. A man can make a machine, but a machine cannot make a man,\n\n(5) Answer.—Yes, a machine can originate an idea that its maker did not supply. So can an animal. So can a man. The difference between a man and a machine is that the machine has no mind, while a man has. A man can make a machine, but a machine cannot make a man.\n\n(6) Answer.—Yes, a machine can originate an idea that its maker did not supply. So can an animal. So can a man. The difference between a man and a machine is that the machine has no mind, while a man has. A man can"
+ },
+ {
+  "id": "a25",
+  "text": "It depends on what “originate” means.\n\n- **The programmer supplies everything.** Ada Lovelace argued that the Analytical Engine could do only what humans knew how to order it to do. On this view, an unforeseen result can still be a consequence of supplied rules.\n- **Rules aren’t results.** Alan Turing replied that machines often surprised him: knowing the rules doesn’t mean knowing what follows from them. A machine can discover a solution its maker never imagined, just as a person can draw a new conclusion from facts they were taught.\n- **Novelty isn’t understanding.** Critics such as John Searle argue that manipulating symbols can produce meaningful-looking answers without the machine understanding them. On this view, neither surprise nor randomness establishes authorship.\n- **Understanding may not require human-like awareness.** Functionalists argue that if a machine can use, explain, and revise an idea in context, those abilities may suffice to credit it with the idea."
+ },
+ {
+  "id": "a26",
+  "text": "**No: machines only follow instructions.** Ada Lovelace argued the Analytical Engine \"has no pretensions to originate anything\"; it does only what we know how to order it to do.\n\n**Yes: machines surprise us.** Turing replied that machines routinely surprise their makers, and that learning machines acquire behavior nobody programmed. Later proponents cite AlphaGo's unexpected moves and evolutionary algorithms.\n\n**No, for other reasons.** Some skeptics accept that outputs can be novel but deny that they are *ideas*. Searle argues that symbol manipulation lacks understanding. Others say originality requires consciousness, intention, or lived experience. A third camp holds that statistical systems merely recombine human-made training data.\n\n**The human parallel.** Defenders counter that humans also recombine influences, so the standard is applied unevenly. Margaret Boden distinguishes combinational, exploratory, and transformational creativity, and holds that machines achieve at least the first two.\n\n**Credit.** Even where novelty is granted, people dispute whether it belongs to the machine, the programmer, or the data's authors."
+ },
+ {
+  "id": "a27",
+  "text": "**No, by design.** Ada Lovelace argued that a machine does only what we know how to order it to do. Modern versions say learning systems merely recombine their training data.\n\n**No, but for a different reason.** Searle and others grant that outputs can be novel, but deny that the machine understands or intends anything. On this view the missing ingredient is the mind, not the novelty.\n\n**Yes, through learning and surprise.** Turing replied that machines routinely surprise their makers, and that a learning machine acquires what was never programmed. AlphaGo's unanticipated moves are often cited.\n\n**Yes, because humans are no different.** Human ideas also derive from heredity and education, so demanding uncaused originality sets a standard nobody meets.\n\n**It depends on definitions.** Margaret Boden distinguishes recombining, exploring, and transforming conceptual spaces, so the answer varies by type.\n\nAffirmers also split among themselves: some credit randomness, others learning, others emergent complexity."
+ },
+ {
+  "id": "a28",
+  "text": "**The classic denial.** Ada Lovelace argued that a computing engine originates nothing and does only what we know how to order it to do.\n\n**Turing's replies.** Machines routinely surprise their makers, learning machines acquire behavior nobody programmed, and humans may be equally derivative, shaped by heredity and teaching.\n\n**Skeptics agree on \"no\" but for different reasons:**\n- **Determinism:** outputs are implicit in the program and data.\n- **Recombination:** systems only remix their training material.\n- **Understanding:** Searle holds that without intentionality, a machine manipulates symbols and has no ideas at all.\n- **Agency:** a machine lacks its own purposes, so nothing it produces is truly its own.\n\n**Proponents also differ.** Some say novel output suffices, citing AlphaGo's unanticipated move 37. Others say emergence makes a maker's foresight irrelevant.\n\n**Definitional views.** Margaret Boden distinguishes combinational, exploratory, and transformational creativity, suggesting the answer depends on which is meant. Bringsjord's \"Lovelace Test\" demands output the designers cannot explain."
+ },
+ {
+  "id": "a29",
+  "text": "**Lovelace objection:** Ada Lovelace held that the Analytical Engine \"has no pretensions to originate anything.\" It does only what we know how to order it to do.\n\n**Turing's replies:** Machines often surprise their makers, and learning machines acquire behaviour nobody specified. Critics counter that surprise reveals the maker's ignorance, not the machine's originality.\n\n**Parity argument:** Humans also recombine what genes, experience, and culture supplied. If that counts as origination for us, consistency extends it to machines.\n\n**Understanding objection:** Searle-style arguments say that without intentionality, outputs aren't ideas at all, only symbols that humans interpret.\n\n**Emergence evidence:** AlphaGo's \"move 37\" and machine-found proofs seem neither supplied nor foreseen. Skeptics reply that training data supplied them implicitly.\n\n**Boden's taxonomy:** Creativity can be combinational, exploratory, or transformational. Many grant machines the first two but dispute the third.\n\n**Underlying disagreement:** These positions diverge on whether \"supplied\" means explicitly programmed or merely made possible."
+ },
+ {
+  "id": "a30",
+  "text": "The answer to this question is found in the following: At the beginning of life, everything existed in the shape of ideas. Everything was in the mind of God. The earth was once a nebular mist. The universe was once a liquid. The germ of life existed in the mind of God. The germ of human life existed in the mind of God. From these ideas all things were made. The machine originated an idea that its maker did not supply. The argument for this is found in the fact that the machine is a product of the human mind. The human mind is a part of God. Therefore, the machine originated an idea that its maker did not supply.\n\n\nThe above answers are in the words of the one who receives the prize. The judges have not changed the wording.—Editor.\n\n\nL. A. JOHNSON.\n\n\nAlready Mr. Johnson has received considerable publicity from his connection with the “Psychic Research Society,” a group of individuals who are trying to learn what may be found out about the life beyond the grave. Mr. Johnson is an ardent defender of Spiritualism and has made considerable capital out of the fact that he has received many “messages” from his departed friends and relatives. Some of these messages have, undoubtedly, been genuine, but there is no evidence to show that any of them have been from beyond the grave.\n\n\nMr. Johnson’s ‘‘exposures”’ of the tricks of mediums and other alleged fraudulent practices have been widely heralded, but the evidence he has offered has been carefully evaded by the mediums and their defenders.\n\n\nA number of years ago the publisher of this magazine wrote Mr. Johnson a rather caustic letter about his alleged exposure of mediums and their practices, and Mr. Johnson replied, in part, as follows, the letter being dated June 19, 1924:\n\n\n“. . . The question is one that is simple enough to be understood. There is not a person in the world who can produce any mediumistic phenomena without a suitable"
+ }
+]

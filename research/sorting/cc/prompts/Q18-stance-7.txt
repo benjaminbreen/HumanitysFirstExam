@@ -1,0 +1,257 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does operating machinery develop or diminish a worker's skill and judgment?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Diminishes: the skill and knowledge of the work pass to the machine or to management, and the worker is left to follow a routine.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "Diminishes: the skill of the work passes into the machine.",
+    "reason": "The worker is left to follow the machine's routine."
+   },
+   {
+    "id": "n3",
+    "claim": "Tending machines diminishes workers' inventive capacities.",
+    "reason": "Workers are prevented from understanding the whole process, and unused skill atrophies."
+   },
+   {
+    "id": "a2",
+    "claim": "Demanding machine-like precision dehumanises the worker.",
+    "reason": "Forcing human movements into the exactness of a tool absorbs attention and spirit and leaves no room for judgment."
+   },
+   {
+    "id": "a5",
+    "claim": "Diminishes: employers deliberately take the knowledge of the work from the workers.",
+    "reason": "Management keeps the knowledge and hands back only detailed instructions."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Develops: machine work trains attention, judgment, ingenuity or knowledge of a process.",
+  "positions": [
+   {
+    "id": "n4",
+    "claim": "Operating machinery develops a narrow type of skill.",
+    "reason": "A worker who stays on one machine develops thorough understanding of that specific process."
+   },
+   {
+    "id": "n5",
+    "claim": "Develops: tending a machine calls for attention, thought and judgment.",
+    "reason": "The machine takes the monotonous part of the work and leaves the part that needs judgment."
+   },
+   {
+    "id": "n6",
+    "claim": "Operating machines can develop ingenuity.",
+    "reason": "By tending machines, workers become good judges of how they can be improved."
+   },
+   {
+    "id": "n8",
+    "claim": "Machine work develops workers' skills.",
+    "reason": "Workers upskill as they progress to more complex machines."
+   },
+   {
+    "id": "n13",
+    "claim": "Operating machinery develops the worker's capacities.",
+    "reason": "Tending one machine is easy, and moving between machines varies the task and enlarges the worker's view of the whole."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Both, or it depends: on how the work is arranged, on the worker's role, on who controls the work, or on the worker.",
+  "positions": [
+   {
+    "id": "n9",
+    "claim": "Operating machines both develops and diminishes skills.",
+    "reason": "Skills favourable to the machine are developed, but other skills waste away."
+   },
+   {
+    "id": "n10",
+    "claim": "It depends on whether the worker understands the whole process.",
+    "reason": "Operating a machine without understanding undermines creativity and inventiveness, but education or varied experience can develop them."
+   },
+   {
+    "id": "n11",
+    "claim": "It depends on how varied the machines the worker operates are.",
+    "reason": "A monotonous process atrophies skill; doing several processes develops judgment."
+   },
+   {
+    "id": "n12",
+    "claim": "It depends on who controls the work and to what end.",
+    "reason": "Where owners seek cheap, obedient labour machines degrade the worker; under other arrangements they need not."
+   },
+   {
+    "id": "a6",
+    "claim": "It depends on the worker's role and how much real decision-making it leaves.",
+    "reason": "Overseeing and regulating machines develops judgment and self-direction; being one step in a line destroys them."
+   },
+   {
+    "id": "a7",
+    "claim": "Skill grows among some workers and shrinks among others.",
+    "reason": "Those who design, manage and repair machines gain skill; those who tend them lose it."
+   },
+   {
+    "id": "a8",
+    "claim": "It depends on the worker himself.",
+    "reason": "The machine offers chances to think, and the worker's mind grows only if he takes them."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "The worker's skill and judgment are not what matters: the thinking belongs to management, or most workers do not want work that needs thought.",
+  "positions": [
+   {
+    "id": "a3",
+    "claim": "The science of the work is beyond the worker.",
+    "reason": "The worker best suited to doing a job cannot grasp the science behind it, so management must supply that understanding."
+   },
+   {
+    "id": "a4",
+    "claim": "Repetitive work costs most workers nothing.",
+    "reason": "Most workers do not want to think and prefer jobs that need no thought; only creative minds suffer from repetition."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does operating machinery develop or diminish a worker's skill and judgment? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Operating machinery diminishes a worker's skill and judgment, because it renders unnecessary the thought and practice required to enable a man to do work well by hand. It makes him a mere unit in a system, instead of a responsible artisan."
+ },
+ {
+  "id": "a02",
+  "text": "Operating machinery does not diminish a worker's skill and judgment, because it compels him to think. Without thought skill cannot be acquired, and thought is a mental process."
+ },
+ {
+  "id": "a03",
+  "text": "Skill and judgment are increased by operating machinery, because the worker has only to do a small part of an action, instead of the whole of it. He learns to do that part quickly and well, and habit makes him steady and reliable."
+ },
+ {
+  "id": "a04",
+  "text": "Operating machinery does not diminish a worker's skill and judgment, because it compels him to think. In mere manual labour a man thinks little, and has little need to think; but he must needs think in order to tend complicated machinery successfully."
+ },
+ {
+  "id": "a05",
+  "text": "Skill and judgment are developed by operating machinery, because the worker must constantly compare what he is doing with a standard, and must necessarily be more quick to perceive whether his performance comes up to that standard than when he works without such assistance."
+ },
+ {
+  "id": "a06",
+  "text": "Operating machinery does not tend to develop a worker's skill and judgment, because it reduces the necessity for thought, and makes mere craftmanship sufficient. It also gives the workman a habit of working to gauge, instead of according to his own personal discretion. Reasns assigned are, this makes the man a bad judge of similarity and dissimilarity, and consequently unable to perceive quickly whether work is well done or ill done."
+ },
+ {
+  "id": "a07",
+  "text": "Operating machinery tends to diminish a worker's skill and judgment, because it enables an unskilled person to do work which formerly required skill."
+ },
+ {
+  "id": "a08",
+  "text": "Diminishing skill and judgment is the tendency of operating machinery, because the worker, being kept constantly at work of the same kind, has no opportunity of acquiring a general experience. General experience is the basis of skill and judgment."
+ },
+ {
+  "id": "a09",
+  "text": "Skill and judgment are developed by operating machinery, because the worker has to think quickly in an emergency, to adapt himself to swiftly changing conditions, and to compare new experiences."
+ },
+ {
+  "id": "a10",
+  "text": "Skill and judgment are developed by operating machinery, because the worker must constantly be on the alert to avoid accidents to himself and his fellows, and must exercise discretion in the speed at which he works. Long practice makes perfect in these respects."
+ },
+ {
+  "id": "a11",
+  "text": "Operating machinery increases a worker's skill and judgment, because it compels him to think. In learning to be a good operator, he must exercise care and thought, and so become more careful and thoughtful."
+ },
+ {
+  "id": "a12",
+  "text": "Skill and judgment are developed by operating machinery, because the worker must think quickly in an emergency, and because he has to perform exactly similar operations many times a day."
+ },
+ {
+  "id": "a13",
+  "text": "Diminishing skill and judgment is the natural result of operating mechanism, because the worker has less occasion to think, and because thoughts must precede actions. Consequently, the effect of machinery is to make workers automatic and mechanical."
+ },
+ {
+  "id": "a14",
+  "text": "Skill and judgment are developed by operating machinery, because the worker must constantly be on the alert to perform his part in the process swiftly and without mistake."
+ },
+ {
+  "id": "a15",
+  "text": "Operating machinery tends to diminish a worker's skill and judgment, because it reduces the necessity for the exercise of those faculties. Rudyard Kipling."
+ },
+ {
+  "id": "a16",
+  "text": "Sustained application to operating machinery tends to promote skill and judgment, because the worker acquires a thorough practical knowledge of the article he produces, and also learns to judge the rapidity of motion necessary for its perfection."
+ },
+ {
+  "id": "a17",
+  "text": "Operating machinery diminishes a worker's skill and judgment, because it compels him to do precisely similar things in precisely similar circumstances, and so prevents him from acquiring the power of varying his work to suit varying conditions."
+ },
+ {
+  "id": "a18",
+  "text": "Operating machinery diminishes a worker's skill and judgment, because it makes him dependent on automatic processes, instead of requiring from him personal thought and personal action."
+ },
+ {
+  "id": "a19",
+  "text": "Operating machinery developes skill and judgment, because the workman must constantly exercise care, thought, and discrimination in order to produce satisfactory results."
+ },
+ {
+  "id": "a20",
+  "text": "Operating machinery increases a worker's skill and judgment, because it compels him to think. In plain work, he must think what to do, and how to do it, in order to produce a uniform result; in work that requires variation, he must think how to vary it."
+ },
+ {
+  "id": "a21",
+  "text": "Operating machinery diminishes a worker's skill and judgment, because it renders unnecessary the exercise of so much mental activity."
+ },
+ {
+  "id": "a22",
+  "text": "Skill and judgment are developed by operating machinery, because the worker has to think quickly in an emergency, and has constantly to exercise choice between different ways of doing things."
+ },
+ {
+  "id": "a23",
+  "text": "Operating machinery certainly has a certain deadening effect upon a worker's skill and judgment, inasmuch as it relieves him of a good deal of mental strain. On the other hand, the very fact of being continually occupied with one kind of work tends to make him quick and dexterous in performance. The net result is that his efficiency is increased."
+ },
+ {
+  "id": "a24",
+  "text": "Operating machinery diminishes a worker's skill and judgment, because it relieves him of the necessity of thought, and thought is the basis of skill."
+ },
+ {
+  "id": "a25",
+  "text": "Skill and judgment are developed by operating machinery, because the worker must himself take an active part in directing the processes of which the machine is only the instrument."
+ },
+ {
+  "id": "a26",
+  "text": "Skill and judgment are increased by operating machinery, because the workman has less variety of work to think about, and so has more time to concentrate his mind on mastering the details of each separate job."
+ },
+ {
+  "id": "a27",
+  "text": "Skill and judgment are developed by operating machinery, because the workman who has to deal with it must think quickly in an emergency, and must be able to distinguish between what is right and wrong in a moment of perplexity."
+ },
+ {
+  "id": "a28",
+  "text": "Operating machinery diminishes a worker's skill and judgment, because it compels him to do mere repetition work, in which skill and judgment are of little use, in place of varying work, in which they are of great use."
+ },
+ {
+  "id": "a29",
+  "text": "Skill and judgment are developed by operating machinery, because the workman who has to do with it must think quicker and more accurately than the workman who does similar work by hand."
+ },
+ {
+  "id": "a30",
+  "text": "Operating machinery does not diminish a worker's skill and judgment, because it compels him to think. In so far it improves them."
+ }
+]

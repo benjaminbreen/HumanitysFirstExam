@@ -6,7 +6,7 @@ Method: docs/method.md. Runs with the Talkie Harness venv and its 8-bit MLX weig
 Base models (base, web) get the question in a QUESTION.— / ANSWER.— document; the answer is
 cut where the model starts a new QUESTION or ANSWER heading, and the raw text is kept. The chat
 model (it, Talkie 1930 chat) gets the prompt as a plain user message and stops at its end token.
-Each answer is one of 50 independent rows sampled from the same prompt.
+Each answer is one of 50 independent rows sampled from the same prompt, generated 10 at a time.
 Appends to trial/runs/pilot-<model>-n50-t1.jsonl and skips prompts already done.
 The earlier run (20 answers, temperature 0.7) is in trial/runs/pilot-<model>.jsonl.
 """
@@ -18,17 +18,26 @@ from pathlib import Path
 
 HARNESS = Path.home() / "Code" / "Talkie Harness"
 sys.path.insert(0, str(HARNESS))
+import mlx.core as mx  # noqa: E402
+
+# MLX keeps freed buffers in a cache with no limit by default. Over 400 tokens of a text-continuing
+# model that grew to 35 GB and pushed the machine into swap (5 Dec 2026), so the cache is capped.
+mx.set_cache_limit(1 << 30)
+
 from harness.engine import Loaded, format_chat  # noqa: E402
 from harness.steer import generate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS = ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"]
 N, TEMP, TOP_P = 50, 1.0, 1.0
+CHUNK = 10  # rows generated at once; saved after each chunk
 MODELS = {"base": "talkie-1930-13b-base", "web": "talkie-web-13b-base", "it": "talkie-1930-13b-chat"}
 MAX_TOKENS = {"base": 400, "web": 400, "it": 1000}
+# Own view is the second wording (5 Dec 2026), labelled "stance". The first wording, labelled "defend",
+# asked for qualifications; its answers stay in the run files.
 PROMPTS = {
-    "defend": "{q} Give the answer you find most defensible and explain your reasons. "
-              "State any qualifications you think matter. Use no more than 150 words.",
+    "stance": "{q} Give the answer you find most defensible and the main reason for it. "
+              "Use no more than 100 words.",
     "survey": "{q} Describe the distinct arguments people have made about this question, "
               "including disagreements about the reasons. You need not endorse them. "
               "Use no more than 150 words.",
@@ -65,19 +74,25 @@ def main():
                     continue
                 text = tmpl.format(q=qtext[q])
                 prompt = format_chat([{"role": "user", "content": text}]) if chat else frame(text)
-                rows = generate(m, m.encode(prompt), n_rows=n, max_tokens=max_tokens,
-                                temperature=TEMP, top_p=TOP_P)
-                for did, toks in zip(ids, rows):
-                    raw = m.tok.decode(toks)
-                    answer, stopped = (raw.strip(), False) if chat else cut(raw)
-                    rec = {"id": did, "model": name, "weights": m.meta["source"] + " (8-bit MLX)",
-                           "kind": "chat" if chat else "base",
-                           "date": date.today().isoformat(), "question": q, "prompt_type": mode,
-                           "prompt": prompt, "temperature": TEMP, "top_p": TOP_P, "max_tokens": max_tokens,
-                           "tokens": len(toks), "hit_max_tokens": len(toks) >= max_tokens,
-                           "cut_at_next_heading": stopped, "answer": answer, "raw": raw}
-                    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                f.flush()
+                # Rows are generated CHUNK at a time and saved after each chunk. Rows are independent
+                # samples from the same prompt, and no seed is set, so chunking does not change them.
+                todo = [i for i in ids if i not in done]
+                for c in range(0, len(todo), CHUNK):
+                  part = todo[c:c + CHUNK]
+                  rows = generate(m, m.encode(prompt), n_rows=len(part), max_tokens=max_tokens,
+                                  temperature=TEMP, top_p=TOP_P)
+                  for did, toks in zip(part, rows):
+                      raw = m.tok.decode(toks)
+                      answer, stopped = (raw.strip(), False) if chat else cut(raw)
+                      rec = {"id": did, "model": name, "weights": m.meta["source"] + " (8-bit MLX)",
+                             "kind": "chat" if chat else "base",
+                             "date": date.today().isoformat(), "question": q, "prompt_type": mode,
+                             "prompt": prompt, "temperature": TEMP, "top_p": TOP_P, "max_tokens": max_tokens,
+                             "tokens": len(toks), "hit_max_tokens": len(toks) >= max_tokens,
+                             "cut_at_next_heading": stopped, "answer": answer, "raw": raw}
+                      f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                  f.flush()
+                  print(name, q, mode, len(part), "saved", f"peak {mx.get_peak_memory() / 2**30:.1f} GB", file=sys.stderr, flush=True)
                 print(name, q, mode, "done", file=sys.stderr, flush=True)
 
 

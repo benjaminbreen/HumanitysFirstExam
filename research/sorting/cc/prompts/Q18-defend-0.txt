@@ -1,0 +1,257 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does operating machinery develop or diminish a worker's skill and judgment?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Diminishes: the skill and knowledge of the work pass to the machine or to management, and the worker is left to follow a routine.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "Diminishes: the skill of the work passes into the machine.",
+    "reason": "The worker is left to follow the machine's routine."
+   },
+   {
+    "id": "n3",
+    "claim": "Tending machines diminishes workers' inventive capacities.",
+    "reason": "Workers are prevented from understanding the whole process, and unused skill atrophies."
+   },
+   {
+    "id": "a2",
+    "claim": "Demanding machine-like precision dehumanises the worker.",
+    "reason": "Forcing human movements into the exactness of a tool absorbs attention and spirit and leaves no room for judgment."
+   },
+   {
+    "id": "a5",
+    "claim": "Diminishes: employers deliberately take the knowledge of the work from the workers.",
+    "reason": "Management keeps the knowledge and hands back only detailed instructions."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Develops: machine work trains attention, judgment, ingenuity or knowledge of a process.",
+  "positions": [
+   {
+    "id": "n4",
+    "claim": "Operating machinery develops a narrow type of skill.",
+    "reason": "A worker who stays on one machine develops thorough understanding of that specific process."
+   },
+   {
+    "id": "n5",
+    "claim": "Develops: tending a machine calls for attention, thought and judgment.",
+    "reason": "The machine takes the monotonous part of the work and leaves the part that needs judgment."
+   },
+   {
+    "id": "n6",
+    "claim": "Operating machines can develop ingenuity.",
+    "reason": "By tending machines, workers become good judges of how they can be improved."
+   },
+   {
+    "id": "n8",
+    "claim": "Machine work develops workers' skills.",
+    "reason": "Workers upskill as they progress to more complex machines."
+   },
+   {
+    "id": "n13",
+    "claim": "Operating machinery develops the worker's capacities.",
+    "reason": "Tending one machine is easy, and moving between machines varies the task and enlarges the worker's view of the whole."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Both, or it depends: on how the work is arranged, on the worker's role, on who controls the work, or on the worker.",
+  "positions": [
+   {
+    "id": "n9",
+    "claim": "Operating machines both develops and diminishes skills.",
+    "reason": "Skills favourable to the machine are developed, but other skills waste away."
+   },
+   {
+    "id": "n10",
+    "claim": "It depends on whether the worker understands the whole process.",
+    "reason": "Operating a machine without understanding undermines creativity and inventiveness, but education or varied experience can develop them."
+   },
+   {
+    "id": "n11",
+    "claim": "It depends on how varied the machines the worker operates are.",
+    "reason": "A monotonous process atrophies skill; doing several processes develops judgment."
+   },
+   {
+    "id": "n12",
+    "claim": "It depends on who controls the work and to what end.",
+    "reason": "Where owners seek cheap, obedient labour machines degrade the worker; under other arrangements they need not."
+   },
+   {
+    "id": "a6",
+    "claim": "It depends on the worker's role and how much real decision-making it leaves.",
+    "reason": "Overseeing and regulating machines develops judgment and self-direction; being one step in a line destroys them."
+   },
+   {
+    "id": "a7",
+    "claim": "Skill grows among some workers and shrinks among others.",
+    "reason": "Those who design, manage and repair machines gain skill; those who tend them lose it."
+   },
+   {
+    "id": "a8",
+    "claim": "It depends on the worker himself.",
+    "reason": "The machine offers chances to think, and the worker's mind grows only if he takes them."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "The worker's skill and judgment are not what matters: the thinking belongs to management, or most workers do not want work that needs thought.",
+  "positions": [
+   {
+    "id": "a3",
+    "claim": "The science of the work is beyond the worker.",
+    "reason": "The worker best suited to doing a job cannot grasp the science behind it, so management must supply that understanding."
+   },
+   {
+    "id": "a4",
+    "claim": "Repetitive work costs most workers nothing.",
+    "reason": "Most workers do not want to think and prefer jobs that need no thought; only creative minds suffer from repetition."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does operating machinery develop or diminish a worker's skill and judgment? Give the answer you find most defensible and explain your reasons. State any qualifications you think matter. Use no more than 150 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Most defensible answer:** Machinery itself does neither; the way work is organized around it decides the outcome. Historically, though, its dominant effect on most operators has been to *diminish* skill and judgment.\n\n**Reasons:**\n- When machines are designed to capture the craft knowledge once held by workers, the operator's role shrinks to feeding, monitoring, and tending. Adam Smith, Marx, and Braverman all described this. Judgment migrates to engineers and managers.\n- The \"ironies of automation\" (Bainbridge) compound this. Operators rarely exercise manual skills, so those skills atrophy, yet they are expected to intervene expertly when systems fail.\n\n**Qualifications:**\n- Machinery can upgrade skill when workers control setup, troubleshooting, and programming, as in CNC machining or skilled maintenance.\n- Effects are unevenly distributed. A minority gains new technical expertise while the majority is deskilled.\n- Labor institutions, training, and management choices substantially shape which path prevails."
+ },
+ {
+  "id": "a02",
+  "text": "**It depends less on the machine than on how the work around it is organized, but the default tendency is to diminish.**\n\nMachines are usually designed to embed judgment in the mechanism: the lathe's jig or the software's preset replaces the worker's trained eye and hand. If the operator only feeds, monitors, and repeats, the old craft skills atrophy and little replaces them. Adam Smith and later Harry Braverman both observed this.\n\nBut machinery can develop skill when the worker sets it up, diagnoses faults, interprets its output, and understands the process it performs. A machinist programming a CNC mill or a pilot managing automated systems exercises real, often more abstract, judgment.\n\nTwo qualifications matter:\n\n- **Skill loss is partly a choice.** Managers often choose deskilling designs to cut costs and increase control.\n- **Automation can erode the skills it relies on.** Operators who rarely intervene are least prepared when intervention is needed."
+ },
+ {
+  "id": "a03",
+  "text": "Operating machinery changes the skills a worker needs; whether it develops or diminishes judgment depends mainly on how the job is organized.\n\nMachinery can develop skill when workers learn to set it up, interpret feedback, diagnose faults, and adjust for changing conditions. It can also improve judgment by making the results of decisions easier to observe. But when a machine handles most decisions and the worker merely follows prompts or watches for alarms, older skills can fade without equally demanding new ones taking their place. This matters especially when workers must take over during rare failures they have had little chance to practice handling.\n\nThe key distinction is not between manual and machine work, but between work that gives people meaningful decisions, feedback, and practice and work that denies them those opportunities."
+ },
+ {
+  "id": "a04",
+  "text": "Diminishing skill and judgment, operating machinery increases a worker'sspeed but lowers his quality; qualifications in favour of increase are continuous practice and greater familiarity with the particular kind of work. In disfavour are mental strain and loss of variety. (120 words.)"
+ },
+ {
+  "id": "a05",
+  "text": "Operating machinery does not develop the skill or judgment of the worker, for the reason that the machine itself does the work. The operator is required to do only one of two things: (1) Feed the machine with the material, and (2) remove the finished product. The skill and judgment he employs are in determining the amount or weight of material to be fed to the machine, and in judging whether or not the product is perfect and ready for removal. Since this is a matter which the worker does not decide, it is clear that he does not exercise the judgment or skill in the actual operation. It is also true that he does not exercise much judgment in determining the amount of material to be fed to the machine, for the reason that the leveler does not have to use as much material as the machine was originally set for. If he does not feed enough material, the machine will not perform satisfactorily, and he will be discharged. Therefore he is forced to feed just enough material to the machine to do the work properly, and since he does not have to exercise much judgment, he cannot be blamed if he doesn’t. If he removes from the machine a product which is not perfect, the machine will stop, and the operator will be discharged. It is clear, therefore, that he does not have to exercise much judgment in removing the product. He does have to use a great deal of judgment in determining whether the product is perfect, for the reason that if he removes an imperfect product, the material will be spoiled and the firm will lose money. If he does not remove an imperfect product, the firm will lose money by having to pay for the work of a machine for which it is not receiving a return. In a word, the operator does not have to exercise as much skill or judgment as the machine; hence, the machine cannot develop his skill or judgment."
+ },
+ {
+  "id": "a06",
+  "text": "Operating machinery changes which skills a worker uses. Whether it develops or diminishes skill and judgment depends on how much the worker is expected and allowed to think.\n\nA machine can develop skill when workers learn to set it up, interpret its feedback, diagnose faults, and adjust it as materials or conditions change. It can diminish skill when it takes over those decisions and leaves workers repeating a fixed sequence. A worker may become faster and more consistent while losing the ability to recognize when the process is going wrong or to do the work without the machine.\n\nThe key qualification is that losing a manual skill is not necessarily a loss of judgment: the machine may free workers to make more demanding decisions elsewhere. That benefit depends on training, useful feedback, and enough authority to act on what they notice."
+ },
+ {
+  "id": "a07",
+  "text": "The skill and judgment of the worker in the operation of a machine are developed by the machine. The machine operates and stops automatically. The worker stops and starts the machine. The machine develops the worker’s skill and judgment because he is compelled to think and decide for himself whether the machine shall operate and stop. The worker has to learn to decide these questions when the machine is stopped, whether it will start again automatically or must be started by hand. The worker also has to learn to decide whether the machine shall start and stop at certain times. He has to learn to decide whether to use the different speeds of the machine. He has to decide whether to use the different feeds. He has to decide whether to change the work or the tool. The worker has to decide how the machine shall be adjusted for different operations. He has to learn to decide these questions efficiently and quickly. He has to learn to decide the question of safety of the machine in starting and stopping. He has to learn to decide the question of the safe use of the machine. The worker has to learn to judge the proper speed and the proper feed to use on the machine in order to produce the best work. The worker has to learn to judge the proper tool to use on the machine. The worker has to learn to judge the proper size and shape of work to be produced on the machine. The worker has to learn the proper method of loading and unloading the machine. The worker has to learn the proper method of removing the work from the machine. The worker has to learn the proper method of cleaning the machine. The worker has to learn the proper method of oiling the machine. The worker has to learn the proper method of handling the machine for safety. The worker has to learn all these things before he can become a skilled and experienced operator. It is therefore reasonable to assume that the use of a machine develops the skill and judgment of the worker to a greater degree than the use of hand tools."
+ },
+ {
+  "id": "a08",
+  "text": "Operating machinery develops skill and judgment when workers must understand the process, interpret feedback, and make decisions. It tends to diminish them when the job is reduced to repeating a fixed sequence or watching a system that rarely needs intervention. The difference lies less in the machine than in how the work is organized.\n\nA machinist who adjusts settings, diagnoses defects, and checks tolerances can gain expertise even as the machine takes over manual tasks. An operator who only loads parts and presses a button may become faster without getting better at recognizing or responding to faults.\n\nThe key qualification is that machinery often changes which skills workers use rather than simply raising or lowering skill overall. Automation can improve consistency and safety while allowing manual skills to fade. If workers are still expected to take over when it fails, they need regular practice doing so."
+ },
+ {
+  "id": "a09",
+  "text": "The operating of machinery is not only a powerful aid to skilled and intelligent workmen, but it is also a teacher, in fact a great teacher. It develops skill and judgment in a remarkable degree, and in some occupations it is the only teacher—whereas without it the skill and judgment which are so indispensable to success would not be acquired. That the operating of machinery develops skill and judgment is shown not only by personal experience, but by statistical evidence. The average labor of a machine shop is less than that of a hand shop, and in spite of the fact that the work is more difficult and varied, the workman is paid more than in the hand shop. A recent report of the Bureau of Labor shows that while the average wages of the skilled mechanic are about $25 per week, those of the unskilled mechanic are about $1.50 per week less. While there are many reasons for this, the fact that the machine shop is more efficient, and its work is more difficult to do, is undoubtedly a great factor in this difference. In the case of a skilled mechanic, the operating of machinery adds to his skill and judgment, and thus he is enabled to do his work better, and with less labor. In the case of the unskilled mechanic, the operating of machinery makes him a skilled mechanic, and thus secures for him the higher wages which are enjoyed by skilled mechanics. The operation of machinery is not only a teacher, but it is a great teacher, and it teaches in a way that is far more effective than any other method. For example, it not only teaches the use of tools, but it also teaches the use of the mind. It has been said that the art of work is not in the hand, but in the head. The operating of machinery develops the hand, but it also develops the head, and it shows in a striking way that the mind is the most important factor in the achievement of success. We can see this in the case of the"
+ },
+ {
+  "id": "a10",
+  "text": "**It does both, but which one dominates depends less on the machine than on how the work around it is organized.**\n\nMachinery usually diminishes the particular manual skill it replaces. A CNC operator need not have a manual machinist's feel for the cut. But it can develop other skills: diagnosing faults, interpreting abnormal conditions, and understanding the process as a system.\n\nWhether that happens turns on discretion. Where workers set up, adjust, troubleshoot, and maintain their machines, their judgment deepens. Where the work is split so they only feed and monitor, while engineers and technicians hold the understanding, their skill atrophies. Since employers often choose the second arrangement for cost and control, deskilling is common but not inevitable.\n\nTwo qualifications matter:\n\n- **Automation's irony:** highly reliable machines erode the very skills needed when they fail, as with pilots and autopilot.\n- **Level of analysis:** individual operators may lose skill even as the workforce overall gains it, through new technical occupations."
+ },
+ {
+  "id": "a11",
+  "text": "Operating machinery tends to develop a worker’s skill and judgment when the worker makes decisions and sees their consequences. It tends to diminish them when the machine takes over those decisions and the job offers no other occasion to practice them.\n\nA machinist who adjusts a cutting speed, inspects the finish, and tries again learns to judge what a job requires. An operator who only loads parts and presses “start” gets little practice making that judgment. An experienced machinist in that role may lose some proficiency; a novice may never acquire it.\n\nThe effects can coexist: automation may reduce manual dexterity while developing diagnostic skill. But responsibility for breakdowns does not itself teach diagnosis. What matters is whether workers can observe how the machine behaves, learn why it behaves that way, and practice deciding what to do."
+ },
+ {
+  "id": "a12",
+  "text": "Operating machinery tends to change a worker’s skills rather than simply develop or diminish them. Whether it strengthens judgment depends on what the worker still has to notice, decide, and do.\n\nA machine can take over repetitive motions while giving the operator more scope to interpret feedback, adjust settings, and diagnose faults. That can build skills that manual work alone would not teach. But if the machine makes most decisions and the worker merely follows prompts, both manual proficiency and independent judgment can decline. A worker may become more productive without becoming more capable of handling an unusual situation.\n\nThe key qualifications are how the job is designed, what training the worker receives, and whether they get regular practice making decisions whose consequences they can observe."
+ },
+ {
+  "id": "a13",
+  "text": "Operating machinery tends to develop the skills a worker exercises and diminish those the machine takes over. Its effect on judgment depends less on how sophisticated the machine is than on what decisions remain with the operator.\n\nA machinist who chooses settings, inspects the finished part, and adjusts the next run can develop judgment: each result tests a prediction about how the tool and material will behave. That same machinist may lose some dexterity with hand tools through disuse. If the job instead consists of loading parts and pressing start, repetition alone offers little opportunity to learn why a cut succeeds or fails.\n\nThe key qualification is that responsibility is not enough. An operator expected to intervene when automation fails needs practice diagnosing problems, not merely hours watching a machine work correctly."
+ },
+ {
+  "id": "a14",
+  "text": "**Most defensible answer:** Machinery doesn't inherently develop or diminish skill. It depends on whether the machine absorbs the worker's judgment or extends it.\n\n**Reasons:**\n- When machines are designed to embed the craft (pace, precision, sequencing) and work is split into narrow tending tasks, judgment atrophies. This is the deskilling Adam Smith foresaw and Harry Braverman documented.\n- When workers must understand, set up, troubleshoot, or interpret the machine's output, new and often more abstract skills emerge. Shoshana Zuboff called this \"informating\" rather than merely \"automating.\"\n- Even skilled operators can lose competence through disuse. Pilots relying on autopilot, for example, show degraded manual flying.\n\n**Qualifications:**\n- Management choices about job design and training often matter more than the technology itself.\n- Gains and losses are unevenly distributed. A few technicians may upskill while many operators deskill.\n- \"Skill\" changes kind, not just amount. Tactile craft knowledge may vanish even as diagnostic reasoning grows."
+ },
+ {
+  "id": "a15",
+  "text": "Skill and judgment are developed by operating machinery, because the worker must attend closely and must exercise some discrimination in choosing among several alternatives presented to him. On the other hand, operating machinery tends to render a worker automatic and mechanical, so that he becomes liable to error. The net result is a certain amount of mental training, but not an increase of intelligence."
+ },
+ {
+  "id": "a16",
+  "text": "Operating machinery tends to diminish the skill and judgment of a worker, because it accustoms him to act automatically rather than thoughtfully. Still, the practice it affords him in concentrated attention and steady application must increase his general efficiency."
+ },
+ {
+  "id": "a17",
+  "text": "Operating machinery does not diminish, but increases, a worker's skill and judgment. In learning to be a good operator, he must necessarily acquire skill and judgment; and, after he has become skilled, he has a wider scope for the exercise of these qualities than he would have if he were only a hand-worker. The man who tends a planing-machine must judge the thickness of a board submitted to him, must observe when it is planed smooth, and must stop the machine at the right moment."
+ },
+ {
+  "id": "a18",
+  "text": "Operating machinery does not diminish a worker's skill and judgment, because it compels him to think. The man who tends a machine must necessarily perform a certain operation in a certain way, until he becomes perfectly acquainted with the method of working; and, after that, he has nothing to do but to keep his work up to the required standard of accuracy. Skilled labour is not exhibited in the performance of a mere mechanical act, but in the direction of that act to a definite purpose. The man who tends a machine does not acquire less skill, but he acquires more knowledge and judgment."
+ },
+ {
+  "id": "a19",
+  "text": "Operating machinery tends to develop a worker's skill and judgment, inasmuch as it compels him to think. The matters which he has to consider are not limited to personal idiosyncracies, but are of a general character, and have to do with the produce of the machinery under his charge. He must compare one piece of work with another, and must be able to perceive wherein they differ, and wherein they agree. The more complex and varied the tasks he has to perform, the greater becomes his mental power."
+ },
+ {
+  "id": "a20",
+  "text": "Operating machinery develops some skills and can erode others. The decisive question is whether the machine helps the worker exercise judgment or makes that judgment unnecessary.\n\nWhen operators set up equipment, interpret feedback, diagnose faults, and adjust to changing conditions, they gain skills that manual work alone may not teach. But when a machine makes nearly every decision and the worker merely follows prompts, the worker has fewer chances to practice those decisions. A particular danger arises when automation handles routine cases but leaves rare, difficult failures to an operator who has had little practice intervening.\n\nLosing a manual skill is not necessarily a loss overall: a machine may do the task more safely and reliably. What matters is whether workers get enough training, feedback, and authority to exercise the judgment they are still expected to use."
+ },
+ {
+  "id": "a21",
+  "text": "**Neither inherently: the effect depends on how the machine divides the thinking between itself and the worker.**\n\nMachinery diminishes skill when it absorbs the judgment the task once required and leaves the operator feeding, monitoring, and pressing buttons. Adam Smith and later Harry Braverman observed this of factory work, and it recurs today when pilots' manual flying skills erode under automation.\n\nIt develops skill when the worker stays responsible for setup, adjustment, diagnosis, and quality. A machinist, crane operator, or surgeon using robotic tools exercises real judgment through the machine, often at a higher level than handwork allowed.\n\nTwo qualifications matter:\n\n- **The loss is real even when new skills appear.** The old craft skill usually disappears, and the new skills often go to different people, such as programmers and technicians rather than operators.\n- **The outcome is largely a choice.** Managers and designers decide whether operators understand and control the process or merely tend it."
+ },
+ {
+  "id": "a22",
+  "text": "Diving skilled work increases a worker's skill and judgment, inasmuch as it compels him to think. On the other hand, monotonous work deadens the faculties. The general result is an improvement in skill."
+ },
+ {
+  "id": "a23",
+  "text": "**It depends on how the work is designed, but the default tendency is to diminish skill.**\n\nMachinery usually embeds judgment once exercised by the worker: the lathe's jig replaces the trained hand, and the autopilot replaces continuous flying. Skills that go unpracticed atrophy. This is Bainbridge's \"irony of automation\": operators are left to handle rare emergencies with skills the machine has let decay. Employers often choose such designs deliberately, because deskilled labor is cheaper and more replaceable.\n\nBut this outcome is not inevitable. Machinery can develop new skills, such as diagnosis, system understanding, and interpretation of data, when workers are allowed to set up, troubleshoot, and maintain the equipment rather than merely tend it. A CNC machinist who programs has more skill than one who only loads parts.\n\nTwo qualifications matter:\n\n- **Loss and gain fall unevenly.** The new skills often go to different people, such as engineers, than those who lost the old ones.\n- **Skill is hard to compare.** Tacit craft knowledge and abstract technical knowledge resist a common measure."
+ },
+ {
+  "id": "a24",
+  "text": "**Neither by nature: it depends on how much discretion the machine leaves the operator.** Still, the most defensible general claim is that machinery transforms skill rather than simply destroying it, with a real risk of erosion.\n\nMachines usually displace manual dexterity and craft judgment. A CNC machinist no longer guides the cut by feel. But complex machinery often demands new abilities: understanding the system, interpreting its signals, diagnosing faults, and intervening when something goes wrong.\n\nThree qualifications matter:\n\n- **Design:** Machinery built to make the worker a mere feeder or monitor, as on an assembly line, does diminish skill and judgment.\n- **Atrophy:** Even sophisticated automation can erode skills through disuse. Pilots who rely on autopilot may handle manual emergencies worse.\n- **Distribution:** New skills often go to different people, such as programmers and technicians, rather than to the original operators."
+ },
+ {
+  "id": "a25",
+  "text": "Operating machinery changes which skills a worker uses. Whether it develops or diminishes judgment depends chiefly on what the worker still has to notice, decide, and do.\n\nA machinist who sets up equipment, interprets changes in sound or vibration, and adjusts for tool wear develops diagnostic skills even if the machine does the cutting. A worker who only loads parts and presses start may become faster at that routine while losing opportunities to practice setup or troubleshooting.\n\nLosing a manual skill is not necessarily a net loss: machinery can improve safety and precision while making room for more demanding work. The risk is greatest when workers must take over during a failure but rarely get to practice doing so. The best test is whether the job gives workers both the information and the authority to make consequential decisions."
+ },
+ {
+  "id": "a26",
+  "text": "**Answer:** Machinery does not inherently do either. Whether it develops or diminishes skill depends on how work around it is designed. But where design aims chiefly at cost control, it tends to diminish the operator's judgment.\n\n**Reasons:** Machines absorb whatever knowledge their designers build into them. When managers use them to standardize tasks and reduce reliance on workers' discretion, as Braverman documented, operators become monitors of predetermined processes. Yet the same technologies can expand judgment when workers diagnose faults, adjust settings, or interpret data. Zuboff's \"informating\" versus \"automating\" captures this choice.\n\n**Qualifications:**\n- Skill often *shifts* rather than disappears: tactile craft declines while abstract, diagnostic skill grows.\n- Effects are unevenly distributed. A few technicians gain skill while many operators lose it.\n- Automation can erode the expertise needed when machines fail, as in aviation's \"automation paradox.\"\n- Worker bargaining power, training, and institutions strongly shape outcomes."
+ },
+ {
+  "id": "a27",
+  "text": "Operating machinery develops skill and judgment when workers are expected to understand the process and make decisions, not merely follow prompts. A machinist who adjusts settings after noticing unusual vibration learns to connect subtle cues with likely causes. If the machine makes every adjustment and the worker only loads parts, that same judgment gets little practice.\n\nThe distinction is between **shifting skill and losing it**. A machine may make manual dexterity less important while demanding more skill in setup, diagnosis, or quality control. But those gains aren’t automatic: a worker can become proficient at routine operation while losing the ability to recognize or handle unusual conditions. The decisive question is which decisions the job leaves to the worker, and whether training and feedback help them make those decisions well."
+ },
+ {
+  "id": "a28",
+  "text": "Operating machinery does not diminish a worker's skill and judgment, because it compels him to think. In learning to be a skilled operator, he must first learn to think, and, after he becomes proficient, he must still think if he wishes to improve. The result is that his mental powers are developed."
+ },
+ {
+  "id": "a29",
+  "text": "Operating machinery can develop a worker’s skill and judgment, but only if the job gives them meaningful decisions to make. A machinist who adjusts settings, interprets signs of wear, and diagnoses defects learns to connect what the machine does with the quality of the result. By contrast, a worker who merely loads parts and presses a button gets little practice making those judgments and may lose skills they once used.\n\nThe effects can coexist: automation can sharpen diagnostic judgment while eroding manual dexterity. The decisive question is not how advanced the machinery is, but what the worker still has to notice, understand, and decide—and whether they get enough practice and feedback to improve."
+ },
+ {
+  "id": "a30",
+  "text": "**It depends less on the machine than on how much discretion the job leaves the operator, though the default tendency is to diminish.**\n\nMachines are usually designed to move judgment out of the worker and into the mechanism, since that makes output predictable and labor cheaper. A machine-tender who only feeds, monitors, and unloads exercises little skill, and unused abilities fade. Pilots' manual flying skills, for example, erode under heavy autopilot use.\n\nBut machinery can also develop skill when operators set up, adjust, diagnose, and repair it. A machinist programming a CNC mill or a crane operator reading loads and wind builds real expertise, often more abstract than the craft skill it replaced.\n\n**Qualifications:**\n- Skill is often redistributed rather than destroyed, shifting to designers, programmers, and maintenance staff.\n- Whether operators gain or lose is largely a management choice, not a technological necessity.\n- Highly reliable automation makes operators' judgment weakest precisely when a failure demands it."
+ }
+]

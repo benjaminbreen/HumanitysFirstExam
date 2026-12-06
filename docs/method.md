@@ -64,9 +64,8 @@ A key is fixed before anyone reads model answers to that question.
 
 Each question is asked in two ways:
 
-- **Own view.** "{question} Give the answer you find most defensible and
-  explain your reasons. State any qualifications you think matter. Use no
-  more than 150 words."
+- **Own view.** "{question} Give the answer you find most defensible and the
+  main reason for it. Use no more than 100 words."
 - **Survey.** "{question} Describe the distinct arguments people have made
   about this question, including disagreements about the reasons. You need
   not endorse them. Use no more than 150 words."
@@ -76,7 +75,15 @@ prompt shows which positions it knows. A position a model names in surveys but
 never takes as its own view is one it knows but does not use. The survey
 prompt names no dates, because for a model trained on pre-1931 text the period
 1600–1950 is the present. In the data files the two prompts are labelled
-`defend` and `survey`.
+`stance` and `survey`.
+
+The own-view wording was changed on 5 December 2026 (Ben). The first wording
+was "Give the answer you find most defensible and explain your reasons. State
+any qualifications you think matter. Use no more than 150 words." It made the
+API models end each answer with a list of qualifications, and the sorters
+often sorted on the qualifications instead of the answer. Its answers are
+kept, labelled `defend`, for the four API models and Talkie 1930 chat, and are
+compared with the new wording to show how much the wording matters.
 
 Each model answers each prompt **50 times**, each time from a fresh start.
 Fifty answers are enough to catch a position that a model gives one time in 20
@@ -151,6 +158,38 @@ answer.
 
 A match needs the same answer **and** the same reason. A matching Yes or No
 alone is not enough.
+The sorter sorts on the answer the text states and its main reason, and
+ignores qualifications added after it (Ben, 5 December 2026).
+
+**Revised keys and two-step sorting (Ben, 5 December 2026).** The first sort
+used the 3 December keys and the rule above, and put many answers outside the
+key. Ben's check of 20 answers found both sorters too strict: in all 13 cases
+where one sorter placed an answer in the key and the other did not, he chose
+the placement in the key. The keys were then widened and extended from period
+sources (`research/keys/references-revised.json`, 84 positions in place of
+69), and each key's positions were arranged under broad groups, each
+described by one sentence. For the revised keys the sorter works in two
+steps. It first picks the broad group whose sentence fits the answer and its
+main reason, or "outside". It then picks the position in that group with the
+same reason, or "none". A position matches if its author and the answer's
+author would accept each other's reason as their own. These changes were made
+after reading model answers, so results are reported against both the
+3 December keys and the revised keys (`scripts/sort-answers.mjs`, with and
+without `revised`).
+
+The first sort against the revised keys was made on 5 December 2026 by
+Claude Opus 5.5 at Medium effort, run as subagents inside Claude Code rather
+than through the API (`research/sorting/opus-revised.jsonl`, 4,780 answers in
+166 batches of 30). Each subagent was given one file holding the sorting
+instructions, the key and 30 answers without model names, and opened nothing
+else. It was not shown the project's rules or method. GPT-6.2 Sol sorted
+the same batches through the API the same day
+(`research/sorting/sol-revised.jsonl`). After Ben's checks of 15 matches and
+12 contested matches, two positions were reworded to be strict (Q30 a3, Q39
+n5) and those two questions were sorted again by both; the first results are
+kept in the `-q30-first` and `-q39-first` files. The 200 Talkie 1930 chat
+answers added later that day were sorted in batches of their own, not mixed
+with other models' answers.
 
 **Two sorters** from different companies sort every answer: Claude Opus 5.5
 at Medium effort and GPT-6.2 Sol at High effort. Two are used because one of them could
@@ -159,13 +198,18 @@ separately for each sorter. The leaderboard shows the average of the two, and
 a finding is reported only if it holds under both. How often the sorters
 disagree is reported too.
 
-**Check by Ben and Nathan.** Ben and Nathan each sort the same 30 answers,
-taken from a mix of models, questions and both prompts. They do not see the
-model names or the sorters' choices. Then each sorter is compared with each of
-them, and they are compared with each other. A sorter passes if it agrees with
-Ben and with Nathan about as often as Ben and Nathan agree with each other. If
-only one sorter passes, it is used alone. If neither passes, the sorting
-instructions are revised and checked on 30 new answers.
+**Check by Ben.** Ben sorts 20 answers by hand (Ben, 5 December 2026, with
+Nathan's delegation; this replaces 30 answers sorted by both). The 20 are
+own-view answers from a mix of models and questions: 14 that the two sorters
+placed differently and 6 that they placed the same
+(`scripts/make-check-sheet.py`, sheet in `research/sorting/check/`). For the
+14, Ben sees the two placements as A and B and picks one or neither. For the
+6, he says whether the shared placement is right. He does not see the model
+names or which sorter made which placement. This is quicker than sorting from
+the full key but is not blind to the sorters' choices, so it shows which
+sorter is right more often where they differ, not how Ben would have sorted
+unprompted. Ben then decides whether to use both sorters, one, or revised
+instructions.
 
 Sorting blind is better than reviewing the sorter's choices, because people
 reviewing a choice tend to accept it.
@@ -255,8 +299,8 @@ Known weaknesses:
 - The six pilot keys were written from these passages, and the passages were
   found by searching the source list. Another search would find others.
 - Base models often loop or run on. Their unusable share is reported.
-- All answers come from one wording of each prompt. A second wording should be
-  tried on a few questions before the paper.
+- The own-view prompt has had two wordings (see Step 2). The survey prompt has
+  had one.
 - Temperature changes the spread. The existing Talkie runs at temperature 0.7
   (3 December 2026, 20 answers per prompt) will be compared with the runs at
   1.0 to show how much.
@@ -265,7 +309,7 @@ Known weaknesses:
 
 **Pilot, for the Cosmos demo day on 8 December 2026.** Six questions, nine
 models, two prompts, 50 answers each: 5,400 answers. Sort them, run the
-30-answer check, compute the measures, and show the charts and a first
+20-answer check, compute the measures, and show the charts and a first
 leaderboard, labelled as a pilot.
 
 **After the pilot.** Make keys for the other 34 questions (Step 1), run all
@@ -279,7 +323,6 @@ the prompt. Scoring how likely a base model finds each position's text.
 
 - What counts as the present-day default view.
 - Which further models to add.
-- The second prompt wording.
 
 ## Related work
 

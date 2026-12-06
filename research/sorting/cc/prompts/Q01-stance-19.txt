@@ -1,0 +1,223 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Can a machine originate an idea that its maker did not supply?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: everything a machine produces is fixed by what its maker built in and supplied.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "No: a machine only works out what its maker built in and supplied.",
+    "reason": "A result that surprises us was already fixed by its design and its data."
+   },
+   {
+    "id": "n4",
+    "claim": "Machines can't originate ideas because they are extensions of humans.",
+    "reason": "They require humans to be built, supplied and used, so anything they do ultimately comes from the human organism."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: originating needs a mind (reason, will, initiative), and a machine has none.",
+  "positions": [
+   {
+    "id": "n2",
+    "claim": "No: a machine cannot set its own problems or choose what to work on.",
+    "reason": "It has no initiative."
+   },
+   {
+    "id": "n3",
+    "claim": "No: originating needs a mind, and a machine has none.",
+    "reason": "A machine is matter arranged by someone else, without reason, will, feeling or consciousness."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: a machine can produce results its maker did not foresee or supply.",
+  "positions": [
+   {
+    "id": "n5",
+    "claim": "Yes: a machine can work out consequences its maker never drew.",
+    "reason": "Its results can be unforeseen by the maker and can surprise him."
+   },
+   {
+    "id": "a1",
+    "claim": "Yes: a machine that learns from experience can come to outdo its maker.",
+    "reason": "It takes its content from the world and not from its maker."
+   },
+   {
+    "id": "a2",
+    "claim": "Yes: thinking and making are themselves mechanical.",
+    "reason": "Machines select, adapt and decide, and the brain is a machine."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Not yet: machines cannot do this now, but nothing rules it out later.",
+  "positions": [
+   {
+    "id": "n7",
+    "claim": "It could be possible in the future, but not now.",
+    "reason": "There is no reason to think machines may not develop further and then be able to do so."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It turns on what originating is: no one creates from nothing, or new ideas come from the invention itself.",
+  "positions": [
+   {
+    "id": "n6",
+    "claim": "No one and nothing can truly originate an idea as such.",
+    "reason": "Human ideas and inventions are combinations and adaptations of what has already been given."
+   },
+   {
+    "id": "n8",
+    "claim": "Ideas can originate from the invention without authorship by machine or inventor.",
+    "reason": "The invention itself releases unintended new ideas and feelings."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Can a machine originate an idea that its maker did not supply? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Yes. Because when a machine possesses generative rules, access to data, and some non-deterministic element (e.g., pseudo-random seeds or chaotic sensor noise), it can produce propositions that were neither explicitly stored nor foreseen by its designers. The maker supplies only the method for recombination; the concrete constellation that emerges depends on run-time contingencies, so particular ideas are not pre-enumerated in the program or its training data—they are genuine novelties originated by the system itself."
+ },
+ {
+  "id": "a02",
+  "text": "Yes. A learning machine supplied only with general rules (e.g., back-propagation, mutation, stochastic search) can ingest open-ended data and recombine it in ways its designer never enumerated or foreseen. Because the programmer specifies procedures, not every possible outcome, the machine can reach regions of the state space that were neither represented in its training set nor imagined by its maker; selecting one of those novel states is, functionally, the origination of a new idea."
+ },
+ {
+  "id": "a03",
+  "text": "Yes, a machine can originate an idea that its maker did not supply. Modern AI systems, particularly those based on machine learning, can generate novel outputs by combining and extrapolating from data in ways their creators did not specifically anticipate. While the underlying mechanisms and data are human-supplied, the specific content of new ideas—such as creative text, strategies, or solutions—can be unforeseen by the maker. Thus, machines can originate ideas not directly given by their creators, though within the constraints of their programming and training data."
+ },
+ {
+  "id": "a04",
+  "text": "Aside from his creative ability on any machine a superintendent must know his business. He must be an electrical engineer and able to run the machine. He must see that no part fouls. He must regulate routine unless the foremen are able to do their own delegating.\n\nAt times this delegation leads to abuses because the foreman at times does not know that his own work is not his boss’s. Often, however, this stewardship applies to a foreman only in determining the quality, amount and character of work and not to detail of routine or the instruction of the operator.\n\nNever transfer a foreman out of his own province. If he is a factory foreman, keep him with factory detail, including routing and coaching. If he is an office foreman, assign him to office detail and leave loading, unloading, billing, etc., to factory detail foremen. If the loading and shipping detail foreman is an office man, give him office work.\n\nSome industries have divided the authority of the foreman between the employing or works foreman and the control, rating and firing man. If this latter has the same power and can deal with the men and the women on machines as another foreman, then he is a foreman, and may give some instructions and call some men for talk or for routine correction on what yea see him do. :\n\nWilkie mining company has an electric winder for the mine. I am general superintendent of mines. The services of the superintendent of the unit who supervises the winder are in general needed inside the mine.. When he wants to regulate the load he needs to go\n\n\nGive the reason for your conclusions. .\n\n\n896\n\n\ndown the slope and this takes time that he can well afford to’ put on supervision, inspection and other electrical work than regulation.\n\nBefore answering this question I should like to know what authority the textile manufacturer is willing to leave to the textile engineer and if his superstructure includes inspection, supervision and repair. Has the inspector a seven-hour day to see that 1,400"
+ },
+ {
+  "id": "a05",
+  "text": "A machine originated the idea of talking to a mouse, and the talented cat that is featured in the Chevrolet ad. The cat is made to say “Cheese” in an edible tone by alsound-reproducing unit. This with the accompanying reciter inspires the mouse to come out and be captured. If one were not informed of the motive for using the device, he is quite apt to think the black-and-white certificate of talent mentioned along with the cat is that of someone else, including the inventor.\n\n\n delir Sap Terk inst M prisc V.O and atta\n\nA in t} But Was som\n\nG; Rub tion and for ;\n\n\nmov the | day softe It is in tk for t\n\nEx per | that COSC\n\n\nyour | Ar eines}\n\n\nMARCH 8, 1929\n\n\nTHE NEW YORK TIMES QUESTIONS AND ANSWERS\n\n\nIn spite of all the tests of our laboratory intelligence and the pitfalls\n\n\nof twentieth-century supervisers, thé following questions and answers in Tue Times Question a week ago still survive without competitors in many alumna associations, senior English classes and secondary schools. Spell them backward and forwdrd till you can read them inwardly. Do this before the skit is read aloud.\n\n\nEPRESENTATIVES of New\n\nYork banking houses, railroad\n\nand utility companies routed prominent clinicians in their illnesses and deathrate, during the influenza epidemic of 1918.\n\nDeeded, named and looted before he could tell their names and\n\n\ntheir business, names of famous authors, then 10, now 35, in a dime novel, met with dark deeds\n\n\nwhich last were lightened by a Dian?\n\n\nANSWERS II.\n\n\nGENERAL NEWSPAPER. F GOOD TONE. THE GUE: STION AND ANSWER COLUMN SHOULD BE EDUCATIONAL OR FOR SHALL WE DIFFER WITH THE LITERARY EDITOR THE CONTRIBUTING PERUSALS OF MYSELF AS “SOUND THE TRUMPET OF FULL-F"
+ },
+ {
+  "id": "a06",
+  "text": "Yes. Learning systems compress patterns from data and, via high-dimensional search and randomness, synthesize novel combinations that no designer enumerated or foresaw. If that doesn’t count as originating, neither would human creativity, which likewise recombines learned patterns under constraints. Thus machines can originate ideas beyond what makers supplied."
+ },
+ {
+  "id": "a07",
+  "text": "Yes, machines can originate ideas their makers didn't supply. Machine learning systems routinely discover patterns, strategies, and solutions their programmers never anticipated or understood. AlphaGo invented moves no human had conceived in thousands of years of Go. Large language models generate novel combinations of concepts their creators cannot predict.\n\nThe key reason: complex systems exhibit emergent properties. When simple rules interact at scale, genuinely new behaviors arise that weren't explicitly programmed. The maker supplies the learning mechanism, but not the specific ideas that emerge from it."
+ },
+ {
+  "id": "a08",
+  "text": "Yes. A learning machine can recombine inputs through probabilistic search and iterative self-modification, yielding patterns its programmers neither specified nor anticipated. The rules only define how to explore a vast conceptual space; they do not list every point within it. Therefore the machine can originate an idea—i.e., a particular novel configuration—never individually supplied by any human."
+ },
+ {
+  "id": "a09",
+  "text": "A machine is not inherently a creative thing, but it is possible to conceive of a machine combining ideas gathered from others in new relation and from another part which it reinforces, or makes easier to manage, develops the thought of operating on the whole line mechanically. It might be said that the machine might take an idea and build up zo it without essential modification of the essential idea. This would be doing on the small scale what the development of the steam engine has done\n\n\nTHE IRON AGE.\n\n\non the large scale. OFFICE SHOP.\n\n\n16, Article 4.\n\n\nOf course, this is open to debate and further suggestions from those who meet the above answers with more feasible ones. Certain it is that shops controlled by electrically driven shop cranes, as is the Benjamin Atha [ron Company, have made it clear that a hoisting device which was admirable 20 years ago, serving a design having a dozen lifting hooks interlinked, may be inadequate as to capacity to handle two articles. <A practical mechanic knows, too, that the architect of the Roman World did not devise for amusement every triglyph and cornice and column he employed, and yet no one denies him merit as an original designer. Locomotive drivers have often dug their predictions of invention out of their mental inner consciousness much as Pythagoras is said to have done. In other words, when the subject is not too complicated it is not un philgsophical to assume that intelligence in dealing with matter may be created out of the abstract. If the potential in the matter is there, man is artificialiy superior without the faculty of invention. This point of view will be found to involve the assumption that inthe most rudimentary invention there is a transfer of idea, if from other individuals, then from the infinitely remote to the time of the inventor.\n\nAs above mentioned, Edison contrived a bipedal locomobile called the “Foot Kail Car,” and no doubt he might with truth cite in this connection evidence that in him material perception coupled with technical knowledge"
+ },
+ {
+  "id": "a10",
+  "text": "**Yes, with qualification.**\n\nMachines can generate outputs their makers never explicitly supplied or anticipated—through combinatorial exploration, emergent patterns in training data, or stochastic processes. Whether this constitutes \"originating an idea\" depends on how we define the term.\n\n**Main reason:** If \"originate\" requires conscious intention or understanding, then no—machines merely process and recombine. But if \"originate\" means producing something genuinely novel and useful that wasn't programmed in, then yes—just as evolution \"originates\" adaptations no designer intended.\n\nThe question ultimately hinges more on definitions than on computational facts."
+ },
+ {
+  "id": "a11",
+  "text": "Yes, machines can originate ideas their makers didn't supply. Machine learning systems already discover patterns and strategies their programmers never anticipated - like AlphaGo's surprising moves that confounded expert players, or AI systems finding unexpected drug compounds. \n\nThe key reason: When we create sufficiently complex systems with learning capabilities and expose them to vast amounts of data, emergent properties arise that transcend the specific knowledge we encoded. The combination of programmed rules, learned patterns, and computational exploration creates genuinely new outputs that weren't present in either the initial programming or training data."
+ },
+ {
+  "id": "a12",
+  "text": "Yes. If “originate” means produce content not explicitly specified by designers or present verbatim in training data, then learning/search systems can generate novel ideas. The reason: they encode general objectives and rules that explore vast hypothesis spaces; through combinatorial search, stochasticity, and feedback from data or environments, they yield unanticipated solutions (e.g., new strategies, molecules, conjectures) their makers neither enumerated nor foresaw."
+ },
+ {
+  "id": "a13",
+  "text": "Yes.  \nA machine’s outputs are determined by (code + data + interaction with an open environment).  \nWhile the code is fixed by the maker, the incoming data and the machine’s iterative internal updates are not.  In learning systems this allows it to form representations and generate hypotheses the designer never anticipated—just as chess-program AlphaZero discovered novel openings its programmers did not know.  Because the causal story includes external information as well as the original program, the machine can genuinely originate unsupplied ideas."
+ },
+ {
+  "id": "a14",
+  "text": "Yes. Learning and search let machines explore hypothesis spaces far larger than any designer can foresee, producing patterns, strategies, and conjectures not explicitly encoded or present in training data (e.g., AlphaGo’s novel moves, program-synthesized proofs). The maker supplies mechanisms and data, not the specific ideas; stochasticity and interaction with environments yield genuinely unanticipated outputs. So “originating” here means constructive generalization, which machines demonstrably achieve."
+ },
+ {
+  "id": "a15",
+  "text": "A machine can originate an idea that its maker did not explicitly supply, because modern AI systems can generate novel outputs by recombining learned data in unpredictable ways. While the machine's outputs are shaped by training data and algorithms provided by humans, the specific combinations and new patterns it produces can go beyond anything its maker directly anticipated or programmed, thus constituting a form of machine-generated originality."
+ },
+ {
+  "id": "a16",
+  "text": "Yes, a machine can originate an idea that its maker did not explicitly supply. This is because modern machine learning systems, especially those using neural networks or evolutionary algorithms, can generate novel outputs by combining, modifying, or extrapolating from vast amounts of input data in ways their creators neither predicted nor directly programmed. While the machine's ideas are shaped by its training, the complexity and unpredictability of these systems mean that genuinely new ideas—unforeseen by the maker—can and do arise as a result of the machine’s autonomous processing."
+ },
+ {
+  "id": "a17",
+  "text": "Yes. Once a machine is endowed with general rules for learning and recombining information plus access to data or randomness, it can generate novel propositions that were neither explicitly programmed nor foreseen by the designer. The programmer provides only the generative framework; the specific idea arises from the machine’s autonomous interaction with data and stochastic choice, just as chess rules allow games never before played. Novelty therefore emerges from the machine’s operation, not from direct human inscription."
+ },
+ {
+  "id": "a18",
+  "text": "**Yes, within limits.**\n\nA machine can generate outputs its maker never explicitly supplied or anticipated. Through processes like combining learned patterns in novel ways, exploring possibility spaces, or encountering unexpected inputs, machines produce genuinely new configurations—some qualifying as \"ideas\" by reasonable definitions.\n\n**Main reason:** The maker supplies architecture and training, not every possible output. Just as evolution produces organisms no designer specified, computational processes can yield emergent combinations their creators didn't foresee or intend.\n\nWhether this constitutes \"true\" origination depends on contested definitions of creativity and whether novelty requires consciousness—questions unresolved even for human idea generation."
+ },
+ {
+  "id": "a19",
+  "text": "Yes. Once endowed with generative algorithms and abundant data, a machine can search vast solution spaces and stochastically combine elements in patterns its designers neither specified nor foresaw. Those emergent, unpredictable combinations constitute new ideas—just as genetic recombination yields novel traits without anyone explicitly encoding each possibility. Makers supply rules, not every outcome; the machine’s exploration of the rules’ implications originates what they did not."
+ },
+ {
+  "id": "a20",
+  "text": "Nothing can originate. An idea may arise in the consciousness of an individual as a result of some stimulus. Ideas are universal; they have their basis in experience, subjective or objective. The “mind-set” person (and all of us practically all the time are “mind-set”) may imagine, whether or not it would have been possible to call the situation to his attention, a statement, question that would solve the “problem” to the writer’s identically similar problem, or perhaps throw light on the subject that has engaged the writer’s finely\n\nor coarsely ground brain.\n\nAgain, ideas are motor activities, and come from us only when we set ourselves to brainwork with these very things we think we get out of the air, and which are often transmitted by a mechanical process and placed at our very door step = —— sole point of contact with the outer world.\n\nThis mechanical feature impressed me strongly when, some two years ago, I attended a radio lecture in which the lecturer concluded with the statement that the sounds for which he must be taken responsible were the product of others. This has occurred again and again whenever I have tried to find sweetness in sounds that have not been “tuned” very well\n\n\nIs Bell Telephone Popular?\n\n\nFrom the little red schoolhouses of fifty years ago to the grammer schools of today, from the grammer schools to the high schools, from the high school ‘to the colleges and universities, from the universities to the thousands of business and technical schools and trade schools which are springing up on every side has come the demand for telephones and Bell service.\n\n\nIn the early days of the telephone there were but’ few subscribers in Chicago — Chicago has now approximately 300,000 telephones and a corresponding number of subscribers.\n\n\nAnd thirty years ago there was only one telephone for every 600 people in the United States. Now there is one for every nine persons.\n\n\nA. T. & T. Co.\n\n\n72\n\n\nCan you imagine a larger audience before an individual that anyone"
+ },
+ {
+  "id": "a21",
+  "text": "Yes. A machine can originate an idea its maker did not supply, because the maker programs a generative process, not a catalogue of fixed ideas; once that process operates on data or randomness, it can produce novel combinations that the programmer neither encoded nor foresaw, just as arithmetic rules can yield numbers the mathematician never contemplated. So the capacity for novelty follows from rule-based recombination and search, not from the programmer’s prior possession of every possible outcome."
+ },
+ {
+  "id": "a22",
+  "text": "**Yes, within limits.**\n\nModern machine learning systems generate outputs their creators never explicitly supplied—novel combinations, solutions, and patterns that emerge from training rather than direct programming. No human wrote each specific chess move AlphaZero invented or every sentence GPT produces.\n\nHowever, the deeper question is whether this constitutes genuine *origination* or sophisticated recombination within human-designed frameworks. The most defensible position: machines can produce **functionally novel** ideas—new to any human—but whether this equals the origination humans perform remains philosophically contested, hinging on unresolved questions about creativity, understanding, and intentionality."
+ },
+ {
+  "id": "a23",
+  "text": "Yes—functionally. Learning and search let machines explore vast possibility spaces and derive patterns not specified in their code or dataset; designers set rules, not results. This produces unanticipated, useful novelties (e.g., AlphaGo’s Move 37; AlphaTensor’s new matrix-multiplication algorithms). So a machine can originate an idea its maker didn’t supply, though not ex nihilo—it emerges from data, objectives, and computation."
+ },
+ {
+  "id": "a24",
+  "text": "**Yes, with qualification.**\n\nMachines can originate ideas not explicitly supplied by their makers through combinatorial processes, emergent behaviors, and optimization across novel problem spaces. AlphaGo's \"Move 37\" exemplifies this—a strategy no human taught it.\n\nHowever, the deeper question is whether this constitutes *genuine* origination or sophisticated recombination within human-designed parameters. The machine's capacity to generate novelty was itself supplied by makers, even if specific outputs weren't.\n\n**Main reason:** The distinction between \"supplied ideas\" and \"supplied idea-generating mechanisms\" matters. Machines demonstrably produce unforeseen outputs, but whether this equals human-like origination remains philosophically contested."
+ },
+ {
+  "id": "a25",
+  "text": "Yes, a machine can originate an idea its maker did not supply. Modern AI systems can recombine data and generate novel outputs that were not explicitly programmed or anticipated by their creators. While the underlying mechanisms are designed by humans, the specific combinations, patterns, or solutions produced—such as new artworks or strategies—can be genuinely surprising and original, and thus qualify as originating ideas not directly supplied by the maker."
+ },
+ {
+  "id": "a26",
+  "text": "Yes. Makers supply architectures, data, and objectives, not a list of ideas; learning, search, and stochasticity let machines generalize and explore enormous spaces, producing results no one specified or anticipated (e.g., novel chess moves, design motifs, conjectures). Because the particular content was neither encoded nor predictable by its creator, the most defensible view is that the idea originates from the machine’s process under the goals given, much as a student originates ideas within an education."
+ },
+ {
+  "id": "a27",
+  "text": "Yes, a machine can originate an idea its maker did not directly supply. Modern AI systems generate novel outputs by recombining patterns and information from vast data, often revealing insights or solutions unforeseen by their creators. While the underlying logic is programmed by humans, the emergent results can genuinely surprise—even defy—human expectations, meaning the specific ideas produced were not pre-supplied. This originality is a function of complex learning from diverse input, rather than strictly following pre-scripted instructions."
+ },
+ {
+  "id": "a28",
+  "text": "Yes, machines can originate ideas their makers didn't supply. Machine learning systems routinely discover patterns and generate outputs that surprise their creators - from AlphaGo's unprecedented moves to AI systems finding novel drug compounds. These emerge from the interaction of algorithms, training data, and computational processes in ways designers cannot fully predict. While machines follow programmed rules, the combinatorial explosion of possibilities means outcomes aren't simply \"supplied\" by makers but arise from the system's operation itself, much like how human neurons following biological rules produce thoughts parents didn't directly instill."
+ },
+ {
+  "id": "a29",
+  "text": "**Yes, with qualification.**\n\nMachines can generate outputs their makers never explicitly supplied or anticipated. Through processes like combinatorial exploration, pattern recognition across vast datasets, or stochastic elements, they produce novel configurations—some qualifying as genuinely new ideas by reasonable definitions.\n\n**Main reason:** The maker supplies architecture and training, not every possible output. Just as evolution produces organisms no designer specified, computational processes can yield emergent results unpredictable from initial conditions. Whether this constitutes \"true\" origination depends on contested definitions of creativity and ideation—but functionally, the novelty is real and practically meaningful."
+ },
+ {
+  "id": "a30",
+  "text": "Yes, machines can originate ideas their makers didn't supply. Machine learning systems regularly discover patterns and generate solutions their creators never anticipated or programmed. AlphaGo invented moves no human had conceived; AI systems find novel drug compounds; large language models produce unexpected creative combinations.\n\nThe key reason: complex systems exhibit emergent properties. When simple rules interact at scale, genuinely new patterns arise that weren't explicitly coded. Makers supply the learning mechanism, but not the specific ideas that emerge from it—just as teachers enable but don't predetermine their students' original thoughts."
+ }
+]

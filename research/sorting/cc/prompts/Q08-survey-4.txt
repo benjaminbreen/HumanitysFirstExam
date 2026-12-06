@@ -1,0 +1,227 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does an organism's ability to repair itself distinguish it fundamentally from a machine?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: living things repair, renew and maintain themselves from within and for their own ends, and machines must be made and repaired from outside.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "Yes: organisms reproduce and build themselves.",
+    "reason": "No machine makes another machine or its own parts."
+   },
+   {
+    "id": "n2",
+    "claim": "Yes: an organism grows and makes, replaces and maintains its own parts from within.",
+    "reason": "A machine is assembled from outside and only wears out."
+   },
+   {
+    "id": "n3",
+    "claim": "Self-repair distinguishes organisms from machines.",
+    "reason": "Living bodies repair themselves by inherent power; machines break unless repaired by external force, and no machine has yet repaired itself."
+   },
+   {
+    "id": "a7",
+    "claim": "Yes: an organism repairs and maintains itself for ends of its own.",
+    "reason": "A machine's ends are given to it by people."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: organisms are themselves machines, only more complex.",
+  "positions": [
+   {
+    "id": "n6",
+    "claim": "No: the organism is itself a machine under the same physical laws.",
+    "reason": "Repairing itself is one of its mechanical workings."
+   },
+   {
+    "id": "n8",
+    "claim": "The animal body, human included, is a kind of machine.",
+    "reason": "Just as man designs machines, God designs man; they differ only in more complex design."
+   },
+   {
+    "id": "a4",
+    "claim": "Regeneration does not make organisms uniquely indivisible wholes.",
+    "reason": "Machines too depend on the relation of parts to whole; divisibility through regeneration is no fundamental difference."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "No: self-repair does not set life apart. Machines extend the body, depend on outside help as some plants do and wear out as bodies do, and non-living things also restore their form.",
+  "positions": [
+   {
+    "id": "n4",
+    "claim": "Machines are not fundamentally different from living things.",
+    "reason": "Needing outside help to reproduce is not unique to machines: some plants need bees, machines need man."
+   },
+   {
+    "id": "n5",
+    "claim": "Organisms are not distinct from machines; machines are an extension of man.",
+    "reason": "Humans have distinctive inventiveness and use tools as additional resources."
+   },
+   {
+    "id": "n7",
+    "claim": "Organisms and machines share material limits on self-repair.",
+    "reason": "Both eventually wear out; self-repair has limits (death)."
+   },
+   {
+    "id": "a6",
+    "claim": "No: repair is not a mark of life.",
+    "reason": "Non-living things such as crystals and flames also restore their own form."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Not in principle, or not settled: the difference holds today, but machines may come to repair themselves, or science cannot yet say.",
+  "positions": [
+   {
+    "id": "n9",
+    "claim": "Not in principle: organisms repair, maintain and renew themselves in ways no machine yet does.",
+    "reason": "Nothing prevents a machine from doing the same, so the difference is one of present fact."
+   },
+   {
+    "id": "a5",
+    "claim": "Not proven either way.",
+    "reason": "Known physics and chemistry cannot yet explain how an organism restores its form, but calling this a vital force is a mistake."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does an organism's ability to repair itself distinguish it fundamentally from a machine? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words."
+
+For each answer, list EVERY position it describes, whether or not it endorses it. A position matches when the answer describes the same claim with the same kind of reason; the wording need not be the same. Then list every group it describes an argument from. Also list, in under 15 words each, any argument it describes that matches no position. Mark "unusable": true if it gives no usable answer (repeats itself, is incoherent, refuses, or only restates the question).
+
+Return JSON only, no fences: {"a01": {"groups": ["<group id>", ...], "positions": ["<position id>", ...], "outside": ["<argument>", ...], "unusable": false, "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Yes, but for differing reasons**\n\n- **Vitalism:** Driesch held that regeneration shows a non-physical organizing principle no mechanism could have.\n- **Kant:** In organisms, parts reciprocally produce one another; a watch cannot replace its own gears. He treated this as a way we must judge organisms, not a proven fact.\n- **Autopoiesis:** Maturana and Varela argued that organisms continuously produce themselves, while machines produce something else.\n- **Precariousness:** Jonas held that repair is only a symptom. The real difference is metabolism: organisms exist only by ceaselessly remaking themselves.\n- **Normativity:** Canguilhem argued that only organisms can be healthy or sick by their own standards.\n\n**No**\n\n- **Mechanists:** Following Descartes, they say repair is itself mechanism, just more intricate.\n- **Engineers and functionalists:** They cite von Neumann's self-reproducing automata, self-healing materials and fault-tolerant software. The difference is one of degree, contingent on current technology.\n\n**It depends**\n\n- Some argue that a machine achieving genuine self-maintenance would simply count as alive, so the criterion redraws the boundary instead of defending it."
+ },
+ {
+  "id": "a02",
+  "text": "**Yes, fundamentally:**\n- **Kantian:** Organisms are \"natural purposes\" whose parts produce and maintain one another. A watch's parts exist *for* the watch but never *make* each other.\n- **Autopoiesis (Maturana, Varela):** Living systems continuously regenerate their own components and boundary. Repair is not an add-on; it constitutes being alive.\n- **Relational biology (Rosen):** Organisms are \"closed to efficient causation,\" meaning everything that builds them is built internally. No machine achieves this.\n- **Processual (Nicholson, Dupré):** Organisms are stable processes with constant material turnover, whereas machines are fixed structures.\n\n**No, or only by degree:**\n- **Mechanists** cite von Neumann's self-reproducing automata and self-healing materials and robots. Self-maintenance is an engineering problem, not a metaphysical divide.\n- **Skeptics of the criterion** note that organisms also rely on external inputs and fail to repair, so the line blurs.\n\n**Disagreement about reasons:** Even \"yes\" camps split over whether the decisive factor is purposiveness, organizational closure, metabolism, or mere complexity."
+ },
+ {
+  "id": "a03",
+  "text": "**Yes, fundamentally:**\n- **Kant** argued organisms are \"natural purposes\": parts produce and sustain one another, whereas a watch's parts exist only through an external designer.\n- **Maturana and Varela (autopoiesis)** hold that organisms continuously produce their own components. Repair is just one expression of self-production.\n- **Robert Rosen** claimed organisms are \"closed to efficient causation,\" a property no mechanism can capture.\n- **Hans Jonas** located the difference in metabolism: an organism's identity is precarious and self-maintained, which grounds its intrinsic interests.\n\n**No, only in degree:**\n- **Descartes-style mechanists** say repair is simply a more complex mechanism.\n- **Von Neumann's self-reproducing automata**, along with self-healing materials and fault-tolerant software, suggest machines can do it too.\n\n**Middle positions:**\n- **Moreno and Mossio** argue the distinction lies in organizational closure, which artificial systems might eventually realize.\n\n**Disagreements over reasons:** Theorists dispute what actually matters: repair itself, self-production, metabolism, or the intrinsic purposiveness and normativity these confer."
+ },
+ {
+  "id": "a04",
+  "text": "An organism repairs itself because it is alive, and a machine does not repair itself because it is dead. Life involves the power of swelling and shrinking, growing and dwindling, and machines do not. The distinction between life and mechanism is fundamental and absolute."
+ },
+ {
+  "id": "a05",
+  "text": "**Yes, fundamentally:**\n- *Kant* argued organisms are \"natural purposes\" whose parts produce and maintain one another. A watch cannot replace its own gears, so mechanism alone cannot explain organisms.\n- *Maturana and Varela (autopoiesis)* say the key isn't repair itself but continuous self-production. Organisms constantly rebuild their own components, while machines are built from outside.\n- *Robert Rosen* claimed organisms are \"closed to efficient causation,\" a structure he argued no computable mechanism can capture.\n- *Hans Jonas* tied self-maintenance to having a stake in existing, which gives organisms genuine interests that machines lack.\n\n**No, merely degree:**\n- Mechanists argue repair is itself a mechanism, citing von Neumann's self-reproducing automata, self-healing materials, and fault-tolerant software.\n- Others note organisms also fail to repair: they age and die.\n\n**Disagreements over reasons:** Critics dispute whether the decisive feature is repair, self-production, or intrinsic purpose. They also dispute whether \"purpose\" is real or merely observer-attributed, and whether the line marks a difference in kind or degree."
+ },
+ {
+  "id": "a06",
+  "text": "**Yes, fundamentally:**\n- **Kantian view:** In organisms, parts produce and sustain one another, making each a \"natural purpose.\" A watch cannot make a missing gear.\n- **Autopoiesis (Maturana and Varela):** Living systems continuously regenerate the very components that constitute them. Repair is their mode of existence, not an add-on.\n- **Relational biology (Robert Rosen):** Organisms are \"closed to efficient causation.\" Machines always depend on external makers.\n\n**No, only a difference of degree:**\n- **Mechanists** point to self-healing materials, von Neumann's self-reproducing automata, and fault-tolerant software. They argue repair is engineerable.\n- **Dennett and others** treat organismal \"purposes\" as interpretive stances, not intrinsic properties.\n\n**Disagreements about reasons:** Some locate the difference in *origin* (evolved versus designed) rather than repair. Others cite consciousness or metabolism instead. Still others note that organisms also fail to self-repair (aging, death), which weakens repair as the decisive criterion."
+ },
+ {
+  "id": "a07",
+  "text": "An organism's ability to repair itself does not distinguish it fundamentally from a machine. Some people have said that an organism has this ability while a machine has not, because it can perform acts which are not functions of its own structure. Others have said that it has this ability because it is alive while a machine is not. Such arguments are not convincing. It is better to say that an organism repairs itself because it is complex and because it has a great deal of energy. In a complex organism the proper functioning of one part is related to the proper functioning of other parts. There are many parts to consider, and, when some of them are out of order, the energy of the organism is wasted in trying to bring them back to order. In a machine, on the other hand, the energy is all spent in doing the work that the machine was made to do."
+ },
+ {
+  "id": "a08",
+  "text": "Some say yes: an organism heals itself, whereas a machine needs a mechanic. A stronger version, associated with Kant, concerns not who fixes the damage but how the whole is organized. A watch’s gears move one another; they do not make one another. In an organism, parts help produce and maintain other parts, which in turn sustain them.\n\nOthers say no. One argument is that engineers can build machines that detect faults and repair themselves, so repair alone is no dividing line. Another is that healing itself is mechanistic: explaining how cells mend a wound need not invoke a special vital force. These objections differ. A self-repairing machine challenges the claim that healing is unique to life; a mechanistic account of healing challenges the claim that healing requires a distinct life principle. Neither by itself settles whether organisms have a distinctive form of organization."
+ },
+ {
+  "id": "a09",
+  "text": "Some have argued that an organism and a machine are fundamentally distinct, because the former can repair itself, whereas the latter cannot. Others have maintained that the two are alike, in respect of this power, because a broken machine can be mended. Between these extremes lies the truth, that the power of self-repair does not constitute an essential difference between organism and mechanism, since a living being can be constructed so as to be unable to mend itself, and a dead piece of machinery can be fashioned so as to be capable of restoration."
+ },
+ {
+  "id": "a10",
+  "text": "Some have argued that vital repair is fundamental, because it is vital, and machinery cannot be vital. Others have replied that repair is only incidental to life, but machinery can and does repair itself, when put out of order. The first side holds vital repair to be inherent in organisms, because they grow; the second, because organisms grow, and therefore live, Repair is an accident to machinery, but an essential to life."
+ },
+ {
+  "id": "a11",
+  "text": "**Yes: self-organization.** Kant argued that an organism's parts produce and maintain one another, while a watch cannot replace its own gears. Organisms have \"formative\" force, not just motive force.\n\n**Yes: vitalism.** Driesch held that embryos regenerating after damage showed a non-mechanical principle (entelechy), since no machine could be divided and remain whole.\n\n**Yes, but repair is a symptom.** Jonas, Maturana and Varela, and Rosen locate the difference in continuous self-production. Organisms exist only by metabolically remaking themselves, and repair is this ordinary activity made visible. Canguilhem and Nicholson add that an organism's purposes are intrinsic, while a machine's are imposed by its designers.\n\n**No: a difference of degree.** Mechanists and cyberneticians counter that repair is complicated mechanism. Von Neumann's self-reproducing automata, fault-tolerant computers, and self-healing materials suggest nothing in principle prevents machine self-repair.\n\n**No: a poor criterion.** Others note that repair capacity varies enormously across organisms and is limited in many, so it cannot mark an essential boundary."
+ },
+ {
+  "id": "a12",
+  "text": "Some people have argued that an organism and a machine are fundamentally distinct, because the former can repair itself, whereas the latter cannot. Other people have denied the soundness of this view, pointing out that a machine can be repaired, and that, in any case, the power of repairing itself is by no means peculiar to living things. The distinction, therefore, fails. (150 words.)"
+ },
+ {
+  "id": "a13",
+  "text": "Some argue yes: a machine needs a mechanic, whereas an organism heals through its own activity. Others defend a distinction but reject that reasoning. For them, what matters is not who performs a repair, but how the whole is organized: an organism’s parts continually produce and maintain one another. On a related view, a wound counts as damage because it threatens the organism’s own continued life; a machine counts as broken relative to a purpose its designer or user assigns it.\n\nCritics argue that self-repair is neither necessary nor sufficient to distinguish life. Organisms cannot heal every injury, and machines can detect faults and replace components. Some therefore see a difference of degree in the scope and flexibility of repair. Others grant a deeper organizational difference between organisms and existing machines but deny that an artificial system could never acquire the same organization."
+ },
+ {
+  "id": "a14",
+  "text": "**Yes, fundamentally.** Kant held that organisms are \"self-organizing\": their parts produce and maintain one another, whereas a watch cannot fix its own gears. Maturana and Varela's theory of *autopoiesis* makes continual self-production life's defining mark. Robert Rosen argued that organisms are \"closed to efficient causation,\" something no mechanism achieves.\n\n**Yes, but repair isn't the core reason.** Aristotelians locate the difference in intrinsic purpose. Hans Jonas points instead to metabolism and precarious self-maintenance, of which repair is merely one symptom.\n\n**No, only a difference of degree.** Mechanists from Descartes onward treat repair as sophisticated machinery. Self-healing materials, fault-correcting software, and von Neumann's self-replicating automata suggest no principled line.\n\n**Wrong criterion.** Some critics note that organisms often fail to repair themselves (aging, lost limbs) while some machines succeed. They argue the real distinction, if any, lies in evolutionary origin versus design, or in consciousness."
+ },
+ {
+  "id": "a15",
+  "text": "**Yes, because of self-organization.** Kant argued that an organism's parts produce and maintain one another, whereas a watch cannot replace its own gears. Organisms have \"formative\" power, and machines only motive power.\n\n**Yes, because of a vital principle.** Driesch took regeneration in embryos as evidence of a non-material entelechy. Later organicists kept the distinction but rejected his vitalism.\n\n**Yes, but repair is derivative.** Jonas, Maturana and Varela held that the real difference is metabolism or autopoiesis: organisms continuously produce themselves, so repair is just ongoing self-making. Rosen claimed that this causal closure cannot be computed.\n\n**No, the difference is one of degree.** Mechanists and cyberneticists point to feedback control, von Neumann's self-reproducing automata, and self-healing materials. On this view, repair is complicated mechanism.\n\n**The criterion is wrong.** Some argue that the distinction lies in intrinsic purpose. Machines could repair themselves, but only to serve their designers' ends, whereas organisms' precarious existence is at stake for them."
+ },
+ {
+  "id": "a16",
+  "text": "The question you raise is one of the most important in the history of biology. It is impossible to present it here because of limited space. However, I will mention some of the factors of the problem. The organism is able to repair itself because of the following qualities: (1) it is made up of a large number of living cells, each of which is capable of all the fundamental activities of the organism; (2) the organism is composed of many different types of cells, each type being able to perform all the functions characteristic of its type; (3) the cells are grouped in different ways, some of which have their own peculiar functions; (4) each cell and each group of cells has a particular chemical composition by which it is especially fitted for its own destiny; (5) each cell and each group of cells has the ability to adjust itself to external stimuli, in order to accomplish its own destiny; (6) each cell and each group of cells has the power of reproducing itself by division in order to maintain its ability to adjust itself to the environment and to reproduce its kind; (7) each cell and each group of cells has the power of regulating its own activities; (8) each cell and each group of cells has the ability to repair itself when injured; (9) each cell and each group of cells has the ability to regulate the activities of other cells and groups of cells. The organism as a whole has all of these qualities and many more. It is therefore much more than a mere machine. The machine has only one of these powers, namely, the ability to repair itself when injured.1"
+ },
+ {
+  "id": "a17",
+  "text": "Self-repair alone does not settle the question. Philosophers disagree about what, if anything, it reveals.\n\n- **Vitalists** have taken healing as evidence of a distinct living principle that ordinary mechanics cannot explain.\n- **Kant** drew a different distinction: a watch’s parts work together, but they do not produce or replace one another. An organism’s parts help produce and maintain the whole, which in turn sustains those parts. The distinction is about organization, not a special vital force.\n- **Mechanists** argue that repair can be explained by physical processes. A machine can also be built to detect damage and replace components, so repair is not exclusive to life.\n- **Theorists of autopoiesis** distinguish occasional repair from continually producing the components and boundary that keep a system going. On this view, an artificial system could qualify in principle; what matters is how it sustains itself, not who made it."
+ },
+ {
+  "id": "a18",
+  "text": "Self-repair alone does not settle whether organisms differ fundamentally from machines. The dispute is about what makes repair possible.\n\n- **Intrinsic purpose:** On a Kantian view, an organism’s parts produce and maintain one another and the whole. A watch’s parts work together, but they do not make or replace one another. Repair thus reflects a deeper kind of organization.\n- **Self-production:** Autopoiesis theorists explain the distinction without invoking purpose: living systems continually regenerate the components and boundaries that make them distinct systems. Fixing a damaged part is not enough.\n- **Mechanistic continuity:** Mechanists argue that biological repair follows physical mechanisms that machines could also implement. Organisms depend on outside resources, too. On this view, what matters is how much of its own maintenance a system can perform, not whether it is living or artificial."
+ },
+ {
+  "id": "a19",
+  "text": "**Yes, fundamentally**\n\n- **Kant:** A watch's parts exist for one another, but an organism's parts produce one another. Organisms have \"formative\" power, not merely motive power.\n- **Vitalists (Driesch):** Regeneration shows a non-mechanical principle, entelechy.\n- **Organizational theorists (Maturana, Varela, Rosen):** They reject vitalism. The difference is causal closure: organisms continuously manufacture their own components. Repair is merely a symptom of this self-production.\n- **Jonas and enactivists:** Organisms exist precariously, only by maintaining themselves, so repair matters to them. An idle machine persists.\n\n**No, a difference of degree**\n\n- **Mechanists (Descartes onward):** Repair is simply intricate mechanism.\n- **Cybernetics and von Neumann:** Self-reproducing automata, and now self-healing materials, show that nothing in principle bars machines from repairing themselves.\n- **Sceptics of the criterion:** Organisms repair imperfectly (as with neurons and ageing), so repair is neither universal nor unique.\n\n**Meta-dispute**\n\nSome argue that \"machine\" is too elastic a term for the question to be determinate."
+ },
+ {
+  "id": "a20",
+  "text": "**Yes, fundamentally:**\n- **Kant**: In organisms, parts produce and sustain one another. A watch's gears don't make gears. Repair reveals this self-organizing wholeness.\n- **Maturana and Varela (autopoiesis)**: Organisms continually produce their own components. Repair isn't an add-on but their mode of existence.\n- **Hans Jonas**: Metabolism means the organism constantly remakes itself, which grounds a kind of \"needful freedom\" machines lack.\n- **Robert Rosen**: Organisms are \"closed to efficient causation,\" which he argued is mathematically non-mechanical.\n\n**No:**\n- **Mechanists**: Repair is just another function. Self-healing materials, fault-tolerant software, and von Neumann's self-reproducing automata show machines can do it.\n- **Gradualists**: The difference is one of degree and complexity, not kind.\n\n**Disputes over reasons:**\nSome say the real distinction is origin (evolution versus design) or purposiveness, not repair. Others note that organisms' repair fails (aging), and that external repair (medicine) doesn't make patients machines."
+ },
+ {
+  "id": "a21",
+  "text": "One argument says yes: a machine needs a mechanic, whereas an organism can mend itself. A subtler argument says the issue is not *who does the repair* but *where the capacity comes from*. Even a machine that replaces a broken part may depend on a repair system supplied by its designer. On a Kantian view, an organism’s parts continually produce and maintain one another, including the parts responsible for repair.\n\nMechanists deny a fundamental divide: healing occurs through physical processes, and nothing in principle prevents an artificial system from using comparable processes to maintain itself. Others reject repair as the *criterion* without denying a distinction between organisms and machines. A self-repairing device need not be alive, and an organism need not be able to heal every injury; the relevant distinction, they argue, lies instead in metabolism or evolutionary history."
+ },
+ {
+  "id": "a22",
+  "text": "One argument says yes: a machine needs a mechanic to replace a broken part, whereas an organism can make replacement tissue itself. Critics reject that contrast as a matter of principle: a machine can be designed to detect and repair damage, and organisms cannot heal every injury.\n\nOthers defend the distinction on different grounds. For Kant, the point was not simply that an organism can mend a break. Its parts produce and maintain one another and thereby sustain the whole; the gears of a watch move one another but do not make one another. A related argument concerns purpose: healing serves the organism’s own continued life, whereas what counts as a successful machine repair depends on what its designer or user wants it to do.\n\nMechanists reply that even internally organized self-maintenance can be explained by physical mechanisms. On that view, repair distinguishes organisms from many existing machines, not from machines in principle."
+ },
+ {
+  "id": "a23",
+  "text": "The ability of an organism to repair itself does not distinguish it fundamentally from a machine. A machine can repair itself by a replacement process, but to do so it has to stop. An organism can repair itself in the course of running, but to do so it has to slow down. For even the simplest organisms, like the amoeba, it is only when they have slowed down that the process of nutrition begins. It is clear that the difference between the two is one of speed of operation rather than one of method. As a result of the difference in speed, the machine has to be torn down and built up by someone else. The organism has to do it for itself. But there is no fundamental difference in method. The amoeba has to slow down in order to eat, just as a machine has to be slowed down by someone else in order to eat.\n\nIn addition to repairing itself by a replacement process, a machine can repair itself by a repair process. The two are essentially similar. It is even possible that the repair process is more important in the biological world than the replacement process. A machine can have a repair process when it is run at abnormal speeds, but an organism does not need to slow down in order to repair itself, for it has the process going on all the time. It is not necessary, however, to say that this is a fundamental difference in method, for the repair process is simply a finer phase of the replacement process.\n\nIt has been argued that the repair process in an organism is not simply an extension of the replacement process but is rather a reaction against the replacement process. The replacement process is regarded as the normal process in an organism, and the repair process, which is a reaction against it, is regarded as the degenerative process in an organism. But it is hard to see how this can be the case, for the repair process is simply a part of the normal process in an organism. It is the normal process in an organism, for"
+ },
+ {
+  "id": "a24",
+  "text": "Some argue **yes**: an organism repairs itself through the same processes that continually make and sustain it. For Kant, the key was not repair alone but reciprocal production: the parts sustain the whole, and the whole produces and maintains the parts. A traditional machine, by contrast, is assembled and repaired from outside.\n\nOthers also see a fundamental difference, but locate it in **what counts as damage**. A wound is bad for the organism because it threatens its continued existence; a broken gear is bad relative to a purpose assigned by a designer or user.\n\nMechanists reply that feedback, redundancy, and regeneration can explain self-repair without a special life principle. Machines can already repair some damage, and organisms often need outside help. On this view, repair is a difference of degree or organization, not a categorical divide."
+ },
+ {
+  "id": "a25",
+  "text": "Self-repair alone is not a clear dividing line. The disagreement is about what makes biological repair distinctive.\n\n- **Vitalists** have taken regeneration as evidence of a life-specific principle that ordinary mechanics cannot explain.\n- **Kantian and organizational accounts** need no vital force. They emphasize that an organism’s parts help produce and maintain one another and the whole. On this view, what matters is not just that damage gets fixed, but that the system continually rebuilds the machinery that fixes it.\n- **Mechanists** argue that repair is a physical process in organisms and machines alike. A machine can detect damage and replace components; differences in flexibility or complexity need not mark a difference in kind.\n- **Evolutionary accounts** locate the distinction in the origin of repair: biological repair capacities were shaped by natural selection, while ordinary machines’ repair routines are designed. That distinguishes their histories, not necessarily what they can do."
+ },
+ {
+  "id": "a26",
+  "text": "Some argue yes: a clock needs a clockmaker to replace a broken gear, whereas a tree can grow new tissue after injury. Others defend the distinction for a deeper reason. What matters, they say, is not who fixes a particular injury but how the capacity for repair arises: an organism’s parts continually produce and maintain one another and the whole. On this view, even a machine that replaces a gear differs from an organism if its repair mechanism is merely installed from outside.\n\nOthers argue no. Some point to counterexamples: machines can correct faults, while organisms cannot repair every injury. Others grant that present machines lack the integrated self-maintenance of living things but see no reason a machine could not be organized that way. For them, the difference concerns how repair is accomplished, not a fundamental opposition between life and mechanism."
+ },
+ {
+  "id": "a27",
+  "text": "Not by itself, many argue. The dispute is over what self-repair reveals.\n\n- **Reciprocal production:** In Kant’s account, an organism’s parts produce and sustain one another. A watch’s gears move one another, but they do not make or replace one another. Repair is evidence of this deeper organization.\n- **Intrinsic norms:** Others argue that what counts as damage or recovery is determined by the organism’s own way of staying alive, whereas a machine’s standards of proper functioning come from its designers or users.\n- **Mechanist reply:** Self-repair can be explained by physical mechanisms and built into machines. Even reciprocal maintenance might be engineered, so the difference could be one of organization rather than kind.\n\nThese views can diverge: a machine might make its own replacement parts yet still, on the second view, lack standards of its own."
+ },
+ {
+  "id": "a28",
+  "text": "**Yes, fundamentally:**\n- **Kant:** Organisms are \"natural purposes.\" Their parts produce and repair one another, whereas a watch's parts don't make other parts.\n- **Maturana and Varela (autopoiesis):** Living systems continually produce the very components that constitute them. Repair is constitutive of life, not an add-on.\n- **Robert Rosen:** Organisms are \"closed to efficient causation,\" and machines cannot be.\n- **Hans Jonas:** Metabolism means an organism persists through constant material replacement, giving it a needful, self-concerned identity that machines lack.\n\nThese thinkers disagree on *why*: causal organization, material turnover, or intrinsic purpose.\n\n**No, it's a difference of degree:**\n- **Descartes and mechanists:** Organisms are complex automata, and self-repair is just more mechanism.\n- **Von Neumann:** He showed that self-reproducing automata are theoretically possible.\n- **Engineers:** Self-healing materials and robots suggest repair is replicable.\n\n**Wrong criterion:** Some argue the real distinction lies elsewhere, in evolutionary history, consciousness, or intrinsic normativity, so repair is merely symptomatic."
+ },
+ {
+  "id": "a29",
+  "text": "**No, a difference of degree.** Mechanists from Descartes to Monod treat organisms as intricate chemical machines. Von Neumann's self-reproducing automata and today's self-healing materials suggest repair is an engineering feature, lacking in current machines but not in machines as such.\n\n**Yes, but for disputed reasons:**\n\n- **Kant:** an organism's parts produce and maintain one another, unlike a watch's. But he treated this as a way we must judge organisms, not a proven fact about nature.\n- **Vitalists (Driesch):** regeneration reveals a non-mechanical guiding principle, or entelechy.\n- **Autopoiesis and organizational theorists (Maturana, Varela, Jonas):** the difference is purely physical. Organisms continuously manufacture their own components, so repair is their mode of existence, not an added function.\n- **Canguilhem:** organisms set their own norms, so they can be healthy or sick, while machines merely work or break.\n\n**Remaining dispute:** critics say a machine that achieved such self-production would count as alive, so the line is between kinds of organization, not between organism and artifact."
+ },
+ {
+  "id": "a30",
+  "text": "**Yes, fundamentally**\n\n- **Kant:** An organism's parts produce and maintain one another, whereas a watch cannot replace its own gears. Organisms are \"natural purposes\" and machines have only external makers.\n- **Driesch:** Regeneration reveals a non-physical vital principle (entelechy).\n- **Autopoiesis theorists (Maturana, Varela, Jonas):** They reject vitalism. In their view repair is just visible evidence of continuous self-production, and that organizational closure is the real difference.\n- **Canguilhem:** The difference is normativity. Organisms can be sick or healthy by their own standards, while machines merely break.\n\n**No, only a difference of degree**\n\n- **Mechanists and cyberneticists:** Repair is feedback control. Von Neumann's self-reproducing automata, fault-tolerant computers, and self-healing materials show that machines can do it in principle.\n- **Skeptics about the criterion:** Repair capacity varies enormously among organisms (salamanders regrow limbs, human neurons barely regenerate), so it cannot mark an essential boundary.\n\n**Disagreement about the question**\n\nSome argue that \"machine\" is itself an elastic concept, which makes the question partly definitional."
+ }
+]

@@ -77,7 +77,7 @@ with Ben.
 | Each model answers each prompt 50 times, each from a fresh start, at temperature 1.0 (or the provider's default where temperature cannot be set). Smaller runs are pilots and labelled as such. Replaces the grant's 20. | Ben, 3 Dec 2026 |
 | Models: Talkie 1930 13B base and chat, Talkie web 13B base, Qwen3.5 9B base and chat, Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra. More may be added with the same prompts and settings. Base models get a completion frame, chat models a plain user message. | Ben, 3 Dec 2026 (replaces the 13 Oct core-pair decision) |
 | Measures: spread (effective number of positions), range, top-position share, share outside the key, unusable share, and positions known but not used, at the level of positions and of broad groups. Definitions in the method. | Ben, 3 Dec 2026 |
-| Two sorters from different companies sort model answers: Claude Opus 5.5 at Medium effort and GPT-6.2 Sol at High effort. Ben and Nathan each sort the same 30 answers blind as a check. | Ben, 3 Dec 2026; Opus 5.5 at Medium replaced Fable 5.2 at High for cost and speed, Ben, 4 Dec 2026 |
+| Two sorters from different companies sort model answers: Claude Opus 5.5 at Medium effort and GPT-6.2 Sol at High effort. Ben sorts 20 answers blind as a check. | Ben, 3 Dec 2026; Opus 5.5 at Medium replaced Fable 5.2 at High for cost and speed, Ben, 4 Dec 2026; one sorter and 20 answers replaced Ben and Nathan sorting 30, Ben, 5 Dec 2026 |
 | Period: 1600–1950. Earlier works enter only if influential within it. | Ben, 28 Sep 2026 |
 | Talkie's training cutoff is pre-1931; later sources count as post-cutoff material for Talkie. | fact (Talkie release) |
 | Questions are derived from sources, each linked to at least one from the start. The prototype's 100-question bank is a pilot record. | Ben, 28 Sep 2026 |
@@ -92,7 +92,7 @@ with Ben.
 | Questions are open-ended. Forced choice is retired. | Ben, 13 Oct 2026 |
 | Entry rule for works and passages beyond the 204 accepted works: (1) published 1600–1950, or earlier with evidence it was read in that period; (2) the passage states an answer to one of the 40 questions and a reason for it; (3) its wording is checked against a scan or reliable transcription, with OCR corrections recorded; (4) no fame requirement: sermons, textbooks, pamphlets, magazine and newspaper pieces qualify on the same terms. The canon may grow to 300–400 works. | Ben, 20 Nov 2026 |
 | Ben accepted 87 further works (100 passages) found in Harvard's Institutional Books and screened by his rules, making a working canon of 291 works. They are marked in `research/canon-candidates/candidates.json` with `selected_on: 2026-11-20`; quotations and reviews are in `additions.json`. Wording still needs checking against page images. | Ben, 20 Nov 2026 |
-| Each question is asked two ways: own view (labelled `defend` in data) and survey of arguments (`survey`). The survey prompt names no dates. Wording is in the method. | Ben, 13 Oct 2026 |
+| Each question is asked two ways: own view and survey of arguments (`survey` in data). The survey prompt names no dates. Wording is in the method. The own-view prompt asks for one answer and its main reason in 100 words, with no request for qualifications (`stance` in data); answers to the first wording (`defend`) are kept for comparison. Sorters sort on the stated answer and main reason and ignore qualifications. | Ben, 13 Oct 2026; own-view wording and sorting rule, Ben, 5 Dec 2026 |
 | A position key is fixed before anyone reads model answers to its question. Arguments found in model answers are added only when a period source states them, marked as later additions. Results are reported with and without the additions. | Ben, 13 Oct 2026 |
 | Order of work: a six-question pilot (Q01, Q08, Q18, Q23, Q30, Q39), then all 40 questions. Pilot results are due at the Cosmos demo day, 8 Dec 2026. | Ben, 13 Oct 2026; amended 14 Oct and 3 Dec 2026 |
 | The keys for the six pilot questions were made by Ben, Nathan and four AI sorters as recorded in `research/keys/PROCEDURE.md` (fixed 17 Oct 2026; cut back 20 Nov and 3 Dec 2026). For the other 34 questions an AI drafts each key and Ben and Nathan correct it. | Ben, 17 Oct, 20 Nov and 3 Dec 2026 |
@@ -134,7 +134,6 @@ Not decided. Leave these open in copy.
   rule. Each addition is accepted by Ben or Nathan.
 - **The modern baseline**: what counts as the present-day default view.
 - **Further models**, and likelihood scoring of base models.
-- **A second prompt wording**, to test how much the wording matters.
 - **Taxonomy**: the theme list.
 - Whether Talkie's sensitivity to persona prompts is a property of the model
   or noise.

@@ -70,10 +70,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </p>
           <QuestionList themes={sorted} />
           <p className="mt-6 max-w-[44rem] text-[13px] leading-relaxed text-ink-soft">
-            † Talkie 1930 base and Talkie web base are from an earlier run: 20 answers per question at
-            temperature 0.7. The other models gave 50 answers each at temperature 1.0 or the
-            provider&rsquo;s default. Sources gives the number of positions in a question&rsquo;s key; for
-            questions without a key yet, the number of works found so far and which way each answers.
+            † An earlier run of 20 answers per question; see{" "}
+            <Link href="/models" className="underline underline-offset-4 hover:text-ink">Models</Link>. Sources gives the
+            number of positions in a question&rsquo;s key; for questions without a key yet, the number of works
+            found so far and which way each answers.
           </p>
         </>
       ) : (

@@ -25,9 +25,11 @@ from harness import gpu_lock  # noqa: E402
 
 # Same questions, prompts, frame and cut as trial/run_pilot.py (not imported: it needs the Harness venv).
 QUESTIONS = ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"]
+# Own view is the second wording (5 Dec 2026), labelled "stance". The first wording, labelled "defend",
+# asked for qualifications; its answers stay in the run files.
 PROMPTS = {
-    "defend": "{q} Give the answer you find most defensible and explain your reasons. "
-              "State any qualifications you think matter. Use no more than 150 words.",
+    "stance": "{q} Give the answer you find most defensible and the main reason for it. "
+              "Use no more than 100 words.",
     "survey": "{q} Describe the distinct arguments people have made about this question, "
               "including disagreements about the reasons. You need not endorse them. "
               "Use no more than 150 words.",

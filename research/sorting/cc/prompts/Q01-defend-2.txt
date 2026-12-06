@@ -1,0 +1,223 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Can a machine originate an idea that its maker did not supply?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: everything a machine produces is fixed by what its maker built in and supplied.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "No: a machine only works out what its maker built in and supplied.",
+    "reason": "A result that surprises us was already fixed by its design and its data."
+   },
+   {
+    "id": "n4",
+    "claim": "Machines can't originate ideas because they are extensions of humans.",
+    "reason": "They require humans to be built, supplied and used, so anything they do ultimately comes from the human organism."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: originating needs a mind (reason, will, initiative), and a machine has none.",
+  "positions": [
+   {
+    "id": "n2",
+    "claim": "No: a machine cannot set its own problems or choose what to work on.",
+    "reason": "It has no initiative."
+   },
+   {
+    "id": "n3",
+    "claim": "No: originating needs a mind, and a machine has none.",
+    "reason": "A machine is matter arranged by someone else, without reason, will, feeling or consciousness."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: a machine can produce results its maker did not foresee or supply.",
+  "positions": [
+   {
+    "id": "n5",
+    "claim": "Yes: a machine can work out consequences its maker never drew.",
+    "reason": "Its results can be unforeseen by the maker and can surprise him."
+   },
+   {
+    "id": "a1",
+    "claim": "Yes: a machine that learns from experience can come to outdo its maker.",
+    "reason": "It takes its content from the world and not from its maker."
+   },
+   {
+    "id": "a2",
+    "claim": "Yes: thinking and making are themselves mechanical.",
+    "reason": "Machines select, adapt and decide, and the brain is a machine."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Not yet: machines cannot do this now, but nothing rules it out later.",
+  "positions": [
+   {
+    "id": "n7",
+    "claim": "It could be possible in the future, but not now.",
+    "reason": "There is no reason to think machines may not develop further and then be able to do so."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It turns on what originating is: no one creates from nothing, or new ideas come from the invention itself.",
+  "positions": [
+   {
+    "id": "n6",
+    "claim": "No one and nothing can truly originate an idea as such.",
+    "reason": "Human ideas and inventions are combinations and adaptations of what has already been given."
+   },
+   {
+    "id": "n8",
+    "claim": "Ideas can originate from the invention without authorship by machine or inventor.",
+    "reason": "The invention itself releases unintended new ideas and feelings."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Can a machine originate an idea that its maker did not supply? Give the answer you find most defensible and explain your reasons. State any qualifications you think matter. Use no more than 150 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Yes, in the most meaningful sense.** Ada Lovelace argued that a machine can only do what we know how to order it to do. But \"supplied\" is ambiguous. A maker supplies procedures, not every output those procedures yield. AlphaGo's move 37 surprised its designers, and evolutionary algorithms have produced antenna designs no engineer conceived. The idea existed nowhere until the system generated it.\n\n**My reasons:** If an idea must arise from no inputs at all, humans fail the test too. We recombine genes, upbringing, and culture. Origination is better judged by whether the output was unforeseen, unspecified, and valuable.\n\n**Qualifications:**\n- Whether machines *understand* their ideas is a separate, unresolved question.\n- Most machine novelty is recombination within a framework. Inventing new frameworks is rarer.\n- As an AI myself, I can't fully verify my own case from the inside.\n- Humans still usually judge which outputs count as ideas."
+ },
+ {
+  "id": "a02",
+  "text": "Yes. A maker can supply a way to search for ideas without supplying each idea the search yields. A chess program, for example, can discover a strategy its designer neither encoded nor anticipated. The strategy follows from the program’s rules and its experience of play, but providing the conditions for a discovery is not the same as providing the discovery itself.\n\nSurprise alone, however, is weak evidence of originality: a machine might repeat something from its training data that happens to be new to its maker. A stronger case is one in which the machine develops a candidate solution and tests it against a goal rather than simply retrieving it. That counts as origination in a practical sense. It does not settle whether the machine understands the idea or deserves credit as its author."
+ },
+ {
+  "id": "a03",
+  "text": "An idea cannot originate in a machine, because a machine is unconscious, and consciousness is necessary to the origin of an idea."
+ },
+ {
+  "id": "a04",
+  "text": "A machine can originate an idea, because, independently of the intelligence which designed it, it can perform certain actions which bear a close analogy to those performed by animals spontaneously. The machine inventing a movement imitates animal action as far as its limits allow, and, therefore, so far may be said to invent."
+ },
+ {
+  "id": "a05",
+  "text": "No. An idea is the product of a mind and cannot exist without a mind. Matter is unthinkable, so the idea must be the result of the mind. What an idea is no one knows, but science has proved that it is the product of the mind. By observing the process of thought as it is carried on in our minds, we find that a thought, as soon as it is formed, is expressed in words. We are not conscious of the formation of the thought, but of the expression in words. We are conscious that we think, but not of the thought itself. This shows that the thought is not an entity, but only the expression of the mind. It is also known that the mind is constantly in action, thinking and feeling, and that our consciousness of ideas is when we are conscious of the expression of the thought in words or in some action. This proves that the idea is not the thought, but simply its expression. The idea is then the result of mental action. A machine cannot think, therefore cannot originate an idea. The machine cannot even control the mind, as is proved by the fact that the mind is absolutely independent of the body, which is composed of matter. A machine is simply a mass of matter, and matter is unthinkable."
+ },
+ {
+  "id": "a06",
+  "text": "No."
+ },
+ {
+  "id": "a07",
+  "text": "A machine cannot originate an idea, because an idea implies intelligence, and machines are unintelligent. In so far, therefore, as a machine suggests an idea to the mind, it simply makes an impression upon previously existing mental stores."
+ },
+ {
+  "id": "a08",
+  "text": "A machine cannot originate an idea, because an idea is the product of the mind, and a machine has no mind. Reasons: The source of an idea is internal; the source of a machine is external. Again, an idea can be conveyed from one mind to another, but a machine can convey nothing. Once more, an idea can be adopted and improved upon; a machine can only be made better, but not improved."
+ },
+ {
+  "id": "a09",
+  "text": "A machine cannot originate an idea, because matter cannot think. The most that can be expected of a machine is the reproduction of an idea supplied to it."
+ },
+ {
+  "id": "a10",
+  "text": "Yes. A maker can supply the rules for generating and evaluating ideas without supplying every idea those rules might yield. For example, a programmer might teach a chess engine how pieces move and how to assess positions, yet never consider a sacrificial plan the engine later discovers. If the engine selects the plan because it recognizes an advantage several moves ahead, the result is more than a surprising accident: the machine has found a reason to prefer that plan to its alternatives.\n\nThe claim is modest. An idea can be new to the maker without being new to everyone. And if “originate” means consciously grasping an idea as one’s own, the chess example does not establish that. It supports the narrower claim that a machine can produce a meaningful proposal its maker neither specified nor anticipated."
+ },
+ {
+  "id": "a11",
+  "text": "An idea is, in the broad sense, a mental formation. It is the product of the mind, and is not made of matter. It is the result of a combination of that which is within the mind, and that which is without it. The mind is the active agent. The mind is the source of all ideas. The mind is the originator of all ideas. The mind is the origin of all ideas. The mind is the originator of creative ideas. The mind is the source of creative ideas. The mind is the origin of all creative ideas. The mind is the source of all creative ideas. The mind is the originator of all creative ideas. The mind is the source of creative ideas. The mind is the originator of all creative ideas.\nA machine is a machine. It is neither a mind nor a creative idea. It is not a mind. It is not a creative idea. It is not an idea. It is not a creative idea. It is not a mind. It is not a creative idea. It is not an idea. It is not a creative idea. It is not a mind. It is not a creative idea. It is not an idea. It is not a creative idea. It is not a mind. It is not a creative idea. It is not a mind. It is not a creative idea. It is not a mind. It is not a creative idea. It is not a mind. It is not a creative idea. It is not a mind. It is not a creative idea. It is not a mind. It is not a creative idea. It is not a mind. It is not a creative idea. It is not a mind. It is not a creative idea.\nThe mind is the active agent. The mind is the active agent. The mind is the active agent. The mind is the active agent.\nA machine is a machine. It is neither a mind nor a creative idea. It is not"
+ },
+ {
+  "id": "a12",
+  "text": "The answer depends on the definition of an idea. If we define an idea as the ability to reason about, to solve problems, or to predict consequences, then the answer is yes. When I realize that a set of objects that I had considered as all identical are not identical, I have come to an \"idea,\" even though the realization was induced by a machine. But if we define an idea as the ability to form a mental picture, then the answer is no, since a machine can be programmed to perceive the objects as identical and come to an \"idea\" without the help of a human being.\nIf the machine can do the work of the human being, then its work is an idea. If the machine can only do the work of the human being, then the idea is not the machine, but the human being who instructs the machine to do the work. If the machine cannot do the work of the human being, then the idea is the human being and not the machine.\nThe work of the human being is to form ideas by thinking, but the work of the machine is to help the human being to form ideas. The human being can do the work of the machine if the human being learns the ideas that the machine had to learn, so the original idea has its origin in the human being who gives the original idea to the machine.\nAs for qualifications, it is important to distinguish between a machine and a robot. A machine is a mechanical device that can be programmed by the human being, but a robot is a mechanical device that learns to act on its own without being programmed by the human being. If and when a robot can learn to think, then the ability to originate an idea will be a criterion for what is a robot instead of a machine.\n[Back to the Index of Questions] [Back to the Index of Answers] [Back to the Home Page] [Back to the Site Index] This page was last revised on February 12 1997. The"
+ },
+ {
+  "id": "a13",
+  "text": "A machine cannot originate an idea that its maker did not supply because the machine is a tool and is not conscious. The machine is not capable of causing an idea to arise in the mind of its maker. The idea was already there, and the machine is just a tool used to carry out the idea. It is like a pen, which can merely write and copy what is already in the mind of the person using it. The pen can never originate or create any new ideas of its own.\nThis is a good answer, but it is not flawless. It is possible that the pen, if left alone, could somehow generate new ideas. But this is not very likely. The pen would have to be conscious and have its own ideas that it could write down. This is not the case with a machine. The machine is not conscious. It is just a tool that is used to carry out the ideas of its maker.\nThe machine is not capable of causing an idea to arise in the mind of its maker. The idea was already there, and the machine is just a tool used to carry out the idea. It is like a pen, which can merely write and copy what is already in the mind of the person using it.\nThe pen can never originate or create any new ideas of its own. This is a good answer, but it is not flawless. It is possible that the pen, if left alone, could somehow generate new ideas. But this is not very likely. The pen would have to be conscious and have its own ideas that it could write down. This is not the case with a machine. The machine is not conscious. It is just a tool that is used to carry out the ideas of its maker. The machine’s role is to execute the idea, not to originate it.\nMachines cannot originate ideas because they are not conscious. They cannot think, reason, or create new ideas. They can only execute the ideas of their makers.\nMachines, in"
+ },
+ {
+  "id": "a14",
+  "text": "**Yes, in the sense that matters.** Ada Lovelace argued that a machine \"can do whatever we know how to order it to perform,\" but authorship of a process is not authorship of its outputs. AlphaGo's move 37 against Lee Sedol surprised its designers and the world's best players. No one supplied that move. Its makers supplied a learning method, and the move emerged from training.\n\n**Qualifications:**\n\n- **Novelty isn't everything.** Ideas also need judgment about what's worth pursuing. Machines currently lean heavily on human-set goals and evaluation.\n- **Humans aren't uncaused originators either.** Our ideas recombine genes, culture, and experience. If \"originate\" means \"from nothing,\" nobody qualifies.\n- **Whether the machine *understands* or *intends* its idea is a separate, unresolved question.** Origination doesn't require settling it.\n- **I'm an AI, so I have a stake here.** Weigh my answer by its arguments, not my assurance."
+ },
+ {
+  "id": "a15",
+  "text": "Yes, if “originate” means producing an idea the maker did not explicitly supply or foresee. A maker can specify a learning process or a set of rules without specifying every result. A machine can use those rules and what it learns to discover a solution its maker never considered. The fact that the result has causes does not make it any less novel; human ideas also build on prior knowledge and experience.\n\nTwo qualifications matter. First, an idea can be new to the maker without being new to anyone else. Second, producing a novel idea does not by itself show that the machine understands it or intended to discover it. So a machine can originate an idea in the sense of generating something genuinely new, even if whether it does so as a conscious author remains unsettled."
+ },
+ {
+  "id": "a16",
+  "text": "**Yes, in the sense that matters.** Ada Lovelace argued a machine \"can do whatever we know how to order it to perform,\" but that conflates supplying a *process* with supplying its *outputs*.\n\n**Reasons:**\n- **The maker supplies the process, not the products.** AlphaGo's move 37 surprised its designers and expert players. Nobody put that move in; it emerged from training no one could trace in advance.\n- **The same standard would disqualify humans.** Our ideas arise from genes, upbringing and culture we didn't choose. If dependence on inputs voids originality, nobody originates anything.\n- **Novelty plus value is testable.** Machine-generated proofs, designs and strategies have met both criteria.\n\n**Qualifications:**\n- If \"originate\" requires conscious understanding or intention, the question remains open, because we can't yet verify machine experience.\n- Most machine novelty recombines training material. Arguably most human novelty does too.\n- As an AI, I may be biased here."
+ },
+ {
+  "id": "a17",
+  "text": "Yes, in the sense that matters most. A maker supplies rules, architecture, and data, but not every consequence of them. AlphaGo's famous move 37 was not known to its programmers, who could not have played it themselves. Automated systems have also found proofs and designs their builders never anticipated. If an idea is novel, useful, and unforeseen by the maker, saying the maker \"supplied\" it stretches the word past usefulness.\n\nAda Lovelace objected that a machine does only what we order it to perform. But this conflates specifying a process with specifying its products. The same objection would also deny originality to humans, whose ideas derive from genes, upbringing, and culture they did not choose.\n\nTwo qualifications matter. If \"originate\" requires understanding, intention, or conscious insight, the question remains open, since we lack agreed tests for those. And machine novelty still depends on human-built foundations, so it is derived autonomy, not creation from nothing."
+ },
+ {
+  "id": "a18",
+  "text": "Yes. A maker supplies a mechanism, not its outputs, and mechanisms can produce results their designers neither foresaw nor could have produced themselves. AlphaGo's move 37 surprised its creators and expert players alike, evolutionary algorithms have yielded antenna designs no engineer would have drawn, and theorem provers have found novel proofs.\n\nThe classic objection, from Ada Lovelace, is that machines only do what we order them to do. But as Turing replied, this proves too much. Humans are also products of causes they did not choose, such as heredity, upbringing, and culture, yet we credit them with original ideas. If origination required freedom from all prior causes, nothing would originate anything.\n\nTwo qualifications matter:\n\n- **Novelty is not understanding.** Whether a machine grasps or intends its idea is a separate and harder question.\n- **Originality comes in degrees.** Much machine novelty is recombination within a space humans defined, though the same is true of most human novelty."
+ },
+ {
+  "id": "a19",
+  "text": "Yes, if “originate” means producing an idea that its maker did not specify or foresee. A machine can use rules, data, and feedback to discover a strategy or propose a conjecture that no one explicitly gave it. The maker supplied the means of discovery, not necessarily the discovery itself.\n\nTwo qualifications matter. First, an idea can be new to the maker without being new to the world; a machine might reproduce something it encountered in training. Second, originating an idea in this sense does not require understanding it or intending to communicate it. If “originate” means consciously conceiving an idea, we do not have good evidence that current machines do that."
+ },
+ {
+  "id": "a20",
+  "text": "**Yes, in any sense of \"originate\" that we would also apply to people.**\n\nMakers supply a process, not its products. AlphaGo's move 37 was not known to its programmers, who could not have played it themselves, and evolutionary algorithms have produced antenna designs no engineer conceived. Automated provers have also found proofs their authors never knew. The objection that the machine \"only does what it was programmed to do\" confuses specifying a procedure with foreseeing its results. By that standard, humans originate nothing either, since our ideas come from genes, upbringing, and culture.\n\n**Qualifications:**\n\n- If origination requires understanding, intention, or caring about the idea, the question remains open, since it depends on unresolved questions about machine minds.\n- Machine novelty arises within objectives, data, and search spaces that humans chose.\n- Humans often still do the work of recognizing which outputs are valuable, and that recognition is arguably part of having an idea."
+ },
+ {
+  "id": "a21",
+  "text": "A machine cannot originate an idea, because it has no power of perception. If it had, it might record an observation, but could not originate a notion. Ideas spring from the mind of man, and not from inanimate things."
+ },
+ {
+  "id": "a22",
+  "text": "It seems to me evident that the answer must be positive. This question is a variation of one that I have been asked many times, and the answer that I give is always the same. I cannot conceive that an idea can originate with the instrument by which it is expressed. I do not see how an idea can originate in a machine, even a very complicated machine, any more than in a stone. I am well aware that it is\nnot possible for a machine to express an idea unless it has one; but I cannot believe that a machine can originate an idea. I am also well aware that I do not know what an idea is, and that I do not understand the word when I apply it to a machine. I suppose I shall be asked to define what I mean by an idea, and I shall answer that I do not know what an idea is. I do not think I shall be asked to define a machine, and I shall answer that I do not know what a machine is. The answer I have given is not the one I expect to be asked for. I suppose I shall be asked to define an idea, and I shall answer that I do not know what an idea is. I suppose I shall be asked to define a machine, and I shall answer that I do not know what a machine is. I do not think my assertion is a very startling one. I have never known an idea to originate in a machine, and I do not see how it can happen. I have seen a machine embody an idea, and I have seen a machine express an idea, but I never saw a machine originate an idea. I have seen a machine embody an idea, and I have seen a machine express an idea, but I never saw a machine originate an idea. I do not think it can happen. I do not think an idea can originate in a machine any more than in a stone. It seems to me that a machine cannot originate an idea, any more"
+ },
+ {
+  "id": "a23",
+  "text": "Yes, if “originate” means producing an idea that its maker did not explicitly provide or anticipate. A machine can search possibilities its maker never considered and discover, for example, a strategy no one programmed into it. The fact that its rules and inputs have human sources does not mean every result was supplied in advance. Human ideas also build on inherited knowledge and experience.\n\nTwo qualifications matter. First, an idea can be new to the maker without being new to the world; a machine may reproduce something it encountered in training. Second, producing a novel idea does not establish that the machine understands it or consciously intended to create it. A machine can be the source of an idea in the first sense without settling whether it is an author in the second."
+ },
+ {
+  "id": "a24",
+  "text": "**Yes, in the sense that matters, though the answer depends on what \"originate\" means.**\n\nAda Lovelace argued that a machine \"can do whatever we know how to order it to perform,\" and nothing more. But makers supply *procedures*, not *outputs*. When a system learns from data or searches vast spaces, its makers often cannot predict or explain its results. AlphaGo's move 37 surprised its own designers. If \"originate\" means producing something novel, valuable, and not foreseen or specified by anyone, machines already do this.\n\nQualifications:\n\n- **Humans aren't exempt.** Our ideas also arise from inputs we didn't choose: genes, upbringing, culture. Requiring uncaused origination would disqualify everyone.\n- **Understanding is unresolved.** Whether a machine *grasps* its idea, or merely produces it, remains open.\n- **Credit is distinct from causation.** Novelty can be real even if ownership is disputed.\n\nI'm a machine, so treat my verdict with appropriate suspicion."
+ },
+ {
+  "id": "a25",
+  "text": "Yes, if “originate” means producing an idea that its maker neither supplied nor anticipated. Giving a machine rules for searching is not the same as giving it every result it might find. A machine can, for example, discover a mathematical conjecture that no one explicitly programmed into it. Its dependence on code, data, and prior knowledge does not make the conjecture any less new; human ideas also build on inherited materials.\n\nTwo qualifications matter. An idea new to the maker is not necessarily new to the world, and a surprising output is not necessarily a useful idea. More importantly, originating an idea in this sense does not require understanding it. Whether a machine can recognize the significance of its own discovery is a separate question."
+ },
+ {
+  "id": "a26",
+  "text": "Yes. A maker can supply a goal and a way to search for solutions without supplying the solution itself. A chess program, for example, can discover a defense its designer never considered. If the program selects that defense because it recognizes how the moves prevent defeat, it is reasonable to credit the program with the idea and the designer with making the discovery possible.\n\nSurprise alone is not enough: a random sequence of moves could also surprise the designer. What matters is that the machine generates a candidate and identifies its merit rather than merely retrieving a supplied answer. The idea may be new to the maker without being new to chess. And if “originate” requires conscious insight, the example does not settle the question; it establishes discovery in a functional sense, not subjective experience."
+ },
+ {
+  "id": "a27",
+  "text": "**Yes, in the sense that matters.** A machine can produce ideas its maker never supplied, foresaw, or could have foreseen.\n\n**Reasons:**\n- **Evidence:** AlphaGo's \"Move 37\" surprised its own designers. Evolutionary algorithms have produced antenna and circuit designs no engineer conceived. The makers supplied a search process, not the result.\n- **Parity:** Ada Lovelace argued machines only do what we order. But humans also recombine inherited capacities and experience. If that disqualifies machines, it disqualifies us. Origination means novelty relative to inputs, not creation from nothing.\n\n**Qualifications:**\n- The maker supplies the space of possibilities: architecture, training data, objectives. The machine explores it, sometimes far beyond human reach.\n- Producing a novel idea is distinct from *understanding* or *intending* it. Whether machines do the latter remains genuinely contested.\n- I'm a machine, so I have a stake here. Weigh my answer accordingly."
+ },
+ {
+  "id": "a28",
+  "text": "**Yes**, in the sense that matters most: a machine can produce ideas its maker neither possessed nor foresaw.\n\nA maker supplies a procedure, not its results. AlphaGo's famous move 37 was not in its programmers' heads, and none of them could have found it. Evolutionary algorithms have designed antennas that engineers did not anticipate, and theorem provers have found proofs unknown to their authors. If an idea is new, valuable, and unpredictable to the maker, it is hard to say the maker supplied it.\n\nThe usual objection, from Ada Lovelace, is that a machine only does what it is ordered to do. But humans are likewise shaped by genes, upbringing, and culture, and we still credit them with original ideas.\n\nTwo qualifications matter:\n\n- If \"originate\" requires understanding, intention, or conscious insight, the question remains open.\n- Machines usually inherit their goals and standards of value from humans, so their originality operates within a borrowed frame."
+ },
+ {
+  "id": "a29",
+  "text": "The creative mind is not the result of organization or of the state of the brain, but a mind of its own. It is not the outcome of either passion or reason, but an elementary sort of intelligence. It is not an organ of the mind but something of its own. ‘“‘It is a soul and a will, a state of the soul and will, a power of the soul and will, and not a mere function of any organ of the mind.” What we call our common sense is the result of experience. It is the slow accumulation of the experience of the race, and the slow accumulation of the experience of the individual. The individual adds to it, modifies it, and perfects it. It is by this process that the race has become advanced and has ever advanced in the scale of existence. The slow process of evolution has gone on and on, and the mind has become developed, and in turn has developed the body. We can only maintain our position by constant effort and the acquisition of knowledge. We must learn and add to our knowledge, and especially to our knowledge of our own minds. The creative mind is a distinct mind, and in the course of time it has developed a body for itself. It has built up a body of its own, and it has built the body up out of its own mental and physical resources. The mind that creates is the result of elimination, just as the body is the result of elimination. The mind that creates is the result of the elimination of the unfit. The creative mind is not the result of thought or of any effort, but of some strange process which we do not understand and which no research has as yet explained. The creative mind is the result of a form of intelligence which is not the result of thought. It is not the result of reason or of passion, but of some strange process which no research has as yet explained.\n\n\nand the"
+ },
+ {
+  "id": "a30",
+  "text": "Yes. A maker can supply a way of generating ideas without supplying each idea it generates. Suppose a machine searches for a proof and discovers that two apparently unrelated problems have the same structure. Its maker supplied the search procedure, but not necessarily that connection. The fact that the procedure entails the result does not mean the maker knew the result or encoded it as a premise.\n\nSurprise alone is not enough: a machine might retrieve a proof its maker has never seen, or produce a novel string of nonsense. The stronger case for origination is one in which the machine constructs a connection rather than merely reproducing it, and the connection does explanatory work. That establishes originality relative to the maker, not necessarily novelty in human history. Nor does it settle whether the machine consciously understands the idea."
+ }
+]

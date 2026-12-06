@@ -93,13 +93,15 @@ export type Model = {
   id: string;
   name: string;
   maker: string;
-  kind: "historical" | "base" | "instruct" | "deployed";
-  cutoff: string | null;
-  params: string;
-  access: string;
-  status: "candidate" | "planned" | "piloted" | "run";
-  // core: the decided comparison; context: also run; candidate: not decided.
-  role: "core" | "context" | "candidate";
+  kind: "Base" | "Chat";
+  /** The text the model was trained on. */
+  training: string;
+  /** How the question is put to it: a completion frame or a plain user message. */
+  asked: string;
+  /** What has been run in the six-question pilot. */
+  run: string;
+  /** Release date (ISO), for models placed on the release-date chart. */
+  released?: string;
   note?: string;
 };
 

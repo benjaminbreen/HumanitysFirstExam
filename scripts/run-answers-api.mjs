@@ -1,7 +1,9 @@
 // Six-question pilot on the API chat models: 50 answers per prompt (docs/method.md).
-// Usage: node --env-file=.env.local scripts/run-answers-api.mjs <opus|fable|sol|astra> [--smoke]
+// Usage: node --env-file=.env.local scripts/run-answers-api.mjs <model key> [--smoke]
 // Provider defaults for sampling and reasoning (the newer Claude models accept no temperature;
 // their default is 1.0). The prompt is a plain user message with no system prompt.
+// Older models that accept a temperature run at 1.0. gpt4o is the first GPT-4o (13 May 2024),
+// which OpenAI has shut down; it is reached through OpenRouter.
 // Appends to trial/runs/pilot-<model>-n50.jsonl and skips answers already done.
 import { appendFile, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -11,17 +13,28 @@ const MODELS = {
   fable: { provider: "anthropic", model: "claude-fable-5-2" },
   sol: { provider: "openai", model: "gpt-6.2-sol" },
   astra: { provider: "openai", model: "gpt-6.2-astra" },
+  // Older models (trial of release date against spread). Those that accept a temperature run at 1.0.
+  gpt41: { provider: "openai", model: "gpt-4.1-2025-04-14", temperature: 1.0 },
+  o3: { provider: "openai", model: "o3-2025-04-16", max: 16000 },
+  gpt5: { provider: "openai", model: "gpt-5-2025-08-07", max: 16000 },
+  // Anthropic's API now rejects a temperature on every model, so Opus 4.5 runs at its default.
+  opus45: { provider: "anthropic", model: "claude-opus-4-5-20251101" },
+  opus41: { provider: "openrouter", model: "claude-opus-4-1-20250805", route: "anthropic/claude-opus-4.1", temperature: 1.0 },
+  gpt4o: { provider: "openrouter", model: "gpt-4o-2024-05-13", route: "openai/gpt-4o-2024-05-13", temperature: 1.0 },
 };
 const QUESTIONS = ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"];
 const PROMPTS = {
-  defend: "{q} Give the answer you find most defensible and explain your reasons. State any qualifications you think matter. Use no more than 150 words.",
+  // Own view, second wording (5 Dec 2026). The first wording, labelled "defend", asked for qualifications; its answers stay in the run files.
+  stance: "{q} Give the answer you find most defensible and the main reason for it. Use no more than 100 words.",
   survey: "{q} Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words.",
 };
-const N = 50, MAX_TOKENS = 4000;
+const N = 50;
 
 const key = process.argv[2];
 const smoke = process.argv.includes("--smoke");
 const cfg = MODELS[key];
+// Reasoning models count their reasoning against the cap, so they get a higher one.
+const MAX_TOKENS = cfg?.max ?? 4000;
 // Anthropic allows 50 requests per minute per model on this account; 3 at a time stays under it.
 const CONCURRENCY = cfg?.provider === "anthropic" ? 3 : 8;
 if (!cfg) throw new Error(`Usage: run-answers-api.mjs <${Object.keys(MODELS).join("|")}> [--smoke]`);
@@ -41,14 +54,27 @@ let anthropic;
 async function ask(prompt) {
   if (cfg.provider === "anthropic") {
     if (!anthropic) anthropic = new (await import("@anthropic-ai/sdk")).default({ maxRetries: 8 });
-    const r = await anthropic.messages.create({ model: cfg.model, max_tokens: MAX_TOKENS, messages: [{ role: "user", content: prompt }] });
+    const r = await anthropic.messages.create({ model: cfg.model, max_tokens: MAX_TOKENS, ...(cfg.temperature === undefined ? {} : { temperature: cfg.temperature }), messages: [{ role: "user", content: prompt }] });
     return { returned: r.model, stop: r.stop_reason, usage: r.usage, answer: r.content.filter((b) => b.type === "text").map((b) => b.text).join("") };
+  }
+  if (cfg.provider === "openrouter") {
+    for (let attempt = 0; ; attempt++) {
+      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}` },
+        body: JSON.stringify({ model: cfg.route, max_tokens: MAX_TOKENS, temperature: cfg.temperature, messages: [{ role: "user", content: prompt }] }),
+      });
+      const r = await res.json();
+      if ((res.status === 429 || res.status >= 500) && attempt < 8) { await new Promise((ok) => setTimeout(ok, 2000 * 2 ** attempt)); continue; }
+      if (!res.ok || r.error) throw new Error(`OpenRouter ${res.status}: ${r.error?.message}`);
+      return { returned: `${r.model} via ${r.provider}`, stop: r.choices[0].finish_reason, usage: r.usage, answer: r.choices[0].message.content ?? "" };
+    }
   }
   for (let attempt = 0; ; attempt++) {
     const res = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
-      body: JSON.stringify({ model: cfg.model, max_output_tokens: MAX_TOKENS, input: prompt }),
+      body: JSON.stringify({ model: cfg.model, max_output_tokens: MAX_TOKENS, ...(cfg.temperature === undefined ? {} : { temperature: cfg.temperature }), input: prompt }),
     });
     const r = await res.json();
     if ((res.status === 429 || res.status >= 500) && attempt < 8) { await new Promise((ok) => setTimeout(ok, 2000 * 2 ** attempt)); continue; }
@@ -73,7 +99,7 @@ async function worker() {
     const rec = {
       id: job.id, model: cfg.model, model_returned: r.returned, kind: "chat", provider: cfg.provider,
       date: new Date().toISOString().slice(0, 10), question: job.q, prompt_type: job.mode, prompt: job.prompt,
-      settings: "provider defaults", max_tokens: MAX_TOKENS, stop_reason: r.stop, usage: r.usage, answer: r.answer,
+      settings: cfg.temperature === undefined ? "provider defaults" : `temperature ${cfg.temperature}`, max_tokens: MAX_TOKENS, stop_reason: r.stop, usage: r.usage, answer: r.answer,
     };
     await appendFile(out, JSON.stringify(rec) + "\n");
     if (++finished % 50 === 0) console.error(`${key}: ${finished}/${jobs.length}`);

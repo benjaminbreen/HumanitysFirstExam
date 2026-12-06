@@ -7,6 +7,7 @@ import { Wordmark } from "@/components/Wordmark";
 
 const nav = [
   { href: "/", label: "Themes" },
+  { href: "/leaderboard", label: "Leaderboard" },
   { href: "/sources", label: "Sources" },
   { href: "/search", label: "Search" },
   { href: "/models", label: "Models" },

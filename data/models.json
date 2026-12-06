@@ -1,98 +1,159 @@
 {
-  "version": "0.2",
-  "date": "2026-10-13",
+  "version": "0.3",
+  "date": "2026-12-05",
   "models": [
     {
-      "id": "talkie-1930-13b",
+      "id": "talkie-1930-13b-base",
       "name": "Talkie 1930 13B base",
       "maker": "Talkie",
-      "kind": "historical",
-      "cutoff": "1930",
-      "params": "13B",
-      "access": "Weights",
-      "status": "piloted",
-      "role": "core",
-      "note": "Run in the DEPENDENCE pilot, September 2026."
+      "kind": "Base",
+      "training": "Text published before 1931",
+      "asked": "Completion frame",
+      "run": "20 answers per prompt at temperature 0.7, an earlier run. The run of 50 at temperature 1.0 is not done."
     },
     {
-      "id": "talkie-web-13b",
+      "id": "talkie-1930-13b-chat",
+      "name": "Talkie 1930 13B chat",
+      "maker": "Talkie",
+      "kind": "Chat",
+      "training": "Text published before 1931",
+      "asked": "User message",
+      "run": "50 answers per prompt at temperature 1.0.",
+      "note": "The chat-tuned version of Talkie 1930 base."
+    },
+    {
+      "id": "talkie-web-13b-base",
       "name": "Talkie web 13B base",
       "maker": "Talkie",
-      "kind": "base",
-      "cutoff": null,
-      "params": "13B",
-      "access": "Weights",
-      "status": "planned",
-      "role": "core",
-      "note": "Same architecture and training compute as Talkie 1930, trained on modern web text. Downloaded; not yet run."
+      "kind": "Base",
+      "training": "Modern web text",
+      "asked": "Completion frame",
+      "run": "20 answers per prompt at temperature 0.7, an earlier run. The run of 50 at temperature 1.0 is not done.",
+      "note": "Same architecture and training compute as Talkie 1930."
     },
     {
-      "id": "qwen-3-5-9b-instruct",
-      "name": "Qwen3.5 9B",
+      "id": "qwen3.5-9b-base",
+      "name": "Qwen3.5 9B base",
       "maker": "Alibaba",
-      "kind": "instruct",
-      "cutoff": null,
-      "params": "9B",
-      "access": "Weights (8-bit MLX)",
-      "status": "piloted",
-      "role": "context",
-      "note": "Run in the DEPENDENCE pilot, September 2026."
+      "kind": "Base",
+      "training": "Modern text",
+      "asked": "Completion frame",
+      "run": "Not yet run."
     },
     {
-      "id": "ranke-4b",
-      "name": "Ranke-4B",
-      "maker": "Göttlich, Loibner, Jiang, Voth",
-      "kind": "historical",
-      "cutoff": "1913–1946",
-      "params": "4B",
-      "access": "Weights",
-      "status": "candidate",
-      "role": "candidate"
-    },
-    {
-      "id": "olmo-3-7b",
-      "name": "OLMo 3 7B",
-      "maker": "AI2",
-      "kind": "base",
-      "cutoff": null,
-      "params": "7B",
-      "access": "Weights",
-      "status": "candidate",
-      "role": "candidate"
-    },
-    {
-      "id": "olmo-3-32b",
-      "name": "OLMo 3 32B",
-      "maker": "AI2",
-      "kind": "base",
-      "cutoff": null,
-      "params": "32B",
-      "access": "Weights",
-      "status": "candidate",
-      "role": "candidate"
-    },
-    {
-      "id": "qwen-3-5-9b-base",
-      "name": "Qwen3.5 9B Base",
+      "id": "qwen3.5-9b-chat",
+      "name": "Qwen3.5 9B chat",
       "maker": "Alibaba",
-      "kind": "base",
-      "cutoff": null,
-      "params": "9B",
-      "access": "Weights",
-      "status": "candidate",
-      "role": "candidate"
+      "kind": "Chat",
+      "training": "Modern text",
+      "asked": "User message",
+      "run": "Not yet run."
     },
     {
-      "id": "qwen-3-7-plus",
-      "name": "Qwen 3.7 Plus",
-      "maker": "Alibaba",
-      "kind": "deployed",
-      "cutoff": null,
-      "params": "—",
-      "access": "OpenRouter",
-      "status": "piloted",
-      "role": "candidate",
-      "note": "Run in the July 2026 pilot, now superseded."
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "maker": "Anthropic",
+      "kind": "Chat",
+      "training": "Modern text",
+      "asked": "User message",
+      "run": "50 answers per prompt at the provider's default temperature.",
+      "released": "2026-09-21"
+    },
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "maker": "Anthropic",
+      "kind": "Chat",
+      "training": "Modern text",
+      "asked": "User message",
+      "run": "50 answers per prompt at the provider's default temperature.",
+      "released": "2026-11-09"
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "maker": "OpenAI",
+      "kind": "Chat",
+      "training": "Modern text",
+      "asked": "User message",
+      "run": "50 answers per prompt at the provider's default temperature.",
+      "released": "2026-11-17"
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "maker": "OpenAI",
+      "kind": "Chat",
+      "training": "Modern text",
+      "asked": "User message",
+      "run": "50 answers per prompt at the provider's default temperature.",
+      "released": "2026-11-17"
+    },
+    {
+      "id": "gpt-4o-2024-05-13",
+      "name": "GPT-4o (May 2024)",
+      "maker": "OpenAI",
+      "kind": "Chat",
+      "training": "Modern text",
+      "asked": "User message",
+      "run": "50 answers per prompt at temperature 1.0, through OpenRouter.",
+      "note": "The first GPT-4o, released 13 May 2024. A trial run of an older model.",
+      "released": "2024-05-13"
+    },
+    {
+      "id": "gpt-4.1-2025-04-14",
+      "name": "GPT-4.1 (April 2025)",
+      "maker": "OpenAI",
+      "kind": "Chat",
+      "training": "Modern text",
+      "asked": "User message",
+      "run": "50 answers per prompt at temperature 1.0.",
+      "note": "Released 14 April 2025. A trial run of an older model.",
+      "released": "2025-04-14"
+    },
+    {
+      "id": "o3-2025-04-16",
+      "name": "o3 (April 2025)",
+      "maker": "OpenAI",
+      "kind": "Chat",
+      "training": "Modern text",
+      "asked": "User message",
+      "run": "50 answers per prompt at the provider's default settings. This model reasons before answering and accepts no temperature.",
+      "note": "Released 16 April 2025. A trial run of an older model.",
+      "released": "2025-04-16"
+    },
+    {
+      "id": "claude-opus-4-1-20250805",
+      "name": "Claude Opus 4.1 (August 2025)",
+      "maker": "Anthropic",
+      "kind": "Chat",
+      "training": "Modern text",
+      "asked": "User message",
+      "run": "50 answers per prompt at temperature 1.0, through OpenRouter.",
+      "note": "Released 5 August 2025. A trial run of an older model.",
+      "released": "2025-08-05"
+    },
+    {
+      "id": "gpt-5-2025-08-07",
+      "name": "GPT-5 (August 2025)",
+      "maker": "OpenAI",
+      "kind": "Chat",
+      "training": "Modern text",
+      "asked": "User message",
+      "run": "50 answers per prompt at the provider's default settings. This model reasons before answering and accepts no temperature.",
+      "note": "Released 7 August 2025. A trial run of an older model.",
+      "released": "2025-08-07"
+    },
+    {
+      "id": "claude-opus-4-5-20251101",
+      "name": "Claude Opus 4.5 (November 2025)",
+      "maker": "Anthropic",
+      "kind": "Chat",
+      "training": "Modern text",
+      "asked": "User message",
+      "run": "50 answers per prompt at the provider's default temperature.",
+      "note": "Released 24 November 2025. A trial run of an older model.",
+      "released": "2025-11-24"
     }
   ]
 }

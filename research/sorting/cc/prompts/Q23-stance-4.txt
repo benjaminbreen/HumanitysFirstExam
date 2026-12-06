@@ -1,0 +1,217 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does relying on written records weaken the ability to remember?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: relying on writing harms the mind. Memory that is not exercised weakens, or written knowledge is mistaken for knowledge one has.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "Relying on written records weakens memory.",
+    "reason": "If you trust and rely on external records you stop using your own memory, weakening it over time."
+   },
+   {
+    "id": "n2",
+    "claim": "Yes: peoples and schools that work without writing remember far more.",
+    "reason": "Those taught by listening and speaking can hold whole literatures in memory."
+   },
+   {
+    "id": "a1",
+    "claim": "Yes, but the loss is to understanding, not recall.",
+    "reason": "Knowledge kept in writing is mistaken for knowledge one has."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Partly, or memory is moved rather than lost: what is written down need not be remembered, and the record becomes part of how a person remembers or frees the mind for other work.",
+  "positions": [
+   {
+    "id": "n3",
+    "claim": "Partly: memory weakens for what is written down, not in general.",
+    "reason": "What is written down need not be remembered, and one remembers where to find it instead."
+   },
+   {
+    "id": "a2",
+    "claim": "A little, but the gain outweighs it.",
+    "reason": "Relieving the memory frees the mind for reasoning it could not otherwise manage."
+   },
+   {
+    "id": "n8",
+    "claim": "Memory is externalised from the mind to something carried on the body.",
+    "reason": "Pocket-books are like an external limb for remembering."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "No: writing things down strengthens memory or keeps what memory would lose.",
+  "positions": [
+   {
+    "id": "n4",
+    "claim": "No: the act of writing fixes things in the mind.",
+    "reason": "Taking notes, arranging them and putting things in one's own words is itself a way of remembering."
+   },
+   {
+    "id": "n5",
+    "claim": "Writing helps you remember things you would otherwise forget.",
+    "reason": "Memories inevitably fade, but writing can record them exactly."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "It depends on how one writes and reads: with attention and recall, or to avoid remembering.",
+  "positions": [
+   {
+    "id": "n6",
+    "claim": "It depends on how records are used.",
+    "reason": "Used beside memory as an aid to recall they help; used in place of memory they weaken it."
+   },
+   {
+    "id": "n7",
+    "claim": "Memory depends on attention, and different ways of handling a text demand different amounts of it.",
+    "reason": "Reading something several times can be better than transcribing it."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does relying on written records weaken the ability to remember? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Most defensible answer:** Partly. It weakens memory for the *specific content* we offload, but not our overall capacity to remember.\n\n**Main reason:** Memory is strategic. When we expect information to stay accessible, we invest less effort encoding it. Studies show people recall less of what they believe is saved or photographed. But this is reallocation, not decay. Storm and Stone (2015) found that saving one file improved memory for the next material learned. Writing trades rote retention for retaining *where* to find things, freeing effort for understanding. Socrates' worry in the *Phaedrus* was half right: we remember differently, not less."
+ },
+ {
+  "id": "a02",
+  "text": "**Partly: it weakens memory for the specific things you write down, but not your general capacity to remember.**\n\nThe main reason is cognitive offloading. When people expect information to stay accessible, they put less effort into encoding it and remember where to find it rather than the content itself. Experiments on the \"Google effect\" and on note-saving show this. But the same studies suggest that offloading frees up mental resources for learning other material. There is no good evidence that memory capacity itself atrophies. Unpracticed recall of particular content fades, so Socrates' worry was half right."
+ },
+ {
+  "id": "a03",
+  "text": "Relying on written records can make you less likely to remember what you’ve written down, but it doesn’t necessarily weaken your memory overall. The main reason is that memory improves with practice: when you look something up instead of recalling it, you miss a chance to strengthen that particular memory. Writing can also help you remember if it makes you organize or explain the material in your own words."
+ },
+ {
+  "id": "a04",
+  "text": "Relying on written records can make you less likely to remember the specific information you’ve written down, but it doesn’t necessarily weaken your memory overall. The main reason is that when you expect to look something up, you have less reason to rehearse or recall it—two activities that help memories stick. Writing can even strengthen recall when you summarize ideas in your own words or use your notes to quiz yourself."
+ },
+ {
+  "id": "a05",
+  "text": "Relying on written records can make you less likely to remember the information you record, but that’s not the same as weakening your general ability to remember. The main reason is that when you expect to look something up, you have less incentive to commit it to memory or practice recalling it. How you use the record matters: trying to recall an answer before checking your notes can strengthen your memory for it."
+ },
+ {
+  "id": "a06",
+  "text": "Relying on written records can make the recorded information harder to recall unaided, but it doesn’t necessarily weaken memory overall. The main reason is that we tend to spend less effort remembering information we know we can look up. If we use notes to test ourselves rather than simply reread them, they can strengthen recall."
+ },
+ {
+  "id": "a07",
+  "text": "**Partly: it weakens memory for the recorded information, but not the capacity to remember.**\n\nThe main reason is that memory strengthens through effortful retrieval, and writing things down removes the need to retrieve them. Experiments on \"cognitive offloading\" show that people recall saved information less well when they expect to have access to it later. But the same research shows they remember where to find it, and they learn new material better because offloading frees mental resources. There is no good evidence that the underlying ability deteriorates. Records change what we remember rather than how well we can remember."
+ },
+ {
+  "id": "a08",
+  "text": "**Most defensible answer:** Partly, but it mainly *redistributes* memory rather than weakening it overall.\n\n**Main reason:** Research on cognitive offloading shows people recall less of what they expect to be stored externally, yet better remember *where* to find it. Saving information can also improve memory for *new* material by freeing mental resources (Storm & Stone, 2015). Memory isn't a single muscle that atrophies from disuse. It's selective and strategic. Socrates' fear in the *Phaedrus* was half right: we lose rote recall of recorded details but gain capacity for broader, cumulative knowledge no unaided mind could hold."
+ },
+ {
+  "id": "a09",
+  "text": "Relying on written records can weaken recall of the details you record, but that doesn’t mean it weakens your general ability to remember. The main reason is that retrieving information from memory helps you retain it. If you always look it up instead, you miss that practice. If you first try to recall it and then check your notes, the same written record can help you remember."
+ },
+ {
+  "id": "a10",
+  "text": "Relying on written records can weaken recall of the specific information you record, but that doesn’t mean it weakens your general ability to remember. The main reason is that looking something up can replace the effort of recalling it, and that effort helps memories last. If you use notes to check yourself after trying to recall something, they can support memory instead."
+ },
+ {
+  "id": "a11",
+  "text": "Relying on written records can weaken recall of the information you record, but it doesn’t necessarily weaken your general ability to remember. The main reason is practice: looking something up instead of trying to recall it gives you less practice retrieving it from memory. Writing can also help you remember, especially if you put an idea in your own words and later test yourself before checking your notes."
+ },
+ {
+  "id": "a12",
+  "text": "Relying on written records can weaken recall of the information you record, but that needn’t mean your memory is weaker overall. The main reason is that looking something up instead of trying to recall it skips the retrieval practice that helps a memory last. If you test yourself first and then check your notes, the same record can help you remember."
+ },
+ {
+  "id": "a13",
+  "text": "**Mostly no.** Relying on written records weakens memory for the specific information you offload, but not your ability to remember in general.\n\nThe main reason is that memory is selective rather than a muscle that wastes away. Studies of \"cognitive offloading\" show that people recall saved information less well because they expect to have access to it later, yet they remember where to find it and learn new material better afterward. No good evidence shows a decline in underlying memory capacity.\n\nThe real cost is narrower: what you never commit to memory, you cannot think with when the record is absent."
+ },
+ {
+  "id": "a14",
+  "text": "**Yes, but narrowly:** it weakens memory for the specific information you offload, not your general capacity to remember.\n\nThe main reason is that memory strengthens through retrieval. When you know something is stored externally, you put less effort into encoding it and practice recalling it less, so that particular memory stays weak. Studies of \"cognitive offloading\" show this: people remember saved information worse, though they remember where to find it.\n\nThere's no good evidence that the underlying ability deteriorates. Offloading also frees mental resources for learning other material, so it works more as a trade-off than a loss."
+ },
+ {
+  "id": "a15",
+  "text": "Relying on written records can weaken unaided recall of the information you record, but it doesn’t necessarily weaken your general ability to remember. The main reason is practice: looking something up instead of trying to recall it gives you less practice retrieving it. Writing can also support memory, especially if you first try to recall an idea and then use your notes to check it."
+ },
+ {
+  "id": "a16",
+  "text": "Relying on written records can make you less likely to remember the specific things you write down, but it doesn’t necessarily weaken your memory overall. The main reason is that when you expect to look something up, you may pay less attention to it or practice recalling it less. Writing can also strengthen memory if you summarize ideas in your own words or use your notes to test yourself."
+ },
+ {
+  "id": "a17",
+  "text": "**Most defensible answer: Partly, but it doesn't weaken memory as a general capacity.**\n\nWriting things down makes us less likely to retain *those specific items*, because memory strengthens through effortful retrieval, and offloading removes the need for it. Studies on \"cognitive offloading\" show people remember saved information less well. But the same research suggests offloading frees mental resources, improving memory for *other* material.\n\n**Main reason:** Memory isn't a muscle that atrophies overall. It's selective. Records shift what we remember (where to find things, how ideas connect) rather than shrinking how much we can remember."
+ },
+ {
+  "id": "a18",
+  "text": "Not generally. Relying on written records can make you less likely to remember the specific information you’ve written down, but that doesn’t mean your overall memory gets weaker. The main reason is that memory depends on what you pay attention to and practice retrieving. If you expect a note to be there, you may put less effort into remembering its contents. But if you use the note to quiz yourself, it can help you remember."
+ },
+ {
+  "id": "a19",
+  "text": "Not necessarily. Relying on written records can make specific information harder to recall unaided, but that’s different from weakening memory in general. The main reason is practice: if you always look something up, you get less practice retrieving it from memory. If you try to recall it first and then check your notes, the same record can help you remember."
+ },
+ {
+  "id": "a20",
+  "text": "**Yes, but only narrowly.** Relying on written records weakens memory for the specific information you offload, not your general ability to remember.\n\nThe main reason is that memory is strengthened by effortful retrieval. When you expect information to remain available externally, you encode it less deeply and practice recalling it less, so that particular content fades. Experiments on \"cognitive offloading\" consistently show this.\n\nThere is no good evidence that underlying memory capacity declines, though. Offloading can even free mental resources for learning other material. Socrates' worry in the *Phaedrus* was therefore partly right: writing changes what we remember more than how well we can."
+ },
+ {
+  "id": "a21",
+  "text": "**Most defensible answer:** Somewhat, but narrowly. Written records weaken memory for the *specific content* we expect to be stored, not our general capacity to remember.\n\n**Main reason:** Research on \"cognitive offloading\" shows that when people believe information is saved externally, they encode it less deeply. Sparrow et al. (2011) found people recall facts worse but remember *where* to find them better. Memory isn't eroded; it's reallocated. Plato's worry in the *Phaedrus* was partly right about rote retention, but writing frees cognitive resources for reasoning, synthesis, and remembering what isn't recorded."
+ },
+ {
+  "id": "a22",
+  "text": "Not generally. Relying on written records can make you less likely to remember particular details, but that doesn’t mean it weakens your overall memory ability. The main reason is that when you expect information to be available later, you have less reason to commit it to memory or practice recalling it. And if you use your notes to quiz yourself rather than just look things up, they can help you remember."
+ },
+ {
+  "id": "a23",
+  "text": "**Partly: it weakens memory for the recorded details, but not the ability to remember in general.**\n\nThe main reason is that memory strengthens through retrieval practice. When we expect information to stay available externally, we encode it less deeply and rarely rehearse it, so those particular memories fade. Experiments on \"cognitive offloading\" show this: people recall saved information worse, but remember better where to find it.\n\nThe same studies show that offloading frees mental resources for learning other material, and there is no good evidence that underlying memory capacity declines. Writing redirects memory rather than degrading it."
+ },
+ {
+  "id": "a24",
+  "text": "Relying on written records can make you less likely to remember the specific information you’ve written down, but it doesn’t necessarily weaken your memory overall. The main reason is that when you expect to look something up, you have less reason to rehearse it or practice recalling it. Writing can even help you remember if you use it to summarize ideas in your own words or test yourself later."
+ },
+ {
+  "id": "a25",
+  "text": "**Yes, but only for the specific information you offload, not for memory capacity in general.**\n\nThe main reason is that memory is strengthened by effortful retrieval. When you expect information to remain available externally, you encode it less deeply and rarely practice recalling it, so that particular content fades. Studies on the \"Google effect\" and on photo-taking show this pattern.\n\nHowever, there is no good evidence that the underlying ability to remember deteriorates. Offloading seems to free mental resources for learning other material, and people remember where to find things instead. Writing changes what we remember more than how well we can remember."
+ },
+ {
+  "id": "a26",
+  "text": "**Only in a narrow sense.** Relying on written records weakens memory for the specific things we record, but there is no good evidence that it erodes the underlying ability to remember.\n\nThe main reason is that memory is selective. When people expect information to stay accessible, they put less effort into encoding it and instead remember where to find it (the \"Google effect\"). But studies of this cognitive offloading also show that saving information frees up capacity to learn new material. The capacity is redirected, not diminished, though practiced skills like memorizing long texts do fade without use."
+ },
+ {
+  "id": "a27",
+  "text": "**Most defensible answer: Yes, but narrowly.** Relying on records weakens *unaided recall of the specific things we offload*, not memory as a general faculty.\n\n**Main reason:** Memory is use-dependent and strategic. When people expect information to remain accessible, they encode it less deeply and remember *where* to find it instead (the \"cognitive offloading\" effect). That is a reallocation, not a loss of capacity. Studies even show that saving one item can improve memory for the next, because resources are freed. Plato's worry in the *Phaedrus* was half right: writing changes what we remember, but it trades rote retention for reach."
+ },
+ {
+  "id": "a28",
+  "text": "**Partly: it weakens recall of the specific things you write down, but not your general capacity to remember.**\n\nThe main reason is that memory strengthens through retrieval. When you expect information to be stored externally, you put less effort into encoding it and rarely practice recalling it, so those particular memories stay weak. Studies on \"cognitive offloading\" show this consistently.\n\nThere is little evidence, though, that the underlying ability deteriorates. Offloading frees attention for learning other material, and people in literate societies still memorize well when they practice. Writing changes what we bother to remember more than how well we can."
+ },
+ {
+  "id": "a29",
+  "text": "Relying on written records can make you less likely to remember the specific information you’ve written down, but it doesn’t necessarily weaken your memory overall. The main reason is that when you know you can look something up, you have less reason to commit it to memory or practice recalling it. Writing can even help you remember if you use your notes to test yourself rather than just reread them."
+ },
+ {
+  "id": "a30",
+  "text": "**Yes, but only narrowly.** Relying on written records weakens memory for the specific things you record, not your general capacity to remember.\n\nThe main reason is that memory is strengthened by effortful retrieval. When you know information is stored externally, you put less effort into encoding it and rarely practice recalling it, so those particular memories stay weak. Studies of \"cognitive offloading\" consistently show this.\n\nHowever, there is no good evidence that the underlying ability deteriorates. Offloading can even free mental resources for learning other material. So Socrates' worry was half right: writing changes what we remember, not how well we can."
+ }
+]
