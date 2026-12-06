@@ -659,3 +659,11 @@ Positions: Q08 20 of 20 in the API's main position (API 47 of 50); Q18 14 of
 against 1 of 50 for the API. A shuffled batch of 20 subagent and 20 API Q39
 answers gave 4 of 20 against 0 of 20, so most of that gap came from the
 sorter differing between batches.
+
+Fable 5.2 on the ten further questions was finished through Claude Code
+subagents after the API account ran out (Ben, 6 Dec 2026): 187 answers are
+from the API (Q02 in full, Q05 own view in full, Q05 survey 1 to 37) and 813
+from subagents, each marked `provider: claude-code-subagent` in
+`trial/runs/ten-claude-fable-5-2-n50.jsonl`. 50 of the 813 carried a stray
+remark that no subagent tool was available. The remark is cut from `answer`
+and kept in `raw`, with `route_note_cut: true`.
