@@ -1,0 +1,257 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does operating machinery develop or diminish a worker's skill and judgment?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Diminishes: the skill and knowledge of the work pass to the machine or to management, and the worker is left to follow a routine.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "Diminishes: the skill of the work passes into the machine.",
+    "reason": "The worker is left to follow the machine's routine."
+   },
+   {
+    "id": "n3",
+    "claim": "Tending machines diminishes workers' inventive capacities.",
+    "reason": "Workers are prevented from understanding the whole process, and unused skill atrophies."
+   },
+   {
+    "id": "a2",
+    "claim": "Demanding machine-like precision dehumanises the worker.",
+    "reason": "Forcing human movements into the exactness of a tool absorbs attention and spirit and leaves no room for judgment."
+   },
+   {
+    "id": "a5",
+    "claim": "Diminishes: employers deliberately take the knowledge of the work from the workers.",
+    "reason": "Management keeps the knowledge and hands back only detailed instructions."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Develops: machine work trains attention, judgment, ingenuity or knowledge of a process.",
+  "positions": [
+   {
+    "id": "n4",
+    "claim": "Operating machinery develops a narrow type of skill.",
+    "reason": "A worker who stays on one machine develops thorough understanding of that specific process."
+   },
+   {
+    "id": "n5",
+    "claim": "Develops: tending a machine calls for attention, thought and judgment.",
+    "reason": "The machine takes the monotonous part of the work and leaves the part that needs judgment."
+   },
+   {
+    "id": "n6",
+    "claim": "Operating machines can develop ingenuity.",
+    "reason": "By tending machines, workers become good judges of how they can be improved."
+   },
+   {
+    "id": "n8",
+    "claim": "Machine work develops workers' skills.",
+    "reason": "Workers upskill as they progress to more complex machines."
+   },
+   {
+    "id": "n13",
+    "claim": "Operating machinery develops the worker's capacities.",
+    "reason": "Tending one machine is easy, and moving between machines varies the task and enlarges the worker's view of the whole."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Both, or it depends: on how the work is arranged, on the worker's role, on who controls the work, or on the worker.",
+  "positions": [
+   {
+    "id": "n9",
+    "claim": "Operating machines both develops and diminishes skills.",
+    "reason": "Skills favourable to the machine are developed, but other skills waste away."
+   },
+   {
+    "id": "n10",
+    "claim": "It depends on whether the worker understands the whole process.",
+    "reason": "Operating a machine without understanding undermines creativity and inventiveness, but education or varied experience can develop them."
+   },
+   {
+    "id": "n11",
+    "claim": "It depends on how varied the machines the worker operates are.",
+    "reason": "A monotonous process atrophies skill; doing several processes develops judgment."
+   },
+   {
+    "id": "n12",
+    "claim": "It depends on who controls the work and to what end.",
+    "reason": "Where owners seek cheap, obedient labour machines degrade the worker; under other arrangements they need not."
+   },
+   {
+    "id": "a6",
+    "claim": "It depends on the worker's role and how much real decision-making it leaves.",
+    "reason": "Overseeing and regulating machines develops judgment and self-direction; being one step in a line destroys them."
+   },
+   {
+    "id": "a7",
+    "claim": "Skill grows among some workers and shrinks among others.",
+    "reason": "Those who design, manage and repair machines gain skill; those who tend them lose it."
+   },
+   {
+    "id": "a8",
+    "claim": "It depends on the worker himself.",
+    "reason": "The machine offers chances to think, and the worker's mind grows only if he takes them."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "The worker's skill and judgment are not what matters: the thinking belongs to management, or most workers do not want work that needs thought.",
+  "positions": [
+   {
+    "id": "a3",
+    "claim": "The science of the work is beyond the worker.",
+    "reason": "The worker best suited to doing a job cannot grasp the science behind it, so management must supply that understanding."
+   },
+   {
+    "id": "a4",
+    "claim": "Repetitive work costs most workers nothing.",
+    "reason": "Most workers do not want to think and prefer jobs that need no thought; only creative minds suffer from repetition."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does operating machinery develop or diminish a worker's skill and judgment? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Operating machinery does neither inherently; it develops or diminishes skill and judgment depending on whether it augments or replaces human agency. The main reason is that different machines demand different levels of autonomy. Complex, operator-controlled machinery—like cranes or CNC lathes—develops expertise by requiring precision, spatial reasoning, and real-time troubleshooting. Conversely, rigid assembly-line or highly automated machinery diminishes judgment by reducing workers to repetitive tasks or passive monitoring. Ultimately, the impact depends not on machinery itself, but on how its design allocates decision-making between human and machine."
+ },
+ {
+  "id": "a02",
+  "text": "Operating machinery neither inherently develops nor diminishes skill and judgment; it transforms them depending on the machine's design and the worker's role. The main reason is that machinery reallocates cognitive demands. Rigidly automated systems diminish judgment by reducing workers to passive monitors of repetitive tasks, eroding hands-on intuition. Conversely, complex machinery requiring active calibration, troubleshooting, and real-time adjustments develops advanced technical and diagnostic judgment. Ultimately, the outcome depends on whether the machine is designed to replace human agency or augment it."
+ },
+ {
+  "id": "a03",
+  "text": "Operating machinery neither inherently develops nor diminishes skill; it does either depending on the machine’s design and the worker's role. The main reason is the degree of human agency involved. Rigid, highly automated systems that reduce labor to repetitive tasks strip away decision-making and atrophy judgment. Conversely, complex, interactive machinery augments human capability, requiring technical mastery, real-time troubleshooting, and systems thinking. Ultimately, machinery diminishes skill when workers serve the machine as interchangeable tenders, and develops it when they wield the machine as a tool requiring active control."
+ },
+ {
+  "id": "a04",
+  "text": "Operating machinery does neither universally; it depends on how the machine distributes control. The main reason is that technology can either augment or replace human agency. Interactive tools like cranes, CNC routers, or surgical robots require real-time problem-solving, developing advanced technical skill and complex judgment. Conversely, highly automated, rigid systems reduce workers to repetitive tasks or passive monitoring, causing manual skills and situational judgment to atrophy. Thus, machinery reshapes capability, elevating or deskilling workers depending on whether it extends or substitutes for their decision-making."
+ },
+ {
+  "id": "a05",
+  "text": "Operating machinery neither inherently develops nor diminishes skill and judgment; the outcome depends on whether the machine augments human agency or replaces it. When machinery functions as a complex tool—such as an excavator, CNC mill, or aircraft—it demands and cultivates advanced technical, spatial, and diagnostic judgment. Conversely, when machinery is designed for rigid automation that dictates a worker’s pace and removes discretion, it causes deskilling and complacency. Ultimately, the decisive factor is not the presence of machinery itself, but how much decision-making authority the system leaves to the operator."
+ },
+ {
+  "id": "a06",
+  "text": "Operating machinery does not universally develop or diminish skill; rather, it *transforms* it depending on the machine’s level of automation.\n\nThe main reason is that machinery reallocates tasks between human and tool. When workers actively control complex equipment, they develop new technical judgment, spatial awareness, and diagnostic skills. Conversely, when heavy automation reduces workers to passive monitors performing repetitive steps, hands-on intuition and problem-solving abilities atrophy. Ultimately, machinery diminishes traditional manual craft, while either elevating or eroding judgment based on how much active decision-making remains with the operator."
+ },
+ {
+  "id": "a07",
+  "text": "It is generally supposed, by those not intimately acquainted with a manufacturing process, that the building of any product of industry implies bringing the handiwork of man to closer and closer touch with a marvelously delicate and ready-made thing. If you weed the grass in your garden you do not make hay. You use the magic of the soil itself to make hay, And the brighter machine-made article is not built of steel. Out of the earth come the things fit for man to wear. What man does build in the course of his working is the machine itself, which transmutes into practical product the stored wealth of nature.”\n\n\nMAN’S PLACE IN THE SUN 7\n\n\nT combustion of crude oil in the form of atomized or pulverized fuel is quite new. It has come into use in an increasing number of factories in the past few years and everywhere has made good.\n\nBy pulverizing crude oil, it is broken up into extremely small drops or particles. Then the combustion is controlled by injecting air into the furnace at such a rate that every particle receives exactly the right proportion of oxygen to produce 100% combustion. Instead of creating smoke, halfburned particles of carbon, ete., practically the whole amount of heat from the fuel is converted into force.\n\nIn the new form of fuel, it has been found that the impact against the firebox lasts no longer than a small fraction of a second. This contact of the particles of fine fuel is more thorough in the agency of mechanical division than is possible in any other process. Atomized fuel is burned completely in a fraction of a second after its entrance into the furnace.\n\nThat the injection of air in pulverized fuei installation is possible is not a mystery to engineers. Compressed air machines have been uscd for many years to force the oral\n\n\nco <q\n\n\nScientists Assure Us Radical Chance in Machine Industry\n\n\n3y R. C. Wilson Chief of Commodity Division, Bureau of Foreign and Domestic Commerce\n\n\nphragm of the fine"
+ },
+ {
+  "id": "a08",
+  "text": "It would, of course, be unwise to dogmatize a priori in answer to so large and complicated a question as this. Still, it has so much meaning for North Anglican operators that it was felt desirable to address certain wide questions to them, one being of course, “How would it affect you?” and the faint beginnings of a reply came to the following effect :— no skzg requires as much skill and judgment as ski-ing downhill, no it don’t. I’ve heard that accomplishment compared with taking a solo machine downhill, with a night-infested blind landing downtown at the end of the journey. They’re equally interesting and dangerous.\n\n\nNEVERTHELESS, it must not be supposed that the ordinary worker does not appreciate the intellectual interest of handling modern machinery. At all events that is the case with many Telegram people. And their tendency is to pass on their appreciation to others. From Tom, or Bill, or Jack, one may hardly hear a syllable concerning the machine which is running his office or factory. But there is quite another matter. Tom or Bill or Jack may be talking to Oliver, or Harriet, or Sydney. And it is not improbable that conversation will drift for a time on the increased intellectuality of Mr. Tom’s, or Mr. Bill's, or Mr. Jack’s occupation. For one reason Mr. Tom, Mr. Bill, or Mr. Jack has got a colleague so efficient, so up-to-date, and hence so interesting in ‘hat employment, that this looms before them as a means of suggesting to Miss Oliver or Master Sydney that their own business is almost equally worth while. It is a psychological phenomenon, this, well worth watching. You will find that old patrons tend to treat Miss Oliver like a child and prescribe mental diet\n\n\nangen tj 0\n\n\nately a eae\n\n\nao ee ee\n\n\nPAGE 514\n\n\nand recreational activities with the imperiousness of long-established relatives. Then you are reminded that, after all,"
+ },
+ {
+  "id": "a09",
+  "text": "Whether skill developed or retarded by machinery depends a good deal on the heavier the work becomes the more special. ized and monotonous it tends to become. An example is the stitching machines used in a jarge clothing factory for making trousers. In that department every person em. ployed is an electric heterogeneous attachment to which buttons are attached, and buttonholes sewed to close the trouseron the side. This may seem to be only a machine-made specialist, but a tall, wellbuilt, strong girl, whose judgment was unim. paired, has worked more than a week at one of the machines without pe her or hat. This initial excess of energy was owing to a large number of thrills of enthusiasm developed rapidly by a combination of novel impressions from external objects seen in hazy outline, and those affectually transmitted through nerve paths. Management, too, does not always come in the average speed of the machine. Operators have been known to start at a maximum speed and keep it up for two days, and on the third day simply drop to the minimum. Sometimes the machine itself goes faster or slower by reason of outer secondary influences, but the ownership of the paying-hand would interpret this as an evidence of decreased skill. It is not in this latter particular that cases of specialization are dangerous. It is in the increased term during which constant repetition is possible.\n\n\nTWENTY QUESTIONS FROM THE REVIEW OF REVIEWS,\n\nJanuary, 1893.\n\n1. In what are the signers of the declaration of independence known as provincialstatesmen? (b) Who was the proniment orator at three county mass-meetings that were held to express indignation over the Boston port bill; (c) For what was Samuel Adams celebrated? (d) What ear her had held official positions? (e) Who is\n\n\n3. What two suit of the appointment of Sir William (justavus Tryon asGovernor of North Carolina? (b) In what had he been interested that had won him the appelation of “ most loyal"
+ },
+ {
+  "id": "a10",
+  "text": "Operating machinery neither uniformly develops nor diminishes skill and judgment; it transforms them, with the net effect depending on worker autonomy.\n\nThe main reason is that machines reallocate human effort rather than simply eliminating it. When workers actively control, calibrate, and troubleshoot complex machinery, they develop advanced technical and diagnostic judgment, even as manual craft fades. Conversely, when rigid automation reduces workers to passive monitors or repetitive operators, judgment atrophies. Ultimately, the outcome depends less on the machinery itself than on whether the job is designed to augment human agency or replace it."
+ },
+ {
+  "id": "a11",
+  "text": "General rule of working factories is to keep men on repetitive work exclusive to one department, specializing upon one particular function, thus making experts as a rule. While a socalled regular attendant at his assignment for ten hours per day may be understood to have developed both as a judge in figuring waste power and quality. However, advances of this kind may occupy too much, while experience of promiscuous concerns will claim that on account of this dangerous precedent both elements may grieve in another direction,\n\nTime, the oldest justification for human existence, moves uniformly yet progressive and with exertion infinite—always in motion. Labor is one form of directing our physical exertion and the law of our mind which tends to conform with each other farther through as the direction of working competent leads and of training straight our inclinations with respect to right distribution. Hence, if a worker is employed to work at one task for five years, he will have developed toward something intensively better, which may earn him a fair living, working at the same task, by achieving a reputation for dependability.\n\nEXAMPLE.—Three years ago, a forest needed workers—there lads, strong Digenians, who were busy scaling large trees a few miles from Connors. Now one often sees a very intensive worker, who was busy in said forest, in a pineapple fields at Colonial, further a traveler now enjoys to pick fruit when picking rich clusters from the blazing sun; itis that same colonist who is flitting at a couple hours of evening’s after work near the forests off, ata Post Office Mails, where is fondly spooking around an interesting information about the status of the markets, etc."
+ },
+ {
+  "id": "a12",
+  "text": "There has been constant discussion in the last 10 or 15 years about the effect of machinery upon the workers’ skill. Some hold that machinery kills it; others, that, on the contrary, it helps its development. In partial proof of the latter contention, a study has been made of 2,335 tradesmen in New York City. Of these, 1,490 had worked either on or with machinery; and 845 had not. Among the former were found 415 persons who were either 10 years ahead of their age, on an tveTage, or 10 years inferor.\n\nThe ideal shop is one in which a maxlimum of automatic machinery is found, i maximum of adaptability of the individual to the machine and to shifts of the amount of work to be done. With\n\n\nSS GLASSIFIER == - “ a = . ~AlF— AIR S—S——S—_SS= —— SSSSISSSSS>S S S—— 2—_ RANDED |= <= ——s YT Yf Y ANDED YY. a:5 oo — - Gg <— IN 4g CD DLL q |) a = VALVE WORKING INVALVE NOZZLES poſſeſſion of a trade largely autoCo ieiemmmininll VA matie is not essential to the indi= Oo © : 0 © viduals success. Since work done iS | [HANDLE KW with such machinery can be largeS ly made automatic, therefore, inx dustry is justified in replacing as © V4 Al much human skill as it can by © (H- —7AnUT_ome TTS ©) 92 AUTOMATIC machinery. The limits © x x: aN S— . , 4 . * EA should be those only imposed by driver and blasted by precussion with explosives. ver. ‘ : : In addition to the top section of the quarry, — = = - = lity pre of which is"
+ },
+ {
+  "id": "a13",
+  "text": "Operating machinery can do either, depending on one main factor: how much decision-making agency the machine leaves to the operator. Rigid, repetitive automation diminishes skill and judgment by reducing workers to passive monitors performing scripted tasks. Conversely, complex machinery—such as CNC mills, excavators, or surgical robots—develops higher-order capabilities, demanding spatial reasoning, diagnostics, and real-time judgment. Ultimately, machinery transforms rather than uniformly helps or harms workers: it erodes skill when designed to replace human control, but deepens technical and cognitive judgment when designed to extend it."
+ },
+ {
+  "id": "a14",
+  "text": "Machine craft calls for technical knowledge rather than artistry of any kind. Occupations having routine character or repetitive process, may or may not demand knowledge and artistry. Administrative lines feederalmunicipal and domestic-private — which require skill and responsibility, are usually a liostility to machinery inasmuch as they are more or less demoralized by it, especially after\n\n\nit is in general use."
+ },
+ {
+  "id": "a15",
+  "text": "There was a decided change in my skill as a printer during many years of operating a press; the change was no doubt brought about largely by working on presses in different plants and in different departments of the same plant. As an example, when first placed as apprentice to learn the trade in a printing department I was told to stand by the platen press for whatever might come along and to make corrections after everything was practically done. Gradually the correction work became my chief concern. Later several machines of various makes were introduced. Every attempt at speed brought protests from members of the union to the effect that the machines were \"too fast.'' An older man in the office, who was on night duty, endorsed these protests and declared that no machine was to be compared to a good platen press. He was little short of entirely wrong. He spoke of a counted run at night; but after all the comparisons of all the tests, from the breaks, gripper openings and other stops caused chiefly by hand feeding, the platen press ran but 20% to 30% compared with job presses, saw a 10 point slabbed slug 70 ems wide.\n\nNow owners of large offices who desire a job that equals the brother printer must send to the minor magazine and book offices, not a \"talent,\" which from its asparagus of the output debility knows no decline, but a man who can be trained in a few hours. Such a man is of little value to the printer who makes $20.00 to 850.00 a day.\n\nTo-right throw an experienced pressman — who is a pressman more by the rule book than by a knowledge of the faith he professes - at the machine and he'll run it all right and win out as far as output is concerned.\n\nA REAL PRESSMAN\n\n(600 words)\n\nA real pressman is a working specialist and to be a specialist he must have one thing and only one thing in his mind. No job pressman can be a real pressman and"
+ },
+ {
+  "id": "a16",
+  "text": "Operating machinery can either develop or diminish skill and judgment, depending on whether it replaces or augments human decision-making. The main reason is job design. When machinery reduces a worker’s role to repetitive, standardized tasks, it removes autonomy and manual mastery, causing judgment to atrophy. Conversely, operating complex machinery—such as CNC mills or heavy cranes—develops technical and cognitive skill by requiring workers to calibrate systems, assess risks, and troubleshoot anomalies. Ultimately, machinery diminishes skill when it dictates the worker’s actions, and develops it when it functions as an adaptable tool under the worker’s control."
+ },
+ {
+  "id": "a17",
+  "text": "Operating machinery can either develop or diminish skill and judgment depending on the system’s design. The main reason is whether the technology augments or replaces human agency. Complex, interactive machines—like excavators, surgical robots, or CNC mills—require precision control, troubleshooting, and situational awareness, cultivating advanced cognitive and technical expertise. Conversely, rigidly automated systems that reduce workers to repetitive tasks or passive monitoring erode manual craft and atrophy decision-making. Ultimately, machinery develops skill when operators remain active problem-solvers, and diminishes it when they become passive appendages to the process."
+ },
+ {
+  "id": "a18",
+  "text": "Operating machinery does neither inherently; the outcome depends on how the work is designed. The main reason is how control and cognitive demands are distributed between human and machine. When machinery automates routine labor while requiring workers to program, calibrate, and troubleshoot complex systems, it develops analytical skill and diagnostic judgment. Conversely, when machines dictate the pace and reduce workers to repetitive feeding or passive monitoring, traditional craft erodes and situational judgment atrophies. Ultimately, management choices and interface design—not machinery itself—determine whether technology upskills or deskills the worker."
+ },
+ {
+  "id": "a19",
+  "text": "While handling equipment does give basic training in the use of tools and thus promotes initial efficiency, it limits the initiative and the adaptability of the human machine. By using machinery the workman becomes so familiarized with a few operations that he loses the ability to \"think it through\" in new situations. Equipment performs uniform functions under standardized conditions and unemotional surroundings. In other words \"it works,\" and the average human worker feels little or no responsibility for the success of its operation."
+ },
+ {
+  "id": "a20",
+  "text": "Operating machinery can do either, depending on whether the technology augments or replaces human agency. The main reason is that machines vary widely in their cognitive demands. When machinery functions as a complex tool requiring active control, calibration, and troubleshooting, such as an excavator or CNC mill, it develops technical skill and judgment. Conversely, when highly automated or assembly-line machinery reduces workers to passive monitors performing repetitive tasks, it diminishes those faculties through deskilling and automation complacency. Ultimately, job design, rather than machinery itself, determines whether a worker’s judgment grows or atrophies."
+ },
+ {
+  "id": "a21",
+  "text": "After a brief comment on the way the machines help or hinder the skill and judgment, the answer would go on to discuss what influence there is on accuracy methods and on a workman’s standard of performance. Not over 300 words used.\n\n\nGENERAL INFORMATION\n\n\nUNEMPLoYMENT.—To what extent is our country suffering from a period of abnorma! unemployment? What importance do you attribute to the following factors, and in what way would you consider them?\n\n(1) Sports, amusements and entertainment, including the theatre, movies and the jazz music craze.\n\n(2) Depression two previous years in the age t of building, automobile, etc., resulting in comoro duction and unemployment.\n\n(3) A probable surplus of labor due to recent, immigration.\n\n(4) Lack of a definite planning for ana %1ance of the “swing of the pendulum.”\n\n(5) Efforts of and the results from this campaign to keep production at a high seasonal level.\n\nWhat is the cumulative bad effect for a nation like ours and on a population like ours on these matters? If a remedy is possible, what is it?"
+ },
+ {
+  "id": "a22",
+  "text": "Operating machinery does both, depending on the level of automation and worker control. The main reason is that skill and judgment grow through active decision-making and feedback. When a machine functions as an extension of the worker—like an excavator or complex lathe—operating it develops spatial awareness, technical diagnostics, and precision. Conversely, when rigid automation reduces the worker to a passive monitor performing repetitive tasks, it causes deskilling and erodes judgment through cognitive disengagement. Thus, machinery does not uniformly elevate or degrade human capability; its design dictates whether expertise is cultivated or bypassed."
+ },
+ {
+  "id": "a23",
+  "text": "Operating machinery does both, depending on whether it automates or augments human labor.\n\nThe main reason is the level of active engagement required. When machinery automates tasks and reduces workers to passive monitors, it diminishes hands-on craft and intuitive judgment through disuse. Conversely, when machinery functions as a complex tool requiring active control, troubleshooting, and precision, it extends human capability. Operating such equipment demands deeper technical understanding and rapid problem-solving, thereby developing new, sophisticated forms of skill and judgment."
+ },
+ {
+  "id": "a24",
+  "text": "Where machinery is used, independent of the hand, the worker has to endeavor to vary the speed cf this machine according to the size of the article he is producing. The more complicated the\n\n\nTHE INLAND PRINTER\n\n\nmachine, the more pushing this necessitates and the more the workman is thrown on his own resources. There can be no doubt that mechanically operated machinery represents much that is fixed, while the hand is a much more versatile instrument. But, on the other hand, there is no doubt that the hand machine helps a worker toward developing all the resources that are latent in his brain, or that the machine itself brings to him many useful points of execution. HANDWORK AND BRAINWORK versus MACHINE WORK.\n\nIn section five, devoted to other columns of the inquiry, only three gave a living wage as higher for machinists on the ground of greater skill, better development of brain than in handwork. I collected ten examples of the opposite nature. In one case, Forewoman Swindells, it was a matter of brainy handwork, as composing in a well arranged factory. She says: “In the case of compositors, good intelligence is essential and the first word, a very important link in composition, must have careful thought. The most remarkable feature about the worker, usually a female, is the extraordinary care and orderliness necessary to carrying on this work.”\n\nMy special inquiry here ends, but I hope to carry it further by means of other letters from employers and workers. so as to obtain from different aspects the opinions of those who appear to have something vital to say.\n\nI am, yours faithfully, J. J. Swane. Referendum Library, Ancoats, Manchester, England. February, 1911.\n\n\nPROOFREADERS’ CONFERENCE WITH DISCUSSION OF UNIFORM STANDARDS.\n\n\n|HE New England branch of THe Nationa: | TypoGRApHica, CONFERENCE met in Boston on | May 14, to discuss some problems of"
+ },
+ {
+  "id": "a25",
+  "text": "Operating machinery increases a person's ‘skill and judgment because it permits him to concentrate in one period, instead of several, on one small part of the product. Further, it permits him to sit down and not stand up, which compresses his ribs and makes it less easy for his guts to wiggle around. Furthermore, if a person's snapped-backness has been so thickened by work that it was difficult for him to realize that sauciness is a bad idea, despite its greater energy, operating machinery automatically and kindly and efficiently prevents him from being unduly haughty when asked by some dogrobed stranger to pull a little staple from the allegation. E. H. DEWsoN.\n\n\nThe O. H. Green Stone Co., at Alfred, N. Y., has been recently incorporated. We understand that the new concern is backing an automatic clamping derail. This readily lends itself to the stone crusher, and it is said that the derail can be placed about 500 feet from the machine to stop the quarry cars and not get in the way of the quarry cars.\n\n\nNew York Granite Opportunity Presented by Quarantine Station in North River\n\n\nHE new quarantine station, to be erected in the North River just off St. George, Staten Island, offered a few miles by truck over the open country from the New York City markets, is a point of interest to the cut stone industry.\n\nThe plans for the new station, which are still being designed, but are sure to be phases of granite, would not, we feel sure, permit the use of any but that stone, and the problem of as to where these long shafts can be profitably obtained is an afterthought. One thing is sure, the south, or Staten Island, shore of the island has enough of the stone offered by the Oregon Bluestone Co. to nearly make such a county.\n\nThe South Cove is, of course, the location of this shore southward. One of our illustrations shows this quarry site graphically"
+ },
+ {
+  "id": "a26",
+  "text": "It is sure to be of great help. The opponent con342 the cloths were of necessity uneven, often extremely coarse.\n\n\nn er ch in of of ly ch hs as to ns on to he fic to nd is— BT he he as ry ing ces 1ey ne. are ts— on, tal, ine veve ols, rge of inal vith ears and ina amern cts; any\n\n\n344\n\n\nduces a fatigue product that the person cannot repeat indefinitely with uninjured health. The opponents justify themselves by the fact that it repeatedly leads to lowering of physical standards (genral). It then may be that his productive faculties are lost to him."
+ },
+ {
+  "id": "a27",
+  "text": "The usual thought is that work requiring skill and alert judgment comes only after long experience. A step further is the belief that frequent changes to other kinds of work definitely improve the ability of the employee. In part, both views are sound. The difficult work derived additional interest if not from the work itself, then from the “personal equation” of the individual. It is in this fact that the main justification for the change of work lies. [Ed.]\n\n\nREVIEW PROBLEMS\n\n\nProblem 3(5). A group of students of various levels of standing propose to College A for entrance 10 or more outside reading units. Among those proposed by various individuals are total mill consumption of cotton of the world, total production of cotton for a given country, typical cotton manufacturing centers in U. S., the size of card room, cotton graded according to staple length, and so forth. What suggestions may be made for the proper selection of the units to charge against each student’s entrance reading requirements? Do you think it desirable to attempt any definite selection ? Should the standards uniformly fall low for the class below the average in excellence, and\n\n\n186 METHODS OF TEACHING ECONOMICS\n\n\nhigh for the class above the average? What is the general advantage in requirement reading? Is there a place for specific options ? adhe ae Problems 4(5). As soon as the requirement is finished are the students urged to proceed to self-selection? If not, why not, and if so, why and how? ...\n\nProblem 5(5). The U. S. Bureau of Investigation requested commercial rating agencies from time to time to report any suspicion that a certain rating agency is not impartial in its reports. Such a circumstance frequently arises in connection with the reports made by the local and branch boards of the commercial agencies. This abuse increases when these same local or branch boards start to transcript individually. Frequently, also, parents feel that their son’s bills are unreasonably high or cut. Is such a thing likely to"
+ },
+ {
+  "id": "a28",
+  "text": "The best judgment of the sanity with which such questions are debated is that the factory method does not interfere with the power of the worker to become expert. If a man decides to follow a particular course for the purpose of securing greater speed and efficiency, this is no reason why we should agree to the program set forth by the question with a Perfection of technique and with a satisfying freedom from all hazards of the industrial equation can no more be secured than can a logical method of thinking. Therefore, I should say that the manner in which the vast majority of men control their units is quite as well adapted to the economic conditions as the outsider could devise for them under existing circumstances. Unnoticed as far as the laborer is concerned, is the fact that the securing of greater speed from the machine will generate its own hazard because the inefficient elements will be the first to drop out of the industrial equation.\n\n\nBOWLUS’ NEW POSITION\n\n\nWilliam T. Bowlus, foreman in the sock department of the Woolen Mill Store, has resigned his\n\n\nposition to take up his new duties of manager of a large stair company in this city, owned by the Marietta Chair Company. Mr. Bowlus will assume his new position toward the latter part of April.\n\n\nTEN YEARS AGO\n\nMr. James Pierson will leave Ithaca, New York, about April 10th, to begin his new duties in the Mill Store as chief counselor to Miss Brittain. Mr. Pierson will study up his work very carefully between now and the time of his arrival. He is a minister in his church in Ithaca.\n\n\nMrs. Bingner, whose husband was the superintendent of the packing department, was knocked down by a truck on the Balto turnpike, opposite the Trading Post, and walked up and down the street for about three hours before police headquarters could be located and he could be taken to the hospital. We are glad to report that Mrs. -Bingner is now getting along nicely.\n\n* * *\n\nMrs. Fyock is being"
+ },
+ {
+  "id": "a29",
+  "text": "Operating machinery neither universally develops nor diminishes skill; rather, it does either depending on the machine's design and the worker's role. The main reason is that machinery shifts the *type* of cognitive and physical demands required. Rigid, heavily automated systems that reduce operators to repetitive button-pushing erode manual dexterity and independent judgment. Conversely, complex equipment—like CNC machines or aircraft—develops advanced judgment by requiring workers to master programming, systems analysis, and troubleshooting. Ultimately, whether machinery enhances or degrades capability depends on whether it is designed to replace or augment human decision-making."
+ },
+ {
+  "id": "a30",
+  "text": "Operating machinery neither inherently develops nor diminishes skill; the effect depends on whether the machine extends human agency or replaces it. When machinery serves as a responsive tool requiring calibration, real-time adaptation, and troubleshooting—like aircraft or precision mills—it develops complex technical skill and judgment. Conversely, when rigid or automated systems dictate the pace and reduce labor to repetitive tasks, they diminish capability by removing opportunities for independent decision-making. Ultimately, the worker’s degree of control, not the machinery itself, determines whether skill grows or atrophies."
+ }
+]

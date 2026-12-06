@@ -66,7 +66,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             Each pie shows how one model&rsquo;s answers divide when it is asked for its own view. The
             number under it is how many of the positions in the sources the model took. This is a
             pilot: {resultQuestionIds.length} of {questions.length} questions have been asked, and the
-            answers were sorted by an AI model and not yet checked by the authors.
+            answers were sorted by an AI model, with 47 checked by hand.
           </p>
           <QuestionList themes={sorted} />
           <p className="mt-6 max-w-[44rem] text-[13px] leading-relaxed text-ink-soft">

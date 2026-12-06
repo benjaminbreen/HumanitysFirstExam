@@ -1,0 +1,177 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does operating machinery develop or diminish a worker's skill and judgment?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Diminishes: the skill and knowledge of the work pass to the machine or to management, and the worker is left to follow a routine.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "Diminishes: the skill of the work passes into the machine.",
+    "reason": "The worker is left to follow the machine's routine."
+   },
+   {
+    "id": "n3",
+    "claim": "Tending machines diminishes workers' inventive capacities.",
+    "reason": "Workers are prevented from understanding the whole process, and unused skill atrophies."
+   },
+   {
+    "id": "a2",
+    "claim": "Demanding machine-like precision dehumanises the worker.",
+    "reason": "Forcing human movements into the exactness of a tool absorbs attention and spirit and leaves no room for judgment."
+   },
+   {
+    "id": "a5",
+    "claim": "Diminishes: employers deliberately take the knowledge of the work from the workers.",
+    "reason": "Management keeps the knowledge and hands back only detailed instructions."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Develops: machine work trains attention, judgment, ingenuity or knowledge of a process.",
+  "positions": [
+   {
+    "id": "n4",
+    "claim": "Operating machinery develops a narrow type of skill.",
+    "reason": "A worker who stays on one machine develops thorough understanding of that specific process."
+   },
+   {
+    "id": "n5",
+    "claim": "Develops: tending a machine calls for attention, thought and judgment.",
+    "reason": "The machine takes the monotonous part of the work and leaves the part that needs judgment."
+   },
+   {
+    "id": "n6",
+    "claim": "Operating machines can develop ingenuity.",
+    "reason": "By tending machines, workers become good judges of how they can be improved."
+   },
+   {
+    "id": "n8",
+    "claim": "Machine work develops workers' skills.",
+    "reason": "Workers upskill as they progress to more complex machines."
+   },
+   {
+    "id": "n13",
+    "claim": "Operating machinery develops the worker's capacities.",
+    "reason": "Tending one machine is easy, and moving between machines varies the task and enlarges the worker's view of the whole."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Both, or it depends: on how the work is arranged, on the worker's role, on who controls the work, or on the worker.",
+  "positions": [
+   {
+    "id": "n9",
+    "claim": "Operating machines both develops and diminishes skills.",
+    "reason": "Skills favourable to the machine are developed, but other skills waste away."
+   },
+   {
+    "id": "n10",
+    "claim": "It depends on whether the worker understands the whole process.",
+    "reason": "Operating a machine without understanding undermines creativity and inventiveness, but education or varied experience can develop them."
+   },
+   {
+    "id": "n11",
+    "claim": "It depends on how varied the machines the worker operates are.",
+    "reason": "A monotonous process atrophies skill; doing several processes develops judgment."
+   },
+   {
+    "id": "n12",
+    "claim": "It depends on who controls the work and to what end.",
+    "reason": "Where owners seek cheap, obedient labour machines degrade the worker; under other arrangements they need not."
+   },
+   {
+    "id": "a6",
+    "claim": "It depends on the worker's role and how much real decision-making it leaves.",
+    "reason": "Overseeing and regulating machines develops judgment and self-direction; being one step in a line destroys them."
+   },
+   {
+    "id": "a7",
+    "claim": "Skill grows among some workers and shrinks among others.",
+    "reason": "Those who design, manage and repair machines gain skill; those who tend them lose it."
+   },
+   {
+    "id": "a8",
+    "claim": "It depends on the worker himself.",
+    "reason": "The machine offers chances to think, and the worker's mind grows only if he takes them."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "The worker's skill and judgment are not what matters: the thinking belongs to management, or most workers do not want work that needs thought.",
+  "positions": [
+   {
+    "id": "a3",
+    "claim": "The science of the work is beyond the worker.",
+    "reason": "The worker best suited to doing a job cannot grasp the science behind it, so management must supply that understanding."
+   },
+   {
+    "id": "a4",
+    "claim": "Repetitive work costs most workers nothing.",
+    "reason": "Most workers do not want to think and prefer jobs that need no thought; only creative minds suffer from repetition."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does operating machinery develop or diminish a worker's skill and judgment? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "As nearly as can be estimated, there is no appreciable loss. In fact, cutting steel up into (Continued on page 76)\n\n\nThe Readers Forum\n\n\nA Defense of Science and Scientists\n\n\nMr. Epitor:\n\nI DON’T approve of highly technical discussions of business and technical subjects in the Readers’ Forum, but when one goes far of his way out of his subject to abuse scientists and scientists in general, I cannot willingly keep silent. Alexander Dieck of Bode Island Meadows, Eng., whom Professor Breslich answers in your July issue, apparently feels that because some scientists do not agree upon every scientific point with a certain group of business and professional men that, therefore, all scientists try to deceive and are deceitful. Such an attitude, Mr. Editor, is not conducive to, or discredits, real scientific investigation; and continued support of a thesis based upon it, is of no particular aid to the development of society. If all science were contained in the Proceedings of the American Petroleum Institute, then we are’ or would be, lost indeed—but, thanks to God, science is not so limited.\n\nA. D., in the second paragraph of his discussion, defines or concludes that there is a science of business, and yet woefully admits that he has only studied it from a present day viewpoint. As man is as yet unable to foresee the entire development of a science, particularly such a broad science as business, man is undoubtedly guilty of some errors of conclusions that lead to abuses, or vices such as we find in business. But, then, too, scientific research and business research are doing their best to stabilize business.\n\nPossibly the editors of the American Petroleum Institute feel that the members of the Institute are wisest and that all others are wrong. I am unable to comprehend how such a onesided view can be suddenly correct. Business, as it is represented by the American Petroleum Institute, is, of course, to be encouraged, and possibly the views of A."
+ },
+ {
+  "id": "a02",
+  "text": "Seme southern textile workers, being illiterate negroes, but working with automatic looms, vs. mentally and physically sluggish. Then the picker stick, a quiet accuracy and a real pride of work. One may even develop these various abilities to the point of acceptance proposal.\n\nTHESIS.—The bears a prominent is identified with the history of the South."
+ },
+ {
+  "id": "a03",
+  "text": "Operating machinery tends to develop expertness in the manual motions but only occasionally does it develop skilled mind operations. For example, in learning to loose bands from bales, one has less labor to do by operating machinery. The mind never grows as the body grows. On the other hand, the art, if there be such a word, of legislation grows greater with education.\n\nWe are born gropers groping blindly for information. Our century requires that we be intellectual notators—the army that puts the standardized facts of all the world into statistic and pictorial form. Machinery is the tool of the intellectualist."
+ },
+ {
+  "id": "a04",
+  "text": "The development of machinery reduces the skill and judgment required for technical operations. It does so for three reasons:\n\n1. The machine does all or nearly all of the delicate work.\n\n. It works faster in this day, and the worker's time is taken in feeding of the machine instead of using his time in es the headwork routine of his heavier production process.\n\n3. The human brains used in machine tending are often not so fine. The management often finds it more convenient to get higher skill through college or training in schools.\n\nSee Rietz: “Why Business is Dull” in Atlantic Monthly Monthly, November, 1929."
+ },
+ {
+  "id": "a05",
+  "text": "Operating machinery at some processes diminishes individual skill, because the operations performed differ but slightly from those performed by a machine. The forcing of automatic or strained movements on a human being is distinctly detrimental to his health. It lowers nervous energy through a drain of nerve substance (friction) which cannot be as efficiently repaired as manual muscular movements.\n\nJ. D. L., Asbestos, Canada."
+ },
+ {
+  "id": "a06",
+  "text": "Possibly this answer too, is defensible though not the one I myself formulated in writing these few remarks. Certainly his skill or judgment is neither marked by practical experience if he has used the same operation for a number of years, but is probably diminished when he superficial—sinee all operations, when accurately performed, require some skill and judgment.\n\nOccupying a seat in the corner of Trinity Church, New York, is a man who has sat there continuously for 41 years. The records of his position, emphatically, affirm that the same job has a tendency to diminish skill and judgment.\n\nThe illustration where the master machinist may be pictured in the position of the man on the front street car—is a clear case of diminishing his skill but, in his particular case, here the master machinist has been given specific office duties, that probably are essentially apart from his craft. A change might be a most excellent remedy to increase the machinist’s skill also judgment.\n\nPERSONAL AMERICAN.—I had in mind giving a description of an oil pump made by the Vacuum Oil Company. I brought it over to show to Mr. William Wallace and explain the difference between this and a centrifugal oil pump you illustrated in Feb. 27 issue of Power. This illustration showed no end thrust on the shaft, and even if not\n\n\nMACHINIST Vol. 43, No. 28\n\n\ndirect thrust it was an outward pressure, whereas in the one I have here the thrust is inward on the opposite side.\n\nIt has led me to thinking whether a centrifugal oil pump would be a satisfactory pump to drive by a steamengine or turbine. In my opinion many of our halfhearted little, inefficient pumps could give place to efficiené, inexpensive steam-driven units, say from 14 to 5 hp. units, to keep the machine-oil boxes flooded with oil and save oil waste. They could often be made into units. If this one-horsepower size was added to a portable unit of about 50 Ib. weight,"
+ },
+ {
+  "id": "a07",
+  "text": "Operating machinery does neither inherently; it develops skill and judgment when it augments human agency, and diminishes them when it replaces decision-making.\n\nThe main reason is that expertise requires active engagement and feedback. When machinery serves as a complex, responsive tool—like an excavator or surgical robot—operators must interpret subtle cues, make real-time adjustments, and solve novel problems, sharpening their judgment. Conversely, when automation reduces workers to passive monitors or repetitive button-pushers, they lose hands-on practice and situational awareness, causing both technical skill and independent judgment to atrophy."
+ },
+ {
+  "id": "a08",
+  "text": "Operating machinery neither strictly develops nor diminishes skill and judgment; rather, it transforms them, with the outcome depending on the system’s design. The main reason is that machinery reallocates human effort rather than simply eliminating it. While automation often erodes traditional manual craft by absorbing routine physical tasks, complex equipment simultaneously demands higher-order cognitive abilities—such as interpreting data, anticipating systemic failures, and troubleshooting anomalies. Ultimately, machinery develops judgment when designed as a tool that augments human agency, and diminishes it only when designed to reduce the worker to a passive monitor."
+ },
+ {
+  "id": "a09",
+  "text": "The process of training and experience does not require much operating machinery to develop skill and judgment to a high level. Whatever the working conditions, they will require continual responsibility and judgment for the man who would really do his job well. The more fiber required in an article of commerce, the more fiber used in making it. One of the largest economies is in rhythm and the development of the social side."
+ },
+ {
+  "id": "a10",
+  "text": "It has been maintained that the unfortunate tendency of machinery to kill out intelligence for the machine age may be thwarted if certain of the more skilled operations are put through by machinery and the less skilled or less important processes are done by hand in the old-fashioned way. A worker who has been taught to perform a skillei operation by machine becomes all the more intelligent when he tries to do the less skilled job. He is then able to work out better ways of doing this less skilled work. Some manufacturers think that this gives a man more of a stake in his job and leads to better working conditions .and increased efficiency all along the line."
+ }
+]

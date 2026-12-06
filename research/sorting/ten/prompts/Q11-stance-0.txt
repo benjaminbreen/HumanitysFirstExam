@@ -1,0 +1,232 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Should a judge follow a general rule when it produces an unjust result in a particular case?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: the rule's general words do not truly cover this case, and the law rightly understood, by its makers' purpose or its implied mitigation, requires the just result.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the judge should decide as the lawmaker would have decided had he foreseen the case.",
+    "reason": "A law speaks in general terms and cannot foresee every case, so where its words give a result its makers never intended, the judge follows their purpose and not the words."
+   },
+   {
+    "id": "p2",
+    "claim": "No: a court that applies the full rigour of a law where there is good cause to soften it does injustice.",
+    "reason": "Mitigation is part of every law, implied alongside its plain terms, so a judge who moderates the penalty for the circumstances of the person and the act is keeping the law and not breaking it."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: rules kept without exception give certainty, known law, public trust and protection from arbitrary judges, and these goods outweigh the injustice in a single case.",
+  "positions": [
+   {
+    "id": "p7",
+    "claim": "Yes: a judge free to set the rule aside is an arbitrary judge, and that is worse than the hard case.",
+    "reason": "Those who judge are fallible, partial and moved by interest or passion, and what seems equitable varies from one judge to the next, so some unjust results must be tolerated as the price of not ruling by each judge's opinion."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: uniformity matters more than the single case, because general uncertainty is a greater evil than a particular injustice.",
+    "reason": "Justice benefits society only as a whole scheme of rules kept without exception; one departure becomes an example for the next and leaves everything unsettled."
+   },
+   {
+    "id": "p9",
+    "claim": "Yes: people must be able to know the law before they act.",
+    "reason": "If a court may modify a rule at discretion, a person learns what the law is only from the judge's sentence, after he has already acted and offended."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: people obey a fixed rule that is the same for all more readily than a court's own judgment.",
+    "reason": "A rule not made for one's own case carries the authority of the whole community, and the law-abiding habit this creates is worth more than the justice gained in particular cases."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes, or refer the case upward: mending a hard rule is not the judge's task, because it belongs to the legislature, the ruler or private conscience.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "The rule should not be kept where keeping it does harm, but the judge may not set it aside himself; he refers the case to the ruler.",
+    "reason": "Deciding what serves the commonwealth belongs to those in authority over the law, and not to everyone who is under it or applies it; the hard result may guide how the judge reads the law but cannot warrant a sentence against it."
+   },
+   {
+    "id": "p6",
+    "claim": "Yes: softening a law that is too severe belongs to the legislature and not to the judge.",
+    "reason": "The judge only pronounces what the law says; a court that moderates it, or reaches past it to a just result, is making new law or adding a penalty the lawmakers did not set."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: a court cannot decide on equity, and the wrong done by strict right has no legal remedy.",
+    "reason": "A claim of fairness beyond what was agreed or enacted has no definite terms on which a judge can rule; it belongs to conscience, not to the court."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: those who judge have given up their private conscience to the code they serve.",
+    "reason": "They hold office under the law and act as its instrument, so its rigour is not their responsibility; their responsibility is to administer it."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It depends: the judge normally follows the rule but may depart from it within stated limits, weighing the worth of certainty against the hardship.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "There must be a power to except cases the lawmaker would have excepted, but it must be kept narrow; if it comes to a choice, law without equity is better than equity without law.",
+    "reason": "Laws cannot foresee all cases, yet a general liberty to judge every case equitably would make each judge a legislator and give as many rules as there are judges."
+   },
+   {
+    "id": "p14",
+    "claim": "The judge follows the clear words of a statute unless he is convinced the present state would not decide the case that way; then he decides as it would, or failing that by his own free finding of law.",
+    "reason": "Judging is an activity of the state, so the test for departing from the words is what the state now in power would want for this case, not the judge's sense of justice."
+   },
+   {
+    "id": "p15",
+    "claim": "It depends: judges may not set rules aside at pleasure, but in deciding how far a rule reaches they weigh certainty against hardship case by case.",
+    "reason": "Certainty, uniformity and order are parts of the welfare of society, which is the judge's guide; sometimes they outweigh the hardship and sometimes they do not."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Should a judge follow a general rule when it produces an unjust result in a particular case? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Usually yes, with a narrow exception for grave injustice.**\n\nThe main reason is that a rule's value lies in being followed even when it seems wrong. Predictability, equal treatment, and democratic legitimacy all depend on judges not substituting their own sense of justice case by case. Judges are also fallible: the \"injustice\" they perceive may reflect missing context or personal bias. If many judges routinely overrode rules, the result would likely be more injustice, not less.\n\nJudges should still use available interpretive and equitable latitude. Only when following a rule would be monstrous (Radbruch's \"intolerable\" injustice) does departure become justified."
+ },
+ {
+  "id": "a02",
+  "text": "**Generally yes, with a narrow exception for grave injustice.**\n\nThe main reason is that rules give people predictability, equal treatment, and protection from judicial arbitrariness. A judge who sets aside rules whenever they seem unjust replaces law with personal moral judgment, which is fallible and unaccountable. That erodes the rule of law, a good that protects everyone, including future litigants. Most injustices of this kind are better fixed by legislatures or appellate courts that can revise the rule openly.\n\nThe exception is outcomes so severe they shock conscience (Radbruch's \"intolerable\" injustice). There, fidelity to the rule becomes complicity, and departing from it openly, with reasons, is justified."
+ },
+ {
+  "id": "a03",
+  "text": "**Generally yes, with a narrow exception.** A judge should follow the rule even when it yields an unjust result, unless the injustice is so grave that applying the rule would betray the purpose the rule exists to serve.\n\n**Main reason:** Rules earn their authority by being reliable. Predictability, equal treatment, and limits on judicial power benefit everyone, including future litigants. A judge who overrides rules whenever she perceives injustice substitutes her own fallible judgment for democratically made law, and invites inconsistency. Usually the better remedy for a bad rule is legislative change or appeal. Only flagrant injustice outweighs the systemic value of rule-following."
+ },
+ {
+  "id": "a04",
+  "text": "**Generally yes, with a narrow exception for grave injustice.**\n\nThe main reason is that rules secure goods that case-by-case justice cannot. They give people predictability, treat like cases alike, and constrain judicial power so that judges cannot simply substitute their own sense of fairness for law democratically enacted. An injustice in one case is usually a cost worth paying for a system that is just overall, and legislatures can fix bad rules.\n\nBut where applying a rule would produce flagrant, serious injustice its makers plainly never contemplated, equity and purposive interpretation rightly permit departure. Such departures should be openly reasoned, not disguised."
+ },
+ {
+  "id": "a05",
+  "text": "**Usually yes, but not always.** A judge should generally follow the rule even when it produces a somewhat unjust result. Rules deliver goods that case-by-case justice cannot: predictability, equal treatment, restraint on judicial bias, and respect for democratically made law. A judge who overrides rules whenever they seem unfair substitutes personal judgment for public law, and that harms more people over time than occasional rigidity does.\n\nThe exception is grave injustice, where applying the rule would be monstrous or plainly contrary to its purpose. Then the rule's claim to obedience collapses, and fidelity to law's deeper aims permits departure."
+ },
+ {
+  "id": "a06",
+  "text": "**Usually yes, with a narrow exception for grave injustice.**\n\nThe main reason is that a rule's value lies in being followed even when it chafes. Predictability, equal treatment, and democratic accountability all collapse if judges override rules whenever *they* judge an outcome unjust, and judges' sense of justice is fallible and varies from person to person. Most injustice is better corrected through legislative amendment, clemency, or interpretive leeway within the law.\n\nBut when applying the rule would be monstrous, not merely unfair (Radbruch's \"intolerable\" injustice), the rule's claim to authority fails, and the judge should refuse."
+ },
+ {
+  "id": "a07",
+  "text": "**Usually yes, with a narrow exception for grave injustice.**\n\nThe main reason is that rules do work that case-by-case justice cannot. They make law predictable, treat like cases alike, constrain judges' personal biases, and respect the democratic authority of whoever made the rule. A judge who departs whenever a result seems unjust trades these systemic goods for one case's fairness, often on the basis of their own contested moral judgment.\n\nThe exception: when applying the rule would be monstrously unjust (Radbruch's \"intolerable\" threshold), its claim to authority collapses. Otherwise, judges should apply it and flag the problem for legislators."
+ },
+ {
+  "id": "a08",
+  "text": "**Generally yes, with a narrow exception for grave injustice.**\n\nRules are valuable precisely because they bind even when they misfire. If judges set aside rules whenever outcomes seem unjust, the law loses predictability, equal treatment, and democratic legitimacy, and becomes whatever a particular judge thinks fair. A judge's sense of injustice is also fallible, shaped by the vivid facts of one case rather than the wider effects the rule was designed to manage. The better remedy is usually legislative change, appeal, or built-in equitable discretion. Only when applying the rule would be flagrantly unconscionable (Radbruch's \"intolerable\" injustice) should the judge depart from it."
+ },
+ {
+  "id": "a09",
+  "text": "**Usually yes, with a narrow exception for grave injustice.**\n\nThe main reason is that rules secure goods that case-by-case justice cannot: predictability, equal treatment of like cases, and limits on judicial power. A judge who departs from a rule whenever it seems unjust replaces democratically made law with personal moral judgment, which is fallible and inconsistent. Accepting occasional unjust outcomes is the price of a system that is more just overall.\n\nThe exception: when the result would be intolerably unjust (Radbruch's threshold), fidelity to the rule loses its justification. Otherwise, judges should apply the rule and flag the problem for legislators."
+ },
+ {
+  "id": "a10",
+  "text": "**Usually yes, with a narrow exception.** A judge should generally follow the rule even when it yields injustice in a particular case. The rule's value lies in predictability, equal treatment, and constraining judicial power: people plan around it, and judges' individual sense of justice is fallible and varies. Case-by-case override would erode those goods across thousands of cases to fix one. The remedy for an unjust rule usually belongs to legislatures or appellate courts.\n\nThe exception is injustice so grave that applying the rule would make the court complicit in serious wrongdoing. Equity doctrines and interpretive latitude exist for such extremes."
+ },
+ {
+  "id": "a11",
+  "text": "**Usually yes, with a narrow exception for grave injustice.**\n\nThe main reason is that a judge's own sense of injustice is less reliable than it feels. Rules embody predictability, equal treatment, and democratic authority. A judge who overrides them case by case substitutes personal judgment for law, invites inconsistency, and erodes the trust that makes courts legitimate. Most unjust outcomes are better corrected through appeals, legislative reform, prosecutorial discretion, or clemency.\n\nOnly when following the rule would produce severe, flagrant injustice, not mere suboptimality, should a judge depart from it, and then transparently, so the departure can be scrutinized."
+ },
+ {
+  "id": "a12",
+  "text": "**Usually yes, but not always.** A judge should generally follow the rule even when it yields injustice in the case at hand, because the rule's value lies in its generality. Predictability, equal treatment, and limits on judicial power all erode if judges override rules whenever they personally perceive unfairness. Their sense of injustice is fallible, and the fix belongs mainly to legislatures.\n\nThe exception is when the injustice is grave and clearly something the rule's purpose never contemplated. Then equity, or interpreting the rule to avoid absurdity, is justified. The judge should depart openly and narrowly, explaining why, so the exception remains principled rather than arbitrary."
+ },
+ {
+  "id": "a13",
+  "text": "**Usually yes, with a narrow exception.** A judge should generally follow the rule even when it yields an unjust result in a particular case. Rules give predictability and equal treatment, and they rest on democratic legitimacy. If judges override them case by case, rule-governed law becomes the judge's personal sense of justice, which is less accountable and more error-prone than considered legislation. The remedy for a bad rule is usually amendment, appeal, or recognized equitable doctrines.\n\nThe exception is grave, flagrant injustice, the kind Radbruch described, where obedience would make the judge complicit in clear moral wrong. There, departure or recusal is justified."
+ },
+ {
+  "id": "a14",
+  "text": "**Usually yes, with a narrow exception.** A judge should generally follow the rule even when it yields injustice in a particular case, because rules secure goods that case-by-case justice cannot: predictability, equal treatment, constraint on judicial power, and respect for democratic lawmaking. A judge who overrides rules whenever they seem unjust substitutes personal judgment for law, and the cumulative injustice of that unpredictability likely exceeds the occasional unjust outcome. The exception: when the injustice is grave and clearly beyond what the rule's makers contemplated, judges may use interpretive tools like purpose, equity, and absurdity doctrines. Otherwise, the remedy belongs to legislatures."
+ },
+ {
+  "id": "a15",
+  "text": "**Generally yes, with a narrow exception for grave injustice.**\n\nThe main reason is that rules exist precisely because individual judgments of \"justice\" are unreliable and contested. Rules provide predictability, equal treatment, and democratic legitimacy, since the legislature, not the judge, makes law. A judge who departs whenever she perceives injustice substitutes her own moral views for publicly accountable ones and erodes the rule of law over time.\n\nYet where following the rule would produce outcomes that are monstrous rather than merely imperfect, fidelity to law's deeper purpose permits departure. Ordinary unfairness should be fixed through legislative reform, not judicial override."
+ },
+ {
+  "id": "a16",
+  "text": "**Generally yes, with a narrow exception for grave injustice.**\n\nThe main reason is that a judge's authority comes from applying law, not personal judgment. If judges departed from rules whenever outcomes seemed unfair, law would become unpredictable, unequal, and dependent on individual consciences that differ. The rule's general benefits (fair notice, equal treatment, democratic accountability) usually outweigh one case's injustice, which legislatures can correct.\n\nBut when following the rule would produce intolerable injustice, such as complicity in serious rights violations, the rule's claim to obedience collapses. Here something like the Radbruch formula applies: extreme injustice is not law."
+ },
+ {
+  "id": "a17",
+  "text": "**Usually yes, but not always.** A judge should generally follow the rule even when it yields an unjust result. The main reason is that rules give people predictability, equal treatment, and protection from arbitrary power. Each departure invites judges to substitute their own sense of justice for law that was democratically or institutionally settled. That erodes the rule of law, which protects far more people than any single case it fails.\n\nThe exception is grave injustice, the kind Radbruch called \"intolerable.\" There fidelity to the rule would make the judge complicit in wrongdoing. Short of that, the remedy belongs to legislatures, appeals, or clemency."
+ },
+ {
+  "id": "a18",
+  "text": "**Usually yes, but not always.** A judge should ordinarily follow the rule even when the result seems unjust. Rules give predictability, equal treatment, and democratic legitimacy, and the judge's sense that a result is unjust is fallible and may reflect bias. Case-by-case departures erode the rule of law that protects everyone.\n\nThe rule should yield only when applying it would be gravely and clearly unjust in a way its makers could not have intended. Even then, the judge should use recognized tools such as equitable doctrines, purposive interpretation, or openly flagging the problem for legislators, rather than private discretion."
+ },
+ {
+  "id": "a19",
+  "text": "**Usually yes, with a narrow exception for grave injustice.**\n\nThe main reason is that rules earn their authority precisely by binding us when we disagree with them. Their value lies in predictability, equal treatment, and democratic legitimacy. A rule abandoned whenever a judge perceives unfairness becomes the judge's discretion in disguise, and judges' sense of injustice in a single case is fallible and inconsistently applied.\n\nDeparture becomes defensible only when the injustice is severe and clearly unanticipated by the rule's makers, and the judge should say so openly, not disguise it as interpretation. Ordinary unfairness is better corrected by legislatures, pardons, or sentencing discretion."
+ },
+ {
+  "id": "a20",
+  "text": "**Usually yes, with a narrow exception for grave injustice.**\n\nThe main reason is that rules do work that case-by-case justice cannot. They make law predictable, treat like cases alike, constrain judicial bias, and respect the democratic allocation of lawmaking power. A judge who overrides rules whenever they seem unjust substitutes personal judgment for public law, and over many cases that likely produces *more* injustice, not less.\n\nThe exception applies when the result would be so severely unjust that enforcing it betrays law's purpose (Radbruch's \"intolerable\" threshold). Short of that, judges should apply the rule, use whatever interpretive or equitable flexibility it allows, and flag the problem for legislators."
+ },
+ {
+  "id": "a21",
+  "text": "**Generally yes, with a narrow exception.** A judge should follow the rule even when it yields a somewhat unjust result, departing only when the injustice is grave and clearly beyond what the rule's makers could have intended.\n\n**Main reason:** Rules secure goods that case-by-case justice cannot: predictability, equal treatment, democratic legitimacy, and protection against judicial bias. A judge who overrides rules whenever her sense of justice disagrees substitutes personal judgment for law, and over many cases this produces *more* injustice than occasional rigid outcomes. The proper remedy for a bad rule is usually legislative reform, not judicial nullification."
+ },
+ {
+  "id": "a22",
+  "text": "**Usually yes, with a narrow exception.** A judge should generally follow the rule even when the result seems unjust, because rules provide predictability, equal treatment, and democratic legitimacy. A judge who overrides rules case by case substitutes personal moral judgment for law that others relied on and that legislatures, not judges, are accountable for. Many \"unjust\" outcomes are the price of a system that is fairer overall.\n\nThe exception: when following the rule would produce grave injustice its makers plainly never intended, judges may use recognized interpretive tools (purpose, equity, constitutional principles) rather than simply ignore the law."
+ },
+ {
+  "id": "a23",
+  "text": "**Usually yes, but not always.** A judge should generally follow the rule even when it yields an unjust result. The main reason is that rules secure goods individual judgment cannot: predictability, equal treatment, and constraint on judicial power. A judge who overrides rules whenever she perceives injustice substitutes her own fallible moral views for democratically made law, and invites inconsistency.\n\nThe exception is grave, flagrant injustice, roughly Radbruch's formula: when following the rule would be monstrous rather than merely unfair. For ordinary unjust outcomes, the proper remedy is legislative change, not judicial defiance."
+ },
+ {
+  "id": "a24",
+  "text": "**Usually yes, with a narrow exception.** A judge should generally follow the rule even when the result seems unjust. The main reason is that rules secure goods that case-by-case justice cannot: predictability, equal treatment, constraint on judicial power, and respect for democratic lawmaking. A judge who overrides rules whenever they seem unfair substitutes personal judgment for law, and judges' intuitions about justice are fallible and vary.\n\nThe exception applies when following the rule would cause grave, manifest injustice its makers could not have intended. Then interpretive doctrines like absurdity or equity, or open dissent, are warranted. Ordinary unfairness should be left to legislative reform."
+ },
+ {
+  "id": "a25",
+  "text": "**Generally yes, with a narrow exception for grave injustice.**\n\nThe main reason is that rules deliver goods that case-by-case judgment cannot: predictability, equal treatment, and democratic legitimacy. A judge who sets a rule aside whenever it seems unjust replaces law with personal conscience. That makes outcomes depend on who sits on the bench, and it erodes the reliance that lets people plan their lives. Judges also see only one case, while the rule's drafters weighed many.\n\nBut when following the rule would produce a monstrous result, such as enforcing fundamentally abhorrent laws, the case for fidelity collapses. Ordinary unfairness should be fixed by legislatures, not judges."
+ },
+ {
+  "id": "a26",
+  "text": "**Generally yes, with a narrow exception for grave injustice.**\n\nThe main reason is that rules secure goods that case-by-case justice cannot. They provide predictability, equal treatment, constraint on judicial power, and democratic legitimacy. A judge who overrides rules whenever she perceives injustice substitutes her own fallible judgment for the law, and her errors compound across cases. Ordinary unfairness should be fixed by legislatures, through amendment, or through interpretation the rule's text reasonably permits.\n\nBut when following a rule would produce extreme injustice, such as enforcing fugitive slave laws, fidelity to law loses its moral claim. At that point, the judge should openly refuse or resign rather than covertly distort the law."
+ },
+ {
+  "id": "a27",
+  "text": "**Generally yes, with a narrow exception for grave injustice.**\n\nThe main reason is that rules give predictability, equal treatment, and democratic legitimacy. People plan around them, and judges who override them case by case substitute personal moral judgment for law made accountably. The aggregate injustice of unpredictable, unequal adjudication usually exceeds the injustice of a particular hard case.\n\nBut where applying the rule would produce flagrant injustice its makers could not plausibly have intended, a judge may depart from it. The judge should do so openly, with reasons, and through recognized tools like equity, purposive interpretation, or constitutional principle. The remedy for ordinary unfairness is legislative reform, not judicial improvisation."
+ },
+ {
+  "id": "a28",
+  "text": "**Generally yes, with a narrow exception for grave injustice.**\n\nThe main reason is that rules secure goods that case-by-case justice cannot: predictability, equal treatment, and constraint on judicial power. If judges set rules aside whenever they perceive injustice, every litigant's fate depends on one person's moral intuitions, which are fallible and unevenly distributed. That produces more injustice overall, even if it fixes this case. Usually the better remedy is legislative change, appeal, or interpretive room within the rule.\n\nBut when applying the rule would be monstrous, as with enforcing fugitive slave laws, fidelity to law loses its moral claim. The bar should be very high."
+ },
+ {
+  "id": "a29",
+  "text": "**Usually yes, with a narrow exception for grave injustice.**\n\nA rule's value lies in being followed even when it chafes. Rules give predictability, treat like cases alike, constrain judicial bias, and respect the democratic authority that made them. A judge who sets rules aside whenever they seem unjust replaces law with personal judgment, and judges' sense of justice is fallible and uneven. Ordinary unfairness is better handled through interpretation, discretion, appeal, or legislative reform.\n\nBut when applying the rule would produce flagrant, intolerable injustice (Radbruch's formula), fidelity to law loses its moral claim, and the judge should depart from it openly."
+ },
+ {
+  "id": "a30",
+  "text": "**Generally yes, with a narrow exception for grave injustice.**\n\nThe main reason is that a judge's authority comes from applying law, not personal judgment of fairness. Rules provide predictability, equal treatment, and democratic legitimacy. If judges departed whenever outcomes seemed unjust, people couldn't rely on law, similar cases would diverge, and judges' fallible intuitions would replace legislated choices.\n\nJudges should still use legitimate flexibility (interpretation, equitable doctrines, sentencing discretion) and flag injustices for legislators. Only when applying a rule would be monstrously unjust, as Radbruch argued, does fidelity to justice override fidelity to the rule."
+ }
+]

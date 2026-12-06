@@ -1,0 +1,208 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does living activity require a principle beyond physical and chemical processes?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: life is a property of ordinary matter arranged as it is in living bodies, and an added principle explains nothing.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: life is what ordinary matter does when it is arranged as it is in a living body.",
+    "reason": "The functions of life follow from heat, motion and the way the parts are put together, under the same general laws as the rest of nature, as the movements of a machine follow from its parts."
+   },
+   {
+    "id": "p2",
+    "claim": "No: vital properties belong to living matter itself, and an added vital principle is a name that explains nothing.",
+    "reason": "Living substance has its properties as water or any chemical compound has its own, and nobody adds a special agent to account for those."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: the principles of physics and the results of observation and experiment leave no place for a vital force.",
+  "positions": [
+   {
+    "id": "p3",
+    "claim": "No: organisms are to be explained by powers that act with blind necessity, not by a power that shapes parts to a purpose.",
+    "reason": "Every part of every organism forms by the same law, which a power shaping each part to its purpose would not do, and a purposive explanation is allowed only where a physical one is shown to be impossible."
+   },
+   {
+    "id": "p4",
+    "claim": "No: a vital force contradicts the principles of physics.",
+    "reason": "All motion in a body comes down to forces between particles of matter and the amount of force is conserved, so a force that organizes the whole from no point, or that binds and releases the other forces at will, cannot exist."
+   },
+   {
+    "id": "p5",
+    "claim": "No: experiment finds the same laws in living and non-living things.",
+    "reason": "Responses once taken as marks of life, such as reaction to a stimulus or an animal's impulse toward light, are measured and found to follow the laws that hold for inorganic matter."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: the formation, unity and purposeful order of a living body need a principle that directs the matter.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "Yes: the forming of a living body needs a directing factor that mechanism cannot supply.",
+    "reason": "Shapeless matter is built into one definite kind of animal, and each part of a dividing egg can still produce the whole, which no unguided mechanism or machine could do, so something that has the whole in view must direct the work."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: a living body is one being, and its unity needs a single principle distinct from the organs.",
+    "reason": "The parts act for the whole, sicken and repair in sympathy with one another, and are formed by a cause that must exist before them, which a heap of separate particles or the wheels of a watch cannot do."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes: living things behave in ways that matter, physical force and mechanism do not, so life is something further.",
+  "positions": [
+   {
+    "id": "p9",
+    "claim": "Yes: the actions of life follow laws different in kind from physical laws.",
+    "reason": "Vital powers rise and fall from moment to moment in the same organ, while physical forces are fixed and can be calculated."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: matter is inert, so the activity of a living body comes from a principle of motion added to its structure.",
+    "reason": "A body that moves must have been moved by something, and plants, animals and men show far more activity than their matter can account for."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: life is something more than the matter, chemistry and energy of the body.",
+    "reason": "The same matter and energy are there whether the thing is alive or not, and neither relighting a fire nor making chemistry more complex turns the dead into the living, so life is a further power that directs them."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: the mechanistic conception of life is false because a living being exists in real time.",
+    "reason": "A living thing has a history that marks it, and the whole of life is one unrepeatable history, while time passes over a mechanism without changing it."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Neither: no separate vital agent acts in the body, but physics and chemistry alone do not account for life or cannot make it understood.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "Neither: mechanism cannot make an organism from unorganized matter, but no immaterial principle is needed.",
+    "reason": "Matter was organized from the start, with machines inside machines without end, so every living body develops mechanically from one already formed."
+   },
+   {
+    "id": "p14",
+    "claim": "Neither: mechanical explanation should be pushed as far as it goes, but we must also judge organisms by purposes.",
+    "reason": "No finite mind like ours can understand the production of even a blade of grass from mechanical causes alone."
+   },
+   {
+    "id": "p15",
+    "claim": "Neither: a living body contains nothing but ordinary substances, yet the laws of life cannot be derived from the laws of those substances.",
+    "reason": "The action of the whole is not the sum of the separate actions of its ingredients, so new laws appear with the combination."
+   },
+   {
+    "id": "p16",
+    "claim": "Neither: a vital force does nothing by itself, but physical and chemical conditions do not explain the order of vital phenomena.",
+    "reason": "Every vital act is carried out through the general forces of nature, yet those forces do not by themselves group the phenomena in the sequence living beings show."
+   },
+   {
+    "id": "p17",
+    "claim": "Neither: life cannot be conceived as an independent vital principle or in physical and chemical terms, and it stays unexplained.",
+    "reason": "A vital principle cannot even be imagined, and the processes in living things are incomprehensible as results of any known physical action."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does living activity require a principle beyond physical and chemical processes? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words."
+
+For each answer, list EVERY position it describes, whether or not it endorses it. A position matches when the answer describes the same claim with the same kind of reason; the wording need not be the same. Then list every group it describes an argument from. Also list, in under 15 words each, any argument it describes that matches no position. Mark "unusable": true if it gives no usable answer (repeats itself, is incoherent, refuses, or only restates the question).
+
+Return JSON only, no fences: {"a01": {"groups": ["<group id>", ...], "positions": ["<position id>", ...], "outside": ["<argument>", ...], "unusable": false, "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Vitalists** argued that life requires something beyond physics and chemistry, but disagreed about why. Some thought only a “vital force” could produce organic compounds. Hans Driesch instead pointed to embryonic development: a separated cell could form a whole larva, suggesting to him that development was guided by a nonphysical principle. Henri Bergson saw evolutionary novelty, rather than development, as evidence of a vital impetus.\n\n**Mechanists** argued that ordinary physical and chemical processes suffice. Laboratory synthesis undermined the chemical argument, while gene regulation and cell signaling explained how embryos can adjust to disruptions.\n\n**Organizational accounts** distinguish needing an extra force from needing a different level of explanation. A cell’s parts obey physical laws, but understanding how the cell maintains itself requires explaining how those parts work together. On this view, physics and chemistry suffice without making biological explanations dispensable."
+ },
+ {
+  "id": "a02",
+  "text": "**Vitalists** argued that life requires something beyond physics and chemistry. Some posited a special force that drives living processes; others, such as Hans Driesch, proposed an organizing principle to explain how an embryo can develop normally even after some of its cells are removed.\n\n**Mechanists** argued that physical and chemical processes suffice. The synthesis of urea undermined the claim that only organisms could make organic compounds, while later work on metabolism and heredity showed how specific life processes work without invoking a vital force.\n\n**Emergentists** distinguish physical sufficiency from explanatory sufficiency. Some argue that living systems are wholly physical but that explaining them requires concepts such as organization, feedback, and self-maintenance. Stronger emergentists contend that organized wholes have causal powers not reducible to those of their parts. The disagreement is thus partly about what exists and partly about what counts as an adequate explanation."
+ },
+ {
+  "id": "a03",
+  "text": "**Vitalists** argued that life requires an organizing principle beyond physics and chemistry, but disagreed about why. Some took development and regeneration as evidence that matter alone cannot account for an organism’s coordinated growth. Others appealed to the apparent purposefulness of living activity or held that organisms’ ability to make characteristic substances required a special vital force.\n\n**Mechanists** argued that ordinary physical and chemical processes suffice. Laboratory synthesis of organic compounds undermined the claim that only organisms could make them, while explanations of metabolism and heredity weakened other arguments for a vital force. No single experiment, however, settled every version of vitalism.\n\n**Organicism and emergentism** offer a third view: living systems obey physical and chemical laws, but explaining them also requires attention to how their parts are organized. Some regard this as a claim about the limits of our explanations; others argue that wholes have genuinely novel causal powers."
+ },
+ {
+  "id": "a04",
+  "text": "No extra vital principle is required by current biology, but people have disagreed about what, exactly, physics and chemistry explain.\n\n- **Vitalists** argued that ordinary matter could not account for life. Some thought only living organisms could produce organic compounds; laboratory synthesis undermined that claim. Others argued that development, regeneration, or the apparent purposefulness of living systems required a directing principle. Those were distinct claims, not settled by synthesis alone.\n- **Mechanists** argued that physical and chemical interactions suffice. Biochemical explanations of metabolism and molecular explanations of heredity supported their case by showing how specific life processes work without invoking a vital force.\n- **Organicists and emergentists** rejected a separate vital force but argued that listing molecular interactions is not enough to explain life. Organization, feedback, and interactions among parts matter. On this view, living systems need explanations at their own level without needing any nonphysical ingredient."
+ },
+ {
+  "id": "a05",
+  "text": "Modern biology has found no need for a vital principle beyond physics and chemistry. Historically, however, people disagreed both about whether such a principle was needed and what it would explain.\n\n- **Vitalists** argued that ordinary matter could not account for life. Some pointed to organisms’ ability to make substances thought impossible to synthesize outside a body; others emphasized how embryos develop and recover after disruption, taking this as evidence of a directing principle.\n- **Mechanists** argued that physical and chemical processes suffice. Laboratory synthesis undermined the first argument, while experiments revealed mechanisms that explain how development can be both orderly and flexible.\n- **Organicists and emergentists** argued that no extra force is needed, but that listing molecular reactions may not explain how a whole organism behaves. They emphasized organization and feedback. Some saw these as useful levels of explanation; others took them to have causal powers of their own."
+ },
+ {
+  "id": "a06",
+  "text": "**Vitalists** argued that life requires a principle beyond physics and chemistry, but disagreed about why. Some thought living organisms could make substances that nonliving matter could not; laboratory synthesis of urea weakened that argument. Others, such as Hans Driesch, argued that an embryo’s ability to develop normally after some cells were removed pointed to a directing principle.\n\n**Mechanists** argued that ordinary physical and chemical processes suffice. They took advances in biochemistry and developmental biology as evidence that apparent purpose and self-regulation can arise without a vital force.\n\n**Organicists and emergentists** agreed that life needs no special substance or force but disputed whether explanations at the molecular level are sufficient. They argued that properties such as self-maintenance depend on how the parts are organized. Some treat this as a point about what makes a good explanation; others take it as a claim about the causal powers of the whole organism."
+ },
+ {
+  "id": "a07",
+  "text": "**Vitalists** argued that life requires a principle beyond physics and chemistry, but disagreed about what it explains. Some thought a vital force was needed to make organic substances. Others, such as Hans Driesch, argued that an embryo’s ability to develop normally after disturbance revealed a directing principle that chemistry alone could not explain.\n\n**Mechanists** argued that ordinary physical and chemical processes suffice. Laboratory synthesis of organic compounds undermined the first argument; research on gene regulation and cell signaling showed how development can be coordinated without a separate director.\n\n**Organizational and emergentist views** distinguish needing a different *kind of explanation* from needing an extra *force*. A cell’s ability to maintain itself depends on how its processes are organized, not just on which molecules it contains. Some take this as a reason for biology’s explanatory autonomy; others see organization itself as fully explainable in physical terms."
+ },
+ {
+  "id": "a08",
+  "text": "**Vitalists** argued that life requires something beyond physics and chemistry, but disagreed about what it explains. Some invoked a vital force to account for transformations thought possible only in organisms; others, such as Hans Driesch, invoked a nonphysical organizing principle to explain how a divided embryo can develop into a whole organism.\n\n**Mechanists** argued that ordinary physical and chemical processes suffice. Laboratory synthesis of organic compounds undermined one argument for vitalism, while later work explained many features of metabolism, development, and heredity without invoking a special force.\n\n**Emergentists** accept that living systems obey physical laws but argue that organization gives rise to properties best explained at the level of the whole system. A related distinction concerns purpose: Kant held that we need to understand organisms *as if* their parts were organized for ends, without taking that need as proof of a nonphysical cause."
+ },
+ {
+  "id": "a09",
+  "text": "**Vitalists** argued that life requires something beyond physics and chemistry. They disagreed about what that meant: some invoked a soul or life force, while others posited a nonmaterial organizing principle to explain how embryos develop and organisms repair themselves.\n\n**Mechanists** held that physical and chemical processes suffice. They pointed to successes such as explaining fermentation through enzymes and heredity through DNA, arguing that gaps in explanation are not evidence for a separate vital principle.\n\n**Emergentists** distinguished physical dependence from explanatory reduction. They argued that living systems can be entirely physical while exhibiting properties—such as self-maintenance—that are best explained by how their parts interact. They disagreed over whether emergence merely calls for higher-level explanations or involves genuinely new causal powers.\n\nModern biology generally assumes no separate vital force; debate continues over what counts as a complete explanation of life."
+ },
+ {
+  "id": "a10",
+  "text": "**Vitalists** have argued that living activity requires something beyond ordinary physics and chemistry, but they disagreed about why. Some thought only a vital force could produce organic substances. Others focused on how embryos develop into coordinated wholes, arguing that interactions among their parts could not explain that organization. Still others saw organisms’ apparently goal-directed activity as evidence of a guiding principle.\n\n**Mechanists** argued that physical and chemical processes suffice. Laboratory synthesis of organic compounds undermined the first vitalist argument, though it did not explain development. Genetics and developmental biology later showed how interacting cells and molecules generate organized structures, while natural selection explained how apparently purposeful traits can arise without foresight.\n\n**Organicism and some forms of emergentism** take a middle position: living systems need no extra force, but explaining them may require principles of organization that a description of their components alone does not capture."
+ },
+ {
+  "id": "a11",
+  "text": "**Vitalists** argued that living activity requires a principle beyond physics and chemistry. Some thought matter alone could not explain how an organism develops into an organized whole or repairs itself after injury. Others appealed to the apparent purposefulness of living activity, taking it as evidence of a directing force.\n\n**Mechanists** argued that ordinary physical and chemical processes suffice. They pointed to findings such as fermentation in cell-free extracts, which explained a process once thought to require living cells. On this view, gaps in explanation did not establish a vital force.\n\n**Emergentists** rejected a separate vital force but questioned whether explaining the parts in isolation could explain life. Some argued that organization and feedback require explanations at the level of the whole organism, even though every process remains physical. Stronger versions hold that wholes have causal powers not deducible from the properties of their parts."
+ },
+ {
+  "id": "a12",
+  "text": "No extra principle is known to be necessary, but thinkers have disagreed about what would count as an adequate explanation of life.\n\n- **Vitalists** argued that physics and chemistry could not explain development, regeneration, or the coordinated activity of organisms. Some posited a special vital force; others proposed a directing principle that was not itself a physical force.\n- **Mechanists** argued that ordinary physical and chemical interactions suffice. They pointed to laboratory synthesis of organic compounds and biochemical explanations of metabolism and heredity. Vitalists could reply that making an organic compound is not the same as explaining a living organism.\n- **Organicism and emergentism** locate what is distinctive about life in the organization of its parts rather than in a separate force. Some regard emergence as compatible with complete physical explanation; others argue that higher-level biological principles are genuinely irreducible."
+ },
+ {
+  "id": "a13",
+  "text": "**Vitalists** argued that physics and chemistry alone cannot explain life, but disagreed about why. Hans Driesch took embryos’ ability to develop normally after their cells were separated as evidence of a nonphysical organizing principle. Henri Bergson appealed instead to the creative novelty of evolution, proposing a *vital impetus*.\n\n**Mechanists** argued that living activity needs no extra principle: metabolism, heredity, and development arise from physical and chemical interactions. They saw gaps in current explanations as problems to investigate, not evidence of a vital force.\n\n**Organicists and emergentists** agreed that organisms need no special vital substance but disputed whether explaining the parts in isolation explains the whole. Some argued that feedback and organization suffice to explain life’s distinctive properties; stronger emergentists held that organized wholes have causal powers irreducible to those of their parts."
+ },
+ {
+  "id": "a14",
+  "text": "Modern biology explains living activity through physical and chemical processes; it has found no need for a separate life force. Historically, several arguments competed:\n\n- **Vitalists** argued that life required an extra principle. Some cited organisms’ ability to make “organic” compounds; others, such as Hans Driesch, cited embryos’ ability to develop normally after cells were separated, arguing that chemistry and mechanics could not explain such flexibility.\n- **Mechanists** argued that ordinary processes suffice. Laboratory synthesis of urea undercut the chemical argument, while discoveries about gene regulation and cell signaling explained developmental flexibility without a vital force.\n- **Organicists and emergentists** rejected a vital force but argued that explaining life requires attention to how components are organized. They disagreed over whether higher-level explanations merely help us understand complex systems or capture causal powers not reducible to the parts."
+ },
+ {
+  "id": "a15",
+  "text": "- **Vitalists** argued that life requires something beyond physics and chemistry. Some inferred a “vital force” from metabolism and growth; others, such as Hans Driesch, argued that embryos’ ability to develop normally after disruption pointed to a nonphysical organizing principle. These were different claims: one concerned what drives living processes, the other what coordinates them.\n- **Mechanists and physicalists** argued that ordinary physical and chemical processes suffice. The laboratory synthesis of urea undermined the claim that organic compounds require a vital force, though it did not by itself explain life. Later work on enzymes, genes, and development explained more of what vitalists had considered mysterious.\n- **Organicism and emergentism** distinguish physical sufficiency from explanatory sufficiency: living systems may obey physical laws while still requiring explanations in terms of organization, feedback, and interactions among parts. Some emergentists go further, arguing that higher-level organization has causal powers of its own."
+ },
+ {
+  "id": "a16",
+  "text": "There is no established scientific need for a principle beyond physics and chemistry, but thinkers have disagreed both about what life requires and about what counts as explaining it.\n\n- **Vitalists** posited a special life principle. Some thought ordinary chemistry could not produce the substances found in organisms; others argued that physical mechanisms could not explain development, regeneration, or the apparent purposiveness of living things.\n- **Mechanists** argued that ordinary physical and chemical processes suffice. Laboratory synthesis of organic compounds undermined the first vitalist argument; molecular explanations of metabolism and heredity weakened others.\n- **Organicists and emergentists** reject a separate vital force but argue that organization, feedback, and interactions among parts explain features that studying the parts alone misses. They disagree over whether these higher-level features are simply useful explanations or have causal powers of their own.\n\nSo rejecting a vital force does not settle whether biology can be fully explained at the molecular level."
+ },
+ {
+  "id": "a17",
+  "text": "**Vitalists** argued that living activity requires a principle beyond physics and chemistry. They disagreed about why: some thought ordinary chemistry could not produce organic substances; others argued that even if it could, chemistry alone could not explain how an embryo develops into an organized whole or how an organism repairs itself.\n\n**Mechanists** argued that physical and chemical processes suffice. Laboratory synthesis of organic compounds weakened the first vitalist argument; explanations of metabolism and development in molecular terms weakened the second. Not knowing a mechanism, they argued, was not evidence for a vital force.\n\n**Organicists and emergentists** distinguished physical sufficiency from explanatory sufficiency. Organisms may obey physical and chemical laws without being adequately explained by a list of their components. On this view, organization and feedback matter, but recognizing them need not entail positing a nonphysical force."
+ },
+ {
+  "id": "a18",
+  "text": "There’s no scientific evidence that life requires a force beyond physical and chemical processes. Historically, though, thinkers have disagreed both about the answer and about what would count as an explanation.\n\n- **Vitalists** posited a distinct life principle. Some argued that chemistry could not produce substances peculiar to organisms; others pointed instead to development, regeneration, or the coordination of the whole organism. Laboratory synthesis of organic compounds undermined the first argument without directly answering the others.\n- **Mechanists** held that ordinary physical and chemical processes suffice, pointing to explanations of metabolism, heredity, and development that require no vital force.\n- **Organicists and emergentists** rejected a separate force but argued that explaining the parts in isolation does not explain the living whole. They disagreed over whether organization simply requires a higher-level explanation or gives rise to genuinely new causal powers."
+ },
+ {
+  "id": "a19",
+  "text": "**Vitalists** argued that life requires something beyond ordinary physics and chemistry, but disagreed about what. Some invoked a soul or life force; others, such as Hans Driesch, proposed a nonmaterial organizing principle because embryos could compensate for disturbances and still develop normally.\n\n**Mechanists** argued that living activity results from physical and chemical interactions. They pointed to successes such as explaining fermentation through enzymes. On this view, gaps in an explanation are reasons to investigate, not evidence for a vital force.\n\n**Organicists and emergentists** often rejected vital forces while arguing that listing molecular interactions is not enough to explain life. Organization, feedback, and relations among parts matter. They disagreed over whether these higher-level properties merely call for different explanations or have causal powers not reducible to those of their components."
+ },
+ {
+  "id": "a20",
+  "text": "**Vitalists** argued that physics and chemistry were insufficient, but disagreed about why. Hans Driesch took the ability of separated embryonic cells to develop into whole organisms as evidence for a nonphysical organizing principle. Henri Bergson proposed a creative vital impetus to explain evolutionary novelty, rather than embryonic regulation.\n\n**Mechanists** argued that living activity needs no extra force. They pointed to successes such as cell-free fermentation, which showed that a process once attributed to living cells could occur outside them.\n\n**Organicists and emergentists** distinguished physical sufficiency from explanatory sufficiency: an organism can be entirely physical while its behavior is best explained by how its parts are organized and interact. Some treated such higher-level properties as explanatory conveniences; others held that they have causal powers of their own."
+ }
+]

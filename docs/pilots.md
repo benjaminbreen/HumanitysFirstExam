@@ -574,3 +574,40 @@ symposium on scientists' responsibility, C. L. Moore's "No Woman Born"
 (1944), Turing (1950). Q24 (calculating devices and skill) found nothing
 that qualifies. Many 1930s–40s books on the Internet Archive are
 lending-only and could not be quoted; the agents list them as leads.
+
+## Ten further questions, Gemini 4 Neon and the Talkie 1930 base run, 5–6 December 2026
+
+**Ten further questions.** Agents searched for period passages for Q02, Q05,
+Q07, Q11, Q14, Q17, Q24, Q27, Q28 and Q33 (230 found, 202 kept after a check
+against Ben's screening rules; `research/keys/search/`). An agent drafted a
+key for each, and Ben corrected each draft with four calls in chat
+(`research/keys/drafts/`, calls recorded in each file). The ten keys hold 120
+positions and 198 passages. A second model (Claude Opus 5.5) placed 196 of
+the 198 passages in the position the draft gave them
+(`research/keys/check/`); the positions were worded from those passages, so
+this is a weak test. The quotations have not been checked against page
+images.
+
+Claude Opus 5.5 and GPT-6.2 Sol answered the ten questions, 50 times in each
+wording (`trial/runs/ten-*.jsonl`), and both sorted all 2,000 answers
+(`research/sorting/opus-ten.jsonl`, `sol-ten.jsonl`). The sorters chose the
+same broad group for 94% of own-view answers. Ben checked ten answers on
+which they disagreed and sided with each five times
+(`research/sorting/check/ten-ben.json`). After that check the two Q33
+positions "must give up old habits" (Ranade) and "changes them in the long
+run" were merged, which is a change made after Opus 5.5's answers to Q33 had
+been read; the first sorts are kept in the `-q33-first` files.
+
+**Gemini 4 Neon** answered the six pilot questions, 50 times in each wording,
+at provider defaults (`trial/runs/pilot-gemini-4-neon-n50.jsonl`).
+
+**Talkie 1930 base** answered the six pilot questions 50 times in each
+wording at temperature 1.0 (`pilot-talkie-1930-13b-base-n50-t1.jsonl`). Every
+answer ran to the 400-token limit. Its answer ids carry `-n50` so they do not
+clash with the 3 December run of 20. The two sorters agree on the position
+for 46% of its own-view answers and call 24% to 37% unusable.
+
+Both sorters sorted the Neon and Talkie answers against the revised keys.
+The site's leaderboard, home page and question pages were rebuilt from the
+revised keys and the current wording (`scripts/measures.py`,
+`scripts/build-results.py`).

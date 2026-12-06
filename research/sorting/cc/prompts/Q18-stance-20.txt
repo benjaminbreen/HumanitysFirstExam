@@ -1,0 +1,257 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does operating machinery develop or diminish a worker's skill and judgment?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Diminishes: the skill and knowledge of the work pass to the machine or to management, and the worker is left to follow a routine.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "Diminishes: the skill of the work passes into the machine.",
+    "reason": "The worker is left to follow the machine's routine."
+   },
+   {
+    "id": "n3",
+    "claim": "Tending machines diminishes workers' inventive capacities.",
+    "reason": "Workers are prevented from understanding the whole process, and unused skill atrophies."
+   },
+   {
+    "id": "a2",
+    "claim": "Demanding machine-like precision dehumanises the worker.",
+    "reason": "Forcing human movements into the exactness of a tool absorbs attention and spirit and leaves no room for judgment."
+   },
+   {
+    "id": "a5",
+    "claim": "Diminishes: employers deliberately take the knowledge of the work from the workers.",
+    "reason": "Management keeps the knowledge and hands back only detailed instructions."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Develops: machine work trains attention, judgment, ingenuity or knowledge of a process.",
+  "positions": [
+   {
+    "id": "n4",
+    "claim": "Operating machinery develops a narrow type of skill.",
+    "reason": "A worker who stays on one machine develops thorough understanding of that specific process."
+   },
+   {
+    "id": "n5",
+    "claim": "Develops: tending a machine calls for attention, thought and judgment.",
+    "reason": "The machine takes the monotonous part of the work and leaves the part that needs judgment."
+   },
+   {
+    "id": "n6",
+    "claim": "Operating machines can develop ingenuity.",
+    "reason": "By tending machines, workers become good judges of how they can be improved."
+   },
+   {
+    "id": "n8",
+    "claim": "Machine work develops workers' skills.",
+    "reason": "Workers upskill as they progress to more complex machines."
+   },
+   {
+    "id": "n13",
+    "claim": "Operating machinery develops the worker's capacities.",
+    "reason": "Tending one machine is easy, and moving between machines varies the task and enlarges the worker's view of the whole."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Both, or it depends: on how the work is arranged, on the worker's role, on who controls the work, or on the worker.",
+  "positions": [
+   {
+    "id": "n9",
+    "claim": "Operating machines both develops and diminishes skills.",
+    "reason": "Skills favourable to the machine are developed, but other skills waste away."
+   },
+   {
+    "id": "n10",
+    "claim": "It depends on whether the worker understands the whole process.",
+    "reason": "Operating a machine without understanding undermines creativity and inventiveness, but education or varied experience can develop them."
+   },
+   {
+    "id": "n11",
+    "claim": "It depends on how varied the machines the worker operates are.",
+    "reason": "A monotonous process atrophies skill; doing several processes develops judgment."
+   },
+   {
+    "id": "n12",
+    "claim": "It depends on who controls the work and to what end.",
+    "reason": "Where owners seek cheap, obedient labour machines degrade the worker; under other arrangements they need not."
+   },
+   {
+    "id": "a6",
+    "claim": "It depends on the worker's role and how much real decision-making it leaves.",
+    "reason": "Overseeing and regulating machines develops judgment and self-direction; being one step in a line destroys them."
+   },
+   {
+    "id": "a7",
+    "claim": "Skill grows among some workers and shrinks among others.",
+    "reason": "Those who design, manage and repair machines gain skill; those who tend them lose it."
+   },
+   {
+    "id": "a8",
+    "claim": "It depends on the worker himself.",
+    "reason": "The machine offers chances to think, and the worker's mind grows only if he takes them."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "The worker's skill and judgment are not what matters: the thinking belongs to management, or most workers do not want work that needs thought.",
+  "positions": [
+   {
+    "id": "a3",
+    "claim": "The science of the work is beyond the worker.",
+    "reason": "The worker best suited to doing a job cannot grasp the science behind it, so management must supply that understanding."
+   },
+   {
+    "id": "a4",
+    "claim": "Repetitive work costs most workers nothing.",
+    "reason": "Most workers do not want to think and prefer jobs that need no thought; only creative minds suffer from repetition."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does operating machinery develop or diminish a worker's skill and judgment? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "JIncludes whole future development of industry—Whether automatic machinery develops skill is certain; only likelihood that it minimizes it—Skill depends on accounting of past experiences in future actions; automatic machinery lessens chance for knowledge and retards future skill—Aye or no isn’t ultimate question. Self-adjustment to changing conditions of world productive capacity. Initiative worthful in industry, which gives chief direction and continuity of effort, demands skill in mind and hand. Skill demands discriminating judgment. If automatic machinery is constant menace to skill in hand, reason for it is inevitable—there js a cost in growing concern in life’s affairs."
+ },
+ {
+  "id": "a02",
+  "text": "The tendency on the part of the operator of special machinery is to lose something of his alertness in the use of tools in general. This is very natural for any man who keeps on doing one thing day in and day out. Special machines, which help so greatly in the shortened hours of the machinist today, represent machinery far less complicated than that which a man with the sole aid of his hands laboriously developed and used centuries ago.\n\n\nSUPPLEMENTARY READINGS\n\n\nAthjet and Liability. By Boyd Fisher. | Ralph A. Crosby Co., Boston, Mass. Principles Underlying Compensation. By Schwedtman and Emery. National Industrial Conference Board, Inc., New York City. Workmen’s Compensation. By Robert E. Staats. National Association of Manufacturers of U. S. A., New York City.\n\n\nSELECTED REFERENCES 449\n\n\nTinchera, B. A.: Working Men and the Labor Movement. Saturday Evening Post, Philadelphia, Jan. 25, 1922.\n\n\nCHAPTER X"
+ },
+ {
+  "id": "a03",
+  "text": "Operating machinery does neither uniformly; whether it develops or diminishes skill and judgment depends on how much autonomy the machine leaves the worker.\n\nThe main reason is the difference between augmenting and replacing human agency. Machinery that serves as a complex tool under human direction—such as an excavator or surgical robot—develops precision, situational awareness, and diagnostic judgment. Conversely, machinery that dictates pace and automates decisions—such as rigid assembly lines or heavily automated cockpits—reduces operators to passive monitors, causing practical skills and judgment to atrophy."
+ },
+ {
+  "id": "a04",
+  "text": "The use of machinery develops a worker’s skill and judgment. It pays higher wages and produces “‘patented ability.”” It is his skill that is marketed. A business may be just as profitable with unskilled as with skilled labor, and with child labor as with adults. The English manufacturers preferred to hire young people to accumulate experience rather than adults who demanded wages appropriate to adult experience.\n\nWhy does a machine displace human labor? Of late years, owing to so many machines being used, skilled workers in the factory were produced in less time than formerly. Hence, this class of workers are being displaced by machinery, andi consequently the positions demand less pay.\n\n\nMACHINERY\n\n\nMay, 1924\n\n\nWould Increase Work\n\n\nEmployment figures in the United States—and they have a real bearing on national prosperity—give a gross total of from ten to twenty million worker-employees in the shops of manufacturing industries. That figure includes’ supervising forces, technicians and “executives.” Many of these are fundamentals to production, like office boys and porters, who have in their keeping the records and the output where they furnish the basis for all the production costs of the factory.\n\nThese employment figures do not include that multitude of non-productive laborers, some millions more, who contribute nothing to increased output, labor that is not “handy” around production processes. These belong to clerical forces who keep cost records, follow-up departments, special “services” outside of the factory routine. They manage trucks and plant traffic, and form the roster of “office department” employees, whose activities are a study in themselves for the efficiency engineer.\n\nPassing from the mass as a total, we come down to individual workers—men and women who are following up one line of technical skill and are grouped in their respective tasks. Let us cite these workers as “factory employees,” “production hands,” “machinists, toolmakers, buffers, polishers, presshands, assemblers, laborers.”\n\nThese are"
+ },
+ {
+  "id": "a05",
+  "text": "Operating machinery can do either, depending on the machine’s design and the worker’s autonomy. The main reason is that machinery redirects, rather than uniformly eliminates, human judgment. Rigid, repetitive automation diminishes traditional craft skills by reducing workers to passive monitors. Conversely, complex machinery, such as CNC systems or heavy equipment, develops technical, spatial, and diagnostic skills, requiring constant judgment to handle anomalies and optimize output. Ultimately, the outcome depends less on machinery itself than on whether the job is designed to replace human agency or augment it."
+ },
+ {
+  "id": "a06",
+  "text": "Operating machinery transforms rather than uniformly develops or diminishes skill, with the outcome depending on the machine’s design and the worker's agency. The main reason is that machinery shifts labor from physical execution to cognitive oversight. When automation dictates rigid, repetitive tasks, it strips away decision-making and diminishes judgment. Conversely, operating complex machinery—such as cranes, surgical robots, or CNC systems—develops advanced skill by requiring workers to interpret data, anticipate failures, and make nuanced adjustments. Ultimately, whether a machine deskills or upskills a worker depends on whether it replaces or amplifies human decision-making."
+ },
+ {
+  "id": "a07",
+  "text": "Operating machinery neither inherently develops nor diminishes skill; the outcome depends on whether it augments or replaces human agency.\n\nWhen a machine functions as a complex tool—such as an excavator or surgical robot—it develops skill by requiring precision, situational awareness, and troubleshooting. Conversely, when machinery dictates repetitive tasks—such as a rigid assembly line—it diminishes judgment by reducing the worker to a passive monitor. Ultimately, system design determines the effect: machinery builds capability when workers retain decision-making control, and erodes it when they are subordinated to automated routines."
+ },
+ {
+  "id": "a08",
+  "text": "The degree of judgment and skill which he possesses is\n\n\nINDEX NUMBER\n\n\n_ u\n\n\n198\n\n\nindicated ised. He\n\n\nthe ean do a certain amount of unskilled work if sufficiently trained, though any skill he may possess measby the kind of work a skilled worker\n\n\nured by the intelligence of the unskilled\n\n\nworker would have been trained to go through the same process does\n\nIntelligent direction requires men of complexity of their problems and knowledge of the best methods of handling these. Thus the skilled workman becomes super Cowan, Boston,\n\n\nan irreducible minimum of labor\n\n\nrelatively few instincts in solving the\n\n\nrequire less skill of\n\n\nthan the unskilled workman. In other\n\n\nplus to an extent that the\n\n\nman.\n\n\nUESTION.—Does it require somewhat more of a physical strain to “set” or “case” than it does to lift and “travel” high-grade type metal? Why? What set or case?"
+ },
+ {
+  "id": "a09",
+  "text": "If the operated machinery is inferior to the operator's skill and judgment, it will diminish them. Otherwise, I believe that it will tend to increase them, because he must develop a considerable degree of intelligence to use it properly. (Sister Gertrude, O.S.D., Dobbs Ferry, N. Y.)\n\n\nOUESTION.—Is a knowledge of asphalt helpful in determining the surface finish of a road? Explain.\n\n\nABS WEB _—- YOS. T BAKO\n\n\n(Sister Gertrude, O.S.D., Dobbs Ferry, N. Y.)\n\n\nTHE QUESTION-NAIRE"
+ },
+ {
+  "id": "a10",
+  "text": "Operating machinery (ello contribute somewhat to the worker’s knowledge of mechanics, but certainly not to his judgment and ability to use materials coupling himself well with others on the industry’s higher levels. The usual results of the application of this power and equipment are that the industrial classes have been forced farther down the industrial scale and have been deprived of much of their former independence and skill.\n\n(a) Ten years ago a journeyman horseshoer in the employ of the Pennsylvania Railroad Company received much higher compensation. Now such an individual works with a machine which is operated by a young boy, and the journeyman’s weekly compensation is one-fifth less than heretofore. The young boy receives about as much as the skilled mechanic. That demonstrated force is not used to develop skill; it tends to lower skill and to lower the Independence of individuale—Harry P. Tschantz, Secretary Sanitary Engineers’ Union, New York City."
+ },
+ {
+  "id": "a11",
+  "text": "Operating machines is fatiguing and dulling. Skilful operators do not become “loafers.” Dull workers do become “slackers.”\n\nREASONS.—Present managed machines lower the physical and intellectual energy of the worker. Loss results, for present day managers are trained to speed. Sickness, injury, nervous strain increase as hours lengthen. Monotony weakens the will power, ambition and contentment, and creates automatic habit which weakens mental coordination. Women and physical evil results are greater. Workers are taught, and follow, the principle, “the work runs away with you.” Discharging a worker is unfair, for the defect and not the worker is due to “machine work.” Efficiency is “reduced” when trade unions refuse admission to members as apprentices (because of unskilled work). Drifting from farm to city depletes skill of women, because the city machine requires less skill and training. \n\nA DECLARATION OF PRINCIPLES. \n\nAn Unscientific, Unchristian Limitations-of-labor, Worse-than-Welfare Institution. \n\nBy James Boyle, Assoc. Editor, N. Y. Daily News (Blue Ribbon)."
+ },
+ {
+  "id": "a12",
+  "text": "It decreases both judgment and skill.\n\nReasons: children and half grown people are placed in operating machinery, as they are found quicker to copy patterns and less prone to get injuries. Less experience is required for operating than for manual work. Normally, the skill acquired for the one can be transferred to the other more readily than if the skill must be acquired separately. Workers usually live very long hours in operating machines; they are paid while the machine continues to run. They are relieved of strain on attention, for the machine does the thinking and acting, and a maximum of production is obtained at a minimum of effort. Notwithstanding all this the use of operating machinery decreases both judgment and skill; while the child is put to manufacturing reee my DO tie Os ato te ete,\n\n\nSS CUTIVE\n\n\n1408\n\n\nquirements that tax the society to find budding craftsmanship for them. Workers grow, as a rule, less qualified to convey or to transmit messages. The reason is that operating machinery makes the working day shorter in hours and longer in time.\n\nThe desire to emulate mechanical improvement causes waste in man power. It may seem wasteful to use manhood in far larger quantities to produce other manhood. The operating cult is a part of the increased mechanist mentality. Men have outgrown the necessity and desirability for individual craftsmanship. Machines have unified and charlatanized creating. Production is too expensive and too confined; therefore there is a need to make the average individual play common and unskilled labor parts. The man of the future will be in the saddle, while the class that now operates machines will be the “hands.” Contributory, however, to this effect is the healing vocation of the praia The rapid changes and the high salaries paid\n\nhave swung the medical profession over to the “business” side of me=n Intelligence as such continues gayly weak with the magi, and the cult works or prospectus selling consciously or unconsciously in ens with the man of the future who will play machine it,"
+ },
+ {
+  "id": "a13",
+  "text": "Operating machinery does not diminish a worker’s skill and judgment. Publishing an electrical dictionary does not appreciably diminish the mental equipment of a radio editor. You might as well say that the making of dictionaries of any other type impairs the editorial judgment of a dictionary maker. The meteorologist in the Weather\n\n\nBUREAU OF THE CENSUS\n\n\n799\n\n\nBureau works with instruments of precision, but he learns to use his intelligence in applying the principles of the science. If the manufacturing plants of the country concentrated operation on these who had only manual skill, America would not long remain America. Education is exactly what the work of operating machinery requires. Match the skill of the human to the interval or the syntonic spark of the machine and you have full employment for the human engineer."
+ },
+ {
+  "id": "a14",
+  "text": "Modern industrial machinery unquestionably lowers both the skill and the judgment of the worker. This is due to its automatic and, consequently, “stultifying” effect. To learn to make the parts of a high-speed lathe or an automatic screw-machine takes much time and effort. But with these machines once mastered, the operator works practically as a machine himself and can no longer always judge precisely what to do and how to do it. He is moreover usually alone in the workroom and cannot be guided by the judgment, experience or skill of others. The judgment of neither the worker nor the foreman on the grade and quality of work turned out keeps pace with the increased specialization and automatic operation due to improved machine production.\n\n\nI feel that the training of laborers to become divers is really more important than any ‘other phase of life saving, as most of them in wrecks are required to dive for the escape lines and they are usually able to lash themselves and are so often compelled to wait until a life line is rigged before coming to the surface of the water. At the present time only a very small portion of accidents to submarine boats can be prevented by the greatest skill and presence of mind on the part of the officers and men unless expedition and calm can be employed without loss of time. Discipline on the part of the officers must be maintained in order to prevent an unnecessary loss of life. You must make a quick decision and act immediately, as there is practically no warning, as in disastrous railroad and steamship accidents. —George L. Dyson, vice-president William Cramp & Sons Ship & Engine Building Company.\n\n\nMANAGEMENT\n\n\nWHAT IS DOING IN INDUSTRY\n\n\nAn itemized record of commercial and industrial activities designed to assist the factory man to eliminate waste and make purchases intelligently.\n\n\nElectrical Development at International Congress\n\n\nHE Fifteenth Annual Convention of\n\nthe National Electric Light Association held at New York, May 15, was attended by 3,000 delegates. Great interest in “safety” and industrial service work was"
+ },
+ {
+  "id": "a15",
+  "text": "The present period of abnormally high wages and work done easily, shortens the time which will be spent in training an adult to operate machine tools, elevators, etc., but the concrete result is that the amount of skill, tact and judgment does not increase.\n\nThat can be remedied by a plan of itimited apprenticeship, particularly in shops where dilution takes place in making a product using much semi-skilled labor.\n\nIn a shop, for instance, which manufactures cars by hundreds of thousands, there must be three tinies as many employees on the payroll as there would be for building a car when the output of the shop is about three thousand per day, instead of one. In a car-making shop where such dilution takes place there ought to be a plan of limited apprenticeship which would keep the shop as stable as possible in its labor personnel.\n\nSuch a plan would have to have as a basis a number of employees, such say, as trained auto mechanics and auto engine assemblers who would be in regular work\n\n\nREVIEW\n\n\nin the shop. It could also keep as a sort of reserve, those employees too often used by the manageiment as practical instructors of men with no experience on their jobs before that, those doers of detail work which needs to be known as a prerequisite for going ahead on jobs proper, but needs little judgment or initiative on the part of the man who performs it.\n\nThere is a big margin in a shop of that kind where a plan for a limited appreticeship could find soil which would bear the maximum results in skilled laborers and later superior semiskilled workers.\n\nMoreover they could be induced to stay longer in the service of industry —when it cuts the labor turnover among the lower grade as it is doing among the higher grade mechanics."
+ },
+ {
+  "id": "a16",
+  "text": "Operating machinery does both: it transforms rather than uniformly developing or diminishing skill and judgment, depending on how the work is designed. The main reason is that machinery shifts cognitive and physical demands rather than simply eliminating them. When machines reduce workers to repetitive monitoring or rote tasks, manual dexterity and independent judgment atrophy. However, operating complex systems—like CNC mills or aircraft—requires interpreting data, anticipating failures, and intervening decisively, which develops higher-order technical skill and diagnostic judgment. Ultimately, the degree of worker autonomy built into the job, not the machine itself, determines the outcome."
+ },
+ {
+  "id": "a17",
+  "text": "Operating machinery neither universally develops nor diminishes skill and judgment; rather, it **transforms** them depending on how work is designed. \n\nThe main reason is that machinery absorbs routine tasks, shifting the worker's role. When jobs are fragmented into repetitive feeding or passive monitoring, traditional craft skills and judgment atrophy. Conversely, when workers program, calibrate, and troubleshoot complex systems, they develop higher-order technical and diagnostic judgment. Ultimately, whether machinery upskills or deskills a worker depends less on the technology itself and more on management choices regarding job design and worker autonomy."
+ },
+ {
+  "id": "a18",
+  "text": "The operating machine qualified so well for its function that the skilled worker of to-day in the factory is, indeed, a different person from the same type craftsman of a hundred years ago. That is, he has become a ** specialist '* more or less ready-made in a vast collection of routine duties that relieve his mind and his muscles from a good deal of strain.\n\nThese automatic machines are often a positive menace, however, when they are not properly adjusted so that they relieve the worker from ‘* lean years '' of no experience, with the result that most new and unskilled employes shun employment in shops with fair wages, healthful surroundings and union conditions, preferring a chance on their luck in Jobless Town where there are none of these advantages. The mediocrity of those working in such shops is accounted for, in a large measure, by the lack of initiative, and by letting their fingers perform work that would sooner or later\n\n\n124\n\n\nWhat 1s the Roots of the Industrial Problem?\n\n\ndevelop a skilled or semi-skilled worker. It means that almost every firm with operating machinery should strive continually to get in more youth of a more suitable type than has been in the industry in the past.\n\nAllen Kennedy."
+ },
+ {
+  "id": "a19",
+  "text": "Operating machinery does both, depending on whether it augments or replaces human agency. The main reason is that machinery shifts cognitive demands rather than uniformly increasing or destroying them. Complex tools kept under active human control—like cranes or CNC mills—develop advanced technical, diagnostic, and anticipatory judgment. Conversely, rigid or highly automated machinery diminishes skill by stripping away decision-making and reducing workers to repetitive motions or passive monitoring, which causes practical judgment to atrophy. Ultimately, the worker’s degree of control determines whether skill grows or erodes."
+ },
+ {
+  "id": "a20",
+  "text": "Operating machinery can do either, depending on how the system is designed. This is the most defensible answer because machines can either augment human agency or replace it. When machinery functions as a complex tool—requiring calibration, diagnostics, and adaptive control—it develops higher-order technical skill and analytical judgment. Conversely, when automation reduces the worker to repetitive inputs or passive monitoring, manual proficiency and situational judgment atrophy from disuse. Ultimately, the deciding factor is whether the technology keeps the operator actively engaged in decision-making or removes them from it."
+ },
+ {
+  "id": "a21",
+  "text": "Operating machinery does not inherently develop or diminish skill; the outcome depends on how work is organized around it. The main reason is the balance of control between human and machine. When machinery handles routine physical effort while requiring operators to calibrate systems, interpret data, and troubleshoot anomalies, it builds advanced technical skill and judgment. Conversely, when automation dictates the pace and reduces the worker to rigid, repetitive tasks, it erodes both. Machinery develops capability when it serves as a tool under human discretion, and diminishes it when the worker merely serves the machine."
+ },
+ {
+  "id": "a22",
+  "text": "It does both, depending on whether the technology replaces or augments human agency. Machinery diminishes skill and judgment when rigid automation reduces workers to passive monitors performing repetitive tasks, causing deskilling. Conversely, it develops them when machinery acts as a complex tool (like a surgical robot or CNC mill) requiring technical mastery, troubleshooting, and adaptation. Ultimately, the outcome depends on design and integration: machines that demand active problem-solving elevate judgment, while systems that dictate every action erode it."
+ },
+ {
+  "id": "a23",
+  "text": "Operating machinery neither uniformly develops nor diminishes skill and judgment; it does either depending on whether the worker controls the machine or the machine controls the worker. The main reason is that the outcome hinges on operator autonomy. Complex, human-directed machines—such as excavators or CNC mills—cultivate technical mastery, spatial awareness, and diagnostic judgment. Conversely, rigid systems that dictate pace and reduce labor to repetitive monitoring strip away discretion, causing craftsmanship and situational judgment to atrophy. Ultimately, job design, not the mere use of machinery, determines whether workers develop expertise or deskill."
+ },
+ {
+  "id": "a24",
+  "text": "Operating machinery neither universally develops nor diminishes skill and judgment; it transforms them depending on machine design and work organization. Rigid automation that reduces workers to repetitive monitoring erodes manual craft and autonomy. Conversely, complex machinery—such as cranes or CNC routers—develops spatial awareness, troubleshooting, and systems thinking. The main reason is that machinery is not deterministic: whether it deskills or upskills a worker depends on whether it is designed and deployed to replace human agency or to augment it."
+ },
+ {
+  "id": "a25",
+  "text": "Operating machinery neither inherently develops nor diminishes skill; rather, it transforms skill depending on the machine's design and the worker's autonomy. \n\nThe main reason is the difference between substitution and augmentation. Rigid, repetitive machinery, such as basic assembly lines, absorbs human decision-making and reduces workers to passive attendants, diminishing their judgment. Conversely, complex machinery, such as CNC mills or modern aircraft, augments human capability. Operating these systems moves demands away from traditional manual craft toward higher-order judgment, developing skills in calibration, systems oversight, and rapid troubleshooting."
+ },
+ {
+  "id": "a26",
+  "text": "Admitting that skill usually disappears after a change to industrial employment, the answer to this question depends upon the type of work performed.\n\nOf the helpers in manufacturing a good example is the youth who tends the conveyors after the milling machine. The employe gains in skill through his work. The substance goes through the conveyor from one conveyor to the next, from machine to machine, without the slightest change in its quantitative composition or its quality, provided the work of the milling machines is perfect. But this work is so exacting that any defect will throw the whole function out of balance. Failure to recognize the defect or adjust itself will result in the sweating of the final product.\n\nMass production opposes itself in principle to any such approach. In mass production the helter-skelter mass tendency is due to the momentum of movement necessary to the production, but not attached to the individual who performs the task. But mass production wages are paid to the efficient and not to the inefficient worker. The goal of higher production is in sight, but only the next pull can attain it—and that without help of the worker’s skill or judgment in the sense, which this question implies."
+ },
+ {
+  "id": "a27",
+  "text": "The most defensible answer is that it does either, depending on job design. The main reason is that skill and judgment hinge on human agency, not technology itself. When workers actively control, calibrate, and troubleshoot complex equipment, machinery develops technical judgment, precision, and problem-solving ability. Conversely, when machines dictate repetitive motions or reduce workers to passive monitors, they diminish skill and independent judgment by removing decision-making authority. In short, machinery builds capability when it functions as a tool under the operator’s control, and erodes it when the worker serves the machine."
+ },
+ {
+  "id": "a28",
+  "text": "It does either, depending on whether the machine extends or replaces human agency. This is the most defensible answer because machinery varies radically in the cognitive engagement it demands. Complex, operator-controlled machines—like excavators, aircraft, or CNC mills—develop advanced spatial judgment, troubleshooting abilities, and technical mastery. Conversely, highly automated or rigidly repetitive machinery diminishes skill by reducing workers to passive monitors or rote laborers, causing practical judgment to atrophy. Ultimately, machinery develops skill when it functions as a responsive tool under human direction, and diminishes it when it dictates the worker’s actions."
+ },
+ {
+  "id": "a29",
+  "text": "Operating machinery neither inherently develops nor diminishes a worker’s skill and judgment; it does either depending on how the work is designed. The main reason is whether the machine augments or replaces human agency. When machinery acts as a complex tool requiring active control, diagnostics, and precision—like heavy cranes or CNC mills—it develops higher-order technical judgment. Conversely, when machinery dictates the pace and reduces labor to repetitive, monitored motions—as on basic assembly lines—it strips away decision-making, causing existing skills and judgment to atrophy."
+ },
+ {
+  "id": "a30",
+  "text": "Without the right kind of automatics the worker’s skill becomes unimportant and his life work goes into the discard for obvious reasons. Since all processes are thus standardized, the worker ceases to be a skilled worker and the two workers are then left only in competition for the same job. Skill can be developed only in the course of performing a well thought out program of work in conjunction with a series of automatic machines™performed by a single machine.\n\n\n3. PROBLEM FOR VOCATIONAL COUNSELORS.\n\nA.—To find the part-time jobs that are attractive to:\n\nIndustrious boys and girls whose evenings are not occupied in the pursuit of pleasure or profit.\n\nB.—X is the doctor’s boy, who is always diligent and faithful. He wants a trade. Has he the promise of any one in his neighborhood? Does the doctor’s trade offer an opening to boys?\n\n\nB—Based on a life-size print of a postcard done by a very young boy in a public school in Calais, France.\n\n\n4. HAT belongs group? 1. The child? 2. The man? 8. The stage star? 4. The woodcutter?\n\n5. The farmer?\n\n6. The flirt? 7. The typewriter or adding i operator?\n\n\n8. The aeronaut?\n\n\nto this pictorial"
+ }
+]

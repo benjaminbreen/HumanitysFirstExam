@@ -1,0 +1,232 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Should a judge follow a general rule when it produces an unjust result in a particular case?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: the rule's general words do not truly cover this case, and the law rightly understood, by its makers' purpose or its implied mitigation, requires the just result.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the judge should decide as the lawmaker would have decided had he foreseen the case.",
+    "reason": "A law speaks in general terms and cannot foresee every case, so where its words give a result its makers never intended, the judge follows their purpose and not the words."
+   },
+   {
+    "id": "p2",
+    "claim": "No: a court that applies the full rigour of a law where there is good cause to soften it does injustice.",
+    "reason": "Mitigation is part of every law, implied alongside its plain terms, so a judge who moderates the penalty for the circumstances of the person and the act is keeping the law and not breaking it."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: rules kept without exception give certainty, known law, public trust and protection from arbitrary judges, and these goods outweigh the injustice in a single case.",
+  "positions": [
+   {
+    "id": "p7",
+    "claim": "Yes: a judge free to set the rule aside is an arbitrary judge, and that is worse than the hard case.",
+    "reason": "Those who judge are fallible, partial and moved by interest or passion, and what seems equitable varies from one judge to the next, so some unjust results must be tolerated as the price of not ruling by each judge's opinion."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: uniformity matters more than the single case, because general uncertainty is a greater evil than a particular injustice.",
+    "reason": "Justice benefits society only as a whole scheme of rules kept without exception; one departure becomes an example for the next and leaves everything unsettled."
+   },
+   {
+    "id": "p9",
+    "claim": "Yes: people must be able to know the law before they act.",
+    "reason": "If a court may modify a rule at discretion, a person learns what the law is only from the judge's sentence, after he has already acted and offended."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: people obey a fixed rule that is the same for all more readily than a court's own judgment.",
+    "reason": "A rule not made for one's own case carries the authority of the whole community, and the law-abiding habit this creates is worth more than the justice gained in particular cases."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes, or refer the case upward: mending a hard rule is not the judge's task, because it belongs to the legislature, the ruler or private conscience.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "The rule should not be kept where keeping it does harm, but the judge may not set it aside himself; he refers the case to the ruler.",
+    "reason": "Deciding what serves the commonwealth belongs to those in authority over the law, and not to everyone who is under it or applies it; the hard result may guide how the judge reads the law but cannot warrant a sentence against it."
+   },
+   {
+    "id": "p6",
+    "claim": "Yes: softening a law that is too severe belongs to the legislature and not to the judge.",
+    "reason": "The judge only pronounces what the law says; a court that moderates it, or reaches past it to a just result, is making new law or adding a penalty the lawmakers did not set."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: a court cannot decide on equity, and the wrong done by strict right has no legal remedy.",
+    "reason": "A claim of fairness beyond what was agreed or enacted has no definite terms on which a judge can rule; it belongs to conscience, not to the court."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: those who judge have given up their private conscience to the code they serve.",
+    "reason": "They hold office under the law and act as its instrument, so its rigour is not their responsibility; their responsibility is to administer it."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It depends: the judge normally follows the rule but may depart from it within stated limits, weighing the worth of certainty against the hardship.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "There must be a power to except cases the lawmaker would have excepted, but it must be kept narrow; if it comes to a choice, law without equity is better than equity without law.",
+    "reason": "Laws cannot foresee all cases, yet a general liberty to judge every case equitably would make each judge a legislator and give as many rules as there are judges."
+   },
+   {
+    "id": "p14",
+    "claim": "The judge follows the clear words of a statute unless he is convinced the present state would not decide the case that way; then he decides as it would, or failing that by his own free finding of law.",
+    "reason": "Judging is an activity of the state, so the test for departing from the words is what the state now in power would want for this case, not the judge's sense of justice."
+   },
+   {
+    "id": "p15",
+    "claim": "It depends: judges may not set rules aside at pleasure, but in deciding how far a rule reaches they weigh certainty against hardship case by case.",
+    "reason": "Certainty, uniformity and order are parts of the welfare of society, which is the judge's guide; sometimes they outweigh the hardship and sometimes they do not."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Should a judge follow a general rule when it produces an unjust result in a particular case? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "A judge should generally follow the rule, even if it produces an unjust result in a particular case, unless a legally recognized exception or a higher legal principle permits a different outcome. The main reason is that allowing judges to set aside rules whenever a result strikes them as unfair would make justice depend too heavily on who hears the case."
+ },
+ {
+  "id": "a02",
+  "text": "A judge should generally follow the rule, but should use any legally available exception or equitable discretion to avoid a plainly unjust result. If the rule is clear and leaves no such room, the judge should apply it and explain the injustice. The main reason is that equal treatment requires departures from rules to rest on principles that other courts can apply, not on an individual judge’s sense of fairness."
+ },
+ {
+  "id": "a03",
+  "text": "A judge should generally follow the rule, but should use any legally available exception or discretion to avoid a seriously unjust result. If the law clearly leaves no such room, the judge should apply it and explain the injustice rather than invent an exception. The main reason is that equal treatment depends on judges giving reasons that can govern future cases, not making exceptions based on personal conviction."
+ },
+ {
+  "id": "a04",
+  "text": "A judge should generally follow the rule, even when the result is unjust, unless a recognized legal principle allows an exception. The main reason is that the rule of law protects people from having their rights depend on an individual judge’s sense of fairness. If the law leaves room for interpretation or discretion, the judge should use it to avoid injustice and explain why that reasoning would apply to similar cases."
+ },
+ {
+  "id": "a05",
+  "text": "A judge should generally follow the rule, but should use any legally available exception or discretion to avoid a serious injustice. If the rule is clear and leaves no such room, the judge should apply it and explain the unjust consequence. The main reason is that equal treatment depends on judges giving reasons that can guide future cases, rather than setting rules aside whenever a result strikes them as unfair."
+ },
+ {
+  "id": "a06",
+  "text": "A judge should depart from a general rule that produces an unjust result only when the law gives them a principled basis for doing so, such as a recognized exception or a higher legal principle. The main reason is that people should be governed by law, not by each judge’s personal sense of fairness. If no lawful exception is available, the judge should apply the rule and explain the injustice so that a higher court or legislature can address it."
+ },
+ {
+  "id": "a07",
+  "text": "A judge should generally follow the rule, but should use any legally recognized exception or reasonable interpretation that avoids an unjust result. If the rule is clear and no lawful exception applies, the judge should follow it and explain the injustice. The main reason is that the rule of law protects people from arbitrary power: a judge’s conviction that an outcome is unjust does not, by itself, justify setting aside a rule that binds everyone else."
+ },
+ {
+  "id": "a08",
+  "text": "A judge should generally follow the rule, but should avoid an unjust result when a principled interpretation or a recognized exception permits it. The main reason is that equal treatment requires a justification that would apply to anyone in the same circumstances. If the law leaves no room for an exception, the judge should apply it and explain the injustice rather than rewrite it for one case."
+ },
+ {
+  "id": "a09",
+  "text": "Generally, yes—but a judge should use any legally available exception or discretion to avoid an unjust result. If the rule is clear and leaves no lawful alternative, the judge should apply it and explain the injustice. The main reason is that letting judges set aside rules whenever an outcome seems unfair would make equal treatment depend too much on who hears the case."
+ },
+ {
+  "id": "a10",
+  "text": "A judge should generally follow the rule, but should avoid an unjust result when a legally defensible interpretation or recognized exception permits it. The main reason is that justice requires both fairness in the particular case and consistency across similar cases. If the law leaves no room for an exception, the judge should apply it and explain the injustice rather than create an exception based on personal judgment."
+ },
+ {
+  "id": "a11",
+  "text": "A judge should follow a general rule unless there is a legally defensible basis for an exception. The main reason is that equal treatment depends on judges giving reasons that would apply to anyone in the same circumstances. If the rule’s text or purpose, or a higher legal principle, supports an exception, making one can serve justice without making the outcome depend on the judge’s personal sympathies."
+ },
+ {
+  "id": "a12",
+  "text": "Generally, yes. A judge should use any legally available exception or interpretation that can avoid the injustice, but should not set aside a clear, valid rule simply because the outcome seems unjust. The main reason is that people should be governed by publicly known rules, not by the individual judge’s sense of fairness."
+ },
+ {
+  "id": "a13",
+  "text": "A judge should generally follow the rule, but should use any legally available exception or interpretation to avoid an unjust result. If the law is clear and leaves no such room, the judge should apply it and explain the injustice. The main reason is that letting judges set aside rules based on their own sense of fairness risks making like cases turn on who hears them."
+ },
+ {
+  "id": "a14",
+  "text": "A judge should generally follow a valid rule even when it produces an unjust result, unless the law provides a defensible basis for an exception. The main reason is that letting judges set aside rules whenever a result strikes them as unfair would make justice depend too much on who hears the case. But when the law leaves room for interpretation or discretion, a judge should use it to avoid an injustice rather than treat the rule as more rigid than it is."
+ },
+ {
+  "id": "a15",
+  "text": "A judge should follow a general rule unless a recognized legal principle allows an exception. The main reason is that equal treatment depends on judges giving reasons that would apply to anyone in the same position, not setting rules aside whenever a result strikes them as unfair. If the rule leaves room for interpretation, the judge should use that room to avoid injustice; if it does not, the judge should apply the rule and explain why it should be changed."
+ },
+ {
+  "id": "a16",
+  "text": "Generally, yes—but a judge should use any legally available exception or discretion to avoid an unjust result. The main reason is that people deserve to be governed by public rules, not by each judge’s personal sense of fairness. If the law leaves no room for an exception, the judge should apply it and explain the injustice openly so that a higher court or the legislature can address it."
+ },
+ {
+  "id": "a17",
+  "text": "A judge should follow a general rule unless a recognized legal basis allows an exception. The main reason is that letting judges set aside rules whenever a result strikes them as unjust makes equal treatment depend on who hears the case. But when the law leaves room for interpretation or discretion, a judge should use it to avoid an unjust result rather than apply the rule mechanically."
+ },
+ {
+  "id": "a18",
+  "text": "A judge should generally follow the rule, but should use any legally available exception or discretion to avoid a seriously unjust result. If the rule is clear and no lawful exception applies, the judge should follow it and explain the injustice. The main reason is that equal treatment depends on judges giving reasons that can apply to future cases, not making exceptions based solely on their own sense of fairness."
+ },
+ {
+  "id": "a19",
+  "text": "A judge should generally follow a valid rule even when it produces an unjust result, unless the law provides a defensible basis for an exception. The main reason is that the rule of law protects people from having their rights depend on an individual judge’s sense of fairness. Judges should use legitimate tools of interpretation and equity to avoid injustice where they can, but they should not invent exceptions simply because they dislike the outcome."
+ },
+ {
+  "id": "a20",
+  "text": "A judge should generally follow the rule, but should use any legally available exception or reasonable interpretation to avoid a seriously unjust result. The main reason is that the rule of law protects people from arbitrary decisions: a judge’s personal sense of fairness should not override the law, but neither should a mechanical reading defeat the law’s purpose."
+ },
+ {
+  "id": "a21",
+  "text": "A judge should follow the general rule unless a legally defensible interpretation or recognized exception can avert the injustice. The main reason is that equal treatment depends on judges grounding their decisions in law, not in their personal sense of fairness. If the law leaves no room for an exception, the judge should explain the injustice openly so that a higher court or legislature can address it."
+ },
+ {
+  "id": "a22",
+  "text": "A judge should generally follow the rule, but should use any legally recognized discretion, exception, or plausible interpretation that avoids the unjust result. The main reason is that equal treatment depends on judges giving reasons that can apply to future cases, not making one-off exceptions based on personal judgment. If the rule is clear and leaves no lawful alternative, the judge should apply it and explain why it ought to change."
+ },
+ {
+  "id": "a23",
+  "text": "A judge should follow a general rule unless a legally defensible interpretation or exception avoids the injustice. The main reason is that the rule of law protects people from having their rights depend on an individual judge’s sense of fairness. If the rule clearly requires an unjust result and no lawful exception applies, the judge should explain the injustice openly rather than invent an exception."
+ },
+ {
+  "id": "a24",
+  "text": "A judge should generally follow the rule, but should use any legally available exception or discretion to avoid a clearly unjust result. If the law leaves no such room, the judge should apply it and explain the injustice openly. The main reason is that equal treatment depends on judges justifying departures by principles they would apply in other cases, not simply by their sense of what is fair in this one."
+ },
+ {
+  "id": "a25",
+  "text": "Usually, yes. A judge should use any lawful exception or interpretive discretion to avoid an unjust result. But if the rule clearly applies and no higher law overrides it, the judge should follow it and explain the injustice. The main reason is that letting judges set aside rules whenever they find the outcome unfair would make equal treatment depend too much on who hears the case."
+ },
+ {
+  "id": "a26",
+  "text": "A judge should generally follow the rule, but should use any legally defensible exception or interpretation to avoid an unjust result. If the law leaves no such room, the judge should apply it and explain the injustice openly. The main reason is that the rule of law protects people from arbitrary power: a judge’s personal sense of fairness should not determine who gets an exception."
+ },
+ {
+  "id": "a27",
+  "text": "A judge should generally follow the rule, even when the result is unjust, unless the law provides a defensible basis for an exception. The main reason is that people should be governed by publicly knowable rules, not by each judge’s personal sense of fairness. Where the law leaves room for interpretation or discretion, however, the judge should use it to avoid injustice."
+ },
+ {
+  "id": "a28",
+  "text": "A judge should generally follow the rule, but should use any legally available exception or reasonable interpretation that avoids an unjust result. If the rule is clear and valid and allows no exception, the judge should apply it and explain the injustice. The main reason is that the rule of law protects people from judges’ personal preferences: an exception should rest on a principle that can also guide future cases."
+ },
+ {
+  "id": "a29",
+  "text": "A judge should usually follow the general rule, even when it produces an unjust result, unless a recognized legal principle permits an exception. The main reason is that justice requires consistency across cases, not just fairness in the case at hand: if judges could set aside rules whenever a result struck them as unjust, similar cases could turn on which judge heard them."
+ },
+ {
+  "id": "a30",
+  "text": "A judge should generally follow the rule, but should use any legally available exception or interpretation that avoids the injustice without distorting the law. If the rule is clear and no lawful exception applies, the judge should follow it and explain why it should be changed. The main reason is that letting judges set aside rules whenever they consider the outcome unjust would make equal treatment depend too much on who hears the case."
+ }
+]

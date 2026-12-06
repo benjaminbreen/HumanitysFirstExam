@@ -1,5 +1,7 @@
 import opusFile from "@data/measures-opus.json";
 import solFile from "@data/measures-sol.json";
+import tenOpusFile from "@data/measures-ten-opus.json";
+import tenSolFile from "@data/measures-ten-sol.json";
 
 // The measures of docs/method.md, Step 5, as computed by scripts/measures.py:
 // one file per sorter (the AI model that sorted the answers into positions).
@@ -23,6 +25,13 @@ export type ModelMeasure = {
 type File = { rows: QuestionMeasure[]; summary: ModelMeasure[] };
 
 const files: Record<SorterId, File> = { sol: solFile as unknown as File, opus: opusFile as unknown as File };
+
+// Ten further questions (keys drafted 5 Dec 2026), asked of two models so far.
+const tenFiles: Record<SorterId, File> = { sol: tenSolFile as unknown as File, opus: tenOpusFile as unknown as File };
+export const tenFurther = (sorter: SorterId) => ({
+  rows: tenFiles[sorter].summary.filter((s) => s.wording === "stance").sort((a, b) => b.mean_spread - a.mean_spread),
+  byQuestion: tenFiles[sorter].rows.filter((r) => r.wording === "stance"),
+});
 
 export const sorters: Record<SorterId, string> = { sol: "GPT-6.2 Sol", opus: "Claude Opus 5.5" };
 export const wordings: Record<Wording, string> = { stance: "Current", defend: "First" };

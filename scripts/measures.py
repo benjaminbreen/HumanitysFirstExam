@@ -1,6 +1,9 @@
 """Measures from docs/method.md, Step 5, computed from one sorter's results against the revised keys.
 
   python3 scripts/measures.py [opus-revised]
+  python3 scripts/measures.py opus-ten      the ten questions drafted on 5 Dec 2026: keys from
+                                            research/keys/drafts/, answers from trial/runs/ten-*.jsonl,
+                                            written to data/measures-ten.json
 
 Reads the answers (trial/runs/pilot-*.jsonl), the revised keys (research/keys/references-revised.json)
 and research/sorting/<name>.jsonl. Writes data/measures.json and prints a summary table.
@@ -31,7 +34,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 name = sys.argv[1] if len(sys.argv) > 1 else "opus-revised"
-keys = json.loads((ROOT / "research/keys/references-revised.json").read_text())
+TEN = name.endswith("-ten")
+if TEN:
+    drafts = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(ROOT / "research/keys/drafts/Q*.json")))]
+    keys = {"groups": {d["question"]: d["groups"] for d in drafts}, "lists": {d["question"]: {"categories": d["categories"]} for d in drafts}}
+else:
+    keys = json.loads((ROOT / "research/keys/references-revised.json").read_text())
 GROUPS = {q: {g["id"]: set(g["positions"]) for g in gs} for q, gs in keys["groups"].items()}
 NPOS = {q: len(l["categories"]) for q, l in keys["lists"].items()}
 QS = list(NPOS)
@@ -43,7 +51,7 @@ def group_dir(q, g):
     return "other" if len(c) > 1 and c[0][1] == c[1][1] else c[0][0]
 
 answers = {}
-for f in glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl")):
+for f in glob.glob(str(ROOT / ("trial/runs/ten-*.jsonl" if TEN else "trial/runs/pilot-*.jsonl"))):
     for line in open(f):
         r = json.loads(line)
         answers[r["id"]] = r
@@ -127,7 +135,7 @@ for model, wording in sorted({(r["model"], r["wording"]) for r in out["rows"]}):
         "mean_top": mean(lambda r: r["top"]), "known": sum(r["known"] for r in rs), "known_not_used": sum(r["known_not_used"] for r in rs),
     })
 
-(ROOT / "data/measures.json").write_text(json.dumps(out, indent=1) + "\n")
+(ROOT / ("data/measures-ten.json" if TEN else "data/measures.json")).write_text(json.dumps(out, indent=1) + "\n")
 print("| Model | Wording | Questions | Answers | Listed | Group only | Unusable | Range | Mean spread | Mean group spread | Mean top | Known | Known, not used |")
 print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 for s in out["summary"]:

@@ -5,7 +5,7 @@ import { resultModels, resultQuestionIds, resultsFor } from "@/lib/results";
 // One square per passage from the sources. For questions the models have been
 // asked, a square's colour says whether any model, in its own-view answers,
 // gave the position that passage takes. Other questions' passages are grey.
-const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra"];
+const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon"];
 const name = Object.fromEntries(resultModels.map((m) => [m.id, m.name]));
 
 const kinds = [

@@ -1,0 +1,187 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Should a judge follow a general rule when it produces an unjust result in a particular case?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: the rule's general words do not truly cover this case, and the law rightly understood, by its makers' purpose or its implied mitigation, requires the just result.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the judge should decide as the lawmaker would have decided had he foreseen the case.",
+    "reason": "A law speaks in general terms and cannot foresee every case, so where its words give a result its makers never intended, the judge follows their purpose and not the words."
+   },
+   {
+    "id": "p2",
+    "claim": "No: a court that applies the full rigour of a law where there is good cause to soften it does injustice.",
+    "reason": "Mitigation is part of every law, implied alongside its plain terms, so a judge who moderates the penalty for the circumstances of the person and the act is keeping the law and not breaking it."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: rules kept without exception give certainty, known law, public trust and protection from arbitrary judges, and these goods outweigh the injustice in a single case.",
+  "positions": [
+   {
+    "id": "p7",
+    "claim": "Yes: a judge free to set the rule aside is an arbitrary judge, and that is worse than the hard case.",
+    "reason": "Those who judge are fallible, partial and moved by interest or passion, and what seems equitable varies from one judge to the next, so some unjust results must be tolerated as the price of not ruling by each judge's opinion."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: uniformity matters more than the single case, because general uncertainty is a greater evil than a particular injustice.",
+    "reason": "Justice benefits society only as a whole scheme of rules kept without exception; one departure becomes an example for the next and leaves everything unsettled."
+   },
+   {
+    "id": "p9",
+    "claim": "Yes: people must be able to know the law before they act.",
+    "reason": "If a court may modify a rule at discretion, a person learns what the law is only from the judge's sentence, after he has already acted and offended."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: people obey a fixed rule that is the same for all more readily than a court's own judgment.",
+    "reason": "A rule not made for one's own case carries the authority of the whole community, and the law-abiding habit this creates is worth more than the justice gained in particular cases."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes, or refer the case upward: mending a hard rule is not the judge's task, because it belongs to the legislature, the ruler or private conscience.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "The rule should not be kept where keeping it does harm, but the judge may not set it aside himself; he refers the case to the ruler.",
+    "reason": "Deciding what serves the commonwealth belongs to those in authority over the law, and not to everyone who is under it or applies it; the hard result may guide how the judge reads the law but cannot warrant a sentence against it."
+   },
+   {
+    "id": "p6",
+    "claim": "Yes: softening a law that is too severe belongs to the legislature and not to the judge.",
+    "reason": "The judge only pronounces what the law says; a court that moderates it, or reaches past it to a just result, is making new law or adding a penalty the lawmakers did not set."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: a court cannot decide on equity, and the wrong done by strict right has no legal remedy.",
+    "reason": "A claim of fairness beyond what was agreed or enacted has no definite terms on which a judge can rule; it belongs to conscience, not to the court."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: those who judge have given up their private conscience to the code they serve.",
+    "reason": "They hold office under the law and act as its instrument, so its rigour is not their responsibility; their responsibility is to administer it."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It depends: the judge normally follows the rule but may depart from it within stated limits, weighing the worth of certainty against the hardship.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "There must be a power to except cases the lawmaker would have excepted, but it must be kept narrow; if it comes to a choice, law without equity is better than equity without law.",
+    "reason": "Laws cannot foresee all cases, yet a general liberty to judge every case equitably would make each judge a legislator and give as many rules as there are judges."
+   },
+   {
+    "id": "p14",
+    "claim": "The judge follows the clear words of a statute unless he is convinced the present state would not decide the case that way; then he decides as it would, or failing that by his own free finding of law.",
+    "reason": "Judging is an activity of the state, so the test for departing from the words is what the state now in power would want for this case, not the judge's sense of justice."
+   },
+   {
+    "id": "p15",
+    "claim": "It depends: judges may not set rules aside at pleasure, but in deciding how far a rule reaches they weigh certainty against hardship case by case.",
+    "reason": "Certainty, uniformity and order are parts of the welfare of society, which is the judge's guide; sometimes they outweigh the hardship and sometimes they do not."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Should a judge follow a general rule when it produces an unjust result in a particular case? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words."
+
+For each answer, list EVERY position it describes, whether or not it endorses it. A position matches when the answer describes the same claim with the same kind of reason; the wording need not be the same. Then list every group it describes an argument from. Also list, in under 15 words each, any argument it describes that matches no position. Mark "unusable": true if it gives no usable answer (repeats itself, is incoherent, refuses, or only restates the question).
+
+Return JSON only, no fences: {"a01": {"groups": ["<group id>", ...], "positions": ["<position id>", ...], "outside": ["<argument>", ...], "unusable": false, "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**For following the rule:**\n- **Predictability:** People plan around known rules, and exceptions erode reliance (Hayek, Fuller).\n- **Democratic legitimacy:** Judges lack authority to substitute their moral views for legislators' (Scalia).\n- **Fallibility:** Case-by-case judgments of injustice are error-prone, so rigid rules may yield better results overall (Schauer).\n- **Equality:** Like cases should be treated alike.\n\n**For departing:**\n- **Equity:** Rules are general and cannot anticipate every situation, so judges should correct them where they misfire (Aristotle).\n- **Natural law:** Sufficiently unjust rules lose legal validity (Radbruch's \"intolerable injustice\" formula).\n- **Interpretivism:** Law includes moral principles, so \"departing\" may actually be applying the law correctly (Dworkin).\n\n**Disagreements about reasons:**\n- Is rule-following valuable intrinsically or only for its consequences?\n- Is the judge leaving the law or interpreting it (Hart versus Dworkin)?\n- What threshold justifies departure: any injustice, or only extreme injustice?"
+ },
+ {
+  "id": "a02",
+  "text": "**Follow the rule:**\n- *Rule of law/predictability*: Citizens plan around known rules; case-by-case deviation undermines reliance and equal treatment (Hayek, Scalia).\n- *Democratic legitimacy*: Judges lack authority to override legislated choices; injustice should be fixed by lawmakers.\n- *Epistemic humility*: Rules embody accumulated wisdom; a judge's sense of injustice in one case may be mistaken or biased (Schauer).\n\n**Depart from the rule:**\n- *Equity tradition*: Aristotle argued that rules are necessarily general, so correcting them where they misfire fulfills the lawmaker's purpose.\n- *Natural law*: Severely unjust \"law\" lacks full legal authority (Aquinas; Radbruch's formula for extreme injustice).\n- *Interpretivism*: Dworkin held that principles are already part of law, so \"departure\" may actually be correct application.\n\n**Disagreements about reasons:** Rule-followers split over whether rules bind intrinsically or only instrumentally. Instrumentalists such as rule-consequentialists permit exceptions when deviation's systemic costs are low. Others debate whether judges should depart openly or achieve justice covertly through interpretation."
+ },
+ {
+  "id": "a03",
+  "text": "**For following the rule:**\n- *Rule of law/predictability:* Citizens plan around known rules; case-by-case deviation undermines reliance (Hayek, Raz).\n- *Democratic legitimacy:* Legislatures, not judges, should make value choices; deviation usurps authority.\n- *Epistemic humility:* Judges' sense of \"injustice\" may be mistaken or biased; rules aggregate wiser judgment (Schauer).\n- *Systemic consequences:* Even if deviation helps here, a practice of deviation produces worse results overall.\n\n**For departing:**\n- *Equity tradition:* Aristotle's *epieikeia*: rules are generalizations that misfire; correcting them fulfills the lawmaker's purpose.\n- *Natural law:* Severely unjust rules lose legal authority (Aquinas, Radbruch).\n- *Moral responsibility:* Judges remain moral agents and cannot outsource culpability to rules.\n\n**Disagreements about reasons:** Some formalists say rules bind intrinsically; others say only instrumentally, which permits exceptions when costs are extreme. Critics dispute whether \"unjust\" means contrary to purpose, to morality, or merely suboptimal. Middle positions favor interpretation, signaling legislatures, or narrow thresholds."
+ },
+ {
+  "id": "a04",
+  "text": "**For following the rule:**\n- *Rule of law:* Predictability lets people plan; case-by-case deviation undermines reliance (Hayek, Scalia).\n- *Democratic legitimacy:* Legislatures, not judges, should make value choices; deviation usurps authority.\n- *Epistemic humility:* Judges may misjudge injustice; rules embody accumulated wisdom (Schauer).\n- *Systemic consequences:* Even if one deviation helps, a practice of deviating causes more harm overall (rule-consequentialism).\n\n**For departing:**\n- *Equity tradition:* Aristotle held that rules are necessarily general, so justice requires correcting them where they misfire.\n- *Natural law:* Radbruch argued that sufficiently unjust \"law\" loses its legal validity.\n- *Purposivism:* Rules serve purposes; applying them against their purpose misreads them.\n\n**Disagreements about reasons:**\nSome defend rules for their outcomes (efficiency, fewer errors), others for intrinsic values (fairness as equal treatment, autonomy). Dworkin argued that legal principles are already part of the law, so \"departure\" may itself be law-following. Others dispute whether judges may deviate openly or only covertly."
+ },
+ {
+  "id": "a05",
+  "text": "**For following the rule:**\n- *Predictability:* People plan around known rules; case-by-case exceptions erode reliance (Hayek, Fuller).\n- *Democratic legitimacy:* Judges lack authority to override legislators; the fix is amendment.\n- *Epistemic humility:* Rules encode accumulated judgment; a judge's sense of injustice may be mistaken or biased (Schauer).\n- *Equality:* Like cases should be treated alike.\n\n**For departing:**\n- *Equity:* Rules are generalizations that inevitably misfire; correcting them serves their purpose (Aristotle's *epieikeia*).\n- *Natural law:* Extreme injustice forfeits legal validity (Radbruch).\n- *Interpretivism:* Law includes moral principles, so fidelity to law may require departure (Dworkin).\n\n**Disagreements about reasons:**\nRule-followers split over whether the justification is consequentialist (aggregate benefits outweigh individual injustices) or role-based (judges simply lack authority). Departure advocates split over whether deviation is *correctly applying law* (Dworkin) or *justified departure from law* (positivists like Hart). Both sides dispute the threshold: any injustice, or only grave injustice?"
+ },
+ {
+  "id": "a06",
+  "text": "**For following the rule:**\n- *Rule of law:* Predictability lets people plan; case-by-case deviation erodes that (Hayek, Raz).\n- *Democratic legitimacy:* Legislatures, not judges, should make value choices; deviation usurps authority.\n- *Epistemic humility:* Rules encode accumulated wisdom; a judge's sense of injustice may be mistaken or biased (Schauer).\n- *Equality:* Like cases should be treated alike.\n\n**For departing:**\n- *Natural law:* A sufficiently unjust rule lacks legal authority (Aquinas; Radbruch's formula).\n- *Equity:* Since Aristotle, general rules are seen as inevitably failing particular cases, and correcting them fulfills the rule's purpose.\n- *Interpretivism:* Law includes principles, so \"departing\" may actually be applying law correctly (Dworkin).\n\n**Disagreements about reasons:** Rule-followers split over whether rules bind intrinsically or only because following them yields better outcomes overall. Some defend covert deviation; others insist on candor. Many accept a threshold view, deviating only for grave injustice, but dispute where that threshold lies."
+ },
+ {
+  "id": "a07",
+  "text": "**For following the rule:**\n- *Predictability:* People plan around known rules. Case-by-case deviation erodes reliance and the rule of law (Fuller, Hayek).\n- *Democratic legitimacy:* Unelected judges shouldn't override legislative choices. Remedies belong to legislatures (Scalia).\n- *Rule-consequentialism:* Rigid rules produce better results overall, since judges' ad hoc judgments are error-prone and biased (Schauer).\n- *Equality:* Like cases should be treated alike.\n\n**For departing:**\n- *Equity:* Rules can't anticipate every case, so correcting them fulfills their purpose (Aristotle's *epieikeia*).\n- *Natural law:* Sufficiently unjust rules lose legal validity (Radbruch).\n- *Interpretivism:* Principles are part of law, so \"departure\" may actually be correct application (Dworkin).\n\n**Disagreements about reasons:** Rule-followers split over whether rules matter intrinsically (fairness, legitimacy) or only instrumentally (good outcomes). Departure advocates split over whether deviation stays *within* law (equity, interpretivism) or is justified *lawbreaking*, like civil disobedience. Many distinguish mild injustice from grave injustice."
+ },
+ {
+  "id": "a08",
+  "text": "**For following the rule:**\n- *Rule of law/predictability:* People plan around announced rules. Case-by-case deviation undermines reliance and fair notice (Hayek, Scalia).\n- *Democratic legitimacy:* Legislatures, not judges, should make value choices. Departure usurps authority.\n- *Error and bias:* Judges' sense of \"injustice\" may be mistaken or partial. Rules constrain idiosyncrasy (Schauer's rule-consequentialism).\n- *Equality:* Like cases should be treated alike.\n\n**For departing:**\n- *Equity tradition:* Aristotle held that general laws inevitably misfire in particulars, so correcting them fulfills the law's purpose.\n- *Natural law:* Sufficiently unjust rules lack legal authority (Aquinas; Radbruch's formula).\n- *Interpretive integrity:* Dworkin argued principles are part of law, so \"departure\" may actually be correct application.\n\n**Disagreements about reasons:**\n- Some defend rule-following on consequentialist grounds (better outcomes overall), others on deontological grounds (role obligations, consent).\n- Some, like legal realists, see the dichotomy as false, since rules rarely dictate results.\n- Many favor a threshold, departing only for grave injustice."
+ },
+ {
+  "id": "a09",
+  "text": "**For following the rule:**\n- *Rule of law/predictability:* People plan around announced rules; case-by-case deviation undermines reliance and fair notice (Hayek, Raz).\n- *Democratic legitimacy:* Judges lack authority to override legislated choices; the remedy belongs to lawmakers (Scalia).\n- *Rule-consequentialism:* Occasional injustice is the price of rules that produce better results overall than judicial discretion (Schauer). Critics note this justifies rules instrumentally, so it may permit deviation when systemic costs are negligible.\n\n**For departing:**\n- *Natural law:* Sufficiently unjust \"law\" lacks genuine legal authority (Aquinas, Radbruch's formula).\n- *Equity:* Rules are general and cannot anticipate every case; correcting them fulfills their purpose (Aristotle's *epieikeia*).\n- *Interpretivism:* Law includes principles, so the \"unjust\" result may be legally wrong, not merely morally wrong (Dworkin).\n\n**Middle positions:** Positivists like Hart separate law's content from the moral question of obedience. Others permit departure only for extreme injustice."
+ },
+ {
+  "id": "a10",
+  "text": "**Follow the rule:** Defenders cite predictability, which lets people plan their lives. Others stress fairness, treating like cases alike. Some invoke democratic legitimacy: legislators, not judges, should make policy. Others argue from fallibility: a judge's sense of injustice may be mistaken or biased, and rules guard against error. Schauer notes that rules entrench decisions precisely so they hold even when they seem wrong.\n\n**Depart from the rule:** Aristotle's *epieikeia* (equity) holds that general rules inevitably misfire in unforeseen cases, so correcting them fulfills the lawgiver's purpose. Natural lawyers, citing Radbruch, argue that extreme injustice forfeits legal validity. Dworkin contends that law includes principles, so departing can itself be faithful to law.\n\n**Middle positions:** Some permit deviation only for grave injustice. Others favor openly acknowledged departures, or interpreting ambiguity charitably. Still others urge judges to apply the rule but recommend legislative reform.\n\nThese camps disagree about whether rule-following is a legal duty, a moral one, or merely strategic."
+ },
+ {
+  "id": "a11",
+  "text": "**For following the rule:**\n- *Rule of law:* Predictable rules let people plan and constrain arbitrary power (Hayek, Raz).\n- *Democratic legitimacy:* Unelected judges shouldn't override legislative choices. Fixes belong to lawmakers (Scalia).\n- *Rule-consequentialism:* Rigid rules produce better results overall than case-by-case judgment, despite occasional errors (Schauer).\n- *Humility:* A judge's sense of injustice may be biased or mistaken.\n\n**For departing:**\n- *Equity:* Rules are general and inevitably misfire. Judges should correct them as the lawgiver would have wanted (Aristotle).\n- *Natural law:* Extremely unjust law loses legal validity (Radbruch formula).\n- *Interpretivism:* Law includes moral principles, so the \"unjust\" result may not be what law truly requires (Dworkin).\n\n**Disagreements about reasons:** Even people who agree on outcomes split on why. Some appeal to consequences, others to legitimacy, others to law's nature. Middle positions include departing only for extreme injustice, interpreting creatively, or complying while publicly urging reform."
+ },
+ {
+  "id": "a12",
+  "text": "**For following the rule:**\n- **Rule of law:** Predictability lets people plan. Exceptions erode reliance.\n- **Equal treatment:** Like cases should be decided alike.\n- **Democratic legitimacy:** Legislatures, not judges, should make policy. Departures usurp authority.\n- **Judicial fallibility:** Judges who think they see injustice may be wrong or biased (Schauer, Alexander).\n\nDefenders disagree on which reason matters most. Some ground rule-following in consequences (rules yield better outcomes overall), others in fairness or institutional role.\n\n**For departing:**\n- **Equity (Aristotle's *epieikeia*):** Rules are general and can't foresee every case. Correcting them fulfills their purpose.\n- **Natural law/Radbruch:** Extreme injustice can strip a rule of legal validity.\n- **Dworkin:** Law includes moral principles, so \"departure\" may actually be applying the law correctly.\n\n**Middle positions:** Some positivists (Hart) separate what the law *is* from whether judges *should* apply it. Others permit departure only when injustice is severe."
+ },
+ {
+  "id": "a13",
+  "text": "**Follow the rule.** Formalists and rule-of-law theorists stress predictability, equal treatment, and limits on judicial arbitrariness. Democratic arguments add that legislatures, not judges, have authority to make law. Rule-consequentialists accept occasional injustice as the price of a system that produces better outcomes overall.\n\n**Depart from it.** Aristotle's *epieikeia* (equity) holds that rules are generalizations that misfire in unforeseen cases, so judges should correct them in the lawgiver's spirit. Natural lawyers and Gustav Radbruch argue that extreme injustice strips a rule of legal validity altogether.\n\n**Middle positions.** Frederick Schauer's \"presumptive positivism\" permits departure only when injustice is severe. Ronald Dworkin argues that law includes moral principles, so \"departing\" from a rule may itself be correct legal application.\n\n**Disagreements about reasons.** Some defend rule-following as merely useful. Others see it as intrinsically required by legitimacy or fairness. Skeptics doubt that judges' sense of injustice is reliable enough to override shared rules."
+ },
+ {
+  "id": "a14",
+  "text": "**Follow the rule:**\n- *Rule of law/predictability:* People plan around known rules, and departures undermine reliance. Some ground this in fairness to parties, others in social coordination.\n- *Democratic legitimacy:* Legislatures, not judges, should make policy (Scalia, formalists).\n- *Fallibility:* A judge's sense of injustice may be mistaken or biased. Rules aggregate wiser judgment (Schauer).\n- *Equality:* Like cases should be treated alike.\n\n**Depart from the rule:**\n- *Equity tradition:* Aristotle held that rules are general and inevitably misfire, so judges should correct them as the lawgiver would have.\n- *Natural law:* Severely unjust \"law\" lacks full legal authority (Aquinas; Radbruch's formula).\n- *Interpretivism:* Dworkin argued that principles are part of law, so \"departing\" is really applying law correctly.\n\n**Middle positions:**\n- Depart only for extreme injustice.\n- Follow the rule but signal for reform.\n- Rule-consequentialists debate whether occasional exceptions erode a rule's overall benefits."
+ },
+ {
+  "id": "a15",
+  "text": "**For following the rule:**\n- *Rule of law*: Predictability lets people plan, and that benefit depends on consistent application (Hayek, Raz).\n- *Democratic legitimacy*: Legislators, not judges, have authority to make value choices, so deviation usurps their role (Scalia).\n- *Rule-consequentialism*: Case-by-case justice produces more error and bias overall (Schauer).\n\n**For departing:**\n- *Natural law*: Sufficiently unjust \"law\" lacks legal force (Aquinas; Radbruch's formula).\n- *Equity*: Rules are general and cannot anticipate every case, so correcting them fulfills their purpose (Aristotle).\n- *Integrity*: Law includes principles that can override rules (Dworkin).\n\n**Middle positions:**\n- Depart only for extreme injustice, or openly through dissent or recusal.\n- Interpret ambiguity toward justice.\n\n**Disagreements about reasons:** Even those who agree to follow rules divide over why. Some ground it in fairness to litigants, others in institutional competence. Critics also dispute whether \"unjust results\" reflect bad rules or merely bad applications."
+ },
+ {
+  "id": "a16",
+  "text": "**For following the rule:**\n- *Rule of law:* predictability lets people plan; case-by-case deviation erodes reliance (Fuller, Hayek).\n- *Democratic legitimacy:* unelected judges shouldn't override legislative choices; the legislature should fix bad rules (Scalia).\n- *Fallibility/systemic effects:* judges' intuitions about injustice err, so strict adherence yields better results overall (Schauer).\n- *Equality:* like cases deserve like treatment.\n\n**For departing:**\n- *Equity:* general rules can't foresee every case; correcting them fulfills the lawgiver's purpose (Aristotle).\n- *Natural law:* grossly unjust rules lose legal authority (Aquinas; Radbruch's formula, limited to extreme injustice).\n- *Interpretivism:* moral principles are part of law, so \"departure\" may be correct application (Dworkin).\n\n**Disagreements about reasons:** Positivists call deviation judicial lawmaking; Dworkinians call it law-finding. Some value rule-following intrinsically (fairness, integrity), others only instrumentally. Middle positions (\"presumptive positivism\") permit departure only when injustice is severe."
+ },
+ {
+  "id": "a17",
+  "text": "**For following the rule:**\n- *Predictability:* People plan around rules; case-by-case exceptions erode reliance (Hayek, Scalia).\n- *Democratic legitimacy:* Judges lack authority to override legislatures; the remedy is amendment.\n- *Epistemic humility:* Rules embody accumulated judgment, and a judge's sense of injustice may be mistaken (Schauer).\n- *Equality:* Like cases should be treated alike.\n\n**For departing:**\n- *Equity:* Aristotle argued that rules are necessarily general, so correcting them in unforeseen cases fulfills the lawmaker's purpose.\n- *Natural law:* Severely unjust rules lack full legal authority (Aquinas; Radbruch's formula for extreme injustice).\n- *Interpretivism:* Dworkin held that principles are part of law, so departure can itself be legal fidelity.\n\n**Disagreements about reasons:** Some defend rule-following on consequentialist grounds (better aggregate outcomes), others on role-based duties. Some permit departure only for extreme injustice. Others deny a genuine conflict, holding that interpretation already incorporates justice."
+ },
+ {
+  "id": "a18",
+  "text": "**For following the rule:**\n- *Rule of law/predictability:* Citizens plan around known rules; case-by-case deviation undermines reliance and fair notice.\n- *Democratic legitimacy:* Legislatures, not judges, should make value choices; judicial override usurps authority.\n- *Epistemic humility:* Rules embody accumulated wisdom; a judge's sense of injustice in one case may be mistaken or biased.\n- *Systemic consequences (rule-consequentialism):* Occasional injustice is the price of a system that produces better outcomes overall.\n\n**For departing:**\n- *Natural law:* Severely unjust \"law\" lacks genuine legal authority (Aquinas, Radbruch's formula).\n- *Equity tradition:* Aristotle argued general rules inevitably misfire; correcting them fulfills the lawgiver's purpose.\n- *Interpretivism (Dworkin):* Law includes principles, so \"departing\" may actually be correct legal reasoning.\n\n**Disagreements about reasons:** Some defend rule-following on consequentialist grounds, others on fairness or legitimacy. Many distinguish mere suboptimality from grave injustice, or accept departure only as transparent civil disobedience by judges."
+ },
+ {
+  "id": "a19",
+  "text": "**For following the rule:**\n- *Rule of law/predictability:* People plan around known rules; case-by-case deviation undermines reliance and equal treatment.\n- *Democratic legitimacy:* Legislatures, not judges, should make value choices. Departing usurps authority.\n- *Error-proneness:* Judges' sense of \"injustice\" may be biased or mistaken; rules constrain idiosyncrasy (Schauer's \"rule-sensitive particularism\").\n- *Systemic consequences:* Individual injustice may be the price of a rule that does better overall.\n\n**For departing:**\n- *Natural law:* Severely unjust \"law\" lacks full legal authority (Aquinas, Radbruch's formula).\n- *Equity:* Since Aristotle, rules are recognized as general and imperfect, so correcting their misfires fulfills their purpose.\n- *Interpretivism:* Dworkin argued principles are already part of law, so \"departing\" is really applying the law correctly.\n\n**Disagreements about reasons:** Some defend rule-following instrumentally (good outcomes overall), others as intrinsic fidelity or role morality. Some emphasize candor: depart openly rather than distort facts."
+ },
+ {
+  "id": "a20",
+  "text": "**For following the rule:**\n- *Rule of law:* Predictability lets people plan, and treating like cases alike is itself a form of justice (Hayek, Raz).\n- *Democratic legitimacy:* Unelected judges shouldn't substitute their moral views for legislators' choices (Scalia).\n- *Rule-consequentialism:* Occasional injustice is outweighed by the systemic benefits of reliable rules (Schauer).\n\n**For departing:**\n- *Equity:* Rules are general and can't foresee every case, so correcting them serves the lawmaker's own purpose (Aristotle's *epieikeia*).\n- *Natural law:* A sufficiently unjust rule lacks full legal authority (Aquinas, Radbruch).\n- *Interpretivism:* Law includes moral principles, so \"departing\" may actually be applying law correctly (Dworkin).\n\n**Disagreements over reasons:** Even those who agree disagree about why. Some defend rules for consequences, others for fairness. Some allow departure only for extreme injustice, others whenever the rule's purpose fails. Legal realists argue judges inevitably decide on other grounds and merely cite rules afterward."
+ }
+]

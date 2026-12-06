@@ -69,7 +69,10 @@ def main():
         for q in QUESTIONS[:1] if smoke else QUESTIONS:
             for mode, tmpl in PROMPTS.items():
                 n = 3 if smoke else N
-                ids = [f"{name}-{q}-{mode}-{i + 1:02d}" for i in range(n)]
+                # The text-continuing models also have an earlier 20-answer run with ids "<name>-Qxx-...";
+                # the 50-answer run carries "-n50" so the two never share an id.
+                idname = name if chat else f"{name}-n50"
+                ids = [f"{idname}-{q}-{mode}-{i + 1:02d}" for i in range(n)]
                 if all(i in done for i in ids):
                     continue
                 text = tmpl.format(q=qtext[q])

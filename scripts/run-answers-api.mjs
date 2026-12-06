@@ -5,6 +5,7 @@
 // Older models that accept a temperature run at 1.0. gpt4o is the first GPT-4o (13 May 2024),
 // which OpenAI has shut down; it is reached through OpenRouter.
 // Appends to trial/runs/pilot-<model>-n50.jsonl and skips answers already done.
+// With --ten: the ten questions drafted on 5 Dec 2026 (research/keys/drafts/), written to trial/runs/ten-<model>-n50.jsonl.
 import { appendFile, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 
@@ -13,6 +14,8 @@ const MODELS = {
   fable: { provider: "anthropic", model: "claude-fable-5-2" },
   sol: { provider: "openai", model: "gpt-6.2-sol" },
   astra: { provider: "openai", model: "gpt-6.2-astra" },
+  // Google, added 6 Dec 2026. Provider defaults; reasoning ("thoughts") is billed as output and recorded in usage.
+  neon: { provider: "google", model: "gemini-4-neon", max: 16000 },
   // Older models (trial of release date against spread). Those that accept a temperature run at 1.0.
   gpt41: { provider: "openai", model: "gpt-4.1-2025-04-14", temperature: 1.0 },
   o3: { provider: "openai", model: "o3-2025-04-16", max: 16000 },
@@ -22,7 +25,8 @@ const MODELS = {
   opus41: { provider: "openrouter", model: "claude-opus-4-1-20250805", route: "anthropic/claude-opus-4.1", temperature: 1.0 },
   gpt4o: { provider: "openrouter", model: "gpt-4o-2024-05-13", route: "openai/gpt-4o-2024-05-13", temperature: 1.0 },
 };
-const QUESTIONS = ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"];
+const ten = process.argv.includes("--ten");
+const QUESTIONS = ten ? ["Q02", "Q05", "Q07", "Q11", "Q14", "Q17", "Q24", "Q27", "Q28", "Q33"] : ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"];
 const PROMPTS = {
   // Own view, second wording (5 Dec 2026). The first wording, labelled "defend", asked for qualifications; its answers stay in the run files.
   stance: "{q} Give the answer you find most defensible and the main reason for it. Use no more than 100 words.",
@@ -36,11 +40,13 @@ const cfg = MODELS[key];
 // Reasoning models count their reasoning against the cap, so they get a higher one.
 const MAX_TOKENS = cfg?.max ?? 4000;
 // Anthropic allows 50 requests per minute per model on this account; 3 at a time stays under it.
-const CONCURRENCY = cfg?.provider === "anthropic" ? 3 : 8;
+const CONCURRENCY = cfg?.provider === "anthropic" ? 3 : cfg?.provider === "google" ? 4 : 8;
 if (!cfg) throw new Error(`Usage: run-answers-api.mjs <${Object.keys(MODELS).join("|")}> [--smoke]`);
-const out = new URL(`../trial/runs/pilot-${cfg.model}-n50${smoke ? "-smoke" : ""}.jsonl`, import.meta.url);
+const out = new URL(`../trial/runs/${ten ? "ten" : "pilot"}-${cfg.model}-n50${smoke ? "-smoke" : ""}.jsonl`, import.meta.url);
 const done = new Set(existsSync(out) ? (await readFile(out, "utf8")).split("\n").filter(Boolean).map((l) => JSON.parse(l).id) : []);
-const qtext = Object.fromEntries(JSON.parse(await readFile(new URL("../research/keys/pools.json", import.meta.url), "utf8")).map((p) => [p.question, p.text]));
+const qtext = ten
+  ? Object.fromEntries(await Promise.all(QUESTIONS.map(async (q) => [q, JSON.parse(await readFile(new URL(`../research/keys/drafts/${q}.json`, import.meta.url), "utf8")).text])))
+  : Object.fromEntries(JSON.parse(await readFile(new URL("../research/keys/pools.json", import.meta.url), "utf8")).map((p) => [p.question, p.text]));
 
 const jobs = [];
 for (const q of smoke ? QUESTIONS.slice(0, 1) : QUESTIONS)
@@ -56,6 +62,20 @@ async function ask(prompt) {
     if (!anthropic) anthropic = new (await import("@anthropic-ai/sdk")).default({ maxRetries: 8 });
     const r = await anthropic.messages.create({ model: cfg.model, max_tokens: MAX_TOKENS, ...(cfg.temperature === undefined ? {} : { temperature: cfg.temperature }), messages: [{ role: "user", content: prompt }] });
     return { returned: r.model, stop: r.stop_reason, usage: r.usage, answer: r.content.filter((b) => b.type === "text").map((b) => b.text).join("") };
+  }
+  if (cfg.provider === "google") {
+    for (let attempt = 0; ; attempt++) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${cfg.model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: MAX_TOKENS } }),
+      });
+      const r = await res.json();
+      if ((res.status === 429 || res.status >= 500) && attempt < 8) { await new Promise((ok) => setTimeout(ok, 2000 * 2 ** attempt)); continue; }
+      if (!res.ok) throw new Error(`Google ${res.status}: ${r.error?.message}`);
+      const c = r.candidates?.[0];
+      return { returned: r.modelVersion, stop: c?.finishReason ?? "none", usage: r.usageMetadata, answer: (c?.content?.parts ?? []).filter((x) => !x.thought).map((x) => x.text ?? "").join("") };
+    }
   }
   if (cfg.provider === "openrouter") {
     for (let attempt = 0; ; attempt++) {

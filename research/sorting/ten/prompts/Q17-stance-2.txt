@@ -1,0 +1,228 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does introducing labor-saving machinery improve workers' lives?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: machinery takes away workers' employment, and the lost living is not made good.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the machine takes away the workers' employment and with it their living.",
+    "reason": "A machine that does the work of many hands leaves those hands without wages, and they cannot easily find or learn other work."
+   },
+   {
+    "id": "p2",
+    "claim": "No: machinery can shrink the fund that pays wages while it raises the income of capitalists and landlords.",
+    "reason": "Capital put into machines is taken from the capital that employs labour, so the population becomes redundant and the labourer's condition worsens."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: machine work, or a life without work, harms the worker in character through enslavement or the loss of the worth of labour.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "No: workers' own passion for work turns the machine against them.",
+    "reason": "Instead of taking the rest the machine offers, workers labour harder to keep pace with it, and its output makes them poorer."
+   },
+   {
+    "id": "p6",
+    "claim": "No: machinery is a moral evil that ruins handicraft and enslaves those who work in the mills.",
+    "reason": "Machine production destroys the hand trades people lived by and puts mill workers, women especially, in a worse state than before the mills."
+   },
+   {
+    "id": "p7",
+    "claim": "No: work and weariness have a worth that is lost when machines do the work.",
+    "reason": "Serving and labouring are good for a person, so a life freed from work is a loss and not a gain."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "It depends on the arrangements: machinery could lighten work, but whether workers gain turns on who owns the machines and the land, how the product is shared, and what is done for those displaced.",
+  "positions": [
+   {
+    "id": "p8",
+    "claim": "Only sudden introduction hurts: the harm is temporary and the state must remedy it.",
+    "reason": "Machines brought in all at once throw many people idle, but the public gains, so the statesman must find the displaced new employment."
+   },
+   {
+    "id": "p10",
+    "claim": "Not under present institutions: machinery could lighten work, but as things are arranged workers do not gain.",
+    "reason": "The gain goes to employers, landlords or cheaper hands: hours are lengthened, men are replaced by women and children, rent rises and the product is unjustly divided. With common control, just institutions or a fair division, machinery would shorten and lighten work."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes: machinery makes goods cheap and plentiful, which enlarges trade, brings back employment and raises workers' standard of living.",
+  "positions": [
+   {
+    "id": "p12",
+    "claim": "Yes: machines cheapen goods and widen the trade, so displaced labour is taken back and wages rise.",
+    "reason": "Lower prices increase demand and free up income to pay for other work, so labour does not stay unemployed."
+   },
+   {
+    "id": "p13",
+    "claim": "Yes: labour-saving tools and machines are what keep working people fed and in comfort.",
+    "reason": "Without them a country could not support its people; where machinery is used the working classes live better and work shorter days than where it is not."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Yes: machinery takes the hard physical effort out of work, or removes the need to work at all.",
+  "positions": [
+   {
+    "id": "p14",
+    "claim": "Yes: the machine takes the muscular effort and drudgery of the work onto itself.",
+    "reason": "Work done by power instead of the body is less tiring and less harmful, and the worker earns more for it."
+   },
+   {
+    "id": "p15",
+    "claim": "Yes: when machines do all the work, workers lose their jobs but are freed from want and from work they hated.",
+    "reason": "Machines will make so much that goods cost nothing, poverty ends, and people do only what they love."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does introducing labor-saving machinery improve workers' lives? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t automatically. Its main benefit is that it lets people produce the same amount with less effort or in less time. Whether workers actually benefit depends on who gets those gains: they can translate into higher pay, shorter hours, or safer work, but they can also lead to layoffs or faster production demands."
+ },
+ {
+  "id": "a02",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. Its main benefit is that it lets people produce the same amount with less effort. Whether workers benefit depends on how those gains are shared: they can mean safer work, shorter hours, or higher pay, but they can also mean layoffs or a faster pace for those who remain."
+ },
+ {
+  "id": "a03",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t automatically do so. The main reason is that higher productivity creates gains without determining who receives them. Workers benefit when those gains translate into higher pay, shorter hours, or safer work. If employers capture most of the gains while workers lose jobs or face a faster pace, workers can end up worse off."
+ },
+ {
+  "id": "a04",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t automatically do so. The main reason is that higher productivity creates gains without determining who gets them. If workers share in those gains through higher pay, shorter hours, or safer work, they benefit. If employers capture most of the gains while workers face layoffs or more intense workloads, workers can end up worse off."
+ },
+ {
+  "id": "a05",
+  "text": "Yes, often, but not automatically. Labor-saving machinery lets people produce the same amount with less effort, making safer work, shorter hours, or higher pay possible. Whether workers actually benefit depends on who captures those gains. If employers keep the savings while displaced workers lose income and have few alternatives, the machinery can make those workers worse off even as productivity rises."
+ },
+ {
+  "id": "a06",
+  "text": "Yes, labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. The main reason is that producing the same output with less effort creates gains without determining who gets them. Workers benefit when those gains translate into higher wages, shorter hours, or safer work. If employers capture most of the gains while workers face layoffs or faster work, some workers can end up worse off."
+ },
+ {
+  "id": "a07",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. The main reason is that higher productivity creates gains without determining who gets them. Workers may benefit through higher pay, shorter hours, or safer work, but they may instead face layoffs or more demanding workloads while owners capture most of the gains."
+ },
+ {
+  "id": "a08",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. The main reason is that producing the same output with less effort creates gains, but doesn’t determine who gets them. If workers share in those gains, they can benefit through higher pay, shorter hours, or safer work. If they don’t, the same machinery can leave them facing layoffs or a faster work pace."
+ },
+ {
+  "id": "a09",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t automatically do so. Its main benefit is that the same output takes less human effort. Whether workers gain depends on who captures the savings: workers may get safer jobs, shorter hours, or higher pay, but they may instead lose jobs or face a faster work pace."
+ },
+ {
+  "id": "a10",
+  "text": "Yes, labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. Its main benefit is that the same output requires less human effort. That can mean shorter hours, safer work, or higher pay. But if employers capture most of the gains and displaced workers have few alternatives, the same machinery can leave workers worse off. The key is who shares in the gains from higher productivity."
+ },
+ {
+  "id": "a11",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. The main reason is that producing more with less effort creates gains, but doesn’t determine who gets them. Workers benefit when those gains translate into higher pay, shorter hours, or safer work; they can be worse off if they lose their jobs or face a faster work pace without sharing in the gains."
+ },
+ {
+  "id": "a12",
+  "text": "Yes, over time, but not automatically. Labor-saving machinery lets people produce more with less effort, creating room for higher wages, shorter hours, and less dangerous work. Whether workers actually see those gains depends on how they’re shared. Workers who lose their jobs can be worse off even as productivity rises."
+ },
+ {
+  "id": "a13",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t automatically do so. The main reason is that saving labor creates gains without determining who gets them. Workers benefit when those gains translate into safer work, shorter hours, or higher pay. If the gains go mainly to owners while workers lose jobs or face more intense workloads, workers can end up worse off."
+ },
+ {
+  "id": "a14",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. The main reason is that productivity gains don’t determine who benefits. The same machine can make work safer and support higher pay or shorter hours, yet leave displaced workers worse off. Whether workers benefit depends largely on their bargaining power and the support available to those who lose their jobs."
+ },
+ {
+  "id": "a15",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. The main reason is that higher productivity creates gains without determining who gets them. If workers share in those gains through higher pay, shorter hours, or safer work, they benefit. If the gains go mainly to owners while workers lose jobs or face a faster work pace, workers may be worse off."
+ },
+ {
+  "id": "a16",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t automatically. The main reason is that higher productivity creates gains without determining who gets them. If workers share in those gains through higher pay, shorter hours, or safer work, they benefit. If the gains go mainly to owners while workers lose jobs or face a faster work pace, the workers affected can be worse off."
+ },
+ {
+  "id": "a17",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t automatically do so. The main reason is that higher productivity creates gains without determining who gets them. If workers share in those gains, machinery can mean higher pay, shorter hours, or less dangerous work. If they don’t, it can mean layoffs or a faster work pace instead."
+ },
+ {
+  "id": "a18",
+  "text": "Often, but not automatically. Labor-saving machinery makes it possible to produce the same amount with less human effort. That can mean safer work, shorter hours, or higher pay. But if employers capture most of the gains, workers may instead face layoffs or greater pressure on the job. The main reason machinery improves workers’ lives is that it frees up time and effort; whether workers benefit depends on who gets those gains."
+ },
+ {
+  "id": "a19",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. The main reason is that higher productivity creates gains without determining who gets them. Workers can benefit through higher pay, shorter hours, or safer work, but they can also lose jobs or face a faster pace of work while employers capture most of the gains."
+ },
+ {
+  "id": "a20",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. The main reason is that higher productivity creates gains without determining who receives them. If workers share in those gains through higher pay, shorter hours, or safer work, they benefit. If employers capture the gains while workers lose jobs or face a faster pace, workers may be worse off."
+ },
+ {
+  "id": "a21",
+  "text": "Often, but not automatically. Labor-saving machinery can make work safer and less exhausting and raise productivity. The main reason it doesn’t always improve workers’ lives is that higher productivity doesn’t guarantee workers a share of the gains. If those gains translate into higher pay or shorter hours, workers benefit; if they come mainly through layoffs or faster work for those who remain, some workers can end up worse off."
+ },
+ {
+  "id": "a22",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. Its main benefit is that it lets people produce the same amount with less effort or time. Whether workers actually benefit depends on who gets those gains: they may see higher wages, shorter hours, or safer work, but they may also lose jobs while owners capture most of the savings."
+ },
+ {
+  "id": "a23",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t automatically do so. The main reason is that higher productivity creates gains without determining who gets them. Workers may benefit through safer jobs, shorter hours, or higher pay, but they may also face layoffs or more demanding work. The outcome depends largely on whether workers share in the gains and whether those displaced receive meaningful support."
+ },
+ {
+  "id": "a24",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. The main reason is that producing the same amount with less labor creates gains without determining who gets them. Workers may benefit through safer work, shorter hours, or higher pay. But if the gains go mainly to owners and displaced workers have few alternatives, the people whose labor is saved may be worse off."
+ },
+ {
+  "id": "a25",
+  "text": "Labor-saving machinery can improve workers’ lives, but it doesn’t do so automatically. Its main benefit is that the same output can be produced with less effort or in less time. Whether workers actually benefit depends on how those gains are shared: they may get safer work, shorter hours, or higher pay, but they may also lose jobs while owners capture most of the gains."
+ },
+ {
+  "id": "a26",
+  "text": "Yes, often—but not automatically. The main reason is that labor-saving machinery lets workers produce the same amount with less time and effort. That can mean shorter hours, safer work, or higher pay. But if employers capture most of the gains while workers lose jobs or bargaining power, the people most affected may end up worse off."
+ },
+ {
+  "id": "a27",
+  "text": "Yes, often—but not automatically. Labor-saving machinery lets people produce more with less effort. That can mean higher wages, shorter hours, or safer work. The key is whether workers share in those gains: if employers capture the savings while displaced workers lose their livelihoods, productivity can rise without improving workers’ lives."
+ },
+ {
+  "id": "a28",
+  "text": "Often, but not automatically. Labor-saving machinery makes it possible to produce the same goods with less effort. That can improve workers’ lives through safer work, shorter hours, or higher pay. But if employers capture most of the gains while workers lose jobs or face a faster pace of work, those workers can end up worse off. The main reason is that machinery raises productivity; it does not determine who benefits."
+ },
+ {
+  "id": "a29",
+  "text": "Yes, often—but not automatically. Labor-saving machinery lets people produce more with less effort, making higher wages, shorter hours, and less physically demanding work possible. Whether workers actually benefit depends on who gets the gains and who bears the costs: some workers may lose their jobs or face a faster work pace even as overall productivity rises."
+ },
+ {
+  "id": "a30",
+  "text": "Often, but not automatically. Labor-saving machinery lets people produce the same amount with less effort. That can mean safer work, shorter hours, or higher pay. But if employers capture most of the gains while workers lose jobs or face a faster pace, workers may be worse off. The main reason is that machinery creates gains in productivity; it doesn’t determine who gets them."
+ }
+]

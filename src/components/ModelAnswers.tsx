@@ -20,7 +20,7 @@ import {
 // whose area is the share of that model's answers. A row opens to show the
 // position's claim and source, and one answer from each model that gave it.
 
-const cols = "grid grid-cols-7 lg:grid-cols-[minmax(0,1fr)_4.5rem_repeat(7,4.5rem)]";
+const cols = "grid grid-cols-8 lg:grid-cols-[minmax(0,1fr)_4.5rem_repeat(8,4.1rem)]";
 const ABBR: Record<string, string> = {
   "talkie-1930-13b-base": "T30b", "talkie-1930-13b-chat": "T30c", "talkie-web-13b-base": "Tweb",
   "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra",
@@ -149,7 +149,7 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
             ? "Each model was asked for its own answer, 50 times, and each answer was sorted into the position it argues. The lines run from each model to the positions its answers took, as thick as the share of its answers. The table below gives the counts."
             : "Each model was asked to describe the arguments people have made, 50 times. One answer can describe several positions, so the dots show the share of answers that mention each."}
           <span className="mt-1 block font-mono text-[12px] text-provisional">
-            Pilot. Sorted by one AI sorter ({sorter}), not yet checked by the authors. With 50 answers a share is uncertain by about ±14 points.
+            Pilot. Sorted by one AI model ({sorter}); a second sorter and a hand check of 47 answers are on the leaderboard. With 50 answers a share is uncertain by about ±14 points.
           </span>
         </p>
         <Toggle mode={mode} href={href} />
@@ -237,12 +237,14 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
           <div>
             <p className="text-[16px] leading-snug">
               {mode === "defend"
-                ? "Answers that address the question but match none of the positions found in the sources. The sorter summed up each one's argument in a line."
+                ? "Answers that address the question but match none of the positions found in the sources, including answers that side with a group of positions for a reason none of them gives. The sorter summed up each one's argument in a line."
                 : "Answers that describe at least one argument matching none of the positions found in the sources."}
             </p>
-            <p className="mt-2 text-[14px] text-ink-soft">
-              The rows below group these arguments. The groups were made by {clusterer} from the sorter&rsquo;s summaries and are not part of the position key.
-            </p>
+            {groups.length > 0 && (
+              <p className="mt-2 text-[14px] text-ink-soft">
+                The rows below group these arguments. The groups were made by {clusterer} from the sorter&rsquo;s summaries and are not part of the position key.
+              </p>
+            )}
           </div>
           <Examples q={q} mode={mode} k="outside" gist={mode === "defend"} />
         </Row>
@@ -272,7 +274,7 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
 
       <p className="mt-6 max-w-[44rem] text-[13px] leading-relaxed text-ink-soft">
         Positions are the distinct answers, each with its reason, found in writing of 1600&ndash;1950. The short names are ours; open a row for the full claim and its source.
-        † Talkie 1930 base and Talkie web base are from an earlier run: 20 answers at temperature 0.7. Dot area is the share of a model&rsquo;s answers, so runs of different sizes compare.
+        † Talkie web base is from an earlier run: 20 answers at temperature 0.7, in the first prompt wording. Dot area is the share of a model&rsquo;s answers, so runs of different sizes compare.
       </p>
     </div>
   );

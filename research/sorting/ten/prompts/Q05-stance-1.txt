@@ -1,0 +1,203 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Can human choices be fully explained by physical causes?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: choices are events in the body and brain under the same laws as the rest of nature, and the sense of choosing freely is an illusion or a by-product.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "Yes: the will follows from the make-up of the body and what acts on it.",
+    "reason": "Mind and body are one material being, so temperament, bodily organisation, heredity and circumstances fix every wish and act."
+   },
+   {
+    "id": "p2",
+    "claim": "Yes: the act is a brain event, and the feeling of willing does not cause it.",
+    "reason": "Voluntary acts are reflexes or molecular changes of the brain, and consciousness of choosing is a sign or accompaniment of that process, not its cause."
+   },
+   {
+    "id": "p3",
+    "claim": "Yes: a decision and a state of the body are the same thing described two ways.",
+    "reason": "People think themselves free only because they know their actions and not the causes; the same event has a complete account under the laws of motion and rest."
+   },
+   {
+    "id": "p4",
+    "claim": "Yes: every event has a cause, acts of will included.",
+    "reason": "Each state of the world, a human brain included, is the necessary effect of the state before it, so a mind that knew all forces and positions could foresee every act."
+   },
+   {
+    "id": "p5",
+    "claim": "Yes: acts thought to be free follow fixed rules when counted.",
+    "reason": "Murders, suicides, thefts and marriages recur at nearly the same rates under the same conditions, which shows natural predetermination and not arbitrary will."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Yes, and people are still free: every choice is caused, but freedom means acting from one's own will or understanding the laws, not escaping causes.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "Yes, and people are still free: an act is free when it comes from the person's own will.",
+    "reason": "Every act of will has a cause in an unbroken chain and so is necessary, but liberty means doing what one wills, not being exempt from causes."
+   },
+   {
+    "id": "p7",
+    "claim": "Yes, and freedom is knowing the laws that govern us.",
+    "reason": "Decisions fall under natural laws; freedom is not independence from those laws but knowledge of them and the power to use them for chosen ends."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes from one standpoint and no from another: as events in nature choices are fully caused, but the person or self is also something that account does not reach.",
+  "positions": [
+   {
+    "id": "p8",
+    "claim": "Yes from one side and no from the other: as an event in nature every act is necessary, but the person knows himself as free.",
+    "reason": "Natural science describes man only as he appears to observation; the same person, as a rational being conscious of freedom, stands outside that account, and science cannot reach that side."
+   },
+   {
+    "id": "p9",
+    "claim": "Within the world of causes, yes: free will means nothing; freedom belongs only to the self beyond that world.",
+    "reason": "Everything in time, space and causation is under strict law, thought and will included, and the real self is free only when it goes beyond that order."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "No: the will, soul or person is itself a cause of action, as the working of the soul, moral life and human conduct show.",
+  "positions": [
+   {
+    "id": "p10",
+    "claim": "No: the will is a power of the soul that moves or directs the body.",
+    "reason": "Volitions are the soul's own actions; the body changes them only indirectly, and the soul steers bodily motion without being part of the physical chain."
+   },
+   {
+    "id": "p11",
+    "claim": "No: a person is an agent who acts, not a thing acted upon.",
+    "reason": "Motives influence like advice and are not causes; to say they necessitate action treats an intelligent being as inert matter under a law of force."
+   },
+   {
+    "id": "p12",
+    "claim": "No: human experience and conduct are against it.",
+    "reason": "If man were a machine moved by physical force, the literature, law and moral speech of all peoples would be nonsense; and a person would act perversely on purpose to defeat any table of his acts."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "No, or not shown: physical science itself does not establish that choices are fully determined.",
+  "positions": [
+   {
+    "id": "p14",
+    "claim": "No: it has not been shown and cannot be.",
+    "reason": "A movement can explain another movement but not a conscious state, and the constant link between brain motion and mental state has been observed only in cases that hardly involve the will."
+   },
+   {
+    "id": "p15",
+    "claim": "No, or not shown: physics itself leaves room.",
+    "reason": "Physical law does not fix the outcome: at unstable points a cause too small to measure has large effects, and the newer physics is not strictly causal, so the decision between possible behaviours can be volition."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Can human choices be fully explained by physical causes? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Most defensible answer: Yes, in principle, though physics won't be the most *illuminating* level of explanation.**\n\n**Main reason:** Every well-tested domain of physics shows a causally closed world. Brains are physical systems, and neuroscience increasingly links decisions to measurable neural processes. Nothing suggests a non-physical force nudging neurons.\n\n**Important caveat:** \"Physically caused\" doesn't mean \"not really chosen.\" Reasons, beliefs, and desires are plausibly *realized* in brain states, so psychological explanations remain true and often more useful. On this compatibilist view, choices can be both physically caused and genuinely ours."
+ },
+ {
+  "id": "a02",
+  "text": "**Most defensible answer:** Yes, in the sense that every choice is physically *caused*, though not in the sense that physics alone gives the most *illuminating* explanation.\n\n**Main reason:** The causal closure of the physical. Every brain event we've investigated has physical antecedents, and no evidence shows non-physical forces nudging neurons. Positing such forces would violate well-confirmed conservation principles.\n\nStill, explaining a choice by citing reasons, beliefs, and desires captures patterns that particle-level descriptions miss, much as economics isn't replaced by chemistry. Physical causation doesn't eliminate agency; reasons are how physical brains operate."
+ },
+ {
+  "id": "a03",
+  "text": "**Most defensible answer:** Probably yes, in the sense that every choice is fully *caused* by physical processes. But a purely physical description may not be the most *illuminating* explanation.\n\n**Main reason:** Neuroscience has found no point where a non-physical mind intervenes in the brain. Physics appears causally closed: brain events have sufficient physical causes. Positing extra non-physical causes adds mystery without explanatory gain.\n\n**Caveat:** Explaining a choice through reasons, beliefs, and values remains legitimate, much as economics isn't replaced by particle physics. This compatibilist view preserves meaningful agency without rejecting physicalism."
+ },
+ {
+  "id": "a04",
+  "text": "**Most defensible answer: Yes, in principle, though \"fully explained\" needs care.**\n\n**Main reason:** Every well-studied link in the chain behind a choice (perception, memory, deliberation, motor output) has turned out to be physical. There is no evidence of non-physical forces nudging neurons, and physics appears causally closed at the energies relevant to brains.\n\n**Caveat:** Physical causation doesn't make reasons, values, or deliberation illusory. They are how those physical processes are organized, and psychological explanations often remain more illuminating. Whether this threatens free will is a separate question. Compatibilists argue it doesn't."
+ },
+ {
+  "id": "a05",
+  "text": "**Most defensible answer:** Probably yes. Human choices are very likely fully *caused* by physical processes, though not always best *explained* in purely physical terms.\n\n**Main reason:** The physical world appears causally closed. Every brain event we've studied has physical antecedents, and we've found no sign of nonphysical forces nudging neurons. A mind intervening from outside physics would leave detectable anomalies, and none have appeared.\n\n**Caveat:** Physical causation doesn't eliminate reasons, deliberation, or responsibility. These are real patterns at a higher level of description. And consciousness remains unexplained, so some humility is warranted."
+ },
+ {
+  "id": "a06",
+  "text": "**Most defensible answer:** Yes, in the sense that every choice is *caused* entirely by physical processes, though not always best *explained* in purely physical terms.\n\n**Main reason:** Neuroscience has found no point where non-physical influences intervene in the brain, and physics appears causally closed. Positing a non-physical cause raises an unanswered question: how would it move neurons without violating physical law?\n\nStill, a full physical account of a choice would be useless for understanding it. Reasons, beliefs, and desires capture real patterns that a microphysical description obscures. Physical causation and meaningful agency are compatible, not rivals."
+ },
+ {
+  "id": "a07",
+  "text": "**Most defensible answer: Yes, probably, though physical explanation isn't the only useful kind.**\n\n**Main reason:** Every choice we can study corresponds to brain activity, and neuroscience has found no point where non-physical causes intervene. Physics appears causally closed, so positing a separate mental force adds mystery without explanatory gain.\n\n**Caveat:** \"Fully explained\" needn't mean \"explained away.\" Describing a decision in terms of reasons, values and deliberation captures patterns that neuron-level descriptions obscure, much as economics isn't replaced by particle physics. Choices can be physically caused *and* genuinely ours. This view, compatibilism, remains contested by libertarians and dualists."
+ },
+ {
+  "id": "a08",
+  "text": "**Most defensible answer: Probably yes in principle, though not in practice, and this doesn't make choices unreal.**\n\n**Main reason:** Every well-studied mental process, including deliberation, desire, and decision, depends on and varies with brain activity, and we have no evidence of non-physical forces moving neurons. Positing such forces would violate otherwise exceptionless physics.\n\n**Caveat:** \"Physically caused\" isn't \"explained away.\" Reasons, beliefs, and values are real patterns *realized* in physical systems, much as software runs on hardware. Saying \"she chose out of compassion\" remains a true and useful explanation at its own level. Consciousness, though, remains genuinely unresolved."
+ },
+ {
+  "id": "a09",
+  "text": "**Most defensible answer:** Yes, in the sense that choices are fully *caused* by physical processes, though the best *explanations* often run at the psychological level.\n\n**Main reason:** Physics appears causally closed. Every well-studied brain event has physical antecedents, and we've found no sign of non-physical forces nudging neurons. Positing such forces adds mystery without explanatory gain.\n\n**Caveat:** \"Physically caused\" doesn't mean \"best explained by physics.\" Citing reasons, beliefs, and desires captures patterns that particle-level descriptions miss. And whether physical causation undermines free will is a separate question. Compatibilists argue it doesn't."
+ },
+ {
+  "id": "a10",
+  "text": "**Most defensible answer:** Yes, in principle. Every choice is physically caused, though physics alone isn't always the most *illuminating* explanation.\n\n**Main reason:** We have no evidence of non-physical forces acting on the brain, and every mental change we can measure (from drugs, injury, or stimulation) tracks a physical change. Positing a non-physical cause adds mystery without explanatory gain.\n\n**Caveat:** \"Fully caused physically\" doesn't make reasons, deliberation, or responsibility illusory. Explaining a choice by someone's reasons can be true and more useful than a neuron-by-neuron account, just as economics isn't replaced by particle physics."
+ },
+ {
+  "id": "a11",
+  "text": "**Most defensible answer:** Yes, in principle. Human choices are fully *caused* by physical processes, though not always best *explained* at the physical level.\n\n**Main reason:** Every well-tested domain of science shows physical events having sufficient physical causes, and no evidence suggests the brain is an exception. Positing non-physical intervention would require energy or information appearing from nowhere, which we've never observed.\n\n**Caveat:** This doesn't make reasons, deliberation, or responsibility illusory. Choosing is itself a physical process, and psychological explanations (\"she chose it because she valued honesty\") remain true and useful, just as weather explanations needn't mention individual molecules."
+ },
+ {
+  "id": "a12",
+  "text": "**Most defensible answer: yes, probably.** Every choice appears to be fully produced by physical processes, though physical description isn't always the most *illuminating* explanation.\n\n**Main reason:** Neuroscience consistently finds that mental events track brain events, and physics shows no gaps where a non-physical mind could push matter without violating well-tested conservation laws. Positing such intervention adds mystery without evidence.\n\n**Caveat:** \"Fully caused physically\" doesn't mean \"explained only by physics.\" Reasons, beliefs, and deliberation are real patterns in those processes, and arguably they're what make a choice genuinely *yours*."
+ },
+ {
+  "id": "a13",
+  "text": "**Most defensible answer:** Yes, in principle. Every human choice is likely fully *caused* by physical processes, though physics alone may not be the most *illuminating* explanation.\n\n**Main reason:** The causal closure of physics. Every well-studied process in the brain obeys physical law, and we've found no sign of non-physical forces nudging neurons. A non-physical mind causing behavior would require energy or effects we'd expect to detect.\n\n**Caveat:** Explaining a choice through reasons, beliefs, and values remains legitimate. These are higher-level descriptions of the same physical events, much as \"traffic jam\" describes moving atoms. Physical causation doesn't erase meaningful agency."
+ },
+ {
+  "id": "a14",
+  "text": "**Most defensible answer:** Probably yes, in the sense that every choice is *caused* by physical processes, but not in the sense that physics alone gives the most *illuminating explanation*.\n\n**Main reason:** Physics appears causally closed. We have no evidence of non-physical forces nudging neurons, and brain changes reliably alter decision-making. Yet explaining a choice as \"she wanted justice\" captures patterns that particle-level descriptions miss, much as economics isn't replaced by chemistry.\n\nThis also suggests physical causation needn't eliminate meaningful agency (compatibilism). The strongest remaining doubt concerns consciousness, whose relation to physical processes remains unresolved."
+ },
+ {
+  "id": "a15",
+  "text": "**Most defensible answer: yes, in principle, though physical explanation isn't the only useful kind.**\n\n**Main reason:** Every choice we've studied has neural correlates, and physics shows no gaps where non-physical causes push neurons around. Brain chemistry reliably alters decisions through drugs, lesions, and stimulation. Positing extra-physical causation would require evidence we simply don't have.\n\n**Caveat:** \"Fully explained by physics\" doesn't make reasons, deliberation, or responsibility illusory. Your reasoning *is* a physical process, and describing it as reasoning captures real patterns that particle-level descriptions miss. Consciousness remains genuinely puzzling, but that puzzle doesn't yet reveal causal gaps."
+ },
+ {
+  "id": "a16",
+  "text": "**Most defensible answer: Probably yes, in principle, though not always usefully.**\n\n**Main reason:** Every choice we've studied depends on brain activity, and we've never detected a non-physical force nudging neurons. Damage, drugs, or stimulation of the brain reliably alter decisions, which strongly suggests choices are physical processes.\n\n**Caveat:** Physical explanation needn't erase meaningful agency. Your reasons, values, and deliberation are themselves physical processes, so a choice can be both physically caused *and* genuinely yours. Psychological explanations (\"she chose it because she valued honesty\") remain indispensable, much as biology isn't made redundant by chemistry."
+ },
+ {
+  "id": "a17",
+  "text": "**Most defensible answer: Yes, in principle, though physical description isn't the only useful level of explanation.**\n\n**Main reason:** Every well-studied case shows mental activity depending on brain activity. Damage, drugs, or stimulation alter decisions predictably, and physics has found no gap where a nonphysical mind could intervene without violating energy conservation.\n\n**Caveat:** \"Fully caused physically\" doesn't mean neuron-talk captures everything meaningful. Reasons, beliefs, and deliberation remain real patterns, much as \"traffic jam\" explains things that molecule-tracking obscures. This is why many philosophers hold that physically caused choices can still be genuinely *ours*."
+ },
+ {
+  "id": "a18",
+  "text": "**Most defensible answer:** Yes, in principle, though physical description isn't the only useful level of explanation.\n\n**Main reason:** Every choice we've studied correlates with, and can be altered by, changes in brain chemistry, structure, and stimulation. Physics shows no gaps where a non-physical mind could intervene without violating conservation laws. So choices appear fully caused by physical processes.\n\n**Caveat:** \"Fully caused\" isn't \"best explained.\" Reasons, beliefs, and deliberation remain the most illuminating account of *why* someone chose, much as economics explains markets better than particle physics does. Free will, understood as acting on one's own reasons, survives this picture."
+ },
+ {
+  "id": "a19",
+  "text": "**Most defensible answer: Yes, in principle. But physical explanation isn't the only valid level of explanation.**\n\n**Main reason:** Every well-tested intervention shows that changing the brain changes choices, through lesions, drugs, stimulation and fatigue. There is no evidence of non-physical forces moving neurons. So choices are physically caused.\n\n**The caveat:** \"Fully explained\" doesn't mean \"best explained by physics.\" Reasons, beliefs and deliberation are real patterns implemented in neural activity, just as software runs on hardware. A choice can be physically caused *and* genuinely yours. Determinism threatens free will only if freedom requires escaping causation, a standard nothing could meet."
+ },
+ {
+  "id": "a20",
+  "text": "**Most defensible answer:** Yes in principle, though \"fully explained\" needs care.\n\n**Main reason:** Every well-tested physical law we know appears causally closed. Neuroscience finds no point where brain activity is nudged by anything non-physical, and such interference would violate energy conservation.\n\n**Caveat:** Being physically *caused* doesn't make physics the best *explanation*. \"She declined because the offer was unfair\" captures patterns that a list of neuron firings obscures, much as economics isn't replaced by particle physics.\n\nThe strongest objection is consciousness. We can't yet explain why physical processes feel like anything, which leaves genuine room for doubt."
+ }
+]

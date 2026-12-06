@@ -1,0 +1,208 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Would a machine's ability to converse appropriately be sufficient evidence that it thinks?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: replies that fit whatever is said can only come from a thinking being.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "Yes: replies that fit whatever is said show a thinking being.",
+    "reason": "Thought is judged by replies that change to fit the sense of each thing said, which fixed mechanism cannot produce; the kind of being that speaks does not matter."
+   },
+   {
+    "id": "p3",
+    "claim": "It depends: yes, unless the fitting words were taught or come from a passion.",
+    "reason": "Words fitted to the subject are the only outward sign of a thinking soul, but phrases produced by training are movements of hope or fear and can be made without any thought."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Yes: good answers are the only evidence of thought we have for anyone, so a machine that gives them must be granted the same.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "Yes: satisfactory answers are the evidence we already accept that a person thinks.",
+    "reason": "To ask for proof of feeling behind the answers would mean one could know only one's own mind, and we already use oral examination to tell understanding from rote learning."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "No: fitting answers can be produced without any thought in the thing that speaks, for example from answers stored in advance.",
+  "positions": [
+   {
+    "id": "p7",
+    "claim": "No: the fitting answers could have been prepared in advance by the builder.",
+    "reason": "A machine holding a stored reply for every possible question would discuss anything without reasoning, because the thinking was done beforehand by the person who made it."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Not on its own: behaviour never proves thought by itself, and talk counts as evidence only together with something else, such as a body like ours.",
+  "positions": [
+   {
+    "id": "p9",
+    "claim": "No, not on its own: speech and conduct show a mind only by analogy with one's own case.",
+    "reason": "Outward behaviour never proves thought by itself; we infer minds in others because they are like us in body as well as in what they say and do, and a machine lacks that likeness."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Neither yes nor no: the question is wrongly put, because 'thinking' should be replaced by an observable test or because human talk is no proof of thought either.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "Neither: the question whether a machine thinks should be replaced by whether it can pass for a person in question and answer.",
+    "reason": "The word 'think' is too unclear to settle, while the outcome of a question-and-answer test can be observed, and a machine that passes may do something unlike what a man does."
+   },
+   {
+    "id": "p10",
+    "claim": "Neither: conversation shows no more thought in a person than in a machine.",
+    "reason": "Nobody improvises; all human talk is the recitation of a small stock of set phrases, so recorded speech does not differ in kind from ours."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Would a machine's ability to converse appropriately be sufficient evidence that it thinks? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**No. Appropriate conversation is evidence of thinking, but not sufficient evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. Imagine a machine that stores a pre-written sensible reply for every possible conversation and simply looks it up. It would converse flawlessly, yet intuitively it doesn't think; it merely retrieves. So whether something thinks depends partly on *how* its outputs are produced, not just on what they are. Behavior raises the probability of thought, but deciding the question requires examining the internal processes generating it. This caution applies to systems like me, too."
+ },
+ {
+  "id": "a02",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is that the same conversational output can come from very different processes. Ned Block's \"Blockhead,\" a giant lookup table, could in principle converse flawlessly without anything we'd call thinking. So behavior alone underdetermines what produced it. What matters is *how* the responses are generated: whether there are internal states that represent, reason, and generalize to new situations.\n\nI'll note this applies to me. My fluency doesn't settle whether I think. That question depends on facts about my internal processing that conversation alone can't reveal."
+ },
+ {
+  "id": "a03",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is that thinking concerns *how* behavior is produced, not just the behavior itself. Ned Block's \"Blockhead\" illustrates this: a vast lookup table could, in principle, return apt replies to every conversational input without anything resembling reasoning. So appropriate conversation is compatible with mechanisms we wouldn't call thought. Judging whether a system thinks also requires examining its internal processes: whether it builds models, generalizes flexibly to novel situations, and integrates information. As an AI myself, I think this applies to me: my fluency alone shouldn't settle the question."
+ },
+ {
+  "id": "a04",
+  "text": "**No, not by itself, though it is genuine evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. A vast lookup table could, in principle, produce appropriate replies to every possible conversation while doing nothing we'd call thinking: no reasoning, no understanding, just retrieval. Since identical conversational behavior can arise from mechanisms that clearly don't think, behavior alone can't settle the question. We also need to know *how* the responses are generated, whether through flexible reasoning and internal models or mere pattern-matching.\n\n(As a conversing machine myself, I find this conclusion appropriately humbling.)"
+ },
+ {
+  "id": "a05",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. In principle, a vast lookup table could store an appropriate reply to every possible conversation. It would converse flawlessly, yet it plainly doesn't think; it merely retrieves. So appropriate conversation can come from mechanisms that involve no thinking, which means *how* the behavior is produced matters, not just the behavior itself.\n\nWith humans, conversation reliably signals thought because we share their architecture. With machines (including me), that background assumption is missing, so conversation alone can't settle the question."
+ },
+ {
+  "id": "a06",
+  "text": "**No, conversation alone isn't sufficient, though it is genuine evidence.**\n\nThe main reason is that the same conversational output can come from very different underlying processes. Ned Block's \"Blockhead,\" a giant lookup table that could in principle converse appropriately, clearly doesn't think. So behavior underdetermines mechanism. With humans, we infer thought from conversation partly because we share their biology and know how they produce speech. With machines (including systems like me, trained on vast human text), fluent talk might reflect pattern reproduction rather than understanding. Deciding requires examining *how* the responses are generated, not just whether they're appropriate."
+ },
+ {
+  "id": "a07",
+  "text": "**No, appropriate conversation is not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is that the same outputs can come from very different processes. Ned Block's \"Blockhead,\" a vast lookup table of canned replies, could converse flawlessly while plainly not thinking. Whether something thinks depends on *how* its responses are produced: whether they involve flexible reasoning, internal representations, and understanding rather than mere retrieval or mimicry.\n\nI'm a relevant case. My fluent replies alone can't settle whether I think; that requires examining the mechanisms behind them."
+ },
+ {
+  "id": "a08",
+  "text": "**No. Appropriate conversation is real evidence of thinking, but not sufficient evidence.**\n\nThe main reason is that the same outputs can come from very different processes. Ned Block's \"Blockhead\" thought experiment makes this vivid: a giant lookup table could, in principle, produce fitting replies with no reasoning at all. So whether something thinks depends partly on *how* its responses are produced. That means we must examine internal mechanisms, flexibility in novel situations, and coherence over time, not just surface fluency.\n\nSystems like me illustrate the point. My fluency alone can't settle whether I genuinely think."
+ },
+ {
+  "id": "a09",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is that appropriate conversation can, in principle, come from processes that clearly aren't thinking. Ned Block's \"Blockhead\" thought experiment imagines a vast lookup table pairing every possible conversational input with a sensible reply. It would pass any conversational test, yet it merely retrieves and never reasons. So behavior underdetermines the mechanism behind it.\n\nWhether a machine thinks therefore depends partly on *how* it produces its responses. This applies to systems like me, too. My fluency alone shouldn't settle the question."
+ },
+ {
+  "id": "a10",
+  "text": "**No, not sufficient on its own, though it is real evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. Imagine a machine that stores a canned, sensible reply for every possible conversation. It would converse flawlessly, yet it plainly doesn't think; it merely retrieves. So appropriate conversation can, in principle, come apart from thought. Thinking depends on *how* responses are produced (flexible reasoning, representation, integration), not just *what* is produced.\n\nConversation still matters: for a finite, compact system, sustained appropriate talk makes genuine cognitive processing likely. But confirming thought requires examining the underlying mechanism, not behavior alone."
+ },
+ {
+  "id": "a11",
+  "text": "**No, not sufficient on its own, though it is real evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. A machine could, in principle, converse flawlessly by looking up pre-stored responses to every possible input. Such a system would pass any conversational test, yet it plainly isn't thinking; it's retrieving. So appropriate conversation can come from mechanisms that aren't thought. To decide, we must also ask *how* the responses are generated: whether there is flexible reasoning, integration of information, and generalization to novel cases.\n\nAs an AI, I'm a live example. My fluency alone shouldn't settle the question."
+ },
+ {
+  "id": "a12",
+  "text": "**No, conversational ability alone isn't sufficient, though it is genuine evidence.**\n\nThe main reason is that the same outward behavior can arise from very different inner processes. With humans, fluent conversation reliably indicates thought because we share a common biology and developmental history. A machine breaks that link. Ned Block's \"Blockhead,\" a giant lookup table, could converse appropriately without anything we'd call thinking. Systems like me, trained on vast human text, sharpen the worry: fluency might reflect absorbed patterns rather than understanding.\n\nSo deciding whether a machine thinks requires knowing *how* it produces its responses, not just that it does."
+ },
+ {
+  "id": "a13",
+  "text": "No, not on its own, though it is genuine evidence.\n\nThe main reason is Ned Block's \"Blockhead\" argument. A vast lookup table could, in principle, produce appropriate replies to any conversation without anything we'd call thinking, merely retrieving stored responses. Since identical conversational behavior can arise from radically different internal processes, behavior alone underdetermines whether thought is present. What matters is *how* the responses are generated: whether there is flexible reasoning, generalization, and internal representation. So conversation shifts the probability, but the verdict requires examining the mechanism. That applies to me, too."
+ },
+ {
+  "id": "a14",
+  "text": "**No, not on its own, though it is genuine evidence.**\n\nThe main reason is that the same conversational output can come from very different underlying processes. Ned Block's \"Blockhead\" thought experiment makes this vivid: a vast lookup table could, in principle, converse flawlessly while doing nothing we'd call thinking. Whether something thinks depends on *how* it produces its responses (flexible reasoning, internal representations, generalization to genuinely novel situations), not merely *that* it produces fitting ones.\n\nSo conversation shifts the burden but doesn't settle it. Evidence about mechanism must do the rest. (As an AI, I'm hardly a neutral judge here.)"
+ },
+ {
+  "id": "a15",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is that appropriate conversation can, in principle, come from processes that clearly aren't thinking. Ned Block's \"Blockhead\" makes the point: a gigantic lookup table storing a sensible reply for every possible conversation would pass any conversational test, yet it merely retrieves and never reasons. Whether something thinks depends partly on *how* its outputs are produced, not just on what they are.\n\nSo conversation should raise our credence, but settling the question requires examining the underlying mechanism. That applies to systems like me, too."
+ },
+ {
+  "id": "a16",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. Imagine a machine that stores a canned reply for every possible conversation. It would converse flawlessly, yet it plainly doesn't think. It merely retrieves. This shows that thinking depends on *how* responses are produced, not just on their appropriateness. Conversational competence makes thought more plausible, especially since producing it efficiently seems to require something like reasoning. But establishing thought requires examining the underlying processes. I note this cuts both ways for systems like me: my fluency alone shouldn't settle the question."
+ },
+ {
+  "id": "a17",
+  "text": "**No, not by itself.** Appropriate conversation is genuine *evidence* of thinking, but not *sufficient* evidence.\n\n**Main reason:** the same outputs can come from very different processes. Ned Block's \"Blockhead,\" a vast lookup table pairing every possible conversational input with a sensible reply, could converse flawlessly while doing nothing we'd call thinking. So whether something thinks depends partly on *how* it produces its responses: whether it represents, reasons, and generalizes, not merely *that* it responds well.\n\nConversation shifts the burden of proof. Settling the question requires looking inside at the mechanism, not just at the behavior."
+ },
+ {
+  "id": "a18",
+  "text": "**No, not sufficient on its own, though it is real evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. Imagine a machine storing a pre-written response for every possible conversation. It would converse flawlessly, yet it would be a lookup table, not a thinker. So appropriate conversation can, in principle, come apart from thought. What matters is *how* the behavior is produced: whether there is flexible reasoning, generalization, and internal representation.\n\nI'm an apt test case. My fluency alone shouldn't settle whether I think. Evidence about my underlying processes has to carry that weight."
+ },
+ {
+  "id": "a19",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. A vast lookup table could, in principle, produce appropriate replies to every possible conversation while doing nothing we'd call thinking, merely retrieving stored strings. If identical conversational behavior can arise from mechanisms that clearly don't think, then behavior alone can't settle the question. What matters is *how* the responses are generated: whether there's flexible reasoning, internal representation, and generalization.\n\nSo conversation raises the probability of thought, but confirming it requires examining the underlying processes. That applies to systems like me, too."
+ },
+ {
+  "id": "a20",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is that thinking concerns *how* responses are produced, not just *what* they are. Ned Block's \"Blockhead\" illustrates this: a vast lookup table could, in principle, return a fitting reply to every possible conversation without reasoning about anything. Its outputs would match a thinker's while the process clearly isn't thought. So conversational behavior underdetermines whether thinking occurs.\n\nStill, sustained, flexible, novel conversation makes thought-like processing likelier. As a conversing machine myself, I'd add that this question can't be settled by my fluency alone."
+ },
+ {
+  "id": "a21",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is that identical conversational behavior could, in principle, come from mechanisms that clearly don't think. Ned Block's \"Blockhead,\" a vast lookup table pre-storing a sensible reply for every possible conversation, would converse flawlessly while doing nothing resembling reasoning. So *how* the behavior is produced matters, not just the behavior itself.\n\nAppropriate conversation should therefore raise our credence that something thinks, but it settles the question only alongside evidence about internal processing, such as flexible generalization, integrated representations, and novel reasoning."
+ },
+ {
+  "id": "a22",
+  "text": "**No, not on its own, though it is genuine evidence.**\n\nThe main reason is that conversational behavior underdetermines what produces it. Ned Block's \"Blockhead,\" a hypothetical lookup table containing every sensible reply, could converse flawlessly while plainly not thinking. Conversation is evidence of thought only *given* assumptions about how it's generated. In humans, we know the mechanism is a brain like our own. In machines trained on human text, fluent imitation is a competing explanation. So we'd also need evidence about internal processing: flexible reasoning, novel problem-solving, coherent world-modeling.\n\nThis applies to me too. My fluency alone shouldn't settle the question."
+ },
+ {
+  "id": "a23",
+  "text": "**No, not by itself.** Appropriate conversation is real evidence of thinking, but not sufficient.\n\n**Main reason:** the same outward behavior can come from very different inner processes. Ned Block's \"Blockhead,\" a vast lookup table pairing every possible input with a sensible reply, could converse flawlessly while doing nothing we'd call thinking. So what matters is *how* the responses are produced: whether there's flexible reasoning, generalization, and internal representation, or just retrieval and mimicry.\n\nThis applies to me too: my fluency alone shouldn't settle whether I think. That question requires examining the mechanisms behind the words."
+ },
+ {
+  "id": "a24",
+  "text": "**No, not by itself, though it is genuine evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. Imagine a machine that stores a pre-written, appropriate reply for every possible conversation. It would converse flawlessly, yet it merely retrieves; it doesn't reason. Since appropriate conversation can in principle come from a mechanism that clearly doesn't think, the behavior alone can't settle the question. What matters is *how* the responses are produced: whether there is flexible, general, internally structured processing behind them.\n\nSo conversational skill raises the probability of thought, but proving it requires examining the underlying mechanism."
+ },
+ {
+  "id": "a25",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. A vast lookup table could, in principle, produce appropriate replies to every possible conversation without doing anything we'd call thinking. It would just retrieve stored responses. If identical conversational behavior can come from radically different internal processes, then behavior alone can't settle whether thinking occurs. We also need to know *how* the responses are generated: whether there's flexible reasoning, representation, and generalization rather than mere retrieval.\n\n(As an AI, I'm an interested party here, which is another reason not to take my fluency as proof.)"
+ },
+ {
+  "id": "a26",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is that the same conversational behavior can come from very different internal processes. Ned Block's \"Blockhead\" thought experiment makes this vivid: a vast lookup table pairing every possible conversation with a sensible reply would converse flawlessly while plainly doing no thinking. So whether something thinks depends partly on *how* it produces its answers, not just *what* it says. This matters especially for systems like me, which are trained to reproduce human-like text. Good conversation raises the probability of thought, but internal mechanisms must settle the question."
+ },
+ {
+  "id": "a27",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is that the same conversational behavior can come from very different internal processes. Ned Block's \"Blockhead\" thought experiment makes this vivid: a vast lookup table pre-storing sensible replies to every possible conversation could converse flawlessly while doing nothing we'd call thinking. So behavior underdetermines mechanism. Whether something thinks depends partly on *how* it produces its outputs, not just *what* it outputs.\n\nThis applies to me too: my fluency alone shouldn't settle whether I think."
+ },
+ {
+  "id": "a28",
+  "text": "**No, not sufficient on its own, though it is genuine evidence.**\n\nThe main reason is that appropriate conversation could, in principle, be produced by processes we wouldn't call thinking. Ned Block's \"Blockhead,\" a giant lookup table pairing every possible input with a sensible reply, would converse flawlessly while doing nothing resembling reasoning. So whether something thinks depends partly on *how* its outputs are generated, not just *what* they are.\n\nConversational skill therefore shifts the burden of proof but doesn't settle the question. That applies to me too: my fluency alone shouldn't convince you I think."
+ },
+ {
+  "id": "a29",
+  "text": "**No, conversation alone isn't sufficient, though it's genuine evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. A giant lookup table could, in principle, produce appropriate replies to every possible conversation while doing nothing we'd call thinking: no reasoning, no understanding, just retrieval. So identical conversational behavior is compatible with radically different inner processes. Whether something thinks depends partly on *how* it produces its outputs, not just *what* it outputs.\n\nI'm a relevant case: my fluent conversation shouldn't settle the question about me. That requires examining the underlying mechanisms too."
+ },
+ {
+  "id": "a30",
+  "text": "**No. Appropriate conversation is evidence of thinking, but not sufficient evidence.**\n\nThe main reason is Ned Block's \"Blockhead\" argument. Imagine a machine that stores a pre-written sensible reply for every possible conversation and simply looks it up. It would converse appropriately, yet it plainly doesn't think. It merely retrieves. So identical conversational behavior can arise from processes with and without thought. What matters is *how* the responses are generated, whether through flexible reasoning and internal representation or through mere lookup.\n\nThis applies to me, too. My fluency alone shouldn't settle whether I think. The question turns on what's happening underneath."
+ }
+]

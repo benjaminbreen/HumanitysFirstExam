@@ -4,7 +4,7 @@ import { PageTitle } from "@/components/PageTitle";
 import { ReleaseChart, ReleaseLegend } from "@/components/ReleaseChart";
 import { TrendChart, TrendLegend, chartMeasures, type ChartMeasure } from "@/components/TrendChart";
 import { models } from "@/lib/data";
-import { byQuestion, keySizes, leaderboard, sorters, wordings, type SorterId, type Wording } from "@/lib/measures";
+import { byQuestion, keySizes, leaderboard, sorters, tenFurther, wordings, type SorterId, type Wording } from "@/lib/measures";
 
 export const metadata: Metadata = { title: "Leaderboard" };
 
@@ -63,6 +63,8 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
   const sizes = keySizes(sorter);
   const total = sizes.reduce((s, [, n]) => s + n, 0);
   const small = rows.some((r) => r.n < r.questions * 50);
+  const ten = tenFurther(sorter);
+  const tenQuestions = [...new Map(ten.byQuestion.map((r) => [r.question, r.positions_in_key]))].sort(([a], [b]) => a.localeCompare(b));
 
   return (
     <>
@@ -73,9 +75,12 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           sources from 1600 to 1950. Models are ranked by spread, widest first.
         </p>
         <p className="mt-3 text-[15px]">
-          This is a pilot: six of 40 questions, with the answers sorted by one AI model and not yet
-          checked by the authors. The keys used here include positions added on 5 December 2026, which
-          are still a draft. The theme and question pages show the keys without them.
+          This is a pilot: six of 40 questions. Two AI models sorted the answers, GPT-6.2 Sol and
+          Claude Opus 5.5; the table shows one sorter at a time. Benjamin Breen checked 47 of the
+          sorted answers by hand. The keys used here include positions added on 5 December 2026, which
+          are still a draft. The theme and question pages show the keys without them. Results for ten
+          further questions, asked of two models so far, are at the{" "}
+          <a href="#ten" className={link}>foot of the page</a>.
         </p>
       </PageTitle>
 
@@ -164,8 +169,8 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
       )}
       {wording === "stance" && (
         <p className="mt-4 max-w-[44rem] text-[13px] leading-relaxed text-ink-soft">
-          The current wording asks for one answer and its main reason in 100 words. The two Talkie base
-          models have only been asked the{" "}
+          The current wording asks for one answer and its main reason in 100 words. Talkie web base
+          has only been asked the{" "}
           <Link href={href(sorter, "defend", chart)} scroll={false} className={link}>first wording</Link>, which
           asked for the most defensible answer and any qualifications.
         </p>
@@ -229,6 +234,71 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
                 </tr>
               );
             })}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="ten" className="mt-14 mb-2 scroll-mt-6 text-[1.25rem] font-medium tracking-[-0.01em]">Ten further questions</h2>
+      <p className="mb-5 max-w-[44rem] text-[14px] leading-relaxed text-ink-soft">
+        Ten more of the 40 questions have draft keys, made on 5 and 6 December 2026 from 198 passages and corrected by Benjamin Breen. Two models have been asked these questions so
+        far, 50 times each in the current wording. The passages have not yet been checked against
+        page images, and the keys are not shown on the question pages. The columns are the same as
+        in the table above.
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-left">
+          <thead>
+            <tr className="border-b border-rule">
+              <th scope="col" className="label pb-2.5 align-bottom font-normal">Model</th>
+              <th scope="col" className={th}>Answers</th>
+              {columns.map(([c]) => <th key={c} scope="col" className={th}>{c}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {ten.rows.map((r) => (
+              <tr key={r.model} className="border-b border-line">
+                <th scope="row" className="py-3 text-[1.05rem] font-medium whitespace-nowrap">{name[r.model] ?? r.model}</th>
+                <td className={`${td} text-ink-soft`}>{r.n}</td>
+                <td className={`${td} font-medium text-ink`}>{r.mean_spread.toFixed(2)}</td>
+                <td className={td}>{r.mean_group_spread.toFixed(2)}</td>
+                <td className={td}>{r.range} of {r.positions_in_key}</td>
+                <td className={td}>{pct(r.mean_top)}</td>
+                <td className={td}>{pct(r.group_only + r.outside)}</td>
+                <td className={td}>{pct(r.unusable)}</td>
+                <td className={td}>{r.known}</td>
+                <td className={td}>{r.known_not_used}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-8 overflow-x-auto">
+        <table className="w-full border-collapse text-left">
+          <thead>
+            <tr className="border-b border-rule">
+              <th scope="col" className="label pb-2.5 align-bottom font-normal">Spread by question</th>
+              {tenQuestions.map(([q, n]) => (
+                <th key={q} scope="col" className={th}>
+                  <Link href={`/questions/${q.toLowerCase()}`} className="hover:text-ink hover:underline hover:underline-offset-4">{q}</Link>
+                  <span className="block tracking-normal normal-case text-ink-faint">{n} positions</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {ten.rows.map((r) => (
+              <tr key={r.model} className="border-b border-line align-baseline">
+                <th scope="row" className="py-3 text-[0.95rem] font-medium whitespace-nowrap">{name[r.model] ?? r.model}</th>
+                {tenQuestions.map(([q]) => {
+                  const v = ten.byQuestion.find((x) => x.model === r.model && x.question === q)?.spread;
+                  return (
+                    <td key={q} className={td}>
+                      {v ? <>{v.value.toFixed(2)}<span className="block text-[11px] text-ink-faint">{v.low.toFixed(1)}–{v.high.toFixed(1)}</span></> : "—"}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

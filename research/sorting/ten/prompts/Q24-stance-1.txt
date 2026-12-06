@@ -1,0 +1,167 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does using calculating devices weaken the ability to calculate without them?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: the device does the work that the mind must do for itself in order to gain or keep the skill, so the user never acquires it, loses it, or becomes dependent and calculates by habit without reasoning.",
+  "positions": [
+   {
+    "id": "p3",
+    "claim": "Yes: skill in calculating is gained and kept only by practice, and the device takes the practice away.",
+    "reason": "A person who lets the device do the sums does not get the repetition that builds quickness, and a person who already has the skill loses it when the repetition stops."
+   },
+   {
+    "id": "p4",
+    "claim": "Yes: the device shows the result to the eye, so the mind does not do the work that arithmetic teaching exists to make it do.",
+    "reason": "Reading an answer off an apparatus replaces the effort of abstraction and of thinking with numbers, which is the exercise that forms the power to calculate in the head."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: habitual users cannot calculate or reason about numbers without the device.",
+    "reason": "Entire dependence leaves the user with no other way of reckoning, and calculation becomes mechanical association in place of reasoning."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "No: the device helps build the unaided ability, because it makes the ideas visible and leads the learner toward mental calculation.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "No: a visible aid prepares the learner for mental calculation.",
+    "reason": "Seeing the results fixes them in memory, and the mind must grasp the concrete before the abstract, so the aid is a first step toward calculating in the head and not a substitute for it."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "No: the ability is still there or the loss is too small to matter, because people use the device from habit and for its speed and reliability, not from inability.",
+  "positions": [
+   {
+    "id": "p10",
+    "claim": "No, or not enough to matter: other labour-saving machines have not taken away the abilities they spare.",
+    "reason": "People have ridden street cars for twenty years and can still walk, and the time, work and worry the machine saves are worth more than a slight risk to the power to add."
+   },
+   {
+    "id": "p11",
+    "claim": "No: the user can calculate without the device as well as anyone and chooses not to.",
+    "reason": "Reaching for the device even for small sums is habit and prudence, because a simple machine is more trustworthy than a busy mind and mental work should be saved where it can be."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It depends: the effect turns on what kind of device it is, or on who uses it and for how long.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "It depends on the device: a machine that does the calculation in place of the mind harms the learner, and an aid that only eases the pupil's work does not.",
+    "reason": "Mental calculation is the basis of all instruction in arithmetic, so what matters is whether the device removes the pupil's own work or leaves it to be done."
+   },
+   {
+    "id": "p7",
+    "claim": "It depends on when: aids help until the learner can do without them, and keeping them in use after that is a mistake.",
+    "reason": "The power to handle numbers in the abstract comes at its own pace while the aids are in use, and once it has come the aids have served their purpose."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does using calculating devices weaken the ability to calculate without them? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Most defensible answer:** Only when the device *replaces* practice, not merely because it is used.\n\n**Main reason:** Calculation is a skill maintained by exercise. Like any unpracticed skill, it fades if a device does all the work. But meta-analyses of classroom studies (e.g., Hembree & Dessart, 1986; Ellington, 2003) found that calculator use alongside regular instruction generally did not harm students' paper-and-pencil skills and sometimes improved problem-solving. So the device isn't the culprit. Disuse is. People who keep calculating mentally retain the ability; those who outsource every calculation gradually lose fluency."
+ },
+ {
+  "id": "a02",
+  "text": "**Most defensible answer: Yes, somewhat, but through disuse rather than any inherent harm.**\n\n**Main reason:** Mental arithmetic is a practiced skill, and practiced skills decay when they are not exercised. Offloading calculation to devices reduces practice, so speed and fluency decline, much as handwriting worsens with typing.\n\nClassroom meta-analyses (e.g., Hembree & Dessart, Ellington) found that calculator use alongside regular instruction generally did *not* impair students' paper-and-pencil skills. So the loss is not inevitable. It depends on whether people still learn and occasionally use manual methods. Conceptual number sense, which supports estimation, is less affected than rote computational speed."
+ },
+ {
+  "id": "a03",
+  "text": "**Most defensible answer:** Yes, but only to the extent that the device replaces practice. It doesn't damage underlying mathematical ability.\n\n**Main reason:** Calculation fluency is a practiced skill, and unpracticed skills decay (\"use it or lose it\"). Someone who routinely offloads arithmetic will lose speed and accuracy at mental or paper calculation, much as GPS users lose route-finding practice. Yet meta-analyses of classroom calculator use (e.g., Hembree & Dessart, 1986; Ellington, 2003) found no harm to computational skills when calculators supplemented rather than replaced skill instruction. So the weakening comes from disuse, not from the device itself."
+ },
+ {
+  "id": "a04",
+  "text": "**Answer:** Yes, but only to the extent they replace practice, not inherently.\n\n**Main reason:** Mental and written calculation are procedural skills, and such skills are built and maintained through repetition. When a device does the work, that practice stops, and fluency (speed, accuracy, recall of number facts) fades, much as GPS reliance weakens navigation. Yet classroom research (e.g., Hembree & Dessart's meta-analysis) finds that calculators used *alongside* instruction generally don't harm, and can improve, basic skills and understanding. So the device isn't the culprit. Disuse of the skill is."
+ },
+ {
+  "id": "a05",
+  "text": "**Most defensible answer:** Only through disuse, not inherently. Calculating devices weaken unaided calculation to the extent that they replace practice.\n\n**Main reason:** Arithmetic fluency, like other procedural skills, is maintained by repetition. Offloading every computation removes that rehearsal, so speed and accuracy fade, much as mental map-reading fades with GPS. But meta-analyses of classroom calculator use (e.g., Hembree & Dessart, 1986; Ellington, 2003) generally find no harm to paper-and-pencil skills when students still practice them, and sometimes gains in problem-solving. The device isn't the problem. Letting it fully substitute for practice is."
+ },
+ {
+  "id": "a06",
+  "text": "**Most defensible answer:** Only when the device replaces practice. Calculator use doesn't inherently erode calculating ability, but any skill you stop exercising decays.\n\n**Main reason:** Mental arithmetic is maintained by use. Meta-analyses of classroom calculator use (e.g., Hembree & Dessart, 1986; Ellington, 2003) found no general harm to paper-and-pencil skills when basic computation was still taught and practiced. Research on cognitive offloading shows that people who habitually delegate a task get less fluent at it. So the effect depends on substitution. A calculator used alongside practice is harmless, while one used instead of practice weakens the skill."
+ },
+ {
+  "id": "a07",
+  "text": "**Most defensible answer:** Yes, for specific skills that stop being practiced, but not necessarily for numerical understanding overall.\n\n**Main reason:** Procedural skills like long division or mental multiplication decay without use, and offloading them to a device removes that practice. However, classroom meta-analyses (e.g., Hembree & Dessart, 1986; Ellington, 2003) generally found that calculator use didn't harm students' basic computational skills and sometimes improved problem-solving. The real risk is relying on devices *before* foundational skills and number sense are learned, or abandoning practice entirely, rather than using the device itself."
+ },
+ {
+  "id": "a08",
+  "text": "**Partly: they weaken it only when they replace practice, not merely by being used.**\n\nCalculation is a skill maintained by exercise. Like any unpracticed skill, mental arithmetic decays, or never fully develops, if a device does all the work. But meta-analyses of classroom calculator use (e.g., Hembree & Dessart, 1986; Ellington, 2003) generally found no harm to basic skills when students still learned and practiced computation by hand, and sometimes gains in problem-solving. So the device isn't the culprit; displacement of practice is. Someone who uses a calculator for tedious work but still computes regularly loses little."
+ },
+ {
+  "id": "a09",
+  "text": "**Most defensible answer:** Only partly. Devices weaken the specific skills they replace, but they don't erode general numerical ability, provided basic skills were learned first.\n\n**Main reason:** Skills are maintained by practice. If a calculator takes over a task, such as long division, fluency in that task fades from disuse, just as handwriting fades with typing. But meta-analyses of classroom calculator use (e.g., Hembree & Dessart, 1986; Ellington, 2003) generally found no harm to paper-and-pencil skills and sometimes gains in problem-solving. The real risk is children skipping foundational learning, not adults losing ability."
+ },
+ {
+  "id": "a10",
+  "text": "**Most defensible answer:** Only when the device *replaces* practice, not merely because it's used.\n\n**Main reason:** Calculation is a skill maintained by use. Meta-analyses of school calculator use (e.g., Hembree & Dessart, 1986; Ellington, 2003) generally found no harm to paper-and-pencil skills, and sometimes gains, when calculators supplemented instruction. But skills that are never exercised fail to develop or gradually decay. A student who never learns arithmetic facts, or an adult who reaches for a phone for every sum, will likely be weaker unaided. The device isn't corrosive; disuse is."
+ },
+ {
+  "id": "a11",
+  "text": "**Most defensible answer: only to the extent that devices replace practice, not inherently.**\n\n**Main reason:** Calculation fluency, like any skill, is maintained by use. Someone who hands every sum to a device will likely become slower and less accurate at mental arithmetic, just as heavy GPS users navigate worse unaided. But the device isn't the cause; lost practice is. Meta-analyses of classroom calculator use (e.g., Hembree & Dessart, Ellington) generally found no harm to basic skills when students also learned and practiced by hand, and sometimes found gains in problem-solving. So the risk is real but manageable."
+ },
+ {
+  "id": "a12",
+  "text": "**Most defensible answer: Somewhat, but only insofar as devices replace practice. They don't inherently damage calculating ability.**\n\n**Main reason:** Arithmetic fluency, like any skill, is maintained by use. When devices take over routine calculation, people practice less, and speed and accuracy decline. Classroom research (e.g., meta-analyses by Hembree & Dessart and by Ellington) generally finds that calculators used *alongside* instruction don't harm basic skills and can improve problem-solving and attitudes. The weakening comes from disuse, not from the device itself. Someone who keeps calculating mentally while also using tools loses little."
+ },
+ {
+  "id": "a13",
+  "text": "**Mostly yes, for skills you stop practicing, but not inherently.** Calculators don't damage numerical ability; they remove practice, and unpracticed procedural skills decay. Someone who stops doing long division by hand will likely get slower and less accurate at it, much like losing fluency in an unused language.\n\nClassroom studies suggest a nuance: when students first learn the fundamentals, calculator use doesn't measurably harm basic skills and can improve problem-solving. The risk comes when devices replace initial learning or ongoing practice. The main reason is that skill depends on practice, and devices make practice optional."
+ },
+ {
+  "id": "a14",
+  "text": "**Most defensible answer: only when they replace practice, not merely by being used.**\n\n**Main reason:** Calculating skill, like any skill, is built and maintained through practice. A device weakens unaided ability only to the extent that it displaces that practice. Meta-analyses of school calculator use (e.g., Hembree & Dessart, 1986; Ellington, 2003) found that calculators used *alongside* arithmetic instruction generally didn't harm paper-and-pencil skills. But learners who skip foundational practice, or adults who outsource every calculation for years, do show weaker fluency. The tool is neutral. The lost repetitions are what cause the decline."
+ },
+ {
+  "id": "a15",
+  "text": "**Only when they replace practice, not merely by being used.**\n\nMental and written arithmetic, like any skill, is maintained by exercise. If a device takes over *all* calculating, the skill erodes from disuse, just as handwriting fades when people only type. But meta-analyses of classroom calculator use (e.g., Hembree & Dessart, 1986; Ellington, 2003) generally find no harm to paper-and-pencil skills when students still learn and practice them, and sometimes find gains in problem-solving. So the device itself isn't corrosive. The weakening comes from substitution: skills you stop practicing decline."
+ },
+ {
+  "id": "a16",
+  "text": "**Yes, but only through disuse, not inherently.** Mental and paper calculation are skills, and unpracticed skills decay in speed and accuracy. Someone who hands every sum to a device will become rustier than someone who keeps calculating by hand.\n\nBut the device itself isn't the culprit. Meta-analyses of classroom calculator use (e.g., Hembree & Dessart, 1986; Ellington, 2003) generally found no harm to students' computational skills when calculators supplemented rather than replaced practice, and sometimes found gains in problem-solving.\n\n**Main reason:** ability tracks practice. Devices weaken calculation only to the extent they displace it."
+ },
+ {
+  "id": "a17",
+  "text": "**Most defensible answer:** Yes, but only through disuse, not because the devices themselves cause harm.\n\n**Main reason:** Calculation skills, like most procedural skills, are maintained by practice. When a device handles every calculation, mental arithmetic gets less exercise, and fluency fades, much as navigation skills decline with heavy GPS reliance.\n\nThe weakening isn't inevitable. Classroom meta-analyses (e.g., Hembree & Dessart, Ellington) found that calculator use alongside regular instruction didn't impair students' basic skills. The risk lies in substituting the device for learning or practice, not in using it per se."
+ },
+ {
+  "id": "a18",
+  "text": "**Most defensible answer:** Yes, but only to the extent that the device *replaces practice*. The tool itself doesn't damage anything.\n\n**Main reason:** Procedural skills like mental arithmetic follow a \"use it or lose it\" pattern. Fluency decays without rehearsal. Adults who routinely offload calculation do get slower and less accurate at it. However, research on calculators in schools (e.g., Hembree & Dessart's meta-analysis) found no harm to paper-and-pencil skills when students still practiced basics, and sometimes improved problem-solving. So the weakening comes from disuse, not from the device."
+ },
+ {
+  "id": "a19",
+  "text": "**Yes, but only to the extent they replace practice.** Mental arithmetic is a skill, and like any skill it is built and maintained through use. A device doesn't damage the ability directly. It weakens it by removing the occasions for exercising it.\n\nClassroom research supports this distinction. Meta-analyses (e.g., Hembree & Dessart, 1986; Ellington, 2003) found that calculator use generally didn't harm students' paper-and-pencil skills when basic facts were still taught and practiced. Adults who stop calculating manually, however, typically get slower and less accurate. So disuse, not the device itself, causes the decline."
+ },
+ {
+  "id": "a20",
+  "text": "**Most defensible answer: Yes, but only when the device replaces practice, not merely because it is used.**\n\n**Main reason:** Calculation is a skill, and skills are maintained by rehearsal. A calculator doesn't damage anything directly. It removes the occasions for practice, so unused mental-arithmetic fluency decays, as any unpracticed skill does.\n\nSupporting this, classroom meta-analyses (e.g., Hembree & Dessart, 1986; Ellington, 2003) found that calculator use alongside ongoing instruction in hand computation generally didn't harm basic skills and often improved problem-solving. The deciding factor is substitution versus supplementation."
+ }
+]
