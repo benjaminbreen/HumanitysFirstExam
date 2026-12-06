@@ -632,3 +632,10 @@ as outside the sources: it is shown under the group's answer (yes, no or
 other) in a row named "For a reason not in the sources". A new page,
 `/questions/<id>/answers`, lists every model answer in full with the row the
 sorter put it in (`data/answers/`).
+
+The same day Ben set a stricter rule for yes and no (in the method under
+"Yes, no or neither"). The Q14 draft key's four conditional positions were
+changed from neither to no, after the Opus 5.5 and Sol answers had been read.
+The measures and site data were rebuilt. The share of answers that take a
+side rose: on the ten further questions under Sol's sorting, from 0.80 to
+0.94 for Opus 5.5 and from 0.81 to 0.93 for Sol.

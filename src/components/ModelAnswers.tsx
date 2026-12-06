@@ -301,6 +301,7 @@ export function ModelAnswers({ q, mode, href, all }: { q: QuestionResult; mode: 
       <p className="mt-6 max-w-[44rem] text-[13px] leading-relaxed text-ink-soft">
         Positions are the distinct answers, each with its reason, found in writing of 1600&ndash;1950. The short names are ours; open a row for the full claim and its source.
         † Talkie web base is from an earlier run: 20 answers at temperature 0.7, in the first prompt wording. Dot area is the share of a model&rsquo;s answers, so runs of different sizes compare.
+        The pies count an answer that opens with a plain yes or no as that answer, even when its reason matches a position listed under {q.labels.other}.
       </p>
     </div>
   );

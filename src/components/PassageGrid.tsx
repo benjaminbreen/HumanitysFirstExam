@@ -9,10 +9,10 @@ const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2
 const name = Object.fromEntries(resultModels.map((m) => [m.id, m.name]));
 
 const kinds = [
-  { key: "frontier", label: "Frontier models give it" },
-  { key: "talkie", label: "Only Talkie gives it" },
-  { key: "none", label: "No model gives it" },
-  { key: "empty", label: "Not asked yet" },
+  { key: "frontier", label: "Today’s frontier models" },
+  { key: "talkie", label: "Only Talkie, trained on pre-1931 text" },
+  { key: "none", label: "No model" },
+  { key: "empty", label: "Question not asked yet" },
 ] as const;
 type Kind = (typeof kinds)[number]["key"];
 type Item = { q: string; author: string; title: string; year: number | string | null; kind: Kind; answer: string };
@@ -48,7 +48,7 @@ export function PassageGrid() {
   return (
     <figure className="passage-grid m-0 w-full max-w-[27rem]">
       <PassageTip>
-        <div className="grid grid-cols-[repeat(auto-fill,9px)] gap-[3px]">
+        <div className="grid grid-cols-[repeat(auto-fill,12px)] gap-[4px]">
           {all.map((it, i) => {
             const q = questionById_(it.q);
             return (
@@ -60,14 +60,17 @@ export function PassageGrid() {
                 data-w={`${it.author}, ${it.title}`}
                 data-a={it.answer}
                 aria-label={`${it.author}, ${it.title}, ${yearText(it.year)}. ${it.answer}`}
-                className="block size-[9px] rounded-[1px] outline-offset-1 hover:outline-[1.5px] hover:outline-ink focus-visible:outline-[1.5px] focus-visible:outline-ink"
+                className="block size-[12px] rounded-[1.5px] outline-offset-1 hover:outline-[1.5px] hover:outline-ink focus-visible:outline-[1.5px] focus-visible:outline-ink"
                 style={{ background: `var(--grid-${it.kind})` }}
               />
             );
           })}
         </div>
       </PassageTip>
-      <ul className="mt-5 grid gap-1 font-mono text-[12px] text-ink-soft">
+      <p className="mt-5 text-[13.5px] leading-snug text-ink">
+        Each square is a passage from the sources. Who gave the same answer?
+      </p>
+      <ul className="mt-2.5 grid gap-1 font-mono text-[12px] text-ink-soft">
         {kinds.map((k) => (
           <li key={k.key} data-legend={k.key} className="flex cursor-default items-center gap-2.5 whitespace-nowrap">
             <span aria-hidden className="inline-block size-2.5 rounded-[1px]" style={{ background: `var(--grid-${k.key})` }} />
@@ -77,7 +80,7 @@ export function PassageGrid() {
         ))}
       </ul>
       <figcaption className="mt-3 text-[12.5px] leading-snug text-ink-faint">
-        Each square is a passage. Its colour shows whether any model, asked the question 50 times, gives the same answer. Ten of the 16 questions asked have so far gone to two models only.
+        Each model was asked each question 50 times. Ten of the 16 questions asked have so far gone to two models only.
       </figcaption>
     </figure>
   );

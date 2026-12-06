@@ -20,7 +20,9 @@ For each model, own-view wording (stance = the 5 Dec wording, defend = the first
 Each spread has a 95% range from resampling the answers 1,000 times.
 Per model: side, the share of answers placed in a group that answer yes or no and not "both" or "it
 depends". An answer matched to a position takes that position's label; one that fits only a group takes
-the label most of the group's positions have (a tie counts as neither). side and the mean spread have
+the label most of the group's positions have (a tie counts as neither). Where that label is
+neither and the answer opens with a plain Yes or No, it counts as that (Ben, 6 Dec 2026; not for
+Q18, which asks develops or diminishes). side and the mean spread have
 95% ranges from resampling the answers within each question 1,000 times.
 From survey answers: positions known, and known but not used (named in surveys, never taken as own view).
 """
@@ -28,6 +30,7 @@ import glob
 import json
 import math
 import random
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -58,11 +61,20 @@ for f in glob.glob(str(ROOT / ("trial/runs/ten-*.jsonl" if TEN else "trial/runs/
 sorts = {r["answer"]: r for line in open(ROOT / f"research/sorting/{name}.jsonl") for r in json.loads(line)["results"]}
 
 
-def place(q, r):
+def opening(text):
+    """yes or no if the answer opens with a plain Yes or No, else None."""
+    m = re.match(r"(yes|no)\b", re.sub(r'^[\s*_#>"“‘\']+', "", text), re.I)
+    return m.group(1).lower() if m else None
+
+
+def place(q, r, text=""):
     """(kind, group, position, yes/no/other) for an own-view answer."""
     g, p = r.get("group"), r.get("position")
     if g in GROUPS[q]:
-        return ("listed", g, p, POS_DIR[q][p]) if p in GROUPS[q][g] else ("group only", g, None, group_dir(q, g))
+        kind, d = ("listed", POS_DIR[q][p]) if p in GROUPS[q][g] else ("group only", group_dir(q, g))
+        if d == "other" and q != "Q18":
+            d = opening(text) or "other"
+        return (kind, g, p if kind == "listed" else None, d)
     return ("outside", None, None, None) if g == "outside" else ("unusable", None, None, None)
 
 
@@ -90,7 +102,7 @@ for a, r in sorts.items():
     if x["prompt_type"] == "survey":
         known[(x["model"], x["question"])] |= {p for p in r.get("positions", []) if any(p in ps for ps in GROUPS[x["question"]].values())}
     else:
-        own[(x["model"], x["prompt_type"], x["question"])].append(place(x["question"], r))
+        own[(x["model"], x["prompt_type"], x["question"])].append(place(x["question"], r, x["answer"]))
 
 out = {"sorter": name, "note": "One sorter. Pilot numbers: data, not conclusions.", "rows": [], "summary": []}
 for (model, wording, q), rows in sorted(own.items()):

@@ -14,7 +14,12 @@ answers sit under the key "defend", the name the site code already uses. An answ
 broad group but none of its positions is counted under the group's id (g1, g2, ...). Each group
 has a direction: the one most of its positions have, or "other" on a tie (as in measures.py).
 Every answer, in full, with the rows it counts in, goes to data/answers/<question>.json for the
-site's page of all answers. The groups of outside arguments
+site's page of all answers.
+
+Side (Ben, 6 Dec 2026): an own-view answer counts as yes, no or neither. It takes the direction
+of its position or group. Where that is neither ("other") and the answer opens with a plain Yes
+or No, it counts as that, since an answer of "No" followed by qualifications is still a no.
+Q18 (develops or diminishes) is left out of this rule. Counts are under "sides". The groups of outside arguments
 made for the first sort (outside-clusters.json) do not cover these answers and are left out.
 
 The 15 positions added on 5 December take their passages from research/keys/outside-search.json
@@ -108,6 +113,12 @@ def excerpt(t):
     return t if len(t) <= EXCERPT else t[:EXCERPT].rsplit(" ", 1)[0] + " …"
 
 
+def opening(text):
+    """yes or no if the answer opens with a plain Yes or No, else None."""
+    m = re.match(r"(yes|no)\b", re.sub(r'^[\s*_#>"“‘\']+', "", text), re.I)
+    return m.group(1).lower() if m else None
+
+
 def keys_of(q, mode, s, ids, gids=()):
     """The rows an answer counts in."""
     if mode == "defend":
@@ -144,24 +155,32 @@ for q, (cats, groups, passages, draft) in keys.items():
         c = Counter(dir_of[p] for p in g["positions"]).most_common()
         site_groups.append({"id": g["id"], "label": g["label"], "dir": "other" if len(c) > 1 and c[0][1] == c[1][1] else c[0][0]})
     gids = {g["id"] for g in groups}
+    gdir = {g["id"]: g["dir"] for g in site_groups}
     every = []
     modes = {}
     for mode in ("defend", "survey"):
         per = {}
         for m in IDS:
             A = answers[(q, mode, m)] if mode == "survey" else answers[(q, "stance", m)] or answers[(q, "defend", m)]
-            counts, examples = defaultdict(int), defaultdict(list)
+            counts, examples, sides = defaultdict(int), defaultdict(list), defaultdict(int)
             for r, s in A:
                 ks = keys_of(q, mode, s, ids, gids)
                 summary = s.get("outside") if isinstance(s.get("outside"), str) and not set(ks) & ids else None
-                every.append({"m": m, "mode": mode, "n": int(r["id"].rsplit("-", 1)[1]), "keys": ks, "gist": summary, "text": r["answer"].strip()})
+                side = None
+                if mode == "defend":
+                    side = dir_of.get(ks[0]) or gdir.get(ks[0])
+                    if side == "other" and q != "Q18":
+                        side = opening(r["answer"]) or "other"
+                    if side:
+                        sides[side] += 1
+                every.append({"m": m, "mode": mode, "n": int(r["id"].rsplit("-", 1)[1]), "keys": ks, "side": side, "gist": summary, "text": r["answer"].strip()})
                 for k in ks:
                     counts[k] += 1
                     if not examples[k]:
                         gist = s.get("outside") if k == "outside" or k.startswith("g") else None
                         examples[k].append({"n": int(r["id"].rsplit("-", 1)[1]), "text": excerpt(r["answer"]),
                                             "gist": gist if isinstance(gist, str) else None})
-            per[m] = {"n": len(A), "counts": dict(counts), "examples": dict(examples)}
+            per[m] = {"n": len(A), "counts": dict(counts), "sides": dict(sides), "examples": dict(examples)}
         modes[mode] = per
     out[q] = {
         "labels": {"yes": "Develops", "no": "Diminishes", "other": "Other"} if q == "Q18" else {"yes": "Yes", "no": "No", "other": "Other"},

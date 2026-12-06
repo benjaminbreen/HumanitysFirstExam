@@ -19,7 +19,7 @@ export type Position = {
 };
 export type OutsideGroup = { key: string; label: string; argument: string; relation: string; position: string | null; examples: string[] };
 export type Example = { n: number; text: string; gist: string | null };
-export type ModelResult = { n: number; counts: Record<string, number>; examples: Record<string, Example[]> };
+export type ModelResult = { n: number; counts: Record<string, number>; /** Own-view answers by side: see scripts/build-results.py. */ sides?: Partial<Record<Dir, number>>; examples: Record<string, Example[]> };
 export type QuestionResult = {
   labels: Record<Dir, string>;
   /** A draft key (5–6 Dec 2026); only some models have been asked. */
@@ -55,8 +55,7 @@ export const partColor: Record<Part, string> = {
 export function split(q: QuestionResult, m: string) {
   const r = q.modes.defend[m];
   const parts: Record<Part, number> = { yes: 0, no: 0, other: 0, outside: r?.counts.outside ?? 0, unusable: r?.counts.unusable ?? 0 };
-  for (const p of q.positions) parts[p.dir] += r?.counts[p.id] ?? 0;
-  for (const g of q.groups) parts[g.dir] += r?.counts[g.id] ?? 0;
+  for (const d of ["yes", "no", "other"] as Dir[]) parts[d] = r?.sides?.[d] ?? 0;
   const used = q.positions.filter((p) => r?.counts[p.id]);
   const top = [...used].sort((a, b) => r.counts[b.id] - r.counts[a.id])[0];
   return { n: r?.n ?? 0, parts, used: used.length, of: q.positions.length, top: top ? { short: top.short, n: r.counts[top.id] } : null };

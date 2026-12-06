@@ -161,6 +161,17 @@ alone is not enough.
 The sorter sorts on the answer the text states and its main reason, and
 ignores qualifications added after it (Ben, 5 December 2026).
 
+**Yes, no or neither (Ben, 6 December 2026).** Each own-view answer is counted
+as yes, no or neither. It takes the label of the position or group it was
+sorted into. Where that label is neither and the answer opens with a plain
+"Yes" or "No", it counts as that: an answer of "No" followed by
+qualifications is still a no. The scripts apply this from the answer's first
+word (`scripts/measures.py`, `scripts/build-results.py`). Q18, which asks
+"develops or diminishes", is left out. In a key, a conditional position
+counts as yes or no where the question's wording makes it one: Q14 asks
+whether subordination follows necessarily, so "it depends on what people do"
+is a no there.
+
 **Revised keys and two-step sorting (Ben, 5 December 2026).** The first sort
 used the 3 December keys and the rule above, and put many answers outside the
 key. Ben's check of 20 answers found both sorters too strict: in all 13 cases
