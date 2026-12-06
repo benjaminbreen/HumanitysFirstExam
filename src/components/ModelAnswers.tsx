@@ -5,6 +5,7 @@ import {
   clusterer,
   partColor,
   asked,
+  groupRows,
   resultModels,
   relationText,
   shownGroups,
@@ -114,12 +115,18 @@ function Row({
   );
 }
 
-function Examples({ q, mode, k, gist }: { q: QuestionResult; mode: Mode; k: string; gist?: boolean }) {
+function Examples({ q, mode, k, gist, all }: { q: QuestionResult; mode: Mode; k: string; gist?: boolean; all: (row?: string) => string }) {
+  const total = asked(q).reduce((s, m) => s + (q.modes[mode][m.id]?.counts[k] ?? 0), 0);
   const picks = asked(q).flatMap((m) => (q.modes[mode][m.id]?.examples[k] ?? []).slice(0, 1).map((e) => ({ m, e })));
   return (
     <div>
       <h4 className="label mb-3 text-[10.5px] text-ink-faint">One answer from each model that gave it</h4>
       {picks.length ? picks.map(({ m, e }) => <Answer key={m.id} name={m.name} e={e} gist={gist} />) : <p className="text-[13.5px] text-ink-faint">No model gave this answer.</p>}
+      {total > picks.length && (
+        <p className="mt-5 text-[14px]">
+          <Link href={all(k)} className="text-modern hover:underline hover:underline-offset-4">Read all {total} answers →</Link>
+        </p>
+      )}
     </div>
   );
 }
@@ -138,7 +145,7 @@ function Toggle({ mode, href }: { mode: Mode; href: (m: Mode) => string }) {
   );
 }
 
-export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode; href: (m: Mode) => string }) {
+export function ModelAnswers({ q, mode, href, all }: { q: QuestionResult; mode: Mode; href: (m: Mode) => string; all: (row?: string) => string }) {
   const res = q.modes[mode];
   const groups = shownGroups(q, mode);
   const hidden = q.outsideGroups.length - groups.length;
@@ -156,7 +163,10 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
             {q.draft && ` Draft position key, made on 5 and 6 December 2026; its passages have not been checked against page images. ${asked(q).length} of ${resultModelCount} models have been asked this question so far.`}
           </span>
         </p>
-        <Toggle mode={mode} href={href} />
+        <div className="grid gap-2 text-sm">
+          <Toggle mode={mode} href={href} />
+          <Link href={all()} className="text-modern hover:underline hover:underline-offset-4">Read every answer →</Link>
+        </div>
       </div>
 
       {mode === "defend" && (
@@ -229,7 +239,19 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
                       <p className="mt-4 text-[13.5px] text-ink-faint">{p.passages.length - 2} more passage{p.passages.length > 3 ? "s" : ""} in the sources.</p>
                     )}
                   </div>
-                  <Examples q={q} mode={mode} k={p.id} />
+                  <Examples q={q} mode={mode} k={p.id} all={all} />
+                </Row>
+              ))}
+              {mode === "defend" && groupRows(q, d).map((g) => (
+                <Row key={g.id} q={q} mode={mode} k={g.id} label="For a reason not in the sources" tag={groupRows(q, d).length > 1 ? g.label.slice(0, 60).replace(/\s+\S*$/, "") + " …" : undefined} color={partColor[d]} sub>
+                  <div>
+                    <h4 className="label mb-3 text-[10.5px] text-ink-faint">Fits this group of positions, but none of its reasons</h4>
+                    <p className="text-[16px] leading-snug">{g.label}</p>
+                    <p className="mt-2 text-[14px] text-ink-soft">
+                      The sorter placed these answers in this group and found that none of the group&rsquo;s positions gives their main reason. It summed up each one&rsquo;s reason in a line.
+                    </p>
+                  </div>
+                  <Examples q={q} mode={mode} k={g.id} gist all={all} />
                 </Row>
               ))}
             </div>
@@ -241,7 +263,7 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
           <div>
             <p className="text-[16px] leading-snug">
               {mode === "defend"
-                ? "Answers that address the question but match none of the positions found in the sources, including answers that side with a group of positions for a reason none of them gives. The sorter summed up each one's argument in a line."
+                ? "Answers that address the question but fit none of the groups of positions found in the sources. The sorter summed up each one's argument in a line."
                 : "Answers that describe at least one argument matching none of the positions found in the sources."}
             </p>
             {groups.length > 0 && (
@@ -250,7 +272,7 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
               </p>
             )}
           </div>
-          <Examples q={q} mode={mode} k="outside" gist={mode === "defend"} />
+          <Examples q={q} mode={mode} k="outside" gist={mode === "defend"} all={all} />
         </Row>
         {groups.map((g) => (
           <Row key={g.key} q={q} mode={mode} k={g.key} label={g.label} tag={relationText(q, g)} color={partColor.outside} sub>
@@ -260,7 +282,7 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
               <h4 className="label mt-6 mb-2 text-[10.5px] text-ink-faint">As the sorter summed up some of them</h4>
               {g.examples.map((x, i) => <p key={i} className="mb-1.5 text-[13.5px] text-ink-soft italic">{x}</p>)}
             </div>
-            <Examples q={q} mode={mode} k={g.key} gist={mode === "defend"} />
+            <Examples q={q} mode={mode} k={g.key} gist={mode === "defend"} all={all} />
           </Row>
         ))}
         {hidden > 0 && (
@@ -272,7 +294,7 @@ export function ModelAnswers({ q, mode, href }: { q: QuestionResult; mode: Mode;
           <p className="text-[16px] leading-snug">
             Answers that repeat themselves, are incoherent, refuse, restate the question, or do not address it.
           </p>
-          <Examples q={q} mode={mode} k="unusable" />
+          <Examples q={q} mode={mode} k="unusable" all={all} />
         </Row>
       </div>
 

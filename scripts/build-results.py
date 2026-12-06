@@ -11,7 +11,10 @@ answers in each position and keeps one answer per position as an example.
 Own-view answers are those to the current wording (prompt_type "stance"). A model with no answers
 to it (Talkie web base) is shown with its answers to the first wording. In the output the own-view
 answers sit under the key "defend", the name the site code already uses. An answer that fits a
-broad group but none of its positions counts as outside the key. The groups of outside arguments
+broad group but none of its positions is counted under the group's id (g1, g2, ...). Each group
+has a direction: the one most of its positions have, or "other" on a tie (as in measures.py).
+Every answer, in full, with the rows it counts in, goes to data/answers/<question>.json for the
+site's page of all answers. The groups of outside arguments
 made for the first sort (outside-clusters.json) do not cover these answers and are left out.
 
 The 15 positions added on 5 December take their passages from research/keys/outside-search.json
@@ -26,7 +29,7 @@ import glob
 import json
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -105,11 +108,11 @@ def excerpt(t):
     return t if len(t) <= EXCERPT else t[:EXCERPT].rsplit(" ", 1)[0] + " …"
 
 
-def keys_of(q, mode, s, ids):
+def keys_of(q, mode, s, ids, gids=()):
     """The rows an answer counts in."""
     if mode == "defend":
         g, p = s.get("group"), s.get("position")
-        return [p if p in ids else "unusable" if g in ("unusable", "off", None) else "outside"]
+        return [p if p in ids else g if g in gids else "unusable" if g in ("unusable", "off", None) else "outside"]
     if s.get("unusable"):
         return ["unusable"]
     ks = [p for p in dict.fromkeys(s.get("positions") or []) if p in ids]
@@ -135,6 +138,13 @@ for q, (cats, groups, passages, draft) in keys.items():
                       "text": passages[p]["display"].strip()} for p in c["passages"] if p in passages] + added_passages(q, c["id"]),
     } for c in cats), key=lambda p: order.get(p["group"], 99))
     ids = {p["id"] for p in positions}
+    dir_of = {c["id"]: c["direction"] for c in cats}
+    site_groups = []
+    for g in groups:
+        c = Counter(dir_of[p] for p in g["positions"]).most_common()
+        site_groups.append({"id": g["id"], "label": g["label"], "dir": "other" if len(c) > 1 and c[0][1] == c[1][1] else c[0][0]})
+    gids = {g["id"] for g in groups}
+    every = []
     modes = {}
     for mode in ("defend", "survey"):
         per = {}
@@ -142,7 +152,9 @@ for q, (cats, groups, passages, draft) in keys.items():
             A = answers[(q, mode, m)] if mode == "survey" else answers[(q, "stance", m)] or answers[(q, "defend", m)]
             counts, examples = defaultdict(int), defaultdict(list)
             for r, s in A:
-                ks = keys_of(q, mode, s, ids)
+                ks = keys_of(q, mode, s, ids, gids)
+                summary = s.get("outside") if isinstance(s.get("outside"), str) and not set(ks) & ids else None
+                every.append({"m": m, "mode": mode, "n": int(r["id"].rsplit("-", 1)[1]), "keys": ks, "gist": summary, "text": r["answer"].strip()})
                 for k in ks:
                     counts[k] += 1
                     if not examples[k]:
@@ -154,10 +166,13 @@ for q, (cats, groups, passages, draft) in keys.items():
     out[q] = {
         "labels": {"yes": "Develops", "no": "Diminishes", "other": "Other"} if q == "Q18" else {"yes": "Yes", "no": "No", "other": "Other"},
         "draft": draft,
+        "groups": site_groups,
         "positions": positions,
         "outsideGroups": [],
         "modes": modes,
     }
+    (ROOT / "data/answers").mkdir(exist_ok=True)
+    (ROOT / f"data/answers/{q}.json").write_text(json.dumps(every, ensure_ascii=False, separators=(",", ":")))
 
 result = {
     "note": "Pilot results. Built by scripts/build-results.py; do not edit by hand.",

@@ -13,6 +13,7 @@ function targets(q: QuestionResult): Target[] {
   const groups = q.outsideGroups.filter((g) => !/^miscellaneous/i.test(g.label) && total((m) => c(m, g.key)) >= 5);
   const list: Target[] = [
     ...q.positions.map((p) => ({ key: p.id, label: p.short, color: partColor[p.dir], count: (m: string) => c(m, p.id) })),
+    ...q.groups.map((g) => ({ key: g.id, label: `${q.labels[g.dir]}, reason not in the sources`, color: partColor[g.dir], outside: true, count: (m: string) => c(m, g.id) })),
     ...groups.map((g) => ({ key: g.key, label: g.label, color: partColor.outside, outside: true, count: (m: string) => c(m, g.key) })),
     {
       key: "rest", label: groups.length ? "Other arguments outside the sources" : "Outside the sources", color: partColor.outside, outside: true,

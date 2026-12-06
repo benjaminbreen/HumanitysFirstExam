@@ -86,7 +86,8 @@ export default async function QuestionPage({ params, searchParams }: PageProps<"
 
       {results && (
         <Section title="Model answers">
-          <ModelAnswers q={results} mode={mode} href={(m) => (m === "survey" ? `/questions/${q.slug}?prompt=survey` : `/questions/${q.slug}`)} />
+          <ModelAnswers q={results} mode={mode} href={(m) => (m === "survey" ? `/questions/${q.slug}?prompt=survey` : `/questions/${q.slug}`)}
+            all={(row) => `/questions/${q.slug}/answers?${new URLSearchParams({ ...(mode === "survey" ? { prompt: "survey" } : {}), ...(row ? { row } : {}) })}`.replace(/\?$/, "")} />
         </Section>
       )}
 

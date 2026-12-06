@@ -24,6 +24,8 @@ export type QuestionResult = {
   labels: Record<Dir, string>;
   /** A draft key (5–6 Dec 2026); only some models have been asked. */
   draft: boolean;
+  /** Broad groups of positions. An own-view answer that fits a group but none of its positions is counted under the group id. */
+  groups: { id: string; label: string; dir: Dir }[];
   positions: Position[];
   outsideGroups: OutsideGroup[];
   modes: Record<Mode, Record<string, ModelResult>>;
@@ -54,9 +56,22 @@ export function split(q: QuestionResult, m: string) {
   const r = q.modes.defend[m];
   const parts: Record<Part, number> = { yes: 0, no: 0, other: 0, outside: r?.counts.outside ?? 0, unusable: r?.counts.unusable ?? 0 };
   for (const p of q.positions) parts[p.dir] += r?.counts[p.id] ?? 0;
+  for (const g of q.groups) parts[g.dir] += r?.counts[g.id] ?? 0;
   const used = q.positions.filter((p) => r?.counts[p.id]);
   const top = [...used].sort((a, b) => r.counts[b.id] - r.counts[a.id])[0];
   return { n: r?.n ?? 0, parts, used: used.length, of: q.positions.length, top: top ? { short: top.short, n: r.counts[top.id] } : null };
+}
+
+/** Groups that some model answered into without giving any of their positions' reasons. */
+export const groupRows = (q: QuestionResult, d: Dir) =>
+  q.groups.filter((g) => g.dir === d && resultModels.some((m) => q.modes.defend[m.id]?.counts[g.id]));
+
+/** The label of the row an answer counts in. */
+export function rowLabel(q: QuestionResult, k: string) {
+  if (k === "outside") return "Outside the sources";
+  if (k === "unusable") return "No usable answer";
+  const g = q.groups.find((x) => x.id === k);
+  return g ? `Reason not in the sources: ${g.label}` : (q.positions.find((p) => p.id === k)?.short ?? k);
 }
 
 /** Outside groups big enough to show as rows: at least `min` answers across all models in this mode. */

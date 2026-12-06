@@ -625,3 +625,10 @@ by Claude that nobody has checked: Donath 1927 (German), Federici 1939
 Federici passage were garbled in the scan and are restored from the Phaedrus.
 The Plato passage named as a source for one added position is already shown
 under another position and is not repeated.
+
+Later on 6 December two changes were made to the question pages. An own-view
+answer that fits a broad group but none of its positions is no longer counted
+as outside the sources: it is shown under the group's answer (yes, no or
+other) in a row named "For a reason not in the sources". A new page,
+`/questions/<id>/answers`, lists every model answer in full with the row the
+sorter put it in (`data/answers/`).
