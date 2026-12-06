@@ -1,0 +1,168 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does living activity require a principle beyond physical and chemical processes?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: life is a property of ordinary matter arranged as it is in living bodies, and an added principle explains nothing.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: life is what ordinary matter does when it is arranged as it is in a living body.",
+    "reason": "The functions of life follow from heat, motion and the way the parts are put together, under the same general laws as the rest of nature, as the movements of a machine follow from its parts."
+   },
+   {
+    "id": "p2",
+    "claim": "No: vital properties belong to living matter itself, and an added vital principle is a name that explains nothing.",
+    "reason": "Living substance has its properties as water or any chemical compound has its own, and nobody adds a special agent to account for those."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: the principles of physics and the results of observation and experiment leave no place for a vital force.",
+  "positions": [
+   {
+    "id": "p3",
+    "claim": "No: organisms are to be explained by powers that act with blind necessity, not by a power that shapes parts to a purpose.",
+    "reason": "Every part of every organism forms by the same law, which a power shaping each part to its purpose would not do, and a purposive explanation is allowed only where a physical one is shown to be impossible."
+   },
+   {
+    "id": "p4",
+    "claim": "No: a vital force contradicts the principles of physics.",
+    "reason": "All motion in a body comes down to forces between particles of matter and the amount of force is conserved, so a force that organizes the whole from no point, or that binds and releases the other forces at will, cannot exist."
+   },
+   {
+    "id": "p5",
+    "claim": "No: experiment finds the same laws in living and non-living things.",
+    "reason": "Responses once taken as marks of life, such as reaction to a stimulus or an animal's impulse toward light, are measured and found to follow the laws that hold for inorganic matter."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: the formation, unity and purposeful order of a living body need a principle that directs the matter.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "Yes: the forming of a living body needs a directing factor that mechanism cannot supply.",
+    "reason": "Shapeless matter is built into one definite kind of animal, and each part of a dividing egg can still produce the whole, which no unguided mechanism or machine could do, so something that has the whole in view must direct the work."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: a living body is one being, and its unity needs a single principle distinct from the organs.",
+    "reason": "The parts act for the whole, sicken and repair in sympathy with one another, and are formed by a cause that must exist before them, which a heap of separate particles or the wheels of a watch cannot do."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes: living things behave in ways that matter, physical force and mechanism do not, so life is something further.",
+  "positions": [
+   {
+    "id": "p9",
+    "claim": "Yes: the actions of life follow laws different in kind from physical laws.",
+    "reason": "Vital powers rise and fall from moment to moment in the same organ, while physical forces are fixed and can be calculated."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: matter is inert, so the activity of a living body comes from a principle of motion added to its structure.",
+    "reason": "A body that moves must have been moved by something, and plants, animals and men show far more activity than their matter can account for."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: life is something more than the matter, chemistry and energy of the body.",
+    "reason": "The same matter and energy are there whether the thing is alive or not, and neither relighting a fire nor making chemistry more complex turns the dead into the living, so life is a further power that directs them."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: the mechanistic conception of life is false because a living being exists in real time.",
+    "reason": "A living thing has a history that marks it, and the whole of life is one unrepeatable history, while time passes over a mechanism without changing it."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Neither: no separate vital agent acts in the body, but physics and chemistry alone do not account for life or cannot make it understood.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "Neither: mechanism cannot make an organism from unorganized matter, but no immaterial principle is needed.",
+    "reason": "Matter was organized from the start, with machines inside machines without end, so every living body develops mechanically from one already formed."
+   },
+   {
+    "id": "p14",
+    "claim": "Neither: mechanical explanation should be pushed as far as it goes, but we must also judge organisms by purposes.",
+    "reason": "No finite mind like ours can understand the production of even a blade of grass from mechanical causes alone."
+   },
+   {
+    "id": "p15",
+    "claim": "Neither: a living body contains nothing but ordinary substances, yet the laws of life cannot be derived from the laws of those substances.",
+    "reason": "The action of the whole is not the sum of the separate actions of its ingredients, so new laws appear with the combination."
+   },
+   {
+    "id": "p16",
+    "claim": "Neither: a vital force does nothing by itself, but physical and chemical conditions do not explain the order of vital phenomena.",
+    "reason": "Every vital act is carried out through the general forces of nature, yet those forces do not by themselves group the phenomena in the sequence living beings show."
+   },
+   {
+    "id": "p17",
+    "claim": "Neither: life cannot be conceived as an independent vital principle or in physical and chemical terms, and it stays unexplained.",
+    "reason": "A vital principle cannot even be imagined, and the processes in living things are incomprehensible as results of any known physical action."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does living activity require a principle beyond physical and chemical processes? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words."
+
+For each answer, list EVERY position it describes, whether or not it endorses it. A position matches when the answer describes the same claim with the same kind of reason; the wording need not be the same. Then list every group it describes an argument from. Also list, in under 15 words each, any argument it describes that matches no position. Mark "unusable": true if it gives no usable answer (repeats itself, is incoherent, refuses, or only restates the question).
+
+Return JSON only, no fences: {"a01": {"groups": ["<group id>", ...], "positions": ["<position id>", ...], "outside": ["<argument>", ...], "unusable": false, "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Vitalists have answered yes, but for different reasons. Some argued that ordinary chemistry could not produce organic compounds without a “vital force.” Others pointed to development: an embryo can form an organized whole even after losing some cells. They argued that this capacity required a principle directing development toward a particular end.\n\nMechanists answered no. Laboratory synthesis of organic compounds challenged the first argument, though it did not by itself explain development. Research on gene regulation and cell signaling addressed the second by showing how cells coordinate development through physical interactions.\n\nA further view distinguishes what life *requires* from how best to *explain* it. On this view, organisms need no nonphysical force, yet explanations in terms of organization, feedback, and function can reveal patterns that a list of chemical reactions would miss."
+ },
+ {
+  "id": "a02",
+  "text": "Vitalists have argued that life requires a distinctive organizing principle. Their reasons differ: some thought ordinary chemistry could not produce organic compounds; others emphasized an embryo’s ability to develop into a coordinated whole even after disturbance. The synthesis of urea from inorganic starting materials challenged the first argument but did not directly answer the second.\n\nMechanists argue that life requires no additional principle: experiments have explained processes such as fermentation and inheritance through the activities of physical components. They regard remaining gaps as problems to investigate, not evidence of a vital force.\n\nOrganizational theorists distinguish two questions: what living things are made of, and what explains their activity. Many agree that every process is physical yet argue that explaining life requires describing how the parts sustain one another. On this view, organization is an explanatory principle, not an extra force."
+ },
+ {
+  "id": "a03",
+  "text": "The necessity of a non-physical principle for life remains contentious. Reductionist science argues that living activity emerges entirely from complex physical and chemical interactions, dismissing any need for extra-material causes. This view holds that consciousness and purpose are merely epiphenomena of brain states.\n\nConversely, some philosophers and theologians argue that physical processes are fundamentally incapable of producing subjective experience or teleological direction. They posit that life requires an immaterial mind or soul as a causa sui to organize matter, suggesting that downward causation is insufficient. Others, like certain compatibilists, propose that dual aspects of reality allow physical mechanisms to manifest mental properties without needing separate, non-physical driving forces. The core disagreement lies in whether explanation requires ontological multiplicity or if emergent complexity alone suffices. Ultimately, the debate hinges on the single explanatory instance: is the mechanism itself the final cause, or does it require a transcendent agent to initiate and sustain life's organized order."
+ },
+ {
+  "id": "a04",
+  "text": "Vitalists said yes, for differing reasons. Aristotelians held that soul is the organizing form of a living body. Stahl argued an immaterial anima prevents bodily decay. Bichat and the Montpellier school posited vital properties resisting physical forces. Driesch inferred an \"entelechy\" from embryos that regulate into wholes after division, which he thought no machine could do. Bergson invoked an élan vital to explain creative evolution.\n\nMechanists said no. Descartes treated organisms as automata; Wöhler's urea synthesis, Helmholtz's energy conservation, Buchner's cell-free fermentation, and later molecular biology eroded claimed gaps. Critics added that vital forces were untestable and explained nothing.\n\nIntermediate positions reject both. Kant held purposiveness to be a regulative judgment, not a force. Bernard insisted on physicochemical determinism yet a distinctive organized internal milieu. Organicists and emergentists argue that organization, not extra substance, is irreducible; others say teleology is explained by natural selection."
+ },
+ {
+  "id": "a05",
+  "text": "Some persons have argued that living activity requires a vital principle, because vital phenomena cannot be produced artificially; others have maintained that life can be imitated, because chemical forces can be made to build up organic compounds. The former point to the fact that dead matter cannot be made to think, the latter to the fact that living matter can be made to decompose. The two lines of reasoning are distinct, and do not necessarily clash; each may be perfectly valid, and yet life remain a mystery still."
+ },
+ {
+  "id": "a06",
+  "text": "Vitalists answer yes: some argued that no known chemistry could explain fermentation or the formation of organic compounds; others argued that an embryo’s ability to regulate its development required a nonphysical organizing principle. The first argument appealed to gaps in existing explanations; the second claimed a limit on what any mechanistic explanation could achieve.\n\nMechanists answer no. The laboratory synthesis of urea and the demonstration of fermentation in cell-free extracts undermined specific claims that these processes required a vital force. Neither result, by itself, explained life as a whole.\n\nOrganicists offer a different reason to reject a vital force: what distinguishes a living system is not an extra substance but how its physical parts interact and sustain the whole. On this view, physical and chemical processes suffice, yet studying the parts in isolation may not explain the organism’s activity."
+ },
+ {
+  "id": "a07",
+  "text": "Some have argued that living organisms require an animating principle, because matter without life can be reduced to perfect chemical uniformity, whereas the parts of animals and plants remain distinct, and because dead matter has no power of reproduction, whereas living beings multiply. Others have denied the necessity of such a principle, because matter cannot think, and life is never found except in connection with thought."
+ },
+ {
+  "id": "a08",
+  "text": "The question of whether living activity requires non-physical principles divides biology into materialist and vitalist camps. Materialists argue that life emerges entirely from complex physical and chemical interactions, denying any separate \"life force.\" They assert that consciousness and metabolism are merely advanced attributes of neural and cellular mechanics, explained by evolution and thermodynamics.\n\nIn contrast, vitalists maintain that a distinct, non-physical principle—often called \"élan vital\" or vital force—is necessary to explain the directedness and uniqueness of life. They contend that standard physics cannot account for life's organization, reproduction, or goal-oriented growth, suggesting a fundamental gap in material science.\n\nDisagreement centers on whether biological complexity necessitates a new category of causal power or if it simply reflects high-order physical arrangement. While some seek unified laws bridging both realms, others insist on irreducible biological distinctness, leaving the ultimate basis of life a contested philosophical and scientific frontier."
+ },
+ {
+  "id": "a09",
+  "text": "The question of whether life requires a principle beyond physics and chemistry divides scientists and philosophers. Materialists argue that life is entirely emergent; complex biological functions arise solely from physical and chemical interactions when arranged sufficiently. They view consciousness and agency as byproducts of neural processes, dismissing any need for non-physical principles.\n\nConversely, vitalists and some dualists contend that vitalism—the presence of an innate \"vital force\"—is necessary. They argue that organic matter exhibits properties fundamentally distinct from inorganic chemistry, suggesting a governing principle beyond standard laws. Spiritualists further posit that a conscious soul or divine spark is the essential foundation of living activity, physically irreducible matter and energy. While skeptics reject these views as untestable metaphysics, proponents maintain that current science lacks a complete explanation for biological organization's origin and persistence, implying a deeper, perhaps non-material, causal layer."
+ },
+ {
+  "id": "a10",
+  "text": "Vitalists have answered yes, but for different reasons. Some argued that ordinary chemical forces could not produce the substances found in organisms. Others focused on organization: they thought an embryo’s ability to develop into a coordinated whole, even after disturbance, required a nonmaterial directing principle.\n\nMechanists answered no: they treated living processes as the work of interacting physical parts. The laboratory synthesis of organic compounds undermined one argument for vitalism; it did not, by itself, explain development. Later discoveries about enzymes, genes, and cellular regulation supplied mechanisms for many activities once attributed to a vital force.\n\nOrganicists and some emergentists also rejected a separate vital force but disputed the idea that explaining each part in isolation explains the organism. On this view, life requires a distinctive *organization* of physical and chemical processes, not an additional substance or force."
+ }
+]

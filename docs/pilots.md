@@ -667,3 +667,9 @@ from subagents, each marked `provider: claude-code-subagent` in
 `trial/runs/ten-claude-fable-5-2-n50.jsonl`. 50 of the 813 carried a stray
 remark that no subagent tool was available. The remark is cut from `answer`
 and kept in `raw`, with `route_note_cut: true`.
+
+Both sorters sorted the new chat-model answers on 6 December: Astra, Talkie
+1930 chat, Qwen chat and Fable on the ten further questions, Qwen chat on the
+six pilot questions, and the Neon answers that had arrived. The site and
+leaderboard were rebuilt with them. A model whose run on a question is still
+under way is left out for that question until all 50 answers are sorted.

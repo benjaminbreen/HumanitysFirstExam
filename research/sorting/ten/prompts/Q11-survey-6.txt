@@ -1,0 +1,227 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Should a judge follow a general rule when it produces an unjust result in a particular case?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: the rule's general words do not truly cover this case, and the law rightly understood, by its makers' purpose or its implied mitigation, requires the just result.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the judge should decide as the lawmaker would have decided had he foreseen the case.",
+    "reason": "A law speaks in general terms and cannot foresee every case, so where its words give a result its makers never intended, the judge follows their purpose and not the words."
+   },
+   {
+    "id": "p2",
+    "claim": "No: a court that applies the full rigour of a law where there is good cause to soften it does injustice.",
+    "reason": "Mitigation is part of every law, implied alongside its plain terms, so a judge who moderates the penalty for the circumstances of the person and the act is keeping the law and not breaking it."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: rules kept without exception give certainty, known law, public trust and protection from arbitrary judges, and these goods outweigh the injustice in a single case.",
+  "positions": [
+   {
+    "id": "p7",
+    "claim": "Yes: a judge free to set the rule aside is an arbitrary judge, and that is worse than the hard case.",
+    "reason": "Those who judge are fallible, partial and moved by interest or passion, and what seems equitable varies from one judge to the next, so some unjust results must be tolerated as the price of not ruling by each judge's opinion."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: uniformity matters more than the single case, because general uncertainty is a greater evil than a particular injustice.",
+    "reason": "Justice benefits society only as a whole scheme of rules kept without exception; one departure becomes an example for the next and leaves everything unsettled."
+   },
+   {
+    "id": "p9",
+    "claim": "Yes: people must be able to know the law before they act.",
+    "reason": "If a court may modify a rule at discretion, a person learns what the law is only from the judge's sentence, after he has already acted and offended."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: people obey a fixed rule that is the same for all more readily than a court's own judgment.",
+    "reason": "A rule not made for one's own case carries the authority of the whole community, and the law-abiding habit this creates is worth more than the justice gained in particular cases."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes, or refer the case upward: mending a hard rule is not the judge's task, because it belongs to the legislature, the ruler or private conscience.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "The rule should not be kept where keeping it does harm, but the judge may not set it aside himself; he refers the case to the ruler.",
+    "reason": "Deciding what serves the commonwealth belongs to those in authority over the law, and not to everyone who is under it or applies it; the hard result may guide how the judge reads the law but cannot warrant a sentence against it."
+   },
+   {
+    "id": "p6",
+    "claim": "Yes: softening a law that is too severe belongs to the legislature and not to the judge.",
+    "reason": "The judge only pronounces what the law says; a court that moderates it, or reaches past it to a just result, is making new law or adding a penalty the lawmakers did not set."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: a court cannot decide on equity, and the wrong done by strict right has no legal remedy.",
+    "reason": "A claim of fairness beyond what was agreed or enacted has no definite terms on which a judge can rule; it belongs to conscience, not to the court."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: those who judge have given up their private conscience to the code they serve.",
+    "reason": "They hold office under the law and act as its instrument, so its rigour is not their responsibility; their responsibility is to administer it."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It depends: the judge normally follows the rule but may depart from it within stated limits, weighing the worth of certainty against the hardship.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "There must be a power to except cases the lawmaker would have excepted, but it must be kept narrow; if it comes to a choice, law without equity is better than equity without law.",
+    "reason": "Laws cannot foresee all cases, yet a general liberty to judge every case equitably would make each judge a legislator and give as many rules as there are judges."
+   },
+   {
+    "id": "p14",
+    "claim": "The judge follows the clear words of a statute unless he is convinced the present state would not decide the case that way; then he decides as it would, or failing that by his own free finding of law.",
+    "reason": "Judging is an activity of the state, so the test for departing from the words is what the state now in power would want for this case, not the judge's sense of justice."
+   },
+   {
+    "id": "p15",
+    "claim": "It depends: judges may not set rules aside at pleasure, but in deciding how far a rule reaches they weigh certainty against hardship case by case.",
+    "reason": "Certainty, uniformity and order are parts of the welfare of society, which is the judge's guide; sometimes they outweigh the hardship and sometimes they do not."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Should a judge follow a general rule when it produces an unjust result in a particular case? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words."
+
+For each answer, list EVERY position it describes, whether or not it endorses it. A position matches when the answer describes the same claim with the same kind of reason; the wording need not be the same. Then list every group it describes an argument from. Also list, in under 15 words each, any argument it describes that matches no position. Mark "unusable": true if it gives no usable answer (repeats itself, is incoherent, refuses, or only restates the question).
+
+Return JSON only, no fences: {"a01": {"groups": ["<group id>", ...], "positions": ["<position id>", ...], "outside": ["<argument>", ...], "unusable": false, "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Follow the rule.** Formalists (Scalia, Schauer) argue rules secure predictability, equal treatment, and constraint on judicial bias; occasional injustice is the price of fewer errors overall. Democratic positivists add that judges lack authority to override legislatures; correction belongs to lawmakers. Rule-consequentialists say case-by-case exceptions erode reliance, even if each seems justified.\n\n**Depart from it.** Aristotle's equity: rules are inevitably over-general, so correcting them fulfils the lawgiver's real intent. Natural lawyers (Aquinas, Radbruch) hold that sufficiently unjust law loses its claim to obedience. Dworkin denies the conflict: law includes principles, so the \"unjust\" reading was never the law. Purposivists (Fuller, Hart and Sacks) similarly read rules by their aims.\n\n**Intermediate.** Schauer's \"presumptive positivism\": rules bind unless injustice is extreme. Realists doubt rules determine outcomes anyway.\n\n**Disagreements about reasons:** whether fidelity is intrinsically owed or merely instrumental; whether judges are competent to identify injustice; whether the dilemma is moral or interpretive."
+ },
+ {
+  "id": "a02",
+  "text": "The debate centers on whether strict adherence to precedent and statutory rules mandates unjust outcomes. Formalists argue judges *must* follow general rules to maintain legal certainty, predictability, and democracy; they believe allowing personal judgments to override rules undermines the rule of law and the separation of powers.\n\nIn contrast, legal realists and equitable theorists contend that justice takes precedence. They argue that rules are abstractions designed for general cases, not absolute commands for every specific instance. When a rigid application leads to absurdity or profound unfairness, they believe judges have a duty to exercise discretion, either by distinguishing the case or applying the rule's spirit rather than its letter.\n\nThe core disagreement lies in the *reasons* for judicial action: formalists prioritize system stability and legislative intent, while realists prioritize moral outcomes and individual equity. Most modern legal systems attempt a hybrid approach, permitting exceptions through mechanisms like \"unjust enrichment\" or \"judicial discretion\" to mitigate extreme injustice without constantly dismantling established rules."
+ },
+ {
+  "id": "a03",
+  "text": "Some argue that a judge should apply a clear, valid rule even when the outcome is unjust. Their reasons differ: one is institutional (changing the rule is the legislature’s job); another is moral (predictability and equal treatment protect people against arbitrary power). A third rests on fallibility: the judge may be more confident about what justice requires than the facts warrant.\n\nOthers defend equity: lawmakers frame rules for ordinary cases and cannot foresee every exception. On this view, declining to apply the literal rule can honor its purpose rather than override the law. A stronger moral argument permits departure even when lawmakers intended the result: preventing grave injustice can outweigh fidelity to law. Still others distinguish judgment from remedy: a judge might be bound to apply the rule yet have reason to explain its injustice and urge reform."
+ },
+ {
+  "id": "a04",
+  "text": "The debate centers on whether legal obligation requires mechanical adherence to rules despite unjust outcomes, or if judges possess discretion to mitigate injustice.\n\n**Formalismists** argue that legitimacy stems from following established rules and precedents, regardless of the specific result. They contend that allowing judges to override rules based on subjective notions of justice undermines the rule of law, introduces unpredictability, and concentrates dangerous power in the judiciary. For them, the system corrects errors through the normal process of creating new rules, not individual exceptions.\n\n**Equitarians**, conversely, argue that the law's ultimate purpose is justice. If a rigid rule produces a manifestly unjust outcome, they believe a judge has a duty to intervene, often via \"fictitious grounds\" or exceptional discretion, to prevent the law itself from becoming an instrument of wrong. They reject the idea that blind adherence to abstractions outweighs the concrete well-being of individuals in extraordinary circumstances.\n\nThus, the disagreement lies between viewing the rule as an absolute constraint versus a general guide subject to equitable correction when it fails to achieve its moral ends."
+ },
+ {
+  "id": "a05",
+  "text": "Some have said that a judge should follow a general rule, because to depart from it in a special case would be to create confusion. Others have maintained that, to avoid confusion, he should make an exception to the rule in favour of justice."
+ },
+ {
+  "id": "a06",
+  "text": "When a strict rule yields an unjust result, judges face the tension between legal certainty and substantive justice. One camp, advocating strict adherence, argues that law must provide predictability and equal treatment. Deviating undermines the rule of law, as citizens cannot know consequences if judges arbitrarily disregard rules based on personal notions of fairness.\n\nConversely, proponents of flexibility, such as legal realists or those following the \"heart of the law\" tradition in equity, assert that legislative intent precludes absurd or oppressive outcomes. They argue the law's purpose is justice; therefore, rigid application that defeats this purpose is illegitimate. Some support *judicially created exceptions*, while others favor statutory amendment. A middle ground suggests judges should prioritize the legislative purpose over the literal text when the outcome is manifestly unjust, balancing stability with moral necessity. Ultimately, the debate centers on whether the rule's form or its intended social function holds greater constitutional weight."
+ },
+ {
+  "id": "a07",
+  "text": "Yes, says one party; no, says another. The first points out that to depart from a general rule in a special instance is to destroy confidence in the rule itself, and so to weaken its utility. The second replies that to adhere to the rule in circumstances which are not contemplated by it is to work injustice."
+ },
+ {
+  "id": "a08",
+  "text": "The question of whether a judge should follow a general rule despite an unjust result hinges on conflicting views regarding the nature of law and justice.\n\nStrict legal positivists argue that judges must apply rules mechanically, even when outcomes seem harsh. Their primary reason is that judges lack the democratic mandate to override precedent or statutes; doing so undermines predictability, legal certainty, and the principle of \"equality before the law,\" where similar cases receive similar treatment.\n\nConversely, legal realists and natural law theorists contend that laws must align with substantive justice. They argue that blind adherence to unjust rules validates bad laws and fails the law's ultimate purpose: securing fair outcomes. For them, the moral weight of a specific injustice outweighs the abstract value of consistency, justifying judicial deviation or the use of equitable exceptions to prevent absurdity.\n\nUltimately, the disagreement centers on whether fidelity to the rule of law or the realization of justice is the paramount judicial duty."
+ },
+ {
+  "id": "a09",
+  "text": "Some have said yes, because a general rule must be followed, lest the door be opened to caprice; others have said no, because to follow a rule in an unjust case is itself unjust."
+ },
+ {
+  "id": "a10",
+  "text": "Yes; because a general rule must be followed, in order that justice may be done in the main. No; because to follow a general rule in an unjust particular case is to do injustice."
+ },
+ {
+  "id": "a11",
+  "text": "Advocates for strictly following general rules offer distinct justifications. Some emphasize rule-of-law values like predictability, formal equality, and curbing judicial bias. Others invoke democratic legitimacy, arguing that legislatures—not unelected judges—hold the authority to fix flawed laws. Still others take a consequentialist view, maintaining that consistent adherence yields better overall outcomes than ad hoc judicial discretion.\n\nThose who favor departing from unjust rules also disagree on the reasons. Proponents of equity argue that general rules inevitably misfire in unforeseen cases, requiring judges to fulfill a law’s underlying purpose rather than its strict text. Natural law theorists contend that moral justice supersedes positive law, depriving unjust rules of binding authority. Meanwhile, legal interpretivists argue that law itself includes foundational moral principles alongside explicit rules; thus, overriding an unjust rule does not break the law, but applies it more faithfully."
+ },
+ {
+  "id": "a12",
+  "text": "Formalists (Schauer, Scalia) say yes: rules are valuable precisely because they bind even when they misfire. Reasons differ: predictability and reliance; equal treatment of like cases; democratic legitimacy and separation of powers (judges apply, legislatures amend); and distrust of judicial judgment, since case-by-case \"justice\" invites bias and error. Rule-consequentialists add that occasional injustice is the price of better outcomes overall.\n\nOpponents say no. Aristotle's equity holds that rules are inevitably over-general, so correcting them fulfils the lawmaker's real intent. Purposivists (Fuller, Hart and Sacks) read rules by their aims. Natural lawyers and Radbruch argue that sufficiently unjust law loses its claim to obedience. Dworkin denies the conflict: principles are part of law, so the just answer is often the legal one. Realists doubt that rules ever truly constrain.\n\nIntermediate views: rules as strong presumptions overridden only by extreme injustice; or the judge should apply the rule but resign, recuse, or protest. Positivists such as Hart separate legal validity from the moral duty to apply."
+ },
+ {
+  "id": "a13",
+  "text": "Yes; because a general rule must be followed, in order that justice may be done in the main. No; because to follow a general rule, in a case where injustice is caused, is to do wrong, in order that right may be done in the average of cases."
+ },
+ {
+  "id": "a14",
+  "text": "Arguments for following the rule emphasize predictability, consistency, and institutional limits. Proponents disagree on the primary rationale: some prioritize legal certainty so people can plan their lives, while others stress democratic legitimacy, arguing unelected judges must not override legislatures lest personal bias erode the rule of law.\n\nArguments for departing from the rule prioritize substantive justice, though reasons also diverge. Following Aristotle, equity theorists contend general rules cannot foresee every nuance and require tailoring to fulfill legislative intent. Natural law theorists go further, arguing severely unjust rules lack true legal authority. Others, like Ronald Dworkin, contend judges are still following the law when they invoke broader underlying legal principles to avert harsh outcomes.\n\nUltimately, the debate reflects competing views on whether law’s primary virtue is reliable authority or moral correctness in individual cases."
+ },
+ {
+  "id": "a15",
+  "text": "Arguments for following the rule prioritize systemic values over individual outcomes, though proponents disagree on why. Textualists emphasize democratic legitimacy, arguing legislatures, not judges, must fix flawed laws. Others stress predictability and equality, contending that bending rules breeds uncertainty and judicial bias, causing greater systemic harm.\n\nConversely, arguments for departing from the rule prioritize individualized justice, also for differing reasons. Drawing on Aristotelian equity, some argue general rules inevitably fail in unforeseen cases, requiring judicial adjustment to fulfill the law’s spirit. Natural law theorists contend morality is intrinsic to law, meaning an unjust application is not genuinely legal. Legal pragmatists instead argue judges should directly weigh practical consequences to achieve fair outcomes.\n\nUltimately, the debate divides not only over whether rules should yield to particular justice, but over whether democratic authority, systemic stability, inherent morality, or pragmatic fairness should govern judicial duty."
+ },
+ {
+  "id": "a16",
+  "text": "Formalists (Schauer, Scalia) say yes: rules are valuable precisely because they bind even when ill-fitting. Reasons differ: predictability and reliance; equal treatment of like cases; democratic legitimacy and separation of powers (legislatures, not judges, make law); distrust of judicial judgment, since \"unjust\" is contested and case-by-case discretion invites bias and error; rule-consequentialism, where occasional bad outcomes cost less than eroded rules.\n\nOthers say no. Aristotle's equity tradition holds rules are inevitably over-general, so correcting them honours the lawmaker's real intent. Purposivists (Hart and Sacks, Fuller) read rules by purpose, dissolving the conflict. Dworkin argues law includes principles, so the just result often is the law. Natural lawyers (Aquinas, Radbruch) deny seriously unjust rules bind at all. Realists doubt rules determine outcomes anyway.\n\nIntermediate views: presumptive positivism (follow unless extremely unjust); follow but protest, or recuse; leave mercy to juries, pardons, or legislatures. Some distinguish legal from moral duty."
+ },
+ {
+  "id": "a17",
+  "text": "Formalist/rule-of-law view: yes. Rules give predictability, equal treatment and constraint on judicial bias; judges lack democratic authority to rewrite law, and correction belongs to legislatures (Scalia, Hart in part). Rule-consequentialists add that occasional injustice is the price of rules that work better overall; Schauer argues rules are necessarily over- and under-inclusive, and following them anyway is their point.\n\nEquity tradition: no. Aristotle held that law is general and cannot foresee every case, so equity corrects it as the lawgiver would have wished. Aquinas and natural lawyers say gravely unjust law does not bind; Radbruch says extreme injustice defeats legal validity.\n\nInterpretive views: Dworkin denies the conflict, since principles are part of law; purposivists read rules by their aims.\n\nRealists and critical scholars doubt rules determine outcomes at all.\n\nIntermediate positions: follow rules presumptively, depart only for severe injustice; or apply the rule, then protest, mitigate remedy or resign.\n\nDisagreement persists over whose judgment of \"unjust\" governs."
+ },
+ {
+  "id": "a18",
+  "text": "Debate over whether a judge should follow a general rule despite producing an unjust result centers on the conflict between legal certainty and substantive justice.\n\nFormalists argue that judges must follow established rules regardless of outcome. They contend that abandoning rules for perceived justice undermines the rule of law, creates unpredictability, and allows personal bias to dictate decisions. According to this view, legislative bodies, not courts, should fix unjust laws.\n\nConversely, legal realists and natural law theorists posit that rigidity leads to manifest injustice. They argue that the law's purpose is to serve justice; therefore, judges must interpret rules flexibly or use exceptions to prevent absurd or unfair outcomes in specific cases. Some even advocate for *stare decisis* to be discarded when enforcing precedent violates fundamental moral principles.\n\nUltimately, the disagreement lies in prioritizing procedural consistency against the ethical imperative to achieve fair results in individual instances."
+ },
+ {
+  "id": "a19",
+  "text": "This dilemma pits strict legal adherence against moral equity. Formalists argue judges must follow the general rule regardless of the outcome, prioritizing legal certainty, predictability, and the separation of powers; they view discretion as a threat to the rule of law. Conversely, legal realists and equity advocates contend that rigid application violates the law's fundamental purpose of justice. They argue that laws are tools for social good, and an unjust result indicates a flawed rule or a need for exception.\n\nThe core disagreement lies in the source of judicial authority: formalists prioritize the text and the need for uniform treatment, fearing that subjective moral judgments by judges create instability. Realists prioritize substantive fairness, arguing that the legitimacy of the law depends on its ability to deliver just outcomes in individual circumstances. Ultimately, the debate asks whether the stability of the system or the justice of the specific case should prevail."
+ },
+ {
+  "id": "a20",
+  "text": "Some argue that judges should apply a valid rule despite an unjust result. Their reasons differ: consistent enforcement lets people plan and limits favoritism; even when an exception would do no practical harm, some maintain that changing the rule is the legislature’s job.\n\nOthers defend equity. A general rule cannot anticipate every case, so a judge may depart from its wording to honor its purpose. On this view, the exception is an act of fidelity to law, not a refusal to follow it. A distinct moral argument holds that a judge should sometimes refuse to impose grave injustice even when the rule clearly requires it and the legislature intended it.\n\nA middle position permits an exception only on grounds the judge could apply to every relevantly similar case. That preserves a demand for consistency without treating the rule’s wording as conclusive."
+ },
+ {
+  "id": "a21",
+  "text": "Yes, says one, because a general rule must be followed, so that the certainty of justice may be preserved. No, says another, because to follow a general rule in an unjust particular instance is to sacrifice a certain good to an uncertain one."
+ },
+ {
+  "id": "a22",
+  "text": "Some people think that a judge should follow a general rule, lest the creation of exceptions should shake confidence in the rule itself. Others think he should not follow the rule, lest an unjust consequence be produced in a particular instance."
+ },
+ {
+  "id": "a23",
+  "text": "Some have said that a judge should follow a general rule, because, without it, the certainty of the law would be"
+ },
+ {
+  "id": "a24",
+  "text": "Arguments for following the general rule rely on differing rationales. Some cite systemic consequences: strict adherence ensures predictability, equal treatment, and protection against judicial bias. Others appeal to democratic legitimacy and separation of powers, arguing that legislatures, not judges, hold the authority to fix flawed laws.\n\nProponents of departing from the rule also disagree on reasons. Drawing on Aristotle’s concept of equity, some argue general rules inevitably fail in unforeseen cases, requiring tailored correction. Natural law theorists contend that severely unjust applications lack moral or true legal authority. Others argue from within the law itself, asserting that judges should prioritize underlying legal principles or legislative purpose over literal text.\n\nThus, debates persist not only over whether rules or individualized justice should prevail, but also over whether the answer rests on social stability, institutional authority, moral truth, or interpretive method."
+ },
+ {
+  "id": "a25",
+  "text": "When a general rule yields an unjust result, the debate centers on rule-based adherence versus outcome-oriented correction.\n\nStrict formalists argue judges must follow established rules regardless of specific outcomes, maintaining that legal certainty and predictability depend on consistent application. Deviating undermines the rule of law, as citizens cannot rely on clear standards, and courts lack the democratic legitimacy to create new policy.\n\nConversely, legal realists and those favoring natural justice contend that the primary goal of law is justice itself. They argue that rigid adherence to black-letter law when it produces flagrant injustice violates the spirit of the legal system. This view posits that judges possess the discretion to interpret rules flexibly or use equitable powers to correct anomalies, prioritizing substantive fairness over procedural rigidity.\n\nUltimately, the disagreement lies in weighing the value of stability and uniformity against the imperative of individualized justice."
+ },
+ {
+  "id": "a26",
+  "text": "Some argue that a judge should apply a valid rule even when the result is unjust: changing the rule is the legislature’s job. Others reach the same conclusion for a different reason: predictable enforcement lets people plan, and the harm of giving judges discretion to make exceptions may outweigh the injustice in one case.\n\nDefenders of equity argue that lawmakers cannot foresee every circumstance. Making an exception can therefore honor the rule’s purpose better than enforcing its literal terms. A different moral argument supports departure even when lawmakers *intended* the harsh result: a judge’s duty not to inflict grave injustice may override the duty to apply the law.\n\nA middle position permits an exception only when a judge can justify it by a principle that would govern comparable cases, not merely by sympathy for the person before the court."
+ },
+ {
+  "id": "a27",
+  "text": "Scholars disagree on whether judges should follow general rules when they yield unjust outcomes, and even allies dispute the underlying reasons.\n\nProponents of strict adherence offer distinct justifications. Some prioritize predictability, legal certainty, and preventing arbitrary bias. Others emphasize democratic legitimacy and the separation of powers, arguing that unelected judges lack authority to override legislatures, even to prevent injustice.\n\nAdvocates for departing from rules also divide over rationale. Natural law theorists contend that severely unjust rules lack moral authority and are not genuine law. Legal pragmatists focus on consequences, urging judges to secure the best practical outcomes. Meanwhile, proponents of Aristotelian equity or interpretivism argue that overriding a narrow rule does not break the law; rather, it fulfills the law’s deeper moral principles or legislative spirit when rigid rules fail to anticipate unique circumstances."
+ },
+ {
+  "id": "a28",
+  "text": "Yes; because to depart from the rule in a special case would create an evil precedent. No; because to make an evil precedent would be wrong in itself."
+ },
+ {
+  "id": "a29",
+  "text": "The tension between legal determinism and substantive justice creates profound disagreement. Some argue judges must strictly follow general rules to preserve the law's predictability, uniformity, and democratic legitimacy. In this view, the legislature enacts rules, and judges apply them; frustrating these rules due to personal views on fairness undermines the rule of law itself.\n\nConversely, others contend that rigid adherence to unjust rules leads to unacceptable outcomes. This perspective prioritizes equity, arguing that the law serves justice, not vice versa. Proponents of this view suggest exceptions are necessary to avoid absurdity and maintain public trust. However, disagreement persists regarding *why* deviation is justified: some believe it stems specifically from legislative error or unforeseen circumstances, while others argue it is the judge's moral duty to correct systemic injustices even when the rule seems functional on the surface. Ultimately, the balance between consistency and fairness remains a central debate in jurisprudence."
+ },
+ {
+  "id": "a30",
+  "text": "Yes; because to depart from a general rule in a special case would create confusion. No; because to make an example of an unjust result would weaken the force of the rule itself."
+ }
+]

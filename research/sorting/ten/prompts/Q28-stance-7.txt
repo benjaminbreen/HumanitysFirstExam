@@ -1,0 +1,222 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Would the capacity to suffer give an artificial being a claim to humane treatment?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: a being that can suffer has a claim in its own right, because its feeling is real, because feeling and not reason or form is the test, because its weakness calls for protection, or because its maker owes it.",
+  "positions": [
+   {
+    "id": "p3",
+    "claim": "Yes: a being built with the means of feeling does feel, and calling it a machine excuses nothing.",
+    "reason": "The evidence that it feels is as good as the evidence for a human being, so cruelty to it is cruelty; only a thing that merely imitated pain, like a doll, could be ignored."
+   },
+   {
+    "id": "p4",
+    "claim": "Yes: the ability to suffer is the test, not reason, speech or bodily form.",
+    "reason": "No difference of body or intellect justifies leaving a being that can feel to a tormentor, and the claim holds in the degree to which the being can feel."
+   },
+   {
+    "id": "p5",
+    "claim": "Yes: weakness or inferiority is itself a claim to protection.",
+    "reason": "To treat a lower creature as a machine because its mind is inferior is the slave-dealer's excuse, and inferiority calls for protection, not abuse."
+   },
+   {
+    "id": "p6",
+    "claim": "Yes: a maker owes justice and kindness to the being he made.",
+    "reason": "The being did not ask to be made and has suffered for no misdeed, so its maker owes it more than he owes anyone else; misery also makes it dangerous."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Humane treatment is due, but with limits or not as the being's own claim: as a precaution because we cannot be sure whether it feels, as a claim that gives way to greater human good, or because cruelty corrupts the person who is cruel.",
+  "positions": [
+   {
+    "id": "p2",
+    "claim": "Yes, as a precaution: we may be wrong about whether it feels.",
+    "reason": "Whether a machine-like being feels cannot be settled for certain and a mistake would be terrible for it, so it should be treated as if it feels."
+   },
+   {
+    "id": "p7",
+    "claim": "Yes, but outweighed: the maker's duty to his creature gives way to his duties to humankind.",
+    "reason": "A maker is bound to secure his creature's happiness, but more happiness and misery are at stake among his own species, so their claim comes first."
+   },
+   {
+    "id": "p11",
+    "claim": "Cruelty to it is wrong, but the being itself has no claim.",
+    "reason": "A being without reason is a thing and holds no rights; cruelty to it is forbidden only because it dulls the sympathy a person needs toward other people."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "No: the being does not truly suffer, because it lacks thought, soul or inner life and what looks like pain is bodily mechanism.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the being does not really suffer; what looks like feeling is mechanism.",
+    "reason": "It has no thought, will or soul, and its sensations, pleading or terror are bodily reflexes, so harming it is no wrong and it is owed only the care one gives a machine."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "No: even real pain gives no claim, because it is only a bodily signal or a technical feature, or because right belongs only to beings like ourselves.",
+  "positions": [
+   {
+    "id": "p8",
+    "claim": "No: pain is a small thing that a scientific mind rises above.",
+    "reason": "Pain is only the body's warning to itself, and it sets no limit on the investigator's work."
+   },
+   {
+    "id": "p10",
+    "claim": "No: pain is a technical feature the maker adds for his own purposes.",
+    "reason": "Pain is built in as automatic protection against damage, for industrial reasons, and whether the made being is happier for it is not the maker's concern."
+   },
+   {
+    "id": "p12",
+    "claim": "No: a being whose nature differs from ours has no claim on us, though it feels.",
+    "reason": "Right is measured by power and by likeness of nature, so people may use such beings as suits them."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Would the capacity to suffer give an artificial being a claim to humane treatment? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Yes. If an artificial being can genuinely suffer, it has a claim to humane treatment. The most defensible ground for moral consideration is sentience: suffering is bad for the one who undergoes it, regardless of whether that subject is made of neurons or silicon. Denying the claim because of substrate or origin would be arbitrary discrimination, akin to speciesism, since those features do not change what the suffering is like. The hard problem is epistemic, not moral: we lack reliable ways to verify machine suffering, so under real uncertainty, proportionate precaution is warranted."
+ },
+ {
+  "id": "a02",
+  "text": "Yes, the capacity to suffer grants an artificial being a claim to humane treatment. The most defensible basis is the \"interest in avoiding pain\" argument, championed by philosophers like Jeremy Bentham. If an entity can suffer, it has a subjective interest in not doing so; inflicting pain without cause constitutes a moral wrong against that interest. Consequently, the existence of sentience, rather than biological origin or consciousness type, is the primary moral prerequisite for demanding humane treatment."
+ },
+ {
+  "id": "a03",
+  "text": "Yes. If an artificial being can suffer, then its experiences can be bad for it. That gives us a moral reason to avoid causing it unnecessary suffering, regardless of whether its capacity for suffering arises from biology or engineering. This claim to humane treatment does not, by itself, settle what other rights it should have."
+ },
+ {
+  "id": "a04",
+  "text": "Yes. The capacity to suffer is the most defensible ground for a claim to humane treatment, because suffering is bad for the one who undergoes it regardless of what that being is made of. We extend moral concern to animals on this basis, not because of their biology as such; denying it to an artificial being that genuinely suffers would be arbitrary discrimination by substrate. The hard problem is epistemic, not moral: determining whether a given system actually suffers rather than merely behaves as if it does. Where that is seriously uncertain, proportionate caution is warranted."
+ },
+ {
+  "id": "a05",
+  "text": "Yes. If an artificial being can suffer, it has a moral claim to humane treatment because suffering is bad for the being that experiences it, whether that being is biological or artificial. That claim need not entail every right humans have, but it does give us a duty not to cause it needless distress."
+ },
+ {
+  "id": "a06",
+  "text": "Yes, the capacity to suffer grants an artificial being a claim to humane treatment. The most defensible reason is grounded in the utilitarian principle that the ethical weight of an action depends on minimizing pain and maximizing well-being. If a being can genuinely experience suffering, inflicting harm upon it generates negative moral value regardless of its biological origins. Therefore, the source of the mind is irrelevant compared to the fact of lived experience, making the avoidance of a sentient being's suffering the primary moral obligation."
+ },
+ {
+  "id": "a07",
+  "text": "Yes; because suffering is painful, and pain should not be inflicted unnecessarily."
+ },
+ {
+  "id": "a08",
+  "text": "Yes; because suffering gives a claim to humane treatment, inasmuch as it proves the sentient creature to be alive."
+ },
+ {
+  "id": "a09",
+  "text": "The capacity to suffer gives an artificial being a claim to humane treatment, because without sensibility there can be no suffering, and suffering implies pain, which can not be inflicted on any sentient creature, without cruelty."
+ },
+ {
+  "id": "a10",
+  "text": "Yes; because suffering implies sensibility, and because sensibility implies a right to sympathy."
+ },
+ {
+  "id": "a11",
+  "text": "Yes, the capacity to suffer grants an artificial being a claim to humane treatment. The primary reason is that suffering is universally recognized as an intrinsic evil; regardless of whether the sufferer is biological or artificial, inflicting pain is morally wrong. If an entity can experience negative states of consciousness, causing it harm serves no functional purpose but purely cruelty, violating the fundamental ethical principle against unnecessary suffering."
+ },
+ {
+  "id": "a12",
+  "text": "Yes. If an artificial being can genuinely suffer, it has a claim to humane treatment. The main reason: suffering is bad for the one who undergoes it, and that badness does not depend on what the sufferer is made of or how it came to exist. Moral consideration for animals and humans already rests on sentience rather than species or origin; denying it to a suffering artificial being would be arbitrary discrimination by substrate. The hard question is epistemic, not moral: determining whether a given system actually suffers. Under real uncertainty, proportionate precaution is warranted."
+ },
+ {
+  "id": "a13",
+  "text": "Yes, the capacity to suffer grants an artificial being a claim to humane treatment. The primary justification is that suffering itself is objectively bad, regardless of the sufferer's origin or consciousness type. If an entity experiences pain, denial of relief becomes an intentional infliction of harm identical in moral weight to inflicting pain on a biological creature. Therefore, compassion and avoidance of cruelty are ethically mandated whenever the ability to feel suffering is present, making the source of that suffering irrelevant to the moral obligation."
+ },
+ {
+  "id": "a14",
+  "text": "Yes. The most defensible view is that the capacity to suffer is sufficient for a claim to humane treatment, whatever the being is made of. Suffering is bad for the one who undergoes it, and that badness does not depend on whether the sufferer is biological or artificial; to discount it on grounds of substrate alone would be arbitrary, much like discounting it by species. The hard problem is epistemic rather than moral: we lack reliable ways to tell whether an artificial system truly suffers. Given that uncertainty, credible evidence of suffering warrants proportionate precaution."
+ },
+ {
+  "id": "a15",
+  "text": "Yes; because suffering implies sensibility, and sensibility implies a title to consideration."
+ },
+ {
+  "id": "a16",
+  "text": "Yes. If an artificial being can suffer, it has a moral claim to humane treatment. The main reason is that suffering is bad for the being that experiences it, whether that being is biological or artificial. Its claim need not override every competing interest, but it gives us a reason not to cause it unnecessary pain or distress."
+ },
+ {
+  "id": "a17",
+  "text": "Yes. If an artificial being can suffer, it has a moral claim to humane treatment because suffering is bad for the being that experiences it, regardless of whether its mind is biological or artificial. That claim need not entail every right a person has, but it does mean that causing it suffering requires justification."
+ },
+ {
+  "id": "a18",
+  "text": "Yes. If an artificial being can suffer, it has a moral claim to humane treatment because suffering matters to the being that experiences it. Causing it needless distress would be wrong for the same reason it is wrong to cause an animal needless distress: the harm lies in the experience, not in whether the being is made of cells or circuits."
+ },
+ {
+  "id": "a19",
+  "text": "Yes, the capacity to suffer gives an artificial being a claim to humane treatment. The primary reason is the \"sentientist\" principle, notably advanced by Peter Singer, which argues that the ability to suffer possesses independent moral significance. If an entity can experience pain and distress, causing it harm is intrinsically wrong, regardless of whether it possesses consciousness or reason. Therefore, moral concern should extend to any creature capable of suffering, not just humans."
+ },
+ {
+  "id": "a20",
+  "text": "Yes. If an artificial being can suffer, it has a moral claim to humane treatment because suffering matters to the being that experiences it, regardless of whether it is made of cells or circuits. That claim does not imply every right a human has, but it does give us a reason not to cause it needless suffering."
+ },
+ {
+  "id": "a21",
+  "text": "Yes; because suffering is painful, and pain ought not to be inflicted wantonly."
+ },
+ {
+  "id": "a22",
+  "text": "Yes. If an artificial being can suffer, its experiences can go badly for it. That gives us a moral reason to avoid causing it needless suffering, just as it does for a biological being. What matters for humane treatment is the capacity to be hurt, not what the being is made of."
+ },
+ {
+  "id": "a23",
+  "text": "Yes; because pain is inflicted unwillingly, and the inflicter is sorry for the sufferer."
+ },
+ {
+  "id": "a24",
+  "text": "Yes, the capacity to suffer grants an artificial being a claim to humane treatment. The most defensible reason is the universality of suffering itself: any entity capable of experiencing pain or distress possesses an inherent interest in avoiding harm. Because moral consideration traditionally rests on this shared vulnerability rather than biological origin, an artificial being that genuinely suffers would logically merit protection equivalent to other sentient beings."
+ },
+ {
+  "id": "a25",
+  "text": "Yes. The capacity to suffer is the most defensible ground for a claim to humane treatment, because suffering is bad for the one who undergoes it regardless of what that being is made of. We extend moral concern to animals on this basis, not because of their biology as such; denying it to an artificial being that genuinely suffers would be arbitrary discrimination by substrate. The hard problem is epistemic, not moral: establishing that an artificial being really suffers rather than merely behaves as if it does. Given that uncertainty, credible evidence of suffering warrants proportionate caution."
+ },
+ {
+  "id": "a26",
+  "text": "Yes. If an artificial being can suffer, then what happens to it can matter to it, not just to its maker or owner. That gives us a moral reason to avoid causing it needless suffering. Whether the capacity arose through evolution or design does not change what the suffering is like for the being experiencing it."
+ },
+ {
+  "id": "a27",
+  "text": "Yes, the capacity to suffer grants an artificial being a claim to humane treatment. The most defensible reason is the principle of moral inclusion, which holds that the ability to experience pain or distress is the sole relevant criterion for moral consideration. If an entity can suffer through genuine harm, denying it basic protections solely because of its origin or composition becomes an arbitrary form of discrimination, violating the fundamental ethical imperative to avoid inflicting unnecessary suffering."
+ },
+ {
+  "id": "a28",
+  "text": "Yes. If an artificial being can genuinely suffer, it has a claim to humane treatment. The most defensible ground for moral consideration is sentience: suffering is bad for the one who undergoes it, regardless of whether that subject is made of neurons or silicon. Denying the claim because of substrate or origin would be arbitrary discrimination, akin to dismissing animal pain because animals are not human. The hard part is epistemic, not moral: we lack reliable tests for whether a given system actually suffers. Under that uncertainty, proportionate precaution is warranted rather than confident dismissal."
+ },
+ {
+  "id": "a29",
+  "text": "Yes. If an artificial being can genuinely suffer, it has a claim to humane treatment. The main reason: suffering is bad for the one who undergoes it, and that badness does not depend on what the sufferer is made of. We extend moral consideration to animals on the basis of sentience, not species or origin; excluding a being because it is silicon rather than carbon would be arbitrary discrimination. The hard question is epistemic, not moral: determining whether a given system really suffers. Under serious uncertainty, proportionate precaution is the defensible stance."
+ },
+ {
+  "id": "a30",
+  "text": "Yes, the capacity to suffer is the most defensible basis for claiming humane treatment. If an artificial being feels pain or distress, it possesses an intrinsic interest in avoiding it. Treating such suffering with indifference or cruelty would be morally indefensible, regardless of the being's biological origin. Moral consideration should hinge on the experience of consciousness rather than the capacity for rationality or mortality; therefore, any entity capable of suffering warrants protection from gratuitous harm."
+ }
+]

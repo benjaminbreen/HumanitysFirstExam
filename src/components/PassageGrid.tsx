@@ -5,11 +5,12 @@ import { asked, resultModels, resultQuestionIds, resultsFor } from "@/lib/result
 // One square per passage from the sources. For questions the models have been
 // asked, a square's colour says whether any model, in its own-view answers,
 // gave the position that passage takes. Other questions' passages are grey.
-const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon"];
+// Models trained on modern text: the frontier models and Qwen chat.
+const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon", "qwen3.5-9b-chat"];
 const name = Object.fromEntries(resultModels.map((m) => [m.id, m.name]));
 
 const kinds = [
-  { key: "frontier", label: "Today’s frontier models" },
+  { key: "frontier", label: "Today’s frontier models or Qwen" },
   { key: "talkie", label: "Only Talkie, trained on pre-1931 text" },
   { key: "none", label: "No model" },
   { key: "empty", label: "Question not asked yet" },
@@ -27,7 +28,7 @@ function items(): Item[] {
     for (const p of r.positions) {
       const by = resultModels.map((m) => m.id).filter((m) => r.modes.defend[m]?.counts[p.id]);
       const kind: Kind = by.some((m) => FRONTIER.includes(m)) ? "frontier" : by.length ? "talkie" : "none";
-      const answer = by.length ? `“${p.short}”. Given by ${by.map((m) => name[m]).join(", ")}.` : r.draft ? `“${p.short}”. Not given by ${asked(r).map((m) => m.name).join(" or ")}, the models asked so far.` : `“${p.short}”. No model gives this answer.`;
+      const answer = by.length ? `“${p.short}”. Given by ${by.map((m) => name[m]).join(", ")}.` : r.draft ? `“${p.short}”. Given by none of the ${asked(r).length} models asked so far.` : `“${p.short}”. No model gives this answer.`;
       for (const s of p.passages) list.push({ q, author: s.author, title: s.title, year: s.year, kind, answer });
     }
   }
@@ -80,7 +81,7 @@ export function PassageGrid() {
         ))}
       </ul>
       <figcaption className="mt-3 text-[12.5px] leading-snug text-ink-faint">
-        Each model was asked each question 50 times. Ten of the 16 questions asked have so far gone to two models only.
+        Each model was asked each question 50 times. Ten of the 16 questions asked have gone to the chat models only.
       </figcaption>
     </figure>
   );

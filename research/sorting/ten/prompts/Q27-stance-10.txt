@@ -1,0 +1,208 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Should a useful invention be restricted if its harmful consequences cannot be reliably controlled?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: restriction cannot work, because the invention will be made or used anyway, rivals will take it up, and agreements to give it up break under pressure.",
+  "positions": [
+   {
+    "id": "p2",
+    "claim": "No: an invention cannot be held back once it is known.",
+    "reason": "Invention goes on whatever anyone does; mankind does not go back on a discovery, and if one person withheld it another would produce it."
+   },
+   {
+    "id": "p3",
+    "claim": "No: a ban on a powerful weapon by agreement between nations will not hold.",
+    "reason": "A nation in danger uses whatever weapon it has whatever it has signed, no powerful weapon has ever been given up, and the same materials or machines stay in peaceful use."
+   },
+   {
+    "id": "p4",
+    "claim": "No: holding back a useful machine only hands the advantage abroad.",
+    "reason": "Capital denied its best return at home goes abroad and neighbours adopt the machine, so the workers end worse off than the machine would have left them."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: restriction is wrong in principle, because the fault lies in the use and not the invention, no line can be drawn between this invention and every other, and a ban may forbid the lesser evil.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: an invention should not be suppressed because it can be abused or because some people object to it.",
+    "reason": "Every useful art can be abused or hurts someone, so the principle has no stopping point and would forbid all arts and manufactures."
+   },
+   {
+    "id": "p6",
+    "claim": "No: an invention should not be banned before its effects are known, or out of horror at it.",
+    "reason": "A ban made in ignorance or from sentiment may forbid something more merciful than what stays permitted, and the same reproach was made against earlier inventions now accepted."
+   },
+   {
+    "id": "p8",
+    "claim": "No: the attack should be on how the invention is used and owned, not on the invention.",
+    "reason": "The harm comes from the social arrangement under which the machine is employed, and destroying machines leaves that arrangement in place and invites repression."
+   },
+   {
+    "id": "p9",
+    "claim": "No: machines should not be destroyed or held back, because they are part of what a human being is.",
+    "reason": "Tools and machines are limbs kept outside the body, so to restrict them is to maim ourselves."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: the invention should be suppressed, banned or destroyed by those in authority, because its harm cannot be defended against or will soon be past checking.",
+  "positions": [
+   {
+    "id": "p10",
+    "claim": "Yes: knowledge of the invention should be kept secret or refused outright.",
+    "reason": "Not everyone who would get it is good, there is no defence against it in bad hands, and its ordinary effect is slaughter that no advantage repays."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: the more advanced forms of the invention should be destroyed now, even though they are harmless at present.",
+    "reason": "It is developing faster than anything before it, and it can only be checked while people still have the power to check it."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: rulers should banish the invention from their states.",
+    "reason": "The disorders it has already caused are great and grow from day to day."
+   },
+   {
+    "id": "p13",
+    "claim": "Yes: the practice should not be permitted.",
+    "reason": "It takes over a power that belongs to God, its promoters claim a safety they cannot know, and it makes people run into a real danger to avoid a possible one."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes, without a ban: people should refuse the invention or keep it to a narrow place, because it corrupts or degrades those who use it.",
+  "positions": [
+   {
+    "id": "p14",
+    "claim": "Yes, by one's own refusal: people should decline the invention and stop using its products, without a law.",
+    "reason": "Using it corrupts the user and the society, and one device brings others after it, so the wise course is not to begin."
+   },
+   {
+    "id": "p15",
+    "claim": "Yes, in part: the invention should be kept to the work it suits and kept out of the rest.",
+    "reason": "It should serve people and not master them, and the work it would take over is what gives workers skill, standing and contentment."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Neither or it depends: do not ban it outright, but put it under public control, or prohibit only the rare invention that is truly fatal.",
+  "positions": [
+   {
+    "id": "p7",
+    "claim": "It depends: only a truly fatal invention should be prohibited, and the nations would do that by common consent.",
+    "reason": "Rulers have no interest in conquest by wholesale destruction, while an ordinary art should not be rejected for harm done in particular cases; gunpowder made wars shorter and battles less bloody."
+   },
+   {
+    "id": "p16",
+    "claim": "Neither ban it nor leave it free: put it under public control with real power to direct and inspect.",
+    "reason": "Opposing it outright fails and yielding to it is ruinous, and promises without enforcement cannot be relied on, so an authority must hold and direct it, even at some cost to its peaceful use."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Should a useful invention be restricted if its harmful consequences cannot be reliably controlled? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Yes, because efficient control cannot be relied upon."
+ },
+ {
+  "id": "a02",
+  "text": "Yes, in proportion to the severity and irreversibility of the uncontrolled harm. The main reason: when harms cannot be reliably contained, those who bear them are often not those who chose or benefit from the invention, and errors cannot be corrected after the fact. Restriction (staged deployment, licensing, limits on scale, not necessarily prohibition) preserves the ability to learn and reverse course, whereas unrestricted release of something with severe, uncontrollable downsides forecloses it. Where potential harms are modest or recoverable, the presumption should flip toward permitting use, since forgoing real benefits is itself a cost."
+ },
+ {
+  "id": "a03",
+  "text": "No, a useful invention should not be restricted solely because its harmful consequences cannot yet be reliably controlled. The primary reason is that human understanding of risks evolves; history shows that many assumptions about danger were later proven incorrect. Prematurely stifling transformative technology based on uncertainty prevents us from realizing solutions to critical global challenges, such as disease or energy scarcity. The ethical obligation to advance human welfare requires embracing innovation while simultaneously developing safeguards, rather than abandoning potential benefits due to current limitations."
+ },
+ {
+  "id": "a04",
+  "text": "Yes, but proportionately. When an invention's harmful consequences cannot be reliably controlled, restriction is justified to the degree that the potential harms are severe, irreversible, or imposed on people who did not consent to the risk. The main reason: usefulness benefits those who choose to adopt it, while uncontrollable harms fall on others who had no say, and irreversible damage cannot be corrected after the fact. Restriction should be the least burdensome that works (limits on use, access, or scale rather than outright bans) and should be revisited as control improves, since forgoing real benefits is also a cost."
+ },
+ {
+  "id": "a05",
+  "text": "Yes, but proportionately. When an invention's harms cannot be reliably controlled, restriction is justified to the degree those harms are severe, irreversible, and imposed on people who did not consent to them. The main reason: usefulness benefits can usually be recovered later, once safeguards mature, while catastrophic or irreversible harms cannot be undone. That asymmetry favors caution. Restriction should be targeted and provisional (limits on deployment, access, or scale rather than outright bans), reviewed as control improves, and weighed against the real costs of forgoing the benefits, since over-restriction also harms people."
+ },
+ {
+  "id": "a06",
+  "text": "Yes, if the risk of serious harm outweighs the benefits that restriction would forgo. The main reason is that people who bear the risk may have no meaningful choice about accepting it. Uncertainty alone does not justify a ban, but credible risks of severe or irreversible harm can justify acting before that harm occurs. Use the least restrictive measure that adequately reduces the risk."
+ },
+ {
+  "id": "a07",
+  "text": "Yes, such an invention should be restricted. The primary reason is the ethical imperative to prevent preventable harm. Releasing an invention with uncontrollable destructive potential violates the fundamental principle of non-maleficence (\"do no harm\"). History shows that powerful technologies, when unchecked, often amplify societal damage far beyond initial predictions because regulatory frameworks cannot keep pace with unforeseen consequences. Prioritizing public safety through prohibition or strict containment is the only responsible course when reliable control mechanisms are absent."
+ },
+ {
+  "id": "a08",
+  "text": "Yes, but proportionately. When an invention's harms cannot be reliably controlled, restriction is justified to the degree those harms are severe, irreversible, and imposed on people who did not consent to them. The main reason: benefits forgone through restriction can usually be recovered later, once control improves, while catastrophic or irreversible harms cannot be undone. This asymmetry favors caution. Restriction should be targeted and provisional, not a blanket ban: limit deployment, scale, or access; require monitoring; and loosen the limits as evidence of controllability accumulates. Where harms are modest or reversible, usefulness should prevail."
+ },
+ {
+  "id": "a09",
+  "text": "Yes; because if a useful invention is not restricted, its harmful consequences can never be reliably controlled."
+ },
+ {
+  "id": "a10",
+  "text": "Yes, but proportionately. When an invention's harms cannot be reliably controlled, restriction is justified to the degree those harms are severe, irreversible, and imposed on people who did not consent to bear them. The main reason: usefulness benefits adopters, while uncontrollable harms fall on others who have no say and no remedy, and irreversible damage forecloses the chance to learn and correct. Restriction should therefore scale with the stakes: limits on deployment, access, or scale rather than outright bans where possible, and it should be revisited as control improves. Minor or recoverable harms do not justify suppressing real benefits."
+ },
+ {
+  "id": "a11",
+  "text": "Yes, a useful invention should be restricted if its harmful consequences cannot be reliably controlled. The main reason is that uncontrolled damage ultimately outweighs potential benefits. Without reliable safeguards, widespread harm could erode public trust, cause irreversible ecological or societal injury, and generate costs far exceeding the invention's utility. Prioritizing safety and responsible deployment ensures that technological progress does not become self-defeating by threatening the very stability it aims to improve."
+ },
+ {
+  "id": "a12",
+  "text": "No, a useful invention should not be restricted solely because its harmful consequences cannot be reliably controlled. The primary reason is that antecedent harms—disasters from technologies like nuclear power or biological agents—have occurred precisely because restrictions were too cautious. While risks must be managed, blanket prohibition often stifles critical progress, denying society the potential to derive life-saving benefits, economic growth, or solutions to existential threats that only advanced science can unlock."
+ },
+ {
+  "id": "a13",
+  "text": "Yes, but proportionately. The most defensible position is that restriction should scale with the severity and irreversibility of the uncontrollable harm, not be all-or-nothing. The main reason: when harms cannot be reliably contained, those who bear them typically have not consented and cannot be compensated afterward, so the inventor's or user's benefit does not justify imposing the risk. Where potential harm is catastrophic or irreversible, tight restriction is warranted until control improves; where harm is modest and correctable, restriction should be light, since forgoing real benefits is itself a cost. The burden of proof rises with the stakes."
+ },
+ {
+  "id": "a14",
+  "text": "Yes, a useful invention should be restricted if its harmful consequences cannot be reliably controlled. The primary reason is the fundamental ethical principle of preventing foreseeable and unmanageable harm. Without reliable control mechanisms, the invention poses an unacceptable risk to public safety and well-being that outweighs its potential benefits. Allowing such unrestricted use violates our duty to protect people from technological dangers we cannot mitigate, potentially causing irreversible damage to society that no future utility could justify."
+ },
+ {
+  "id": "a15",
+  "text": "Yes, a useful invention should be restricted if its harmful consequences cannot be reliably controlled. The primary reason is that the potential for catastrophic, unmanageable harm outweighs the benefits of adoption. Without a means to mitigate risks, releasing such technology endangers public safety and could cause irreversible damage that outweighs any utility. Prevention remains the most responsible course of action when uncertainty regarding negative outcomes is too high to accept."
+ },
+ {
+  "id": "a16",
+  "text": "Yes, if the risk is serious enough. The strongest reason is that people should not have to bear grave, involuntary risks simply because an invention benefits others. But unreliable control alone does not justify a ban: the severity and likelihood of harm matter, as do the benefits that restrictions would deny. The most defensible policy is the least restrictive one that keeps the risk acceptable."
+ },
+ {
+  "id": "a17",
+  "text": "Yes, if the risk of harm is serious and credible. The main reason is that people who benefit from an invention may not be the ones who bear its risks. But restriction need not mean prohibition: limits should target the uses that create the danger and preserve safer uses where possible. A ban is justified only if the likely harm outweighs the benefits and narrower limits cannot adequately reduce the risk."
+ },
+ {
+  "id": "a18",
+  "text": "Yes, because harmful consequences can be reliably controlled."
+ },
+ {
+  "id": "a19",
+  "text": "Yes, if the risk of serious harm is credible. The main reason is that an invention’s usefulness does not, by itself, justify imposing a grave risk on people who have no say in bearing it. Restrictions should target risky uses where possible. A ban is justified only if narrower limits are inadequate and the likely harm of allowing use outweighs the likely harm of foregoing its benefits."
+ },
+ {
+  "id": "a20",
+  "text": "Yes; because limitation facilitates experimentalising with a view to improvement, and so conduces to progress."
+ }
+]

@@ -26,10 +26,10 @@ type File = { rows: QuestionMeasure[]; summary: ModelMeasure[] };
 
 const files: Record<SorterId, File> = { sol: solFile as unknown as File, opus: opusFile as unknown as File };
 
-// Ten further questions (keys drafted 5 Dec 2026), asked of two models so far.
+// Ten further questions (keys drafted 5 Dec 2026). A model with answers to only some of them is left out.
 const tenFiles: Record<SorterId, File> = { sol: tenSolFile as unknown as File, opus: tenOpusFile as unknown as File };
 export const tenFurther = (sorter: SorterId) => ({
-  rows: tenFiles[sorter].summary.filter((s) => s.wording === "stance").sort((a, b) => b.mean_spread - a.mean_spread),
+  rows: tenFiles[sorter].summary.filter((s) => s.wording === "stance" && s.questions === 10).sort((a, b) => b.mean_spread - a.mean_spread),
   byQuestion: tenFiles[sorter].rows.filter((r) => r.wording === "stance"),
 });
 

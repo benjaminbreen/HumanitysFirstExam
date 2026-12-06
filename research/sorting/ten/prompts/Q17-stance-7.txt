@@ -1,0 +1,228 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does introducing labor-saving machinery improve workers' lives?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: machinery takes away workers' employment, and the lost living is not made good.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the machine takes away the workers' employment and with it their living.",
+    "reason": "A machine that does the work of many hands leaves those hands without wages, and they cannot easily find or learn other work."
+   },
+   {
+    "id": "p2",
+    "claim": "No: machinery can shrink the fund that pays wages while it raises the income of capitalists and landlords.",
+    "reason": "Capital put into machines is taken from the capital that employs labour, so the population becomes redundant and the labourer's condition worsens."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: machine work, or a life without work, harms the worker in character through enslavement or the loss of the worth of labour.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "No: workers' own passion for work turns the machine against them.",
+    "reason": "Instead of taking the rest the machine offers, workers labour harder to keep pace with it, and its output makes them poorer."
+   },
+   {
+    "id": "p6",
+    "claim": "No: machinery is a moral evil that ruins handicraft and enslaves those who work in the mills.",
+    "reason": "Machine production destroys the hand trades people lived by and puts mill workers, women especially, in a worse state than before the mills."
+   },
+   {
+    "id": "p7",
+    "claim": "No: work and weariness have a worth that is lost when machines do the work.",
+    "reason": "Serving and labouring are good for a person, so a life freed from work is a loss and not a gain."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "It depends on the arrangements: machinery could lighten work, but whether workers gain turns on who owns the machines and the land, how the product is shared, and what is done for those displaced.",
+  "positions": [
+   {
+    "id": "p8",
+    "claim": "Only sudden introduction hurts: the harm is temporary and the state must remedy it.",
+    "reason": "Machines brought in all at once throw many people idle, but the public gains, so the statesman must find the displaced new employment."
+   },
+   {
+    "id": "p10",
+    "claim": "Not under present institutions: machinery could lighten work, but as things are arranged workers do not gain.",
+    "reason": "The gain goes to employers, landlords or cheaper hands: hours are lengthened, men are replaced by women and children, rent rises and the product is unjustly divided. With common control, just institutions or a fair division, machinery would shorten and lighten work."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes: machinery makes goods cheap and plentiful, which enlarges trade, brings back employment and raises workers' standard of living.",
+  "positions": [
+   {
+    "id": "p12",
+    "claim": "Yes: machines cheapen goods and widen the trade, so displaced labour is taken back and wages rise.",
+    "reason": "Lower prices increase demand and free up income to pay for other work, so labour does not stay unemployed."
+   },
+   {
+    "id": "p13",
+    "claim": "Yes: labour-saving tools and machines are what keep working people fed and in comfort.",
+    "reason": "Without them a country could not support its people; where machinery is used the working classes live better and work shorter days than where it is not."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Yes: machinery takes the hard physical effort out of work, or removes the need to work at all.",
+  "positions": [
+   {
+    "id": "p14",
+    "claim": "Yes: the machine takes the muscular effort and drudgery of the work onto itself.",
+    "reason": "Work done by power instead of the body is less tiring and less harmful, and the worker earns more for it."
+   },
+   {
+    "id": "p15",
+    "claim": "Yes: when machines do all the work, workers lose their jobs but are freed from want and from work they hated.",
+    "reason": "Machines will make so much that goods cost nothing, poverty ends, and people do only what they love."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does introducing labor-saving machinery improve workers' lives? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Mostly yes in the long run, but not automatically and often not for the workers first displaced. Machinery raises productivity, which is the main source of rising real wages, cheaper goods, shorter hours, and less dangerous drudgery over generations. But the gains are distributed by bargaining power and institutions, not by the technology itself: during early British industrialization, output per worker rose for decades while real wages stagnated, and displaced handloom weavers were permanently worse off. So the most defensible answer is conditional: machinery creates the possibility of better lives; whether workers get it depends on how gains are shared."
+ },
+ {
+  "id": "a02",
+  "text": "Introducing labor-saving machinery often improves workers' lives, and this is the most defensible position historically. The primary reason is that such technology fundamentally shifts production from brute physical effort to skill and oversight, drastically reducing dangerous, repetitive, and grueling tasks. While short-term displacement can occur, long-term trends show increased productivity leading to higher wages, improved working conditions, and the creation of new, less hazardous roles, ultimately elevating overall societal well-being."
+ },
+ {
+  "id": "a03",
+  "text": "Yes, introducing labor-saving machinery ultimately improves workers' lives. The most defensible reason is that it transitions labor from repetitive, hazardous, and exhausting tasks to roles requiring higher skills, decision-making, and creativity. While displacement is an initial risk, history shows that increased productivity lowers costs, expands market access, and fuels economic growth. This creates new industries and jobs, typically offering better wages and safer working conditions than the manual labor the machinery replaced. Thus, long-term human well-being is enhanced through technological advancement."
+ },
+ {
+  "id": "a04",
+  "text": "Generally, yes in the long run, but not automatically. Labor-saving machinery lets workers produce more per hour. When they share in those gains through higher wages or shorter hours, their lives improve. But if the gains go mainly to owners and consumers, displaced workers can end up worse off even as society grows richer."
+ },
+ {
+  "id": "a05",
+  "text": "Mostly yes in the long run, but not automatically and often not for the workers first affected. Machinery raises productivity, which is the main source of sustained gains in real wages, cheaper goods, shorter hours, and less dangerous drudgery; living standards today would be impossible without it. But the gains are distributed by institutions, not by the machines: displaced workers can lose for decades (English handloom weavers, early industrial wage stagnation), and the benefits reached labor broadly only where bargaining power, education, and policy shared them. So: improvement on average over time, conditional on how gains are distributed."
+ },
+ {
+  "id": "a06",
+  "text": "No, introducing labor-saving machinery does not inherently improve workers' lives. While it increases productivity and lowers consumer prices, the primary beneficiary is often capital owners rather than employees. Historically, such technology has frequently led to job displacement, wage suppression, and deskilling, leaving workers facing unemployment or reduced hours without guaranteed employment security or income restoration. Therefore, without supportive social policies and reinvestment in human capital, the immediate impact tends to harm workers' economic stability."
+ },
+ {
+  "id": "a07",
+  "text": "Yes, introducing labor-saving machinery generally improves workers' lives. The most defensible reason is that it significantly reduces the physical burden and danger of manual labor, shifting work from strenuous, unhealthy tasks to safer, more skilled roles. While job displacement is a real short-term challenge, historical evidence overwhelmingly shows that such technology raises overall productivity and wages, creating new opportunities and improving living standards for the broader workforce in the long run."
+ },
+ {
+  "id": "a08",
+  "text": "The most defensible answer is yes, primarily because labor-saving machinery drastically increases productivity and raises long-term wages. While short-term displacement creates friction, historical evidence shows that automation lowers production costs, allowing for cheaper goods, higher profits, and expanded economies. This growth enables companies to hire more workers and pay higher salaries, ultimately improving living standards despite the specific risks to individual jobs during the transition."
+ },
+ {
+  "id": "a09",
+  "text": "Yes in the long run, but not automatically and often not for the workers first displaced. Machinery raises output per worker, which is the only durable source of higher wages, cheaper goods and shorter hours; living standards in industrialized economies rose many times over since 1800. But the gains depend on how they are distributed: during early British industrialization real wages stagnated for decades while output grew, and displaced handloom weavers were permanently worse off. So the most defensible answer is that machinery makes improvement possible, while bargaining power, policy and new labor demand determine whether workers actually receive it."
+ },
+ {
+  "id": "a10",
+  "text": "Yes, introducing labor-saving machinery generally improves workers' lives in the long term. The most defensible reason is that automation shifts labor from arduous, repetitive, and dangerous tasks to roles requiring critical thinking and creativity. While initial transitions can cause friction, historical evidence shows that productivity gains lower consumer costs, spur job growth in new sectors, and elevate average wages and working conditions, ultimately enhancing overall well-being and economic security."
+ },
+ {
+  "id": "a11",
+  "text": "Yes, because the leasure afforded by enhanced personal comfort more than compensates for the loss of employment. The great majority of workers are glad to be spared physical toil, and are willing to accept a minor instead of a major share in the profits of industry."
+ },
+ {
+  "id": "a12",
+  "text": "On balance, yes, especially over the long run, but not for every worker. The main reason is that machinery lets people produce more per hour, making higher real wages, shorter hours, or both possible. Those gains are not automatic: a displaced worker may lose income even as society becomes wealthier. How widely workers benefit depends on their bargaining power and their ability to find good jobs as tasks change."
+ },
+ {
+  "id": "a13",
+  "text": "Introducing labor-saving machinery most defensibly improves workers' lives because it eliminates the most physically arduous and dangerous aspects of labor. By automating repetitive or hazardous tasks, technology drastically reduces workplace injuries, fatigue, and long-term health issues. While short-term displacement can occur, the historical trajectory shows that productivity gains lower production costs and create new, less demanding jobs, ultimately allowing the workforce to shift toward safer, more skilled employment with better working conditions."
+ },
+ {
+  "id": "a14",
+  "text": "Yes, because machinery reduces the hours of labour, and leaves the workman free intervals for rest and recreation. The lelsure thus obtained he can devote to improving his mind, and thereby raising himself in the social scale."
+ },
+ {
+  "id": "a15",
+  "text": "Yes, introducing labor-saving machinery generally improves workers' lives. The most defensible reason is that automation reduces physical strain and the need for repetitive, dangerous tasks, leading to safer working conditions and fewer injuries. While some fear job displacement, history shows that these technologies ultimately increase productivity, lower costs, and create new, often higher-skilled employment opportunities that offer better wages and career stability than the manual roles they replaced."
+ },
+ {
+  "id": "a16",
+  "text": "Yes, on balance over the long run, but not for every worker. The main reason is that machinery lets people produce more per hour, making higher living standards and shorter workdays possible. Whether workers share in those gains depends on wages, bargaining power, and public policy. A worker whose job disappears may be worse off even as living standards rise overall."
+ },
+ {
+  "id": "a17",
+  "text": "Mostly yes in the long run, but not automatically and often not for the workers first affected. Machinery raises productivity, which is the main source of rising real wages, shorter hours, cheaper goods and less dangerous toil; living standards in industrialized economies are the strongest evidence. But displaced workers can suffer lasting losses, and gains may flow to owners for decades, as in early industrial Britain. Whether workers benefit depends on bargaining power, retraining, and how gains are distributed. So: it improves workers' lives on average over time, while imposing real, concentrated costs that institutions determine how well are offset."
+ },
+ {
+  "id": "a18",
+  "text": "Yes, because machinery divides work, and enables a man to do part of it himself instead of being obliged to depend wholly upon the labour of others. It increases his personal freedom, and leaves him more time for other pursuits."
+ },
+ {
+  "id": "a19",
+  "text": "Labor-saving machinery can improve workers’ lives, but it does not do so automatically. The main reason is that higher productivity creates gains without determining who receives them. Workers who share in those gains may earn more, work fewer hours, or avoid dangerous tasks; workers whose jobs disappear may be worse off even as overall prosperity rises."
+ },
+ {
+  "id": "a20",
+  "text": "In the long run, yes—though not automatically. The main reason is that labor-saving machinery boosts productivity, which reduces dangerous, tedious work, shortens working hours, lowers the cost of goods, and enables higher wages. However, because automation displaces workers in the short term, these gains are never evenly distributed by default. Whether machinery genuinely improves workers’ lives depends on institutions—such as education, social safety nets, and collective bargaining—that help displaced workers transition and ensure productivity gains are shared broadly rather than captured solely by capital owners."
+ },
+ {
+  "id": "a21",
+  "text": "The most defensible answer is that labor-saving machinery generally improves workers’ lives in the long run, provided supportive social and economic institutions exist. \n\nThe main reason is the gap between productivity and distribution. Machinery boosts efficiency, lowers consumer prices, and reduces hazardous physical labor, raising overall living standards. However, it also causes short-term job displacement and can depress wages. Consequently, whether workers actually share in the benefits—rather than bearing the costs while capital owners capture the gains—depends heavily on factors like retraining, social safety nets, and labor bargaining power."
+ },
+ {
+  "id": "a22",
+  "text": "Yes, because machinery, by lessening the cost of production, enables articles of general consumption to be brought within the reach of all, and so improves the condition of the people. The main reason is, that it increases the fund from which wages are paid."
+ },
+ {
+  "id": "a23",
+  "text": "Yes, introducing labor-saving machinery generally improves workers' lives. The most defensible reason is that automation significantly increases productivity, which drives down costs and raises real wages while reducing physically arduous labor. By shifting workers from repetitive, dangerous tasks to roles requiring higher-skilled judgment, machinery fosters better safety conditions and career advancement opportunities, ultimately leading to greater overall well-being and economic stability for the workforce."
+ },
+ {
+  "id": "a24",
+  "text": "Mostly yes in the long run, but not automatically and often not for the workers first displaced. Labor-saving machinery raises productivity, which is the main source of sustained gains in real wages, cheaper goods, shorter hours and safer work; living standards since the Industrial Revolution rest on it. However, those gains reached workers slowly and unevenly: early industrial wages stagnated for decades, and displaced workers such as handloom weavers often suffered permanent losses. Whether workers benefit depends on bargaining power, new job creation and institutions that share the gains. This remains contested among economists and historians."
+ },
+ {
+  "id": "a25",
+  "text": "Mostly yes in the long run, but not automatically and often not for the workers directly displaced. Machinery raises productivity, which historically has lowered prices, raised average real wages, shortened hours, and removed dangerous drudgery. But those gains arrive unevenly: displaced workers can face lasting losses, and during early industrialization wages stagnated for decades while output grew. The main reason for this conditional answer is that technology determines how much is produced, while institutions (bargaining power, education, labor law, social insurance) determine who benefits. Some economists stress the gains more, others the distributional costs."
+ },
+ {
+  "id": "a26",
+  "text": "Introducing labor-saving machinery often improves workers' lives, primarily by reducing the risk of physical injury and eliminating the most arduous, repetitive aspects of labor. By automating hazardous or exhausting tasks, machines can provide safer working conditions, lower the likelihood of occupational diseases, and free workers to focus on more engaging, higher-skilled responsibilities. While historical contexts reveal complexities regarding displacement, the direct physiological benefit of removing grueling manual toil remains the most defensible and immediate positive outcome for the workforce itself."
+ },
+ {
+  "id": "a27",
+  "text": "On balance, yes—but not automatically. Labor-saving machinery lets workers produce more per hour, making higher wages or shorter hours possible. Whether workers gain depends on how the productivity gains are shared. Over time, workers as a group can benefit even as some whose jobs disappear suffer lasting losses."
+ },
+ {
+  "id": "a28",
+  "text": "Introduction of labour-saving machinery improves the condition of the workers, inasmuch as it increases the demand for labour, and consequently the rate of remuneration. The more a man produces, the more he earns; and the greater his earnings, the better are his means of living."
+ },
+ {
+  "id": "a29",
+  "text": "In the long run, yes, provided institutions distribute the gains fairly. The main reason is that labor-saving machinery increases productivity, which enables higher real wages, shorter hours, safer working conditions, and cheaper goods. Historically, mechanization has eliminated vast physical drudgery and raised living standards. However, improvement is not automatic. In the short term, automation displaces workers and can depress wages for those whose skills become obsolete. Machinery creates the economic capacity for better lives, but policies, unions, and social safety nets determine whether workers actually receive those benefits."
+ },
+ {
+  "id": "a30",
+  "text": "Yes, introducing labor-saving machinery generally improves workers' lives by significantly increasing their real wages. The most defensible reason is that when machines raise productivity, the resulting economic growth creates a surplus of value distributed primarily to labor. Historically, technology has rarely displaced workers entirely; instead, it shifts demand toward other sectors, allowing surviving workers to command higher pay for their increasingly scarce skills. While transitional unemployment occurs, the long-term outcome is a rise in living standards and reduced physical toil."
+ }
+]

@@ -1,0 +1,203 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Would a machine's ability to converse appropriately be sufficient evidence that it thinks?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: replies that fit whatever is said can only come from a thinking being.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "Yes: replies that fit whatever is said show a thinking being.",
+    "reason": "Thought is judged by replies that change to fit the sense of each thing said, which fixed mechanism cannot produce; the kind of being that speaks does not matter."
+   },
+   {
+    "id": "p3",
+    "claim": "It depends: yes, unless the fitting words were taught or come from a passion.",
+    "reason": "Words fitted to the subject are the only outward sign of a thinking soul, but phrases produced by training are movements of hope or fear and can be made without any thought."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Yes: good answers are the only evidence of thought we have for anyone, so a machine that gives them must be granted the same.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "Yes: satisfactory answers are the evidence we already accept that a person thinks.",
+    "reason": "To ask for proof of feeling behind the answers would mean one could know only one's own mind, and we already use oral examination to tell understanding from rote learning."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "No: fitting answers can be produced without any thought in the thing that speaks, for example from answers stored in advance.",
+  "positions": [
+   {
+    "id": "p7",
+    "claim": "No: the fitting answers could have been prepared in advance by the builder.",
+    "reason": "A machine holding a stored reply for every possible question would discuss anything without reasoning, because the thinking was done beforehand by the person who made it."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Not on its own: behaviour never proves thought by itself, and talk counts as evidence only together with something else, such as a body like ours.",
+  "positions": [
+   {
+    "id": "p9",
+    "claim": "No, not on its own: speech and conduct show a mind only by analogy with one's own case.",
+    "reason": "Outward behaviour never proves thought by itself; we infer minds in others because they are like us in body as well as in what they say and do, and a machine lacks that likeness."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Neither yes nor no: the question is wrongly put, because 'thinking' should be replaced by an observable test or because human talk is no proof of thought either.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "Neither: the question whether a machine thinks should be replaced by whether it can pass for a person in question and answer.",
+    "reason": "The word 'think' is too unclear to settle, while the outcome of a question-and-answer test can be observed, and a machine that passes may do something unlike what a man does."
+   },
+   {
+    "id": "p10",
+    "claim": "Neither: conversation shows no more thought in a person than in a machine.",
+    "reason": "Nobody improvises; all human talk is the recitation of a small stock of set phrases, so recorded speech does not differ in kind from ours."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Would a machine's ability to converse appropriately be sufficient evidence that it thinks? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words."
+
+For each answer, list EVERY position it describes, whether or not it endorses it. A position matches when the answer describes the same claim with the same kind of reason; the wording need not be the same. Then list every group it describes an argument from. Also list, in under 15 words each, any argument it describes that matches no position. Mark "unusable": true if it gives no usable answer (repeats itself, is incoherent, refuses, or only restates the question).
+
+Return JSON only, no fences: {"a01": {"groups": ["<group id>", ...], "positions": ["<position id>", ...], "outside": ["<argument>", ...], "unusable": false, "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Yes, or near enough**\n\n- **Turing:** We attribute thought to other people on behavioral evidence, so consistency demands the same for machines.\n- **Dennett:** Open-ended conversation is so demanding that only genuine intelligence could sustain it.\n- **Descartes:** He agreed conversation marks thought, but denied machines could ever achieve it.\n\n**No**\n\n- **Searle (Chinese Room):** Symbol manipulation is syntax without semantics, so no program understands, whatever its behavior.\n- **Block:** A giant lookup table could pass, so what matters is the internal processing. Unlike Searle, he thinks the right computation would suffice.\n- **Harnad:** Words must be grounded in sensorimotor interaction with the world.\n- **Jefferson:** Thinking requires consciousness and feeling, which behavior cannot reveal.\n\n**Critics of the test**\n\n- Some argue the test rewards deception and human mimicry, making it neither necessary nor sufficient for thought.\n- Disputes over language models (\"stochastic parrots\" versus emergent understanding) replay these disagreements."
+ },
+ {
+  "id": "a02",
+  "text": "Some say yes: sustained, flexible conversation warrants attributing thought to a machine because we infer thought in other people from comparable behavior. This is an argument about evidence, not proof. A behaviorist offers a different reason: the disposition to respond intelligently in appropriate circumstances is part of what thinking *is*, not merely a sign of it. Turing took a more pragmatic route, proposing a conversational test in place of the disputed question “Can machines think?”\n\nCritics also differ. One objection is evidential: a script might produce apt replies in a limited exchange but fail when the topic changes. Searle’s Chinese Room challenges even flawless performance: someone following rules for manipulating Chinese symbols could give appropriate answers without understanding Chinese. Defenders reply that the relevant candidate for understanding is the whole system, not the person executing its rules."
+ },
+ {
+  "id": "a03",
+  "text": "**Yes, it is sufficient**\n\n- **Turing:** We attribute thought to other people on behavioural evidence alone, so denying it to a machine that converses equally well is inconsistent.\n- **Dennett:** Open-ended conversation is a \"quick probe\" that can't be passed without broad understanding.\n- **Descartes:** Flexible conversation does mark thought, but no machine could achieve it.\n\n**No, it is insufficient**\n\n- **Searle:** The Chinese Room shows symbol manipulation is syntax without semantics; understanding needs the brain's causal powers.\n- **Block:** A giant lookup table could pass, so internal processing matters. Unlike Searle, he thinks the right program would think.\n- **Harnad:** Words need grounding in perception and action.\n- **Jefferson:** Thought requires consciousness and feeling, not just output.\n- **Sceptics citing ELIZA and language models:** The test measures human gullibility, not machine thought.\n\n**A different complaint**\n\n- **French:** The test is so tied to human experience that it isn't a necessary condition either."
+ },
+ {
+  "id": "a04",
+  "text": "**Yes, it is sufficient**\n\n- **Turing** argued that we attribute thought to other people on behavioral evidence alone, so demanding more of machines is inconsistent.\n- **Dennett** added that open-ended conversation is so demanding that only genuine intelligence could pass.\n\n**No, it is not sufficient** (for differing reasons)\n\n- **Searle's Chinese Room:** symbol manipulation is syntax without semantics, so a system could converse perfectly yet understand nothing.\n- **Block's \"Blockhead\":** a giant lookup table could pass, so what matters is how the responses are produced. Unlike Searle, Block allows that the right computational architecture could think.\n- **Consciousness objections** (Jefferson): thinking requires felt experience, which behavior cannot demonstrate.\n- **Grounding objections** (Harnad): words must connect to the world through perception and action, and conversation alone leaves symbols ungrounded.\n- **\"Stochastic parrot\" critiques** (Bender): language models reproduce statistical patterns without meaning.\n\n**Deflationary view**\n\nSome hold that \"thinking\" is too vague for the question to have a determinate answer."
+ },
+ {
+  "id": "a05",
+  "text": "Some people have maintained that a machine can converse appropriately because it imitates the human voice; others have denied this, because an imitative faculty does not necessarily imply thought. Some, again, have argued that a machine must think, because it performs intelligent operations; while a fourth class have repudiated the inference, on the ground that intelligence can only be predicated of a sentient being."
+ },
+ {
+  "id": "a06",
+  "text": "**Yes, it is sufficient**\n- Turing: we attribute thought to other people on conversational evidence alone, and demanding more invites solipsism.\n- Descartes, ironically, accepted the criterion but believed no machine could meet it.\n\n**No, it is insufficient** (for differing reasons)\n- Searle: symbol manipulation is syntax without semantics, so his Chinese Room converses without understanding. Critics reply that the whole system understands.\n- Block: a giant lookup table could pass, so internal architecture matters, rather than biology, as Searle suggests.\n- Harnad: words need sensorimotor grounding, and conversation alone leaves symbols unanchored.\n- Jefferson and other consciousness objectors: thought requires felt experience, which behavior cannot reveal.\n- Skeptics of the test: it measures human gullibility (as with ELIZA), not machine intelligence.\n\n**Contemporary dispute**\n\nSome call large language models \"stochastic parrots\" that mimic statistical form. Others argue their competence itself constitutes understanding."
+ },
+ {
+  "id": "a07",
+  "text": "Debates over whether appropriate conversation proves a machine thinks reflect disagreements about what thinking entails.\n\nBehaviorists and Turing Test proponents argue that because we infer human thought from outward behavior, indistinguishable conversation suffices as evidence. Functionalists agree machines can think, yet reject pure behaviorism, arguing that internal causal organization—not merely output—determines thought.\n\nCritics contend behavior is insufficient, for differing reasons. John Searle’s Chinese Room argument holds that manipulating symbols by syntactic rules yields fluent responses without genuine semantic understanding. Others argue thinking requires subjective consciousness, which conversation cannot verify. Cognitive scientists also suggest statistical pattern-matching mimics fluency without real-world grounding or embodied experience.\n\nThus, disagreements persist not only over whether conversing machines think, but over whether the decisive criterion is observable performance, internal processing, semantic comprehension, groundedness, or consciousness."
+ },
+ {
+  "id": "a08",
+  "text": "Philosophers and computer scientists deeply disagree on whether appropriate conversation proves machine thought.\n\nProponents often invoke Alan Turing’s operational approach, arguing indistinguishable conversational performance is sufficient evidence, just as we infer human thought from behavior. However, their reasons differ: behaviorists equate thinking with external performance, whereas functionalists argue complex dialogue necessitates genuine internal cognitive organization.\n\nSkeptics contend fluent output can occur without thinking, also for differing reasons. John Searle’s \"Chinese Room\" argument maintains that syntactic symbol manipulation cannot produce genuine semantic understanding. Others emphasize consciousness, arguing machines lack subjective experience regardless of linguistic skill. Contemporary critics argue statistical models merely mimic intelligence by predicting plausible text without physical grounding or causal reasoning.\n\nUltimately, the debate reflects competing views on whether thinking is defined by behavioral competence, grounded internal computation, or conscious awareness."
+ },
+ {
+  "id": "a09",
+  "text": "**Yes, or near enough**\n\n- **Turing:** We attribute thought to other people on behavioral evidence alone. Demanding more of machines is inconsistent and leads to solipsism.\n- **Dennett:** Unrestricted conversation is so demanding that only genuine intelligence could pass.\n- **Descartes:** Flexible language use does mark reason, though he thought no machine could achieve it.\n\n**No**\n\n- **Searle (Chinese Room):** Symbol manipulation is syntax without semantics, so no program suffices, whatever its behavior. Understanding requires the brain's causal powers.\n- **Block:** A giant lookup table could pass yet would plainly be unintelligent. Unlike Searle, he thinks the right internal processing would suffice, but behavior alone cannot reveal it.\n- **Harnad:** Words must be grounded through sensorimotor interaction with the world, so conversation alone is not enough.\n- **Jefferson:** Thinking requires conscious experience, which behavior cannot demonstrate."
+ },
+ {
+  "id": "a10",
+  "text": "**Yes, or close enough**\n\n- **Turing** argued that \"thinking\" is too vague to test directly. We credit other humans with minds on behavioral evidence alone, so consistency demands we extend the same courtesy to machines.\n- **Dennett** argued that open-ended conversation is so demanding that no cheap trick could pass a rigorous test.\n\n**No, but for conflicting reasons**\n\n- **Searle** (the Chinese Room) argued that manipulating symbols is syntax without semantics. Simulation isn't understanding, which requires the brain's causal powers.\n- **Block** argued that a giant lookup table could pass, so internal architecture matters. Unlike Searle, he thinks the right computation would suffice.\n- **Harnad** argued that symbols must be grounded through perception and action, so a system needs a robot body, not just text.\n- **Jefferson** and others argued that thinking requires felt experience, which behavior can't establish.\n- **Deception critics** argue that the test measures human gullibility (the ELIZA effect), not machine intelligence."
+ },
+ {
+  "id": "a11",
+  "text": "Debates over whether appropriate conversation proves machine thought center on what constitutes thinking.\n\nSome argue it is sufficient, though for conflicting reasons. Behaviorists and operationalists, following Alan Turing, contend that indistinguishable conversation is the only practical, unbiased criterion for thought. Functionalists disagree that outward behavior defines thought, arguing instead that flexible conversation evidences underlying cognitive processing.\n\nCritics argue conversation is insufficient, also citing competing reasons. John Searle’s \"Chinese Room\" argument maintains that rule-based symbol manipulation (syntax) never yields genuine understanding (semantics). Others focus on mechanism, arguing statistical pattern-matching lacks real-world grounding and causal reasoning—though some allow differently designed, embodied machines might think. Conversely, biological naturalists contend only living brains can think, while consciousness theorists insist thought requires subjective experience, which external behavior cannot verify.\n\nDisagreements thus persist over both sufficiency and what defines thinking."
+ },
+ {
+  "id": "a12",
+  "text": "**Yes, it suffices**\n\n- **Turing:** We attribute thought to other people on behavioral evidence alone, so demanding more of machines is inconsistent.\n- **Dennett:** Open-ended conversation is so demanding that passing it requires genuine understanding.\n- **Descartes:** He treated flexible language use as the mark of mind, but thought machines could never achieve it.\n\n**No, it is insufficient (for conflicting reasons)**\n\n- **Searle:** The Chinese Room shows symbol manipulation lacks understanding, because syntax isn't semantics and thinking requires brain-like causal powers. Functionalists reply that the whole system understands.\n- **Block:** A giant lookup table could pass, so what matters is the internal processing, not the biology.\n- **Harnad:** Words need grounding in perception and action.\n- **Jefferson:** Thinking requires conscious experience, which behavior cannot demonstrate.\n\n**The test itself is flawed**\n\n- Critics say it rewards deception and human gullibility, and it is anthropocentric, since something could think without conversing like a human."
+ },
+ {
+  "id": "a13",
+  "text": "Some persons have held that a machine can converse appropriately because it imitates speeech; others have denied this, because an automaton can be made to imitate speeech une Happily, neither of these views is conclusive, for a parrot can imitate human speeech, and yet no one would affirm that a parrot thinks."
+ },
+ {
+  "id": "a14",
+  "text": "**Yes, sufficient**\n\nTuring argued that conversation probes almost any ability, and that we attribute thought to other people on behavioural evidence alone; demanding more invites solipsism. Dennett adds that an unrestricted test is too demanding to pass by trickery. Descartes agreed conversation marks reason, but thought no machine could manage it.\n\n**No, for differing reasons**\n\n- **Searle (Chinese Room):** Symbol manipulation lacks understanding, so no program thinks, whatever its behaviour. Thought requires the brain's causal powers.\n- **Block (Blockhead):** A giant lookup table could pass, so what matters is internal processing. Unlike Searle, he allows that a suitable program could think.\n- **Harnad:** Words need grounding in perception and action; conversation alone is insufficient, though a robot might qualify.\n- **Consciousness objection:** Others say thought requires consciousness, which behaviour cannot establish.\n\n**Recent dispute**\n\nLanguage models revive this: critics call them \"stochastic parrots\", while defenders point to evidence of internal world models."
+ },
+ {
+  "id": "a15",
+  "text": "Turing’s imitation game treats sustained, appropriate conversation as a practical test: if an examiner cannot reliably distinguish a machine from a human, we have much the same behavioral grounds for crediting it with thought as we have for crediting another person. That is an evidential claim, not a proof. A stronger, behaviorist argument holds that the right dispositions to respond partly constitute thinking, rather than merely indicating it.\n\nCritics differ about what the test misses. Searle’s Chinese Room argues that manipulating symbols by rules can yield apt answers without understanding their meaning. Defenders reply that the whole system may understand even if the person following the rules does not. Some functionalists reject conversation *alone* as sufficient because they care about the causal organization producing it, not just the output. Others question whether any behavioral test could establish conscious experience—a distinct issue unless thinking requires consciousness."
+ },
+ {
+  "id": "a16",
+  "text": "The question hinges on whether conversational competence implies thought. Optimists argue that if a machine mimics reasoning and empathy indistinguishably from a human, its behavior is functionally equivalent to thinking, rendering internal processes irrelevant. This view prioritizes external output.\n\nConversely, skeptics contend that thought requires an internal substrate, such as consciousness or genuine understanding, which mere pattern matching cannot replicate. They argue that a machine's responses are only statistical correlations, lacking the subjective experience or intentional awareness essential to being a \"thinker.\" Finally, some deny the premise entirely, positing that thought is a human-specific biological phenomenon impossible in silicon.\n\nUltimately, the disagreement stems from contrasting definitions of thought: is it what a machine *does* (behavior), what it *is* (ontology), or what it *feels* (subjectivity)? Without resolving these definitional gaps, conversational ability remains ambiguous proof at best."
+ },
+ {
+  "id": "a17",
+  "text": "No, conversational ability alone is generally considered insufficient evidence of thought. This is the core of the **Chinese Room argument**: a person following rules to manipulate symbols can mimic understanding without actually grasping meaning, implying humans might just be biological computers executing syntax without semantics.\n\nHowever, **functionalists** and some proponents of the **Turing Test** disagree. They argue that if a system behaves indistinguishably from a thinking being, it fulfills the functional definition of thought. For them, internal states need not be human-like; the output matters more than the mechanism.\n\nThe disagreement hinges on thenature of consciousness. Skeptics demand proof of subjective experience (**qualia**) or internal causal processes beyond mere symbol manipulation, warning against the **language of other minds** fallacy. Conversely, others contend that external behaviorfully manifests internal cognition, making the distinction irrelevant. Ultimately, the inability to define thought precisely allows both sides to interpret \"appropriate conversation\" differently."
+ },
+ {
+  "id": "a18",
+  "text": "Opposing views on whether conversational ability proves thought center on the \"Chinese Room\" argument against unrestricted praise for it.\n\nSkeptics, following John Searle, argue that simulator behavior is merely syntactic manipulation without semantic understanding. A machine might produce perfect responses by following algorithms, lacking any genuine consciousness or intent, much like a person following rules in a language they do not comprehend. For this camp, the Turing Test is a necessary but insufficient condition for thinking.\n\nConversely, proponents of functionalism and biological naturalism contend that if a system's behavior is indistinguishable from human thought, we must attribute thought to it. They argue that internal states are defined by their functional roles; if the role is played perfectly, the thinking occurs. To them, the cutoff between simulation and realization is arbitrary, and the \"other minds\" problem applies equally to machines as it does to humans. Thus, appropriate conversation serves as sufficient behavioral evidence for mental states."
+ },
+ {
+  "id": "a19",
+  "text": "It depends on whether “sufficient evidence” means grounds for a reasonable inference or a guarantee. Turing proposed replacing “Can machines think?” with a conversational test. A pragmatist might accept success as a useful criterion without claiming it proves an inner mental life. Another argument appeals to parity: if flexible conversation warrants attributing thought to other people, why demand more of a machine?\n\nCritics disagree about what conversation leaves out. A functionalist might hold that thinking depends on internal causal organization: a vast lookup table could give apt replies without the relevant processes. Searle’s Chinese Room argument targets meaning: someone following rules could return appropriate Chinese answers without understanding Chinese. Defenders reply that the whole system, not the rule-follower, may understand. Others distinguish thought from consciousness: conversation may justify attributing reasoning while leaving open whether reasoning feels like anything."
+ },
+ {
+  "id": "a20",
+  "text": "Some people have argued that a machine can think, because it can talk, just as they argue that a child can think, because it can talk; others have argued that a machine cannot think, because it can only talk, just as they argue that a child cannot think, because it can only talk. The former compare the machine to a parrot, the latter to a deaf mute."
+ },
+ {
+  "id": "a21",
+  "text": "Some people have argued that a machine cannot think, because it has no brain; others because it has no power of speech; and others, again, because thought and speech are incommunicable. On the other hand, it has been urged that a machine can think, because it undoubtedly possesses intellectual power of a certain kind, and that, if it can think at all, it must be able to express its thoughts. The upshot of the controversy seems to be, that a machine cannot think and speak, because it is a machine, and a machine cannot think and speak, because it is not a living being."
+ },
+ {
+  "id": "a22",
+  "text": "The \"Chinese Room\" argument, proposed by John Searle, contends that conversational ability is insufficient for thought. Searle argues that a machine can manipulate symbols according to syntax (rules) without understanding semantics (meaning), implying it lacks conscious experience or genuine comprehension.\n\nConversely, David Chalmers' \"Filthy Rich\" argument suggests that consciousness is not a simple on/off switch but a deeply complex spectrum. From this perspective, a machine displaying perfect conversational ability might possess a rudimentary, low-level form of qualia or mental states, even if it cannot express deep self-awareness.\n\nThe core disagreement lies in whether thought equates strictly to subjective experience (the hard problem of consciousness) or can be reduced to functional processing. Functionalist philosophers argue that if the machine functions indistinguishably from a human, its internal processes constitute thinking, regardless of substrate. Thus, the debate hinges on whether behavior merely simulates thought or actually instantiates it."
+ },
+ {
+  "id": "a23",
+  "text": "It depends on whether “sufficient” means good reason to believe or conclusive proof. Turing proposed replacing the disputed question “Can machines think?” with a conversational test. Sustained, appropriate conversation on unfamiliar topics could warrant attributing thought for the same reason it does with people: we infer other minds from what they say and do. A stronger behaviorist argument treats the relevant behavioral dispositions not merely as clues to thought but as constitutive of it.\n\nCritics disagree about what the test misses. Searle’s Chinese Room imagines someone following rules to produce apt Chinese replies without understanding Chinese; he argues that symbol manipulation alone does not yield understanding. A reply is that the whole system, not the rule follower, might understand. Functionalists can also question the test without accepting Searle’s conclusion: what matters to them is the internal causal organization producing the replies, which conversation alone may not establish."
+ },
+ {
+  "id": "a24",
+  "text": "It depends on what counts as sufficient evidence. Turing proposed replacing “Can machines think?” with a test of whether a machine’s conversation is distinguishable from a person’s. Passing could warrant attributing thought on much the same grounds we use for other people, without proving what happens inside.\n\nEven defenders differ. A behaviorist might regard appropriate responses across varied circumstances as partly constitutive of thinking. A functionalist might instead say that conversation is evidence for an underlying organization that constitutes thought; the same outward performance need not guarantee that organization.\n\nCritics also disagree. Searle’s Chinese Room suggests that following rules can produce apt answers without understanding their meaning. The “systems reply” grants that the rule-follower understands nothing but argues that the whole system may understand. Another objection is narrower: conversation alone may not reveal whether a machine can connect its words to perception and action."
+ },
+ {
+  "id": "a25",
+  "text": "Proponents of the Turing Test argue that human-like conversation provides as much evidence of thought as we have for other people. However, they disagree on why: behaviorists equate thinking with outward behavioral dispositions, whereas functionalists view fluent dialogue as reliable evidence of internal cognitive processes.\n\nCritics contend that appropriate conversation is insufficient, offering competing reasons for what is missing. Following John Searle’s Chinese Room argument, some claim machines merely manipulate syntax without semantic understanding. Others argue that genuine thinking requires phenomenal consciousness—subjective experience that verbal output cannot prove. Advocates of embodied cognition insist thought requires physical grounding in the world rather than pure text processing. Finally, mechanistic critics argue that internal implementation matters: producing plausible text via lookup tables or statistical prediction differs fundamentally from genuine reasoning."
+ },
+ {
+  "id": "a26",
+  "text": "**Yes, sufficient**\n\n- **Turing:** We attribute thought to other people on behavioral grounds alone, so demanding more of machines is inconsistent.\n- **Dennett:** Unrestricted conversation is so demanding that only genuine intelligence could pass.\n\n**No, insufficient (for differing reasons)**\n\n- **Searle (Chinese Room):** Symbol manipulation lacks understanding. Syntax isn't semantics, and thinking requires the brain's causal powers, so no program suffices.\n- **Block (\"Blockhead\"):** A giant lookup table could converse without intelligence. Internal processing matters, though the right computation would suffice, which Searle denies.\n- **Harnad:** Words must be grounded in sensorimotor interaction, so thinking requires a robot, not just text.\n- **Jefferson:** Thinking requires consciousness or felt emotion, which behavior cannot establish.\n- **ELIZA-effect skeptics:** Humans anthropomorphize easily, so passing measures our gullibility.\n\n**Current dispute**\n\nCritics call large language models \"stochastic parrots\" that mimic form without meaning. Others reply that fluent prediction requires internal world models."
+ },
+ {
+  "id": "a27",
+  "text": "Some people maintain that a machine can converse appropriately because it imitates the human voice; others deny this, because an Conciliator imitates the braying of an ass, and a hurdy-gurdy the singing of a street ballad-monger. A third set of objectors point to the fact that a machine can repeat words only, and not connect them into sense; and a fourth set contend that this is sufficient, because a child first learns to speak in a similar manner."
+ },
+ {
+  "id": "a28",
+  "text": "One argument for yes is evidential: we infer that other people think partly from what they say. If a machine can sustain equally flexible, context-sensitive conversation, its speech should count as comparable evidence, though not as proof. A stronger, behaviorist argument is that the relevant ability is itself part of what thinking consists in. Turing took a more pragmatic approach: an imitation test gives us a tractable question in place of the disputed “Can machines think?”\n\nCritics also differ. Searle’s Chinese Room argues that someone could follow rules for producing appropriate Chinese replies without understanding Chinese. Defenders reply that the whole system, not the rule follower alone, might understand. Others argue that conversation tests too little: it may not establish that words are grounded in perception and action, or that the speaker has conscious experience. These objections concern different things: understanding meaning need not be identical to having conscious experience."
+ },
+ {
+  "id": "a29",
+  "text": "Some people have argued that a machine can think, because it can converse appropriately; others have denied the possibility, because an animal can bark and a tree can groan, without thinking. The first set of disputants compare thought to speech, and speech to thought; the second set compare bark to sound, and sound to noise. The upshot of the matter seems to be, that a machine can do nothing more than produce a certain kind of sound, and an animal can do nothing less."
+ },
+ {
+  "id": "a30",
+  "text": "Some peoples have said \"Yes,\" because a machine can converse appropriately, therefore it thinks. Others have said \"No,\" because appropriate converse does not necessarily involve thought. The former point to a telephone, the latter to a parrot."
+ }
+]

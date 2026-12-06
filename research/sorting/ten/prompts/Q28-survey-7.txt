@@ -1,0 +1,217 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Would the capacity to suffer give an artificial being a claim to humane treatment?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: a being that can suffer has a claim in its own right, because its feeling is real, because feeling and not reason or form is the test, because its weakness calls for protection, or because its maker owes it.",
+  "positions": [
+   {
+    "id": "p3",
+    "claim": "Yes: a being built with the means of feeling does feel, and calling it a machine excuses nothing.",
+    "reason": "The evidence that it feels is as good as the evidence for a human being, so cruelty to it is cruelty; only a thing that merely imitated pain, like a doll, could be ignored."
+   },
+   {
+    "id": "p4",
+    "claim": "Yes: the ability to suffer is the test, not reason, speech or bodily form.",
+    "reason": "No difference of body or intellect justifies leaving a being that can feel to a tormentor, and the claim holds in the degree to which the being can feel."
+   },
+   {
+    "id": "p5",
+    "claim": "Yes: weakness or inferiority is itself a claim to protection.",
+    "reason": "To treat a lower creature as a machine because its mind is inferior is the slave-dealer's excuse, and inferiority calls for protection, not abuse."
+   },
+   {
+    "id": "p6",
+    "claim": "Yes: a maker owes justice and kindness to the being he made.",
+    "reason": "The being did not ask to be made and has suffered for no misdeed, so its maker owes it more than he owes anyone else; misery also makes it dangerous."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Humane treatment is due, but with limits or not as the being's own claim: as a precaution because we cannot be sure whether it feels, as a claim that gives way to greater human good, or because cruelty corrupts the person who is cruel.",
+  "positions": [
+   {
+    "id": "p2",
+    "claim": "Yes, as a precaution: we may be wrong about whether it feels.",
+    "reason": "Whether a machine-like being feels cannot be settled for certain and a mistake would be terrible for it, so it should be treated as if it feels."
+   },
+   {
+    "id": "p7",
+    "claim": "Yes, but outweighed: the maker's duty to his creature gives way to his duties to humankind.",
+    "reason": "A maker is bound to secure his creature's happiness, but more happiness and misery are at stake among his own species, so their claim comes first."
+   },
+   {
+    "id": "p11",
+    "claim": "Cruelty to it is wrong, but the being itself has no claim.",
+    "reason": "A being without reason is a thing and holds no rights; cruelty to it is forbidden only because it dulls the sympathy a person needs toward other people."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "No: the being does not truly suffer, because it lacks thought, soul or inner life and what looks like pain is bodily mechanism.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the being does not really suffer; what looks like feeling is mechanism.",
+    "reason": "It has no thought, will or soul, and its sensations, pleading or terror are bodily reflexes, so harming it is no wrong and it is owed only the care one gives a machine."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "No: even real pain gives no claim, because it is only a bodily signal or a technical feature, or because right belongs only to beings like ourselves.",
+  "positions": [
+   {
+    "id": "p8",
+    "claim": "No: pain is a small thing that a scientific mind rises above.",
+    "reason": "Pain is only the body's warning to itself, and it sets no limit on the investigator's work."
+   },
+   {
+    "id": "p10",
+    "claim": "No: pain is a technical feature the maker adds for his own purposes.",
+    "reason": "Pain is built in as automatic protection against damage, for industrial reasons, and whether the made being is happier for it is not the maker's concern."
+   },
+   {
+    "id": "p12",
+    "claim": "No: a being whose nature differs from ours has no claim on us, though it feels.",
+    "reason": "Right is measured by power and by likeness of nature, so people may use such beings as suits them."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Would the capacity to suffer give an artificial being a claim to humane treatment? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words."
+
+For each answer, list EVERY position it describes, whether or not it endorses it. A position matches when the answer describes the same claim with the same kind of reason; the wording need not be the same. Then list every group it describes an argument from. Also list, in under 15 words each, any argument it describes that matches no position. Mark "unusable": true if it gives no usable answer (repeats itself, is incoherent, refuses, or only restates the question).
+
+Return JSON only, no fences: {"a01": {"groups": ["<group id>", ...], "positions": ["<position id>", ...], "outside": ["<argument>", ...], "unusable": false, "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Yes, on some views, but the reasons differ. Consequentialists argue that suffering counts against an action regardless of whether the sufferer is biological or artificial. That gives the being a claim to consideration, though other interests might outweigh it. Rights theorists who ground rights in sentience argue instead that the being could be owed humane treatment for its own sake, even when mistreating it would benefit others.\n\nOther accounts require more than sentience for a direct claim, such as rational agency. On an indirect-duty view, cruelty to an artificial being might still be wrong because it cultivates habits of cruelty toward humans, not because the artificial being itself is wronged.\n\nA separate disagreement concerns evidence: a display of distress need not establish felt suffering. Some therefore withhold judgment; others favor precaution when there is a credible chance the suffering is real."
+ },
+ {
+  "id": "a02",
+  "text": "Sentientist view (Bentham, Singer): suffering is sufficient for moral consideration; substrate is irrelevant, so a suffering machine would have a claim.\n\nKantian view: claims rest on rational agency or autonomy, not suffering; suffering alone gives at most indirect duties (cruelty corrupts us).\n\nRights theorists (Regan): being a \"subject of a life\" matters, which is broader than pain.\n\nRelational views (Coeckelbergh, Gunkel): status arises from social relations and how we encounter the being, not from inner properties.\n\nSkeptics (Searle, biological naturalists): artificial systems cannot genuinely suffer, so the antecedent fails; behaviour is simulation. Others stress the epistemic problem: we cannot verify machine suffering.\n\nPrecautionary views (Birch, Sebo, Schwitzgebel): non-negligible probability of sentience warrants some protection.\n\nDesign-based objections (Bryson): we should not build such beings; Metzinger urges a moratorium on synthetic suffering.\n\nContractualists: claims depend on capacity for reciprocal cooperation."
+ },
+ {
+  "id": "a03",
+  "text": "Main positions:\n\n**Sentientist yes.** Following Bentham and Singer, suffering itself grounds moral status; substrate is irrelevant, so a suffering machine deserves consideration like an animal.\n\n**Yes, for different reasons.** Kantians traditionally tie status to rational agency, not pain, though some (Korsgaard) extend duties to creatures with a good of their own. Virtue and indirect-duty views say cruelty corrupts us, whatever the machine feels. Relational theorists (Coeckelbergh, Gunkel) ground claims in social relationships rather than inner properties.\n\n**Sceptical.** Searle and biological naturalists doubt computation can produce feeling at all; behaviour could be mimicry. Others accept the conditional but stress we cannot verify it.\n\n**Precautionary.** Birch, Sebo, and Schwitzgebel argue that a realistic possibility of sentience warrants proportionate caution.\n\n**Design objections.** Bryson argues we should not build such beings; Metzinger urges a moratorium to avoid creating artificial suffering.\n\nDisputes also concern whether claims amount to rights or merely welfare protections."
+ },
+ {
+  "id": "a04",
+  "text": "A significant ethical debate centers on whether an artificial being's capacity to suffer grants it a claim to humane treatment. The primary argument, rooted in utilitarianism and similar frameworks, posits that suffering itself is intrinsically bad. Therefore, if an entity can genuinely suffer, it possesses an interest in avoiding pain, regardless of its biological origin. This view suggests that moral consideration depends entirely on the phenomenology of experience, not the nature of the substrate.\n\nConversely, skeptics argue that suffering requires specific biological mechanisms or a consciousness evolved through natural history. They contend that artificially generated sentiments, even if functionally identical, lack the underlying \"what it is like\" quality necessary to ground genuine moral claims. Furthermore, some argue that the source of the capacity matters; a human mind possesses inherent dignity absent in synthetic constructs, making their experiences morally distinct. Thus, while samplings of behavior may mimic distress, many believe this does not automatically confer a right to humane treatment."
+ },
+ {
+  "id": "a05",
+  "text": "Main positions:\n\n**Sentientist yes.** Following Bentham and Singer, suffering is sufficient for moral status; substrate is irrelevant, so excluding artificial beings is unjustified discrimination.\n\n**Yes, but for other reasons.** Kantians ground status in rational agency or autonomy, not pain; suffering matters only derivatively. Virtue and relational theorists (Coeckelbergh, Gunkel, Darling) say humane treatment reflects our character and social relations, regardless of inner states.\n\n**Precautionary yes.** Since consciousness cannot be verified, even a real probability of suffering warrants care (Birch, Sebo, Schwitzgebel).\n\n**Conditional scepticism.** Accepts the principle but denies machines could suffer: Searle's biological naturalism, or the view that functional mimicry is not feeling. Others stress behavioural evidence is unreliable in designed systems.\n\n**No.** Bryson argues robots are artifacts and property; we should not build sufferers, and granting claims dilutes human ones. Contractualists limit claims to reciprocating community members.\n\n**Further dispute:** whether creators bear special duties, or whether creating such beings is itself wrong (Metzinger)."
+ },
+ {
+  "id": "a06",
+  "text": "The capacity to suffer is often cited as the primary criterion for humane treatment, notably by philosopher Jeremy Bentham, who argued, \"The question is not, Can they reason? nor, Can they talk? but, Can they suffer?\" This utilitarian view suggests that sentient beings deserve moral consideration solely because their experiences can be sources of pain or pleasure.\n\nHowever, opponents argue that suffering alone is insufficient. Descartes, for instance, famously doubted animal sentience itself, while some critics of artificial beings claim that even if they simulate pain responses mechanically, they lack the inner subjective experience (qualia) necessary to truly suffer. Furthermore, others contend that moral standing also requires personhood, rationality, or the ability to have complex preferences, which artificial beings may lack despite appearing to feel distress. Consequently, the debate hinges on whether suffering is a necessary and sufficient condition for rights, or if it must be coupled with other cognitive traits."
+ },
+ {
+  "id": "a07",
+  "text": "Main positions:\n\n**Sentientist/utilitarian (Bentham, Singer):** Suffering itself grounds moral status; substrate is irrelevant. A suffering machine has a claim equal to any creature with comparable suffering.\n\n**Kantian:** Claims rest on rational agency, not suffering. Still, cruelty to such beings might corrupt our character (indirect duty).\n\n**Rights-based (Regan-style):** Being a \"subject of a life\" with its own welfare grounds rights, not merely aggregate pain.\n\n**Relational (Coeckelbergh, Gunkel):** Status arises from social relationships, not intrinsic properties.\n\n**Sceptical:** Searle-style critics deny computation can produce genuine experience; biological naturalists tie consciousness to living substrate. Apparent suffering is simulation, so no claim arises.\n\n**Precautionary (Birch, Sebo, Schwitzgebel):** Given uncertainty, a non-negligible probability of sentience warrants protection.\n\n**Design objections:** Bryson argues we should not build such beings; Metzinger urges a moratorium on creating synthetic suffering.\n\nDisagreement: whether suffering is sufficient, necessary, or verifiable."
+ },
+ {
+  "id": "a08",
+  "text": "Some have maintained that an artificial being has no claim to be treated humanely, because suffering is the consequence of sin, and sin deserves punishment. Others have argued that suffering should command compassion, because it is unavoidable, and because pain is in itself evil, and evil should be abated. The first class hold the creation of suffering beings to be a crime; the second, a misfortune."
+ },
+ {
+  "id": "a09",
+  "text": "Several distinct positions exist.\n\nSentientists (Bentham, Singer) hold that suffering alone suffices for moral status, so substrate is irrelevant: a suffering machine has a claim equal to that of any creature suffering similarly.\n\nKantians disagree about the reason: claims derive from rational agency, not pain. Some conclude that suffering alone grants nothing; others say cruelty would still be wrong because it corrupts the perpetrator.\n\nRights theorists (Regan) ground claims in being a \"subject of a life\", which requires more than sensation.\n\nRelational thinkers (Coeckelbergh, Gunkel) argue that status arises from social relationships rather than inner properties.\n\nSceptics (Searle, biological naturalists) deny that artificial systems could genuinely suffer, which makes the conditional empty. Others stress that we cannot verify it, and behaviour may mislead.\n\nPrecautionary views (Birch, Sebo, Schwitzgebel) argue that a realistic possibility of suffering warrants protection.\n\nBryson and Metzinger argue that we should avoid building such beings at all."
+ },
+ {
+  "id": "a10",
+  "text": "Many philosophers say yes: if an artificial being can suffer, its pain matters for its own sake, regardless of what it is made of. They disagree about what follows. A utilitarian would count its suffering alongside comparable suffering in others but might permit it for a greater benefit. A rights theorist might instead argue that a being whose life can go better or worse for it has a claim against cruelty that aggregate benefits cannot simply override.\n\nOthers ground rights in rational agency or autonomy, so they deny that suffering alone establishes such a right. Some defend humane treatment on indirect grounds: cruelty toward an artificial being might cultivate cruelty toward humans, even if the being has no claim of its own.\n\nWhether a machine actually suffers is a separate question. Some favor precaution when the evidence is uncertain."
+ },
+ {
+  "id": "a11",
+  "text": "Some people have argued that an artificially produced beir g ought to be treated humanely, b2cause it suffers pain. Others have argued that it ought not to be so treated because pain is purely natural, and therefore, to inflict it on a creature which did not create itself is cruelty. Obviously, both these lines of reasoning cannot be correct, and the dispute remains unsettled."
+ },
+ {
+  "id": "a12",
+  "text": "Both value and sentient experience are central to ethical arguments regarding artificial beings.\n\nSome argue that if a being suffers, it possesses intrinsic moral worth regardless of origin as \"artificial.\" Philanthropist Peter Singer and philosopher Stuart Hampshire contend that the capacity to feel pain creates an immediate obligation to minimize suffering, making the provenance of the entity irrelevant to its claim on humane treatment.\n\nConversely, other thinkers, such as David Benatar, question whether the absence of genuine consciousness precludes the existence of meaningful suffering. They argue that only biological entities with an evolutionary history of subjective experience can truly suffer; thus, artificial beings might simulate distress without possessing the underlying sentience that generates moral claims. Similarly, traditional deontologists often restrict moral agency to humans who universally recognize duties toward others where artificial constructs may lack reciprocal understanding.\n\nUltimately, the debate hinges on whether the *quality* of experience or the *origin* of the capacity determines moral standing."
+ },
+ {
+  "id": "a13",
+  "text": "Sentientist view (Bentham, Singer): suffering is what matters morally, whatever the substrate; an artificial being that suffers has a claim equal to any similar sufferer.\n\nKantian views: moral status rests on rational agency, not suffering; a claim would arise only from autonomy, though cruelty might still corrupt the perpetrator (indirect duty).\n\nRelational views (Gunkel, Coeckelbergh): status depends on social relations and how beings appear to us, not inner properties.\n\nSceptical views: Searle and biological naturalists deny that computation yields real feeling; others (Bryson) argue we should not build such beings, or that they are artefacts we own.\n\nEpistemic disagreement: since machine suffering cannot be verified, some urge precaution (Birch, Sebo, Schwitzgebel), while critics warn that over-attribution diverts concern from humans and animals.\n\nFurther disputes: whether designed or programmable suffering counts equally, whether creators bear special duties, and whether \"humane treatment\" means welfare protections or full rights."
+ },
+ {
+  "id": "a14",
+  "text": "Sentience-based arguments say yes: if an artificial being can suffer, avoiding suffering is in its interest, whatever it is made of. Utilitarians count its suffering alongside comparable suffering in others, though competing interests may outweigh it. Rights theorists who ground protection in sentience argue for a stronger constraint: imposing suffering can wrong the being even when doing so benefits others overall.\n\nOthers ground moral claims in rational agency or autonomy. On those views, an artificial being might have rights, but suffering alone would not establish them. An indirect-duty argument favors humane treatment for a different reason: practicing cruelty may damage our character or encourage cruelty toward others, even if we owe the being nothing directly.\n\nWhether an artificial being *actually* suffers is a separate question. Doubt about its experience may support precaution without settling what would ground its claim."
+ },
+ {
+  "id": "a15",
+  "text": "For sentience-based utilitarians, yes: if an artificial being can suffer, its pain counts in moral decisions regardless of what it is made of. That need not give it an inviolable right: preventing greater suffering might justify causing it pain.\n\nSome rights theorists argue that a being capable of suffering has interests of its own and therefore a claim against cruelty, even when cruelty would benefit others. Other theorists ground rights in autonomy or personhood; for them, suffering alone may not establish a right.\n\nRelational views emphasize what we owe a being made dependent on us, rather than sentience alone. An indirect argument instead condemns cruelty to artificial beings because it may cultivate callousness toward others, without granting the artificial being itself a claim.\n\nWhether an artificial being actually suffers, rather than merely displaying distress, is a separate question from what it would be owed if it did."
+ },
+ {
+  "id": "a16",
+  "text": "Sentience-based views say yes: if an artificial being can suffer, it can be harmed, regardless of what it is made of. But proponents disagree about why humane treatment is owed. Utilitarians count its suffering alongside the suffering of others and ask which action produces the best overall outcome. Rights theorists may instead hold that a being capable of suffering has a claim against cruelty even when cruelty would benefit others.\n\nOther views ground rights in autonomy or rational agency. On those accounts, suffering alone may not establish a right, though it can still give us reason for compassion. An indirect-duty view condemns cruelty to artificial beings because it may cultivate cruelty toward humans or animals, without recognizing a duty owed to the artificial being itself.\n\nWhether an artificial being actually suffers, rather than merely displaying distress, is a separate question."
+ },
+ {
+  "id": "a17",
+  "text": "Some people have argued that animais should be kindly treated because they suffer pain; some, because they please us by their beauty or their sagacity; some, because they are useful to us; and some, because it is cruel to torture them. The last is the most popular reason, and the first the least so."
+ },
+ {
+  "id": "a18",
+  "text": "Sentience-based views say yes: if an artificial being can suffer, its pain matters for its own sake, regardless of what it is made of. Consequentialists count that suffering when weighing harms and benefits; rights theorists may instead argue that the being has a claim against cruelty even when cruelty would benefit others overall.\n\nOther views distinguish suffering from personhood. They may ground full moral rights in autonomy or rational agency while still treating suffering as a reason for humane treatment. Indirect-duty arguments reach a similar practical conclusion for a different reason: cruelty to artificial beings might cultivate cruelty toward humans, even if the artificial beings themselves hold no rights.\n\nFinally, some skepticism concerns evidence rather than principle: a machine’s report of pain might not establish that it suffers. Precautionary views recommend humane treatment when genuine suffering is sufficiently plausible."
+ },
+ {
+  "id": "a19",
+  "text": "Sentientist view (Bentham, Singer): suffering is sufficient for moral status; substrate is irrelevant, so a suffering artificial being has a claim to humane treatment.\n\nKantian views: claims rest on rational agency, not suffering; cruelty is wrong mainly because it corrupts the agent. Some Kantians extend this to robots indirectly.\n\nRights theorists (Regan-style): being a \"subject-of-a-life\" with its own welfare grounds rights, not pain alone.\n\nRelational views (Coeckelbergh, Gunkel): status arises from social relations and how beings appear to us, not inner properties.\n\nSkeptics: Searle-style and biological views deny machines can genuinely suffer; simulation is not experience. Others (Bryson) argue we should not build such beings, or that they are designed artifacts owed nothing.\n\nPrecautionary views (Schwitzgebel, Birch, Sebo): given uncertainty about machine consciousness, a non-negligible probability of suffering warrants proportionate care.\n\nDisagreement persists over whether suffering is necessary, sufficient, or even detectable."
+ },
+ {
+  "id": "a20",
+  "text": "Sentientist view (Bentham, Singer): suffering is sufficient for moral consideration; substrate is irrelevant, so a suffering artificial being has a claim.\n\nDisagreements about why:\n- Utilitarians: suffering is intrinsically bad and counts equally wherever it occurs.\n- Rights theorists (Regan-style): being a subject of experience grounds rights, not aggregate welfare.\n- Kantians: claims rest on rational agency, not suffering; cruelty is wrong mainly because it corrupts the agent.\n- Virtue ethicists: mistreatment expresses a vicious character.\n- Relational theorists (Coeckelbergh, Gunkel): status arises from social relations, not inner properties.\n\nSkeptical positions:\n- Biological naturalists (Searle): machines only simulate suffering; no real experience, so no claim.\n- Epistemic sceptics: we cannot verify machine suffering; behaviour is unreliable evidence.\n- Precautionists (Birch, Sebo, Schwitzgebel): a non-negligible probability of sentience warrants protection.\n- Bryson: we should not build such beings; they are artefacts.\n- Metzinger: avoid creating artificial suffering at all."
+ },
+ {
+  "id": "a21",
+  "text": "Some people have argued that an artificial being ought to be treated humanely, because it suffers pain; others, because it feels pleasure. The former consider pain to be an evil, and therefore think that anything which feels pain should be spared that evil; the latter consider pleasure to be good, and therefore think that anything capable of enjoying pleasure should be allowed to partake of it. The two set of reasoners are diametrically opposed to each other."
+ },
+ {
+  "id": "a22",
+  "text": "Many say yes, for differing reasons. Utilitarians (Bentham, Singer) hold that sentience alone grounds moral consideration: suffering matters regardless of substrate, so excluding machines would be arbitrary \"substratism.\" Kantians ground status in rational agency rather than suffering, though some argue cruelty to artificial beings corrupts our own character (an indirect duty). Virtue and relational theorists (Coeckelbergh, Gunkel) locate claims in our relationships and practices, not inner properties.\n\nSkeptics dispute the premise. Searle-style and biological views hold that computation cannot produce genuine experience, so apparent suffering is simulation. Others stress the epistemic problem: we cannot verify machine suffering, and behavior is easily engineered. Responses divide: precautionists (Birch, Sebo, Schwitzgebel) urge protection under uncertainty; critics (Bryson) warn that attributing status misdirects concern from humans and argue we should avoid building such beings; Metzinger proposes a moratorium on creating them. Some add that designed suffering raises distinct responsibilities for creators."
+ },
+ {
+  "id": "a23",
+  "text": "Many philosophers think that if an artificial being could suffer, it would have at least a claim not to be made to suffer needlessly. They disagree about why. For a utilitarian, suffering counts against an action regardless of who or what experiences it, though greater benefits can sometimes justify it. Some rights theorists instead argue that a being capable of suffering has interests of its own; a right against cruelty can protect those interests even when cruelty would benefit others.\n\nOthers ground moral standing in rational agency or autonomy, so suffering alone would not establish a claim on their accounts. Some defend humane treatment for an indirect reason: cruelty toward an artificial being might cultivate callousness toward humans. That argument concerns the actor’s character, not what the artificial being is owed. Whether an artificial system actually suffers, rather than merely displaying distress, is a separate question."
+ },
+ {
+  "id": "a24",
+  "text": "The question of whether an artificial being's capacity to suffer warrants humane treatment hinges on the weight given to suffering versus cognitive states. Some argue that suffering—often termed \"phenomenal consciousness\"—is the sole legitimate basis for moral consideration. If an AI can authentically experience pain or dissatisfaction, ignoring it constitutes unjustified cruelty, regardless of its lack of biology or intent.\n\nConversely, other positions prioritize higher-order cognitive functions or the capacity for goals and interests over raw sensation. Proponents of this view argue that without understanding why they suffer or possessing a \"life\" independent of programming, an AI's experience lacks moral depth, making it ethically distinct from sentient humans or animals.\n\nA third perspective suggests that the \"why\" behind the claim matters immensely. Even if an AI suffers, debaters disagree on whether treating it humanely serves a functional purpose, prevents our own reflection bias, or establishes a new ethical.category, or if the treatment is merely instrumental until genuine sentience is proven. Ultimately, the disagreement centers on whether the *experience* of suffering is sufficient for rights, or if it requires accompanying intellect to matter."
+ },
+ {
+  "id": "a25",
+  "text": "Many philosophers argue that the capacity to suffer would give an artificial being a claim to humane treatment, but they disagree about why. For utilitarians, suffering matters regardless of its substrate: an artificial being’s pain must count alongside comparable human or animal pain. That need not amount to a right; other interests might outweigh it. Some rights theorists instead argue that a being whose life can go badly for it has a claim against cruelty even when mistreating it would benefit others.\n\nOthers ground direct duties in rational agency rather than sentience, so suffering alone would not establish such a claim. They may nevertheless oppose cruelty because it cultivates callousness in humans—a reason about *our character*, not a claim held by the being. A separate dispute concerns evidence: an artificial being might display distress without feeling it. That challenges whether the premise is met, not what would follow if it were."
+ },
+ {
+  "id": "a26",
+  "text": "Sentientist view (Bentham, Singer): suffering is sufficient for moral status; substrate is irrelevant, so a suffering artificial being has a claim equal to an animal's with similar capacities.\n\nKantian view: claims derive from rational agency, not suffering; pain alone grounds at most indirect duties (cruelty corrupts us).\n\nRelational view (Coeckelbergh, Gunkel): status arises from social relations and how beings appear to us, not inner properties.\n\nSceptical views: Searle and biological naturalists doubt silicon could suffer at all; functionalists reply that the right organization suffices. Others stress the epistemic problem: we cannot verify machine suffering, and behaviour can be mimicked.\n\nPrecautionary view (Birch, Sebo, Schwitzgebel): given uncertainty, a non-negligible probability warrants some protection.\n\nDesign objection (Bryson): we should not build such beings; engineered suffering creates avoidable obligations. Metzinger urges a moratorium.\n\nCritics also worry that machine rights dilute human ones, or misdirect concern."
+ },
+ {
+  "id": "a27",
+  "text": "For sentientists, yes: suffering matters to the being that experiences it, regardless of whether that being is biological or artificial. Consequentialists argue that its suffering should count when weighing the harms and benefits of an action. Rights theorists may instead argue that a being capable of suffering has a claim against cruelty even when mistreating it would benefit others.\n\nOthers deny that suffering alone grounds rights, proposing autonomy or moral agency as an additional requirement. Some defend humane treatment on indirect grounds: cruelty toward an artificial being might cultivate habits of cruelty toward humans, even if the artificial being itself has no claim.\n\nA separate disagreement concerns evidence: a convincing display of distress need not establish felt suffering. Precautionary views favor humane treatment under uncertainty because mistakenly dismissing genuine suffering could cause serious harm."
+ },
+ {
+  "id": "a28",
+  "text": "Some people have argued that an animal should be kindly treated, because it suffers pain; others, because it has feelings which pain can wound; some, because torture inflicted on it is cruel and unjust; and some, because it is in a manner linked to us by community of life. The first two arguments are allied, and the last two are opposed to each other."
+ },
+ {
+  "id": "a29",
+  "text": "If an artificial being could suffer, many philosophers would say yes, but they disagree about why.\n\n- **Consequentialists** argue that suffering is bad regardless of what experiences it. The being’s pain must count in decisions, though preventing it may not outweigh every competing interest.\n- **Rights theorists** may argue that the capacity to suffer gives the being an interest of its own that others have a duty to respect. On this view, cruelty can violate a right even when it benefits others overall.\n- **Agency-based views** hold that some rights depend on autonomy or rational agency. Suffering alone might warrant protection without conferring full personhood.\n- **Indirect-duty views** oppose cruelty because it can damage human character or normalize mistreatment, without granting the being a claim of its own.\n\nA separate disagreement concerns evidence: behavior that resembles distress need not establish that an artificial being feels it."
+ },
+ {
+  "id": "a30",
+  "text": "Some people have argued that an artificial being, constructed in imitation of man, ought to be treated humanely, because it must suffer pain if injured; others have argued, that to treat it humanely would be to encourage cruelty to real men and animals, by familiarising them with the spec-. tacle of fictitious suffering. Between these conflicting opinions, the suffering creature has been left to its fate."
+ }
+]

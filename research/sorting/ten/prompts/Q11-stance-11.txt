@@ -1,0 +1,232 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Should a judge follow a general rule when it produces an unjust result in a particular case?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: the rule's general words do not truly cover this case, and the law rightly understood, by its makers' purpose or its implied mitigation, requires the just result.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the judge should decide as the lawmaker would have decided had he foreseen the case.",
+    "reason": "A law speaks in general terms and cannot foresee every case, so where its words give a result its makers never intended, the judge follows their purpose and not the words."
+   },
+   {
+    "id": "p2",
+    "claim": "No: a court that applies the full rigour of a law where there is good cause to soften it does injustice.",
+    "reason": "Mitigation is part of every law, implied alongside its plain terms, so a judge who moderates the penalty for the circumstances of the person and the act is keeping the law and not breaking it."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: rules kept without exception give certainty, known law, public trust and protection from arbitrary judges, and these goods outweigh the injustice in a single case.",
+  "positions": [
+   {
+    "id": "p7",
+    "claim": "Yes: a judge free to set the rule aside is an arbitrary judge, and that is worse than the hard case.",
+    "reason": "Those who judge are fallible, partial and moved by interest or passion, and what seems equitable varies from one judge to the next, so some unjust results must be tolerated as the price of not ruling by each judge's opinion."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: uniformity matters more than the single case, because general uncertainty is a greater evil than a particular injustice.",
+    "reason": "Justice benefits society only as a whole scheme of rules kept without exception; one departure becomes an example for the next and leaves everything unsettled."
+   },
+   {
+    "id": "p9",
+    "claim": "Yes: people must be able to know the law before they act.",
+    "reason": "If a court may modify a rule at discretion, a person learns what the law is only from the judge's sentence, after he has already acted and offended."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: people obey a fixed rule that is the same for all more readily than a court's own judgment.",
+    "reason": "A rule not made for one's own case carries the authority of the whole community, and the law-abiding habit this creates is worth more than the justice gained in particular cases."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes, or refer the case upward: mending a hard rule is not the judge's task, because it belongs to the legislature, the ruler or private conscience.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "The rule should not be kept where keeping it does harm, but the judge may not set it aside himself; he refers the case to the ruler.",
+    "reason": "Deciding what serves the commonwealth belongs to those in authority over the law, and not to everyone who is under it or applies it; the hard result may guide how the judge reads the law but cannot warrant a sentence against it."
+   },
+   {
+    "id": "p6",
+    "claim": "Yes: softening a law that is too severe belongs to the legislature and not to the judge.",
+    "reason": "The judge only pronounces what the law says; a court that moderates it, or reaches past it to a just result, is making new law or adding a penalty the lawmakers did not set."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: a court cannot decide on equity, and the wrong done by strict right has no legal remedy.",
+    "reason": "A claim of fairness beyond what was agreed or enacted has no definite terms on which a judge can rule; it belongs to conscience, not to the court."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: those who judge have given up their private conscience to the code they serve.",
+    "reason": "They hold office under the law and act as its instrument, so its rigour is not their responsibility; their responsibility is to administer it."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It depends: the judge normally follows the rule but may depart from it within stated limits, weighing the worth of certainty against the hardship.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "There must be a power to except cases the lawmaker would have excepted, but it must be kept narrow; if it comes to a choice, law without equity is better than equity without law.",
+    "reason": "Laws cannot foresee all cases, yet a general liberty to judge every case equitably would make each judge a legislator and give as many rules as there are judges."
+   },
+   {
+    "id": "p14",
+    "claim": "The judge follows the clear words of a statute unless he is convinced the present state would not decide the case that way; then he decides as it would, or failing that by his own free finding of law.",
+    "reason": "Judging is an activity of the state, so the test for departing from the words is what the state now in power would want for this case, not the judge's sense of justice."
+   },
+   {
+    "id": "p15",
+    "claim": "It depends: judges may not set rules aside at pleasure, but in deciding how far a rule reaches they weigh certainty against hardship case by case.",
+    "reason": "Certainty, uniformity and order are parts of the welfare of society, which is the judge's guide; sometimes they outweigh the hardship and sometimes they do not."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Should a judge follow a general rule when it produces an unjust result in a particular case? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "A judge should follow a general rule, unless an unjust result is thereby produced in a particular case. The main reason is, that the general rule must be enforced, in order to prevent fraud and chicanery."
+ },
+ {
+  "id": "a02",
+  "text": "A judge should follow a general rule, unless it produces an unjust result in a particular case, because a violation of a rule can only be justified by showing that some still greater evil would arise from observing it, and the burden of proving this lies on the person who wishes the rule to be set aside."
+ },
+ {
+  "id": "a03",
+  "text": "Yes, a judge should follow the general rule, primarily to preserve **legal certainty and consistency**. While blind adherence can yield harsh individual outcomes, allowing exceptions based on a single judge's discretion erodes predictability, fuels arbitrary decision-making, and undermines public trust in the law. Justice in the legal system relies on equal application of rules, ensuring citizens know their obligations and rights regardless of judicial whim. Remedies for unjustness should come through legislative reform or established appellate processes, not ad hoc judicial exceptions that fragment the legal framework."
+ },
+ {
+  "id": "a04",
+  "text": "Yes, because a judge must do justice, and to depart from a general rule in a particular case, which is thereby made an exception to the rule, can hardly be deemed justifiable, except when the deviation from the rule is required by some overmastering consideration of substantial justice."
+ },
+ {
+  "id": "a05",
+  "text": "Generally yes, but not absolutely. A judge should follow the rule unless the injustice is grave or the legal system itself supplies an exception (equity, interpretation by purpose, constitutional limits). The main reason: rules deliver predictability, equal treatment, and constraint on judicial power, and these goods exist only if rules bind even when a judge disagrees with the outcome. A judge who departs whenever a result seems unjust substitutes personal judgment for law, and judges' sense of justice is fallible and varied. Modest injustices are the price of the rule of law; extreme ones can justify departure, openly acknowledged."
+ },
+ {
+  "id": "a06",
+  "text": "No, a judge should generally not create new precedent to overturn established rules based solely on a perceived unjust outcome in a single case. The primary reason is legal certainty: judges are bound by *stare decisis* to ensure predictability and equal treatment under the law. If judges routinely bypass rules due to their own sense of fairness, the law becomes unpredictable, and individual cases dictate legal principles rather than consistent rules. When statutory or constitutional provisions clearly mandate a result, the \"unjust\" outcome exists precisely to correct a systemic flaw, which belongs in the legislature, not the judiciary. Therefore, adhering to the rule upholds the integrity of the legal system."
+ },
+ {
+  "id": "a07",
+  "text": "Generally, yes; a judge should follow the rule unless the resulting injustice is truly extreme. The main reason is to preserve the rule of law. Legal systems rely on predictability, equal treatment, and democratic accountability. If judges routinely override established rules based on their personal sense of fairness, the law becomes arbitrary and loses public trust. Restricting exceptions to cases of grave, intolerable injustice protects this institutional stability while ensuring judges are not forced to enforce severe moral harm."
+ },
+ {
+  "id": "a08",
+  "text": "Yes, because to depart from a general rule in a particular case would create confusion and uncertainty. General rules are framed to avoid that evil, and therefore ought to be followed, unless they operate unjustly."
+ },
+ {
+  "id": "a09",
+  "text": "A judge should follow a general rule, when the matter to which it applies is not affected by special circumstances. In a particular case, however, which is so affected, he may depart from the rule, provided the departure does not establish a new precedent, but merely corrects an unjust operation of the general rule. The main reason for this is, that injustice must be prevented at all hazards."
+ },
+ {
+  "id": "a10",
+  "text": "Yes, because, to depart from the general rule in a particular case, would create confusion and uncertainty."
+ },
+ {
+  "id": "a11",
+  "text": "A judge should generally follow the rule, departing from it only in cases of extreme, intolerable injustice. The main reason is that the rule of law requires predictability, equality, and democratic legitimacy. If judges routinely override general rules based on personal notions of fairness, law collapses into arbitrary discretion, causing greater systemic injustice. Minor unfairness in individual cases is the necessary price of a stable legal system, best corrected by legislatures. However, because law ultimately exists to serve justice, a judge must draw the line when strictly applying a rule yields a truly unconscionable outcome."
+ },
+ {
+  "id": "a12",
+  "text": "Generally yes. A judge should follow the rule unless the injustice is grave or the legal system itself supplies an exception (equity, interpretation by purpose, constitutional limits). The main reason: rules exist precisely to bind in cases where individual judgment would decide otherwise. If each judge departs whenever she finds a result unjust, the rule becomes merely advisory, and people lose predictability, equal treatment, and protection from judges' varying and fallible moral views. The occasional unjust outcome is the price of law that constrains power; the better remedy is to change the rule through appeal or legislation."
+ },
+ {
+  "id": "a13",
+  "text": "Generally yes, with a narrow exception. A judge should follow the rule even when the outcome seems unjust, unless the injustice is grave and clear, or the legal system itself supplies a corrective (equity, interpretation by purpose, constitutional review). The main reason: rules deliver predictability, equal treatment, and constraint on power only if they bind in hard cases too. A judge who departs whenever her own sense of justice differs substitutes personal judgment for law, and judges disagree about justice. Systemic unfairness from unpredictable, unaccountable discretion usually outweighs the cost of occasional hard results, which legislatures can fix prospectively."
+ },
+ {
+  "id": "a14",
+  "text": "Yes, because, to depart from a general rule in a particular instance would create confusion."
+ },
+ {
+  "id": "a15",
+  "text": "Generally, yes—unless the injustice is extreme and intolerable. The main reason is that the rule of law depends on predictability, equality, and democratic legitimacy. If judges routinely override valid rules based on personal moral views, the law becomes arbitrary and usurps legislative authority. Stable rules are essential so citizens know their rights and duties. However, this obligation has a moral limit: when applying a rule causes egregious injustice that violates fundamental human rights, a judge should depart from it, because extreme injustice forfeits the law’s legitimate claim to obedience."
+ },
+ {
+  "id": "a16",
+  "text": "A judge should generally follow a valid, binding rule even when it produces an unjust result in a particular case. The main reason is equal treatment: if each judge could set aside a rule whenever its outcome seemed unfair, a person’s rights could depend on which judge heard the case. But where the law permits an equitable exception, the judge should use it to avoid injustice and explain why the same exception would apply to anyone similarly situated."
+ },
+ {
+  "id": "a17",
+  "text": "Generally, yes—a judge should follow the rule, departing from it only if the resulting injustice is extreme and intolerable. The main reason is that the rule of law relies on predictability, equal treatment, and democratic legitimacy. If judges routinely override general rules based on personal notions of fairness, the law becomes arbitrary and unstable, causing greater systemic injustice over time. However, because law ultimately exists to serve justice, an exception must remain for rare cases where strict adherence produces a moral catastrophe that no legitimate legal system could endorse."
+ },
+ {
+  "id": "a18",
+  "text": "Generally, yes—but not mechanically. If the law permits an exception, a judge should consider whether it fits the case and whether its rationale would apply equally to others in similar circumstances. If the rule is clear and binding and no lawful exception applies, the judge should follow it while explaining the injustice. The main reason is that equal treatment requires decisions to rest on reasons that hold across cases, not on which judge happens to hear them."
+ },
+ {
+  "id": "a19",
+  "text": "Yes, a judge should follow the general rule because the primary role of law is to provide predictable, consistent guidance for society, which sustains public trust. While individual injustice occurs, consistently deviating from established rules based on personal views undermines legal certainty and allows judges to impose their own preferences rather than the law. Superior courts can later refine unjust precedents through reasoned distinctions or overturning, ensuring that justice evolves respectfully while maintaining the Rule of Law in every specific instance."
+ },
+ {
+  "id": "a20",
+  "text": "Generally yes, unless the injustice is extreme. The main reason is to preserve the rule of law, which depends on predictability, impartiality, and democratic legitimacy. General rules inevitably produce occasional harsh outcomes, and accepting those costs prevents the law from becoming arbitrary and dependent on individual judges’ personal morality. Legislatures, not courts, should typically fix flawed rules. However, if a rule causes severe, intolerable injustice, it betrays the fundamental moral purpose of law itself, justifying a rare equitable departure."
+ },
+ {
+  "id": "a21",
+  "text": "It is undesirable that a judge should follow a general rule when it produces an unjust result in a particular case, because the purpose of rules is to secure justice, and justice cannot be secured if injustice follows from them."
+ },
+ {
+  "id": "a22",
+  "text": "A judge should generally follow the established rule, even when it produces an unjust result in a specific case. The primary reason is the necessity of legal certainty, consistency, and predictability for society. If judges could simply dismiss rules whenever they seem unfair, the law would become arbitrary and unstable, undermining public trust. While equity exists, it should be applied when the rule itself is outdated or incorrect, not merely to override strict rules in individual disputes without prior legal correction. Maintaining the rule of law's integrity often outweighs correcting a single instance of injustice."
+ },
+ {
+  "id": "a23",
+  "text": "A judge should generally follow a valid rule even when it produces an unjust result in a particular case. The strongest reason is equal treatment: if a judge’s personal sense of fairness is enough to set a rule aside, another person in the same circumstances may get a different result simply by drawing a different judge. But if the law permits an exception, the judge should use it to prevent injustice and explain why the same exception would apply in comparable cases."
+ },
+ {
+  "id": "a24",
+  "text": "Generally yes, with a narrow exception. A judge should follow the rule even when the result seems unjust in the particular case, departing only where the injustice is extreme or the legal system itself authorizes an exception (equity, absurdity doctrine, constitutional limits).\n\nMain reason: rules derive their value from being applied predictably and equally. If each judge sets rules aside whenever her own sense of justice disagrees, like cases are decided differently, citizens cannot plan, and unelected judges substitute personal moral views for democratically made law. Occasional hard outcomes are the price of a system that constrains arbitrary power; the remedy is amending the rule."
+ },
+ {
+  "id": "a25",
+  "text": "A judge should follow a general rule, unless an unjust result is thereby produced in a particular case. The reason is, that general rules must be laid down to which individual cases must conform, and if the rule be departed from in any instance, inconvenience will arise, and the certitude of the law be destroyed."
+ },
+ {
+  "id": "a26",
+  "text": "Generally yes: a judge should follow the rule, departing only when the injustice is grave and the legal system itself provides a recognized route (equity, interpretation by purpose, constitutional limits). The main reason is that a rule's value lies in binding even when a decision-maker disagrees with its outcome. Predictability, equal treatment, and democratic allocation of lawmaking authority all depend on that. A judge who overrides rules whenever a result seems unjust substitutes personal judgment for law, and judges' perceptions of injustice are fallible and conflicting. Occasional hard outcomes are the price of a system people can rely on; the remedy is changing the rule."
+ },
+ {
+  "id": "a27",
+  "text": "Judges should generally follow established rules, even if specific cases appear unjust, as legal certainty and the protection of individual rights depend on predictable, consistent application. The primary reason is that the law functions as a social contract ensuring equal treatment; ad hoc exceptions based on a judge's perception of justice undermine this stability. Furthermore, addressing systemic injustice is properly the role of the legislative process, not judicial discretion. Allowing exceptions based on personal notions of fairness risks arbitrary decision-making and erodes public trust in the rule of law as a whole."
+ },
+ {
+  "id": "a28",
+  "text": "A judge should generally adhere to established rules, even if they produce an unjust result in a specific case. While the pursuit of justice is paramount, allowing individual discretion to override precedent would erode the rule of law, creating uncertainty and inconsistency. The primary reason is that stability and predictability are essential for a functional legal system; citizens and institutions must be able to rely on consistent application of the law. If every unjust outcome warranted an exception, the law would become arbitrary, ultimately failing to secure the greater good of societal order."
+ },
+ {
+  "id": "a29",
+  "text": "Generally yes, with a narrow exception. A judge should follow the rule unless the injustice is grave or the rule's own purpose plainly does not cover the case. The main reason: rules do their work only if they bind even when a judge disagrees with the outcome. Predictability, equal treatment of like cases, and limits on arbitrary judicial power all depend on that. A judge who departs whenever a result seems unjust substitutes personal judgment for law, and judges' sense of justice varies and errs. Occasional hard outcomes are better corrected through appeal, equity doctrines, or legislative amendment."
+ },
+ {
+  "id": "a30",
+  "text": "A judge should not follow a general rule when it produces an unjust result in a particular case, because to do so would be to substitute a rule of thumb for jurisprudence. Jurisprudence is a science, and science cannot be based on rules, but must be based on principles."
+ }
+]

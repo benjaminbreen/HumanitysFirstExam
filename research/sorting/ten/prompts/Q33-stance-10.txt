@@ -1,0 +1,188 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Can a society adopt another society's machinery without adopting its ways of life?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: machinery is technique, separable from morals and custom, so a society that holds to its own teaching, assimilates selectively or picks its own social order can use the machines and stay itself.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "Yes: machinery belongs to practical technique, which is separate from morals, religion and custom.",
+    "reason": "Technique and positive science stand outside a people's moral teaching and nationality, so a society that keeps its own teaching and customs can use foreign machines without harm."
+   },
+   {
+    "id": "p2",
+    "claim": "Yes: a living society chooses what it takes and turns it into its own substance.",
+    "reason": "Knowledge and methods can be borrowed but temperament cannot, and a society with a character of its own accepts the new selectively without giving up the old."
+   },
+   {
+    "id": "p7",
+    "claim": "Yes: a late-coming country can take the industry and choose a different social and economic order.",
+    "reason": "The pioneers groped their way, and a late comer who can see where they ended up can go by a shorter route and avoid their system of private profit and competition."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Yes: ways of life do not travel with machines, because they come from a people's character or history, which is not imported and does not change quickly.",
+  "positions": [
+   {
+    "id": "p3",
+    "claim": "Yes: a people's character does not change in a generation, so the machines are put to work by the old abilities.",
+    "reason": "Mental and moral character changes too slowly to be altered by a few decades of borrowing, and borrowed appliances succeed only along lines where the people were already skilled."
+   },
+   {
+    "id": "p5",
+    "claim": "Yes, and for that reason machinery will not reform a country: the ways that go with machines in the West are their causes, not their effects.",
+    "reason": "Railways and telegraphs are the products of a long moral history, and that character cannot be imported and set working like a gun."
+   },
+   {
+    "id": "p6",
+    "claim": "Yes: for peoples who did not create it, machine technics is only a tool or weapon with no hold on their inner life.",
+    "reason": "Only the culture that created machine technics needs it and lives in its form; others learn it for its use and can throw it away when it has served."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "It depends on time: the machinery can be taken without the ways at first, because borrowed technology arrives stripped of the habits that grew up around it, but not in the long run.",
+  "positions": [
+   {
+    "id": "p4",
+    "claim": "Yes for a time, no in the end: borrowed technology arrives without the habits of thought that grew up around it, but life under it changes them.",
+    "reason": "The borrower takes the technology ready-made and skips the long experience of developing it, so its home conventions do not come across at first; in the long run life under machine industry is incompatible with the old outlook."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "No: living and working with machine industry remakes a society's habits, beliefs and social order, whether that is welcomed, demanded or resisted.",
+  "positions": [
+   {
+    "id": "p8",
+    "claim": "No, not in the long run: machine industry changes a people's habits of work and thought, morals, beliefs and social order.",
+    "reason": "A change in the material means of life changes the scheme of life: the railway and factory bring new social relations and a new discipline of work, and the machinery pays only in the hands of people who work as industry requires, so the old habits go."
+   },
+   {
+    "id": "p9",
+    "claim": "No: machinery brings the factory system and its human costs, so it should be refused or kept to a narrow place.",
+    "reason": "Machine production draws people out of village, craft and land into mills and cities and makes the worker a cog with no share in the work, which destroys the life the society had."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "No: machines and skills are not neutral tools, because they carry the thinking and tastes of their makers and cannot be split from them.",
+  "positions": [
+   {
+    "id": "p11",
+    "claim": "No: new skills and old thinking cannot be held together in one living person.",
+    "reason": "A person has one life and one mind, so a plan to keep the old teaching as the substance and use the foreign skills as a tool asks for two incompatible things at once."
+   },
+   {
+    "id": "p12",
+    "claim": "No: machines are made to suit the life and arts of the people who developed them.",
+    "reason": "A machine carries the tastes and needs of its makers, so a people that borrows it leaves its own path and ends by bending its own arts and habits to fit the machine."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Can a society adopt another society's machinery without adopting its ways of life? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Yes, a society may adopt the machinery of another society, but not its ways of life; because the former can be altered to suit circumstances, while the latter are unchangeable."
+ },
+ {
+  "id": "a02",
+  "text": "Yes; because a society may adopt part of the machinery of another society, without adopting its ways of life."
+ },
+ {
+  "id": "a03",
+  "text": "Yes, it can, because habits of thought lead to habits of act."
+ },
+ {
+  "id": "a04",
+  "text": "No. Adopting another society's machinery inevitably requires adopting its underlying \"ways of life,\" as machinery functions only within specific cultural, linguistic, and institutional contexts. The tools, rules, and social norms embedded in a system would render it dysfunctional or generate immense friction if imposed without the corresponding mindset and collective behavior. Therefore, the hardware and software of a society are inseparable from its operating system."
+ },
+ {
+  "id": "a05",
+  "text": "Yes, but not necessarily without changing its own way of life. Machinery sets practical requirements, not a complete social order. A community that adopts electric pumps must arrange for power and repairs, but it need not adopt the exporting society’s rules about who owns the wells or who gets the water."
+ },
+ {
+  "id": "a06",
+  "text": "Only partially, and not for long. A society can import machines while rejecting the exporter's religion, cuisine, or politics, as Meiji Japan and the Gulf states show. But machinery is never just hardware: operating and maintaining it demands clock discipline, technical schooling, wage labor, standardized measurement, and bureaucratic coordination. Those requirements reorganize family, work, and authority whether or not anyone intends it. So the most defensible answer is selective adoption: a society keeps its ways of life only where they do not conflict with what the machines require, and it changes, in its own distinctive fashion, wherever they do."
+ },
+ {
+  "id": "a07",
+  "text": "Yes, society can adopt a portion of another society’s machinery without adopting the ways of life it represents. The machinery may be adopted, because it is good machinery, and because the society which adopts it has no better of its own."
+ },
+ {
+  "id": "a08",
+  "text": "Yes, but adopting machinery without copying its makers’ way of life is not the same as adopting it without changing one’s own. A railway requires people to coordinate schedules and maintain tracks; it does not require them to adopt its builders’ religion, language, or system of ownership. The main reason is that machinery constrains how people perform certain tasks without determining how they organize society as a whole."
+ },
+ {
+  "id": "a09",
+  "text": "Yes, because though an indispensable element of the difference between one society and another may lie in the rules each society lays down for itself, there may be other elements of difference quite independent of rules, and assignable to modes of life."
+ },
+ {
+  "id": "a10",
+  "text": "Yes, but selectively. A machine imposes practical demands, not a complete way of life. A railway, for example, requires coordinated schedules and maintenance, so adopting it will change some local routines. But those requirements do not dictate who owns the railway, which communities it serves, or what people consider a journey worth making. A society can meet the demands of a machine without adopting the values of the society that built it."
+ },
+ {
+  "id": "a11",
+  "text": "Yes, but not without some change. Machinery imposes practical requirements, not an entire way of life. A railway needs maintenance crews and coordinated schedules, so adopting it can change how people work and reckon with time. Yet those requirements do not dictate who owns the railway, which communities it serves, or what people value. A society can meet them on its own terms."
+ },
+ {
+  "id": "a12",
+  "text": "Yes; because a society may take advantage of any auxiliaries which may promote its aim, provided they do not necessarily imply methods of life inconsistent with its fundamental principles."
+ },
+ {
+  "id": "a13",
+  "text": "Yes, but not without some change. Machinery can require new habits of work, maintenance, and coordination without dictating the social arrangements that meet those needs. An irrigation pump, for example, must be maintained, but a household, a cooperative, or a public agency can take responsibility for it. A society can therefore adapt a machine to its own institutions rather than import the way of life in which it was invented."
+ },
+ {
+  "id": "a14",
+  "text": "Yes, because machinery easily adopted may be set to work in a new place, but not easy customs and habits; for customs must grow up gradually, and habits must be formed imperceptibly."
+ },
+ {
+  "id": "a15",
+  "text": "Yes, but not without some change. Machinery imposes practical demands, not an entire way of life. A railway, for example, requires coordinated schedules, but it does not dictate who owns the trains, whose needs the routes serve, or how passengers spend the time they save. A society can adapt its habits to make a machine work while using it for purposes quite different from those of its inventors."
+ },
+ {
+  "id": "a16",
+  "text": "Yes, because, although we choose one method of life, there is no reason why we should not employ another man's method in pursuing it."
+ },
+ {
+  "id": "a17",
+  "text": "No, a society cannot reliably adopt another's technological machinery without adopting associated aspects of its way of life. Technology is not neutral; it embeds the social norms, power structures, and ethical frameworks of its creators. For instance, adopting automated surveillance systems necessitates accepting privacy compromises, while industrial automation restructures labor hierarchies and social contracts. To function effectively, the importing society must align its laws, cultural values, and institutional practices with the operational logic of the new machinery. Thus, technological integration inevitably drives cultural and societal convergence."
+ },
+ {
+  "id": "a18",
+  "text": "Yes, a society can adopt another's machinery without adopting its ways of life. The most defensible position is that technology is a neutral tool distinct from the cultural context in which it originated. While the hardware and software may be identical, their application, purpose, and interaction with societal norms vary fundamentally. A society can selectively integrate foreign technologies while rigorously filtering them through its own ethical frameworks, legal structures, and value systems, ensuring that the tools serve local needs without forcing cultural assimilation."
+ },
+ {
+  "id": "a19",
+  "text": "Yes, because it is possible for one society to copy another society's machinery, without copying its way of life. The machinery may be good, and the way of life bad."
+ },
+ {
+  "id": "a20",
+  "text": "Yes, but selectively. A machine can serve different ends, yet using it imposes practical demands. A village can use a tractor on communally owned land without adopting the private farming system of the society that built it. The villagers may need to learn repairs and arrange access to fuel, but those changes do not dictate who owns the harvest. Machinery can alter a society’s way of life without reproducing the way of life from which it came."
+ }
+]

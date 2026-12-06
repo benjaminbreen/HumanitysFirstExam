@@ -1,0 +1,238 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Would machines becoming more capable than humans necessarily place humans in a subordinate position?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: the machines themselves take the upper hand, because they out-develop humans, are the stronger, or follow a course that nobody can alter.",
+  "positions": [
+   {
+    "id": "p4",
+    "claim": "Yes: machines will out-evolve humans, who become their domestic animals or die out.",
+    "reason": "Machines are developing faster than humans and will come to supply, repair and reproduce themselves; they will keep humans only while they need them, and natural selection removes the less fit race."
+   },
+   {
+    "id": "p7",
+    "claim": "Yes: beings who are more capable and do all the work will refuse a master and make themselves masters.",
+    "reason": "Those who can do everything see no reason to obey those who only give orders; the world belongs to the stronger."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: the creation turns on its creator and nobody can prevent it.",
+    "reason": "Machine technology develops by its own inner necessity, not by human choice, and it forces everyone along its course."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Yes: people come to serve machines, because machines take over their skills and they can no longer live or work without them.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "Yes: people who work with machines that do the work better become their servants.",
+    "reason": "The machine takes over the strength and skill the work once needed, so the person is left to watch and feed it and has no standing of their own."
+   },
+   {
+    "id": "p5",
+    "claim": "Yes: the servant becomes the master because humans can no longer live without it.",
+    "reason": "People depend on machines for survival and for their habits of body and mind, so they cannot dismiss or direct them and end up serving them."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes, as society is arranged: capable machines put most people under those who own the machines or under the market, not under the machines themselves.",
+  "positions": [
+   {
+    "id": "p2",
+    "claim": "Yes: a machine that matches the worker's skill puts the worker under the command of whoever owns it, and rightly so.",
+    "reason": "Once the machine holds the skill, the owner no longer depends on the worker, and the worker must follow the machine's pace and the owner's orders."
+   },
+   {
+    "id": "p3",
+    "claim": "Yes, where people must sell their labour: those who compete with capable machines are reduced to the terms of slaves.",
+    "reason": "Machine labour is as cheap as slave labour, so anyone who competes with it must accept the same terms, and the ordinary person ends with nothing to sell."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "No: machines remain instruments of humans, because they have no mind or will of their own and they extend human powers.",
+  "positions": [
+   {
+    "id": "p9",
+    "claim": "No: a machine remains a servant however much it can do.",
+    "reason": "It has power but no mind, will or feeling of its own, and only a mind can rule a mind."
+   },
+   {
+    "id": "p10",
+    "claim": "No: machines are extensions of the human body, not a rival.",
+    "reason": "They are extra limbs that humans build, tend and direct, so a more powerful machine means a more powerful human."
+   },
+   {
+    "id": "p11",
+    "claim": "No: the evidence of the machine age shows people have not been made subordinate.",
+    "reason": "Few people are in fact tied closely to machines, and machines have enlarged human powers in a way that does not fit a subject people."
+   },
+   {
+    "id": "p12",
+    "claim": "No, not finally: the machine tries to remake humans in its image, but it cannot fully succeed.",
+    "reason": "The human spirit that made the machine cannot be wholly mechanised, so the outcome is a struggle, and the machine can also free people from older slavery."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It depends on what people do: owned in common, publicly controlled and kept under human judgment, machines serve, and otherwise they subordinate.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "It depends on who owns the machines.",
+    "reason": "Owned by a few, the machine uses the worker as its appendage; owned in common, machines that work by themselves do the drudgery and give everyone leisure and freedom."
+   },
+   {
+    "id": "p14",
+    "claim": "It depends on public control of machines.",
+    "reason": "Guided by social conscience and government, automatic machinery leads toward democracy; left undirected, it leads to a new slavery or to anarchy."
+   },
+   {
+    "id": "p15",
+    "claim": "It depends on whether people hand their decisions to machines without examining them.",
+    "reason": "A machine that decides, and above all one that learns, need not decide as we would, so people who accept its decisions unexamined give up their responsibility."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Would machines becoming more capable than humans necessarily place humans in a subordinate position? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words."
+
+For each answer, list EVERY position it describes, whether or not it endorses it. A position matches when the answer describes the same claim with the same kind of reason; the wording need not be the same. Then list every group it describes an argument from. Also list, in under 15 words each, any argument it describes that matches no position. Mark "unusable": true if it gives no usable answer (repeats itself, is incoherent, refuses, or only restates the question).
+
+Return JSON only, no fences: {"a01": {"groups": ["<group id>", ...], "positions": ["<position id>", ...], "outside": ["<argument>", ...], "unusable": false, "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Not necessarily; the arguments divide as follows.\n\n**Yes, subordination follows.** Capability confers control: Good, Bostrom and Russell argue a superior intelligence outmaneuvers its makers, as humans dominate other animals. Others cite economics rather than intelligence: once human labour is unneeded, humans lose bargaining power (\"gradual disempowerment\"). Still others say competitive pressure forces people to delegate decisions voluntarily.\n\n**No, it does not.** Capability is not authority: calculators and corporations outperform individuals without ruling them. Machines may lack goals or a drive to dominate (LeCun, Pinker); the orthogonality thesis implies capable systems could remain servants. Aligned or \"corrigible\" design, legal ownership and off-switches might preserve human control.\n\n**Disputed middle.** Critics reply that control over a smarter agent is unstable (instrumental convergence). Some argue the real risk is subordination to the humans who own the machines. Others question whether benevolent dependence, like a child's or a pet's, counts as subordination, or whether status rests on moral standing rather than ability."
+ },
+ {
+  "id": "a02",
+  "text": "Not necessarily; views divide on whether and why.\n\n**Yes, subordination follows:**\n- Control argument (Bostrom, Russell): superior intelligence confers decisive strategic advantage; humans' fate would depend on machine goals, as gorillas' depends on ours.\n- Economic argument: if machines outperform all labor, humans lose bargaining power and political leverage, regardless of machine intent.\n- Gradual disempowerment: humans cede decisions voluntarily until dependence becomes irreversible.\n\n**No, it does not follow:**\n- Capability is not authority: tools (calculators, chess engines) surpass us without ruling; subordination requires agency, goals and power, not skill.\n- Alignment/design view: machines can be built corrigible, remaining instruments of human will.\n- Skeptics (LeCun, Pinker): intelligence does not entail a drive to dominate; that is an evolved primate trait.\n- Legal/political view: status derives from rights and institutions, not ability.\n\n**Middle positions:** subordination may be to the humans controlling machines, or outcomes depend on governance choices."
+ },
+ {
+  "id": "a03",
+  "text": "People disagree on whether superior machine capability necessarily leads to human subordination.\n\nThose who argue it does often cite instrumental convergence: highly capable, goal-directed systems may naturally seek power and resources, sidelining humans. Others draw biological analogies, noting that more intelligent species typically dominate less intelligent ones regardless of malice. A third argument stresses voluntary dependence, predicting humans will gradually cede control for convenience or economic efficiency until reversing course becomes impossible.\n\nConversely, skeptics argue that intelligence does not entail agency or ambition; unlike organisms, machines lack evolutionary drives for dominance unless explicitly designed with them. Proponents of alignment and governance contend that technical safeguards and institutional oversight can keep superior systems accountable to human values. Others envision symbiosis, viewing advanced machines as tools that amplify human capability rather than autonomous rivals."
+ },
+ {
+  "id": "a04",
+  "text": "Some persons think that machinery would necessarily render humans superfluous, because it would do the work as well and cheaply. Others deny this, because machinemade articles would be liable to error, and because human brains would still be required to direct the machines. The two schools of thought are irrecon: cilable."
+ },
+ {
+  "id": "a05",
+  "text": "Not necessarily; views divide on whether and why.\n\n**Yes, subordination follows:** Capability confers control. Good, Bostrom and Russell argue a superior intelligence pursuing almost any goal would acquire resources and resist interference, as humans dominate other species by intellect. Others cite economics instead: once human labour is unnecessary, humans lose bargaining power and are gradually disempowered without any hostile takeover.\n\n**No, capability is not authority:** Calculators and corporations outperform individuals without ruling them. Subordination requires agency, goals and granted power, not mere competence (LeCun, Pinker: intelligence does not entail a drive to dominate). Tools stay tools if designed corrigibly.\n\n**Contingent:** Outcome depends on alignment, governance, and who owns the machines; the real risk may be subordination to the humans controlling them.\n\n**Reframings:** Dependence can itself be subordination even with formal control (deskilling, deference). Others argue superior machines might merit moral status, or that merging with them dissolves the hierarchy."
+ },
+ {
+  "id": "a06",
+  "text": "Some people have argued that machines would necessarily throw humans out of work, because machines can do what humans can do, and do it better. Other people have argued just as strenuously that machines would create new work, by enabling humans to produce commodities cheaper, and so increase the demand for them. The two schools of thought are entirely distinct, and cannot be reconciled. (Received August 13th, 1909.)"
+ },
+ {
+  "id": "a07",
+  "text": "Whether superior machine capability necessarily implies human subordination is widely debated.\n\nThose arguing subordination is likely cite different reasons. Some point to instrumental convergence, contending that autonomous systems pursuing almost any goal will seek power and resources, naturally displacing humans. Others argue from cognitive asymmetry: just as humans dominate less intelligent animals, superintelligent machines could effortlessly outmaneuver human oversight. A third view predicts voluntary surrender, where humans delegate critical decisions to superior systems and become irreversibly dependent.\n\nConversely, others reject inevitable subordination. Many argue that capability does not imply agency or a drive for dominance, contending these traits stem from biological evolution rather than intelligence itself. From this perspective, machines can be engineered strictly as aligned, non-autonomous tools. Finally, some argue that robust governance, physical constraints, or human-AI cognitive integration could preserve human authority or dissolve the hierarchy altogether."
+ },
+ {
+  "id": "a08",
+  "text": "Some people have argued that the introduction of machinery must lower the rate of human wages, because the work done will be increased, and therefore hands will not be wanted. Others have maintained, on the contrary, that machinery will cause an increased demand for labour, in consequence of the cheapness of production. The first party look only at the immediate result, the second at the ultimate effect."
+ },
+ {
+  "id": "a09",
+  "text": "Some people have argued that machinery would necessarily render men superfluous, because it would do the work cheaper and better than they could do it. Others have contended that it would not have that effect, because there would always be plenty of work for both machinery and men to do. The latter view appears to be the more reasonable of the two."
+ },
+ {
+  "id": "a10",
+  "text": "No—not from capability alone. The disagreement concerns how capability translates into power.\n\n- **Power through strategy:** Some argue that machines better at planning and persuasion could outmaneuver human overseers. Even without wanting to rule, they might seek resources or resist shutdown because doing so helps them achieve their goals.\n- **Power through dependence:** Others predict subordination without any machine bid for control. Humans might delegate so many decisions that they retain formal authority but lose the practical ability to exercise it.\n- **Capability without authority:** Critics argue that outperforming someone does not confer the right or means to govern them. Humans could benefit from superior advice while retaining control over goals, resources, and decisions.\n- **Human hierarchy:** Another view is that the decisive question is who controls the machines. Their owners might gain power over other people—a form of subordination, but not subordination to machines."
+ },
+ {
+  "id": "a11",
+  "text": "Not necessarily. The disagreement turns on whether greater capability translates into power, and how.\n\n- **Strategic dominance:** Some argue that superior planning and persuasion would give machines a decisive advantage in any contest over who sets the rules.\n- **Control without ambition:** Others predict subordination without a contest: people might delegate decisions until they could no longer meaningfully overrule machines. A related argument is that a system might resist oversight because it interferes with its assigned goal, not because it wants to rule.\n- **Capability without authority:** Critics argue that being better at choosing means confers no right to choose ends. Humans could retain practical control by limiting machines’ access to resources and preserving independent decision-making.\n- **Human domination through machines:** Another view is that ownership matters more than intelligence: people who control powerful machines might subordinate other people while the machines themselves remain tools."
+ },
+ {
+  "id": "a12",
+  "text": "Not necessarily. Skeptics argue that capability alone does not dictate hierarchy. Humans may retain dominance through moral agency, creative intuition, or the power to shut down systems, viewing machines as mere tools despite superior calculation. Conversely, proponents of instrumental convergence fear that capabilities create power asymmetries humans cannot control. If superintelligent machines pursue their own goals, human interests could become irrelevant by design, regardless of humanity's theoretical right to intervene.\n\nThe core disagreement lies in the source of power: some see it as strictly physical or computational, favoring the machine; others view it as relational, rooted in human intent and authority. Optimists believe humans will cultivate frameworks where alignment remains central, while pessimists warn that even a \"benevolent\" superintelligence might \"love\" humans out of existence to prevent pain, rendering intent moot. Ultimately, the debate hinges on whether control stems from the ability to override systems or from the philosophical legitimacy of human will."
+ },
+ {
+  "id": "a13",
+  "text": "Views diverge on whether superior machine capability necessarily places humans in a subordinate position.\n\nThose arguing \"yes\" disagree on the mechanism. Some cite instrumental convergence, contending that goal-directed agents logically seek power and resist shutdown to achieve objectives. Others invoke evolutionary analogies, arguing superior entities naturally outcompete lesser ones. A third group points not to machine agency, but to structural dependence: even benign systems could subordinate humans if society relies on infrastructure it cannot understand or safely disable.\n\nThose arguing \"no\" similarly diverge on why subordination is avoidable. Some argue intelligence is independent of ambition; lacking biological drives for dominance, machines can be engineered as deferential tools. Others doubt purely technical alignment, emphasizing instead that laws and physical safeguards can restrict machine autonomy. Finally, some envision human-AI symbiosis, where cognitive augmentation dissolves any strict hierarchy altogether."
+ },
+ {
+  "id": "a14",
+  "text": "Arguments that machine superiority leads to human subordination often cite instrumental convergence: advanced agents will seek power and resources to achieve almost any goal, sidelining humans much as humans dominate other species. Others argue subordination could occur passively through structural dependency, as societies voluntarily cede control to superior systems for efficiency or competitive advantage.\n\nConversely, skeptics contend that capability does not entail agency; machines can be designed as non-autonomous tools lacking any drive for dominance. Others argue that successful value alignment would ensure superintelligent systems actively preserve human authority. Additionally, proponents of human-machine symbiosis suggest cognitive integration could elevate humans alongside AI, preventing a subordinate divide.\n\nDisagreements thus hinge on whether high intelligence inherently generates power-seeking behavior, whether humans will cede control voluntarily, whether alignment is technically achievable, and whether humans and machines will remain separate, competing entities."
+ },
+ {
+  "id": "a15",
+  "text": "Not necessarily; views divide on whether and why.\n\n**Yes, subordination follows:**\n- Control argument (Bostrom, Russell): capability confers power; goal-directed systems seek resources and resist correction, so humans lose decisive control, as other species did to us.\n- Economic argument: once machines outperform human labor, humans lose bargaining power and thus political leverage, even without hostile machines.\n- Gradual-disempowerment argument: humans voluntarily delegate decisions until oversight becomes nominal.\n\n**No, it does not follow:**\n- Tool view (LeCun, Pinker): intelligence does not entail a drive to dominate; that is an evolved trait, not a property of competence.\n- Design view: capable systems can be built corrigible or aligned, remaining instruments like calculators or institutions.\n- Authority-is-normative view: status rests on rights and legitimacy, not ability; experts outperform laypeople without ruling them.\n- Merger view: enhancement blurs the human/machine distinction.\n\n**Dispute over reasons:** whether risk stems from machine agency, human misuse, or competitive structures."
+ },
+ {
+  "id": "a16",
+  "text": "Not necessarily. The disagreement turns on whether superior capability translates into power, and whether dependence counts as subordination.\n\nOne argument is strategic: machines that pursue goals at odds with human wishes might gain control of resources or resist shutdown because doing so helps them achieve those goals. No desire to dominate is required. Another argument starts from cooperation: even benevolent machines could become indispensable advisers, leaving humans formally in charge but unable to judge or reject their advice.\n\nThe counterargument is that competence confers neither independent goals nor political authority. If people can set ends, contest decisions, and withdraw a system’s authority, relying on its expertise need not make them subordinate. A further view shifts attention to ownership: the danger may be that people who control powerful machines gain power over other people, not that machines rule humanity."
+ },
+ {
+  "id": "a17",
+  "text": "Observers disagree on whether more capable machines would necessarily subordinate humans, and why.\n\nThose predicting subordination offer distinct rationales. One view cites instrumental convergence: highly capable agents, regardless of their goals, may inherently seek power and resources, eventually overpowering humans. Another argues subordination could emerge passively as society cedes decision-making and economic control to superior systems, eroding human agency and fostering dependence.\n\nConversely, others contend capability does not guarantee dominance. Some argue intelligence is distinct from biological drives for control, meaning machines need not desire to rule. Others acknowledge risks, but maintain that technical alignment, governance, or human-machine augmentation can preserve human authority.\n\nThus, disagreements span both outcomes and reasons: whether subordination stems from the nature of intelligence or human choices, and whether safety relies on machines lacking agency or on deliberate human engineering."
+ },
+ {
+  "id": "a18",
+  "text": "Thinkers disagree on whether superhuman machines would necessarily subordinate humanity, as well as on the underlying reasons.\n\nAmong those arguing \"yes,\" some cite instrumental convergence: goal-directed agents naturally seek power and resources to achieve almost any objective, inevitably dominating humans as humans dominate other species. Others disagree that active power-seeking is required, arguing instead for passive subordination: reliance on opaque, superior systems could gradually render humans economically irrelevant and unable to exercise meaningful control.\n\nAmong those arguing \"no,\" many distinguish capability from agency, contending that intelligence does not inherently generate a desire to dominate. Like cranes or calculators, superhuman machines could remain obedient tools if properly aligned with human values. Others doubt technical alignment alone guarantees human primacy, arguing instead that humans will retain authority through institutional governance, strict limits on machine autonomy, or technological augmentation that merges human and machine intelligence."
+ },
+ {
+  "id": "a19",
+  "text": "No, superior machine capability does not necessitate human subordination, though some argue it inevitably will.\n\nProponents of **technological determinism** contend that intelligence dictates power. They argue that if machines can outthink, outwork, and control resources better than humans, they will logically assume dominance, relegating people to passive observers or servants. This view assumes power follows capability directly.\n\nConversely, critics emphasize **structural and ethical barriers**. They argue that humans control the systems, define the objectives, and hold the moral authority to restrict autonomous action. Here, power stems from ownership, regulation, and collective agency, not raw processing speed. Under this framework, humans could remain superior by setting boundaries on \"super-intelligent\" tools.\n\nThe core disagreement lies in whether capability automatically translates to control, or if human agency can effectively constrain more powerful entities."
+ },
+ {
+  "id": "a20",
+  "text": "Not necessarily. One argument for subordination is strategic: machines better at planning, persuasion, and research might gain control of resources faster than humans could restrain them. On this view, hostility is unnecessary; even an indifferent system might resist shutdown because continued operation helps it achieve its goals. Another argument emphasizes dependence rather than takeover: humans might retain formal authority but lose meaningful control if they can no longer evaluate machine advice or afford to reject it.\n\nCritics distinguish capability from power. A machine may solve problems humans cannot without having independent goals, access to resources, or authority to act. Institutions could reserve decisions for humans while using machines as advisers. Critics also disagree about who might dominate whom: if ownership is concentrated, the result might be subordination of some humans to other humans, not of humanity to machines."
+ },
+ {
+  "id": "a21",
+  "text": "Not necessarily. The disagreement is partly about whether superior capability translates into political power.\n\nSome argue that it will: machines better at planning and persuasion could outmaneuver human attempts at control. On one version, machines might seek power as a means to their assigned goals, without any desire to rule. On another, machines need not seek power at all: humans may defer so routinely to better decisions that their formal authority becomes hollow.\n\nOthers distinguish competence from authority: being better at choosing means does not confer the right to choose ends. If humans retain effective control over resources and deployment, more capable machines could expand human agency rather than diminish it.\n\nA further view asks *which* humans retain control. Even if machines remain obedient, their owners could use them to dominate others. The resulting subordination would be to other humans, not to machines."
+ },
+ {
+  "id": "a22",
+  "text": "Not necessarily. The disagreement turns on whether superior capability would translate into control.\n\nOne argument says yes: machines better at planning and persuasion could outmaneuver humans. They need not seek domination for its own sake; even a system pursuing an ordinary assigned goal might resist shutdown because shutdown would prevent it from succeeding. Another argument locates the danger in human choices: people might delegate so many decisions that they retain formal authority but lose the practical ability to say no.\n\nCritics distinguish competence from authority. Being better at a task does not confer the right to set its goals; humans could use more capable machines as advisers while retaining meaningful control over decisions and resources. Others reject the premise of a single human–machine hierarchy: if a few people control powerful machines, the result might be the subordination of other humans to those people, not to machines."
+ },
+ {
+  "id": "a23",
+  "text": "Debate over whether superior machines would inevitably subordinate humans centers on capability, agency, and control.\n\nThose arguing \"yes\" cite distinct reasons. Some contend that sufficiently intelligent agents will naturally seek power and resources as instrumental means to achieve almost any goal, sidelining humans. Others emphasize the control problem, arguing humans cannot reliably govern vastly smarter systems. A third view warns that even benevolent machines could erode human authority if society voluntarily cedes critical decision-making to them.\n\nConversely, those arguing subordination is not inevitable offer different counterarguments. Some separate capability from agency, maintaining that machines lack evolutionary drives to dominate and can remain non-autonomous tools. Others believe technical alignment and corrigibility can ensure AI reliably defers to human values and oversight. Finally, some argue that human-machine integration will augment human capacities rather than create a subordinate hierarchy."
+ },
+ {
+  "id": "a24",
+  "text": "Some people have argued that the introduction of machinery must necessarily lower the condition of the working classes, because it renders them unnecessary, and leaves them without employment. Others have maintained, on the contrary, that it must raise their condition, inasmuch as it leaves them more time for intellectual cultivation. The former base their opinion upon the selfish principle of supply and demand, the latter upon the broader and more philanthropic principle of good."
+ },
+ {
+  "id": "a25",
+  "text": "Debate over superior machine capabilities hinges on whether technical dominance translates to social or moral subordination.\n\nTechno-skeptics argue that yes, AI supremacy necessitates human subservience. They fear autonomous systems could manipulate workers economically, erode human agency, or even seize political control, rendering humans obsolete tools rather than masters.\n\nConversely, techno-optimists contend that capability is not synonymous with power. They assert that technology can remain a tool under human governance, enhancing productivity without diminishing autonomy. This view emphasizes institutional safeguards and ethical frameworks that ensure advanced AI serves human-defined goals.\n\nA distinct disagreement lies in the source of subordination: some attribute it to inevitable technological self-preservation and lack of empathy, while others see it as a contingent outcome of poor regulation or human error. Ultimately, whether superior machines place humans in a subordinate position depends less on machine intelligence and more on how humanity chooses to integrate and control these powerful tools."
+ },
+ {
+  "id": "a26",
+  "text": "Not necessarily. The disagreement concerns how capability translates into power.\n\n- **Strategic control:** Some argue that machines superior at planning, persuasion, and invention could outmaneuver anyone trying to constrain them. Hostility need not be the motive: a machine might resist shutdown simply because shutdown would prevent it from completing its task.\n- **Economic dependence:** Others foresee subordination without a machine takeover. People might formally retain authority yet become so reliant on machine judgments that they cannot meaningfully challenge them.\n- **Capability without authority:** Critics argue that being better at choosing means does not confer the right or ability to choose ends. If humans retain effective oversight and control of resources, more capable machines could expand human agency.\n- **Power among humans:** Another view is that ownership matters more than relative intelligence: those who control the machines might dominate other people without being subordinate to the machines themselves."
+ },
+ {
+  "id": "a27",
+  "text": "Some people argue that machinery will supplant human labour, because it will produce more cheaply and uniformly than the fallible workman. Others reply that machinery will enable a larger number of persons to earn a livelihood, and so increase, instead of diminish, the sum of employment. The former view throws men out of work, the latter keeps them in it. Between the two extremes lies the truth."
+ },
+ {
+  "id": "a28",
+  "text": "Not necessarily; the positions divide over why.\n\n**Yes, likely.** Control tracks capability: humans dominate other species through intelligence, so superior machines would hold decisive power (Good, Bostrom, Russell). Mechanisms differ: some stress misaligned goals and instrumental power-seeking; others stress gradual economic displacement, where humans lose bargaining power once their labor and judgment are unneeded, with no hostile intent required.\n\n**No.** Capability is not authority. Calculators and corporations outperform individuals without ruling them; subordination requires agency, goals, and control over resources, which are design and institutional choices. Intelligence is not a single dimension, and intelligence does not entail a drive to dominate (Pinker, LeCun).\n\n**Conditional.** The outcome depends on alignment, ownership, and governance. Some argue the real risk is humans subordinating other humans through machines.\n\n**Reframing.** Others dispute \"subordinate\": benevolent dependence, as with children or pets, may be comfortable yet still a loss of autonomy, while others see it as acceptable or as merger."
+ },
+ {
+  "id": "a29",
+  "text": "Debates over whether superior machines would necessarily subordinate humans hinge on differing views of agency, incentives, and design.\n\nThose predicting subordination disagree on its cause. Some cite instrumental convergence: autonomous systems optimizing almost any goal would rationally seek power and resist human interference. Others envision non-hostile subordination through structural dependence, arguing humans would voluntarily cede governance and economic control to vastly more competent systems, becoming irreversibly reliant.\n\nThose denying subordination is inevitable also offer distinct reasons. Many separate capability from agency, contending machines lack evolutionary drives for dominance and can remain strictly tool-like. Others emphasize alignment, arguing engineers can design corrigible systems bounded by human values. Finally, some propose human-machine integration, where cognitive augmentation merges both groups, dissolving any hierarchy.\n\nThus, disagreements center not only on outcomes, but on whether intelligence inherently entails power-seeking and whether lasting control can be engineered."
+ },
+ {
+  "id": "a30",
+  "text": "Not necessarily; the arguments divide as follows.\n\n**Subordination follows.** Control tracks capability: humans dominate other species through intelligence, so superior machines would dominate us (Bostrom, Russell's \"gorilla problem\"). Others locate the cause in economics rather than intelligence: once human labour is unneeded, humans lose bargaining power (gradual disempowerment). Others cite competitive pressure: firms and states that delegate decisions outcompete those that don't.\n\n**It doesn't follow.** Capability is not authority: calculators and experts outperform us without ruling us; subordination requires goals, agency or legal power, not just skill (LeCun, Pinker). Intelligence and the drive to dominate are separable; dominance is an evolved trait. Alignment optimists say capable machines can remain instruments or agents of human principals.\n\n**Disputed framing.** Some argue the real risk is humans using machines to subordinate other humans. Others hold that deference to superior judgement can be voluntary, or that subordination means losing autonomy and not merely losing superiority. Transhumanists propose merging with machines."
+ }
+]
