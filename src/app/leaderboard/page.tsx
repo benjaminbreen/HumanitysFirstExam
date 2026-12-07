@@ -103,7 +103,12 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
             <div className="max-w-[40rem]">
               <h2 className="text-[1.5rem] leading-tight font-medium tracking-[-0.015em]">{chartMeasures[chart].heading}</h2>
               <p className="mt-1.5 text-[14px] leading-relaxed text-ink-soft">
-                {chartMeasures[chart].text} Each model is placed at its release date.
+                {chartMeasures[chart].text}{" "}
+                <span className="hidden md:inline">
+                  Each model is placed at its release date, and a line joins each maker&rsquo;s chat
+                  models. Talkie&rsquo;s models, trained on text from before 1931, stand at the right.
+                </span>
+                <span className="md:hidden">Models are listed highest first.</span>
                 {chart !== "taken" && " The bar through a point is its 95% range."}
               </p>
             </div>
@@ -115,7 +120,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
               />
             </div>
           </div>
-          <TrendLegend />
+          <TrendLegend rows={rows} models={models} />
           <div className="mt-3">
             <TrendChart rows={rows} models={models} measure={chart} />
           </div>
@@ -188,7 +193,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
       <h2 className="mt-14 mb-2 text-[1.25rem] font-medium tracking-[-0.01em]">By release date</h2>
       <p className="mb-4 max-w-[44rem] text-[14px] leading-relaxed text-ink-soft">
         Each model is placed at its release date. The ring is the share of the {total} positions it named
-        when asked to survey the arguments. The dot is the share it took when asked for its own view.
+        when asked to survey the arguments. The coloured mark is the share it took when asked for its own view.
         Models released within three weeks of each other are set side by side. Talkie is left out because
         its training text, not its release date, is what sets it apart. Settings differ between models and
         are listed on <Link href="/models" className={link}>Models</Link>.

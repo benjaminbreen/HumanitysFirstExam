@@ -1,8 +1,9 @@
 import type { Model } from "@/lib/data";
 import type { ModelMeasure } from "@/lib/measures";
+import { Mark, styleOf } from "@/components/TrendChart";
 
 // For each model with a release date: the share of the positions in the keys that it names in its
-// survey answers (ring) and the share it takes as its own view (dot), placed at its release date.
+// survey answers (ring) and the share it takes as its own view (a mark in its maker's colour and shape), placed at its release date.
 // The amber line between the two is the part it names and does not take. Server-rendered SVG;
 // each model's figures are in a hover title, and the leaderboard table above gives them all.
 const W = 1088, H = 430, L = 46, R = 70, T = 76, B = 40;
@@ -70,7 +71,7 @@ export function ReleaseChart({ rows, models }: { rows: ModelMeasure[]; models: M
               <rect x={px - 10} y={T - 10} width={20} height={H - T - B + 10} fill="transparent" />
               <line x1={px} x2={px} y1={y(known) + 6} y2={y(taken) - 6} stroke="var(--grid-none)" strokeWidth={3} strokeLinecap="round" />
               <circle cx={px} cy={y(known)} r={5} fill="var(--bg)" stroke="var(--ink)" strokeWidth={1.75} />
-              <circle cx={px} cy={y(taken)} r={5.5} fill="var(--grid-frontier)" stroke="var(--bg)" strokeWidth={2} />
+              <Mark shape={styleOf(m).shape} color={styleOf(m).color} hollow={false} x={px} y={y(taken)} size={0.85} />
               {/* Names sit in one row above the plot so that neighbours do not collide. */}
               <text transform={`translate(${px + 4} ${T - 9}) rotate(-50)`} className="fill-ink text-[12px]">{short(m.name)}</text>
             </g>
@@ -93,8 +94,8 @@ export function ReleaseLegend() {
         Named and not taken
       </li>
       <li className="inline-flex items-center gap-1.5">
-        <span aria-hidden className="inline-block size-2.5 rounded-full" style={{ background: "var(--grid-frontier)" }} />
-        Taken: given as its own view
+        <span aria-hidden className="inline-block size-2.5 rounded-full bg-ink-soft" />
+        Taken: given as its own view, in the maker&rsquo;s colour and shape
       </li>
     </ul>
   );

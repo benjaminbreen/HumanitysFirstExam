@@ -43,11 +43,22 @@
   /* Amber, as in the passage grid: where models and sources do not meet. */
   --ans-outside: var(--grid-none);
   --ans-unusable: color-mix(in oklab, var(--ink) 11%, var(--bg));
-  /* Home page passage grid; checked for colour-blind separation. */
+  /* Home page passage grid. Teal: answers more than one group of models gave
+   * (deep for all three, pale for two). Blue, violet, magenta: only the frontier
+   * models, only open models, only Talkie. Amber: no model. */
+  --grid-all: #0e7c6b;
+  --grid-two: #8fcbbd;
+  --grid-open: #7a4fd6;
   --grid-frontier: #2450c8;
   --grid-talkie: #c2366b;
   --grid-none: #e8a514;
   --grid-empty: #ececea;
+  /* Model makers on the leaderboard chart, each with its own mark shape and a legend. */
+  --fam-openai: #2450c8;
+  --fam-anthropic: #c8581f;
+  --fam-google: #12805c;
+  --fam-alibaba: var(--grid-open);
+  --fam-talkie: var(--grid-talkie);
 }
 
 /* The heading face toggle: pixel (default) or blackletter. */
@@ -84,10 +95,16 @@
     --nopos: #5e5e64;
     --ans-yes: #3fc4a6;
     --ans-no: #a58bf0;
+    --grid-all: #2fb39a;
+    --grid-two: #3f7a6f;
+    --grid-open: #a585f0;
     --grid-frontier: #6d8bf0;
     --grid-talkie: #de5f93;
     --grid-none: #c9921c;
     --grid-empty: #26282d;
+    --fam-openai: #6d8bf0;
+    --fam-anthropic: #e8834a;
+    --fam-google: #3dbb8c;
     --fear: #b98ad8;
     --hope: #e0b44a;
     --ambivalent: #bea48c;
@@ -114,10 +131,16 @@
   --nopos: #5e5e64;
   --ans-yes: #3fc4a6;
   --ans-no: #a58bf0;
+  --grid-all: #2fb39a;
+  --grid-two: #3f7a6f;
+  --grid-open: #a585f0;
   --grid-frontier: #6d8bf0;
   --grid-talkie: #de5f93;
   --grid-none: #c9921c;
   --grid-empty: #26282d;
+  --fam-openai: #6d8bf0;
+  --fam-anthropic: #e8834a;
+  --fam-google: #3dbb8c;
   --fear: #b98ad8;
   --hope: #e0b44a;
   --ambivalent: #bea48c;
@@ -232,7 +255,10 @@ body {
 
 /* Hovering a legend entry in the passage grid picks out its squares. */
 .passage-grid a { transition: opacity 0.12s; }
+.passage-grid:has([data-legend="all"]:hover) a:not([data-kind="all"]),
+.passage-grid:has([data-legend="two"]:hover) a:not([data-kind="two"]),
 .passage-grid:has([data-legend="frontier"]:hover) a:not([data-kind="frontier"]),
+.passage-grid:has([data-legend="open"]:hover) a:not([data-kind="open"]),
 .passage-grid:has([data-legend="talkie"]:hover) a:not([data-kind="talkie"]),
 .passage-grid:has([data-legend="none"]:hover) a:not([data-kind="none"]),
 .passage-grid:has([data-legend="empty"]:hover) a:not([data-kind="empty"]) {

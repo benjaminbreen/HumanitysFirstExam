@@ -1,10 +1,12 @@
 import type { Model } from "@/lib/data";
 import type { ModelMeasure } from "@/lib/measures";
 
-// One measure for each model that has a release date, placed at that date. Circles are OpenAI
-// models and squares are Anthropic models. The dashed line is Talkie 1930 chat, which was trained
-// on text from before 1931 and so has no place on a release-date axis. Server-rendered SVG; the
-// measure is chosen in the URL (?chart=), and each point's figures are in a hover title.
+// One measure for each model. On wide screens, models with a release date are placed at that
+// date, and a thin line joins each maker's models in date order. Talkie's models stand in a
+// column of their own at the right: they were trained on text from before 1931, so their release
+// date says little about them. On narrow screens the same figures are a ranked list. Each maker
+// has a colour and a mark shape; base models have hollow marks. Server-rendered SVG; the measure
+// is chosen in the URL (?chart=), and each point's figures are in a hover title.
 
 export type ChartMeasure = "side" | "taken" | "spread";
 
@@ -24,64 +26,99 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
 export const chartMeasures: Record<ChartMeasure, Spec> = {
   side: {
     label: "Takes a side",
-    heading: "Share of answers that take a side, by release date",
+    heading: "Share of answers that take a side",
     text: "The share of a model’s own-view answers that say yes or no, and not “both” or “it depends”.",
     value: (r) => r.side?.value ?? null,
     range: (r) => (r.side ? [r.side.low, r.side.high] : null),
     format: pct,
-    axis: (lo) => ({ min: Math.max(0, Math.floor((lo - 0.06) * 5) / 5), max: 1, step: 0.2 }),
+    axis: (lo) => ({ min: Math.max(0, Math.floor((lo - 0.04) * 10) / 10), max: 1, step: 0.1 }),
   },
   taken: {
     label: "Positions taken",
-    heading: "Positions taken, by release date",
+    heading: "Positions taken",
     text: "How many of the positions in the six keys a model took at least once as its own view.",
     value: (r) => r.range,
     range: () => null,
     format: (v) => String(v),
-    axis: (_, hi) => ({ min: 0, max: Math.ceil((hi + 1) / 5) * 5, step: 5 }),
+    axis: (_, hi) => ({ min: 0, max: Math.ceil((hi + 1) / 10) * 10, step: 10 }),
   },
   spread: {
     label: "Spread",
-    heading: "Spread, by release date",
+    heading: "Spread",
     text: "The effective number of positions a model’s answers divide among, averaged over the six questions. A model that gives the same answer every time scores 1.",
     value: (r) => r.mean_spread,
     range: (r) => (r.spread_range ? [r.spread_range.low, r.spread_range.high] : null),
     format: (v) => v.toFixed(2),
-    axis: (_, hi) => ({ min: 1, max: Math.ceil(hi * 2 + 0.2) / 2, step: 0.5 }),
+    axis: (_, hi) => ({ min: 1, max: Math.ceil(hi), step: hi > 4 ? 1 : 0.5 }),
   },
 };
 
-const REFERENCE = "talkie-1930-13b-chat";
-const W = 1088, H = 440, L = 52, R = 104, T = 26, B = 40;
+type Shape = "circle" | "square" | "diamond" | "triangle";
+export const makerStyle: Record<string, { color: string; shape: Shape }> = {
+  OpenAI: { color: "var(--fam-openai)", shape: "circle" },
+  Anthropic: { color: "var(--fam-anthropic)", shape: "square" },
+  Google: { color: "var(--fam-google)", shape: "diamond" },
+  Alibaba: { color: "var(--fam-alibaba)", shape: "triangle" },
+  Talkie: { color: "var(--fam-talkie)", shape: "circle" },
+};
+export const styleOf = (m: Model) => makerStyle[m.maker] ?? { color: "var(--ink-soft)", shape: "circle" as Shape };
+/** Makers in legend order. */
+const makerOrder = ["OpenAI", "Anthropic", "Google", "Alibaba", "Talkie"];
+const isPeriod = (m: Model) => m.maker === "Talkie";
+
 const DAY = 86400000;
-const short = (name: string) => name.replace(/ \(.*\)$/, "").replace(/^Claude /, "").replace(/^GPT-6\.2 /, "");
+const short = (name: string) => name.replace(/ \(.*\)$/, "").replace(/^Claude /, "").replace(/^GPT-6\.2 /, "").replace(/ 13B/, "").replace(/ 9B/, "");
 const dateText = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-function Mark({ maker, x, y }: { maker: string; x: number; y: number }) {
-  return maker === "Anthropic" ? (
-    <rect x={x - 5.5} y={y - 5.5} width={11} height={11} rx={1.5} fill="var(--grid-frontier)" stroke="var(--bg)" strokeWidth={2} />
-  ) : (
-    <circle cx={x} cy={y} r={6.5} fill="var(--grid-frontier)" stroke="var(--bg)" strokeWidth={2} />
-  );
+export function Mark({ shape, color, hollow, x, y, size = 1 }: { shape: Shape; color: string; hollow: boolean; x: number; y: number; size?: number }) {
+  const fill = hollow ? "var(--bg)" : color;
+  const common = { fill, stroke: hollow ? color : "var(--bg)", strokeWidth: hollow ? 2 : 1.5 };
+  const r = 6.5 * size;
+  if (shape === "square") return <rect x={x - r * 0.85} y={y - r * 0.85} width={r * 1.7} height={r * 1.7} rx={1.5} {...common} />;
+  if (shape === "diamond") return <path d={`M${x} ${y - r * 1.15}L${x + r * 1.15} ${y}L${x} ${y + r * 1.15}L${x - r * 1.15} ${y}Z`} {...common} />;
+  if (shape === "triangle") return <path d={`M${x} ${y - r * 1.15}L${x + r * 1.1} ${y + r * 0.8}L${x - r * 1.1} ${y + r * 0.8}Z`} {...common} />;
+  return <circle cx={x} cy={y} r={r} {...common} />;
 }
 
-export function TrendChart({ rows, models, measure }: { rows: ModelMeasure[]; models: Model[]; measure: ChartMeasure }) {
-  const spec = chartMeasures[measure];
-  const byId = new Map(models.map((m) => [m.id, m]));
-  const pts = rows
-    .flatMap((r) => {
-      const m = byId.get(r.model), v = spec.value(r);
-      return m?.released && v !== null ? [{ r, m, v, t: Date.parse(m.released) }] : [];
-    })
-    .sort((a, b) => a.t - b.t || a.m.name.localeCompare(b.m.name));
-  if (pts.length < 2) return null;
-  const refRow = rows.find((r) => r.model === REFERENCE);
-  const ref = refRow ? spec.value(refRow) : null;
+type Point = { r: ModelMeasure; m: Model; v: number; t: number | null };
 
-  const all = [...pts.flatMap((p) => [p.v, ...(spec.range(p.r) ?? [])]), ...(ref === null ? [] : [ref])];
+function hoverText(p: Point, spec: Spec, measure: ChartMeasure) {
+  const range = spec.range(p.r);
+  const when = p.m.released ? `, released ${dateText(p.m.released)}` : isPeriod(p.m) ? ", trained on text from before 1931" : "";
+  return `${p.m.name.replace(/ \(.*\)$/, "")}${when}. ${spec.label}: ${spec.format(p.v)}${range ? ` (95% range ${spec.format(range[0])} to ${spec.format(range[1])})` : measure === "taken" ? ` of ${p.r.positions_in_key}` : ""}.`;
+}
+
+function points(rows: ModelMeasure[], models: Model[], spec: Spec): Point[] {
+  const byId = new Map(models.map((m) => [m.id, m]));
+  return rows.flatMap((r) => {
+    const m = byId.get(r.model), v = spec.value(r);
+    return m && v !== null ? [{ r, m, v, t: m.released ? Date.parse(m.released) : null }] : [];
+  });
+}
+
+// The axis fits the chat models. A base model beyond it (Talkie 1930 base, whose spread is far
+// above the rest) is drawn at the edge with an arrow, so the others are not squeezed together.
+function yAxis(pts: Point[], spec: Spec) {
+  const chat = pts.filter((p) => p.m.kind === "Chat");
+  const all = (chat.length ? chat : pts).flatMap((p) => [p.v, ...(spec.range(p.r) ?? [])]);
   const { min, max, step } = spec.axis(Math.min(...all), Math.max(...all));
-  const yTicks: number[] = [];
-  for (let v = min; v <= max + 1e-9; v += step) yTicks.push(Math.round(v * 100) / 100);
+  const ticks: number[] = [];
+  for (let v = min; v <= max + 1e-9; v += step) ticks.push(Math.round(v * 100) / 100);
+  return { min, max, ticks };
+}
+
+const tickText = (measure: ChartMeasure, spec: Spec, v: number) => (measure === "spread" ? v.toFixed(1) : spec.format(v));
+
+// Rough text widths for label placement: Instrument Sans at 12px, IBM Plex Mono at 11px.
+const labelWidth = (name: string, value: string) => name.length * 6.4 + 5 + value.length * 6.7;
+
+function Wide({ pts, spec, measure }: { pts: Point[]; spec: Spec; measure: ChartMeasure }) {
+  const W = 1088, H = 460, L = 52, T = 34, B = 40;
+  const period = pts.filter((p) => isPeriod(p.m));
+  const dated = pts.filter((p) => !isPeriod(p.m) && p.t !== null).sort((a, b) => a.t! - b.t! || a.m.name.localeCompare(b.m.name));
+  // The time axis ends where Talkie's column begins.
+  const colW = period.length ? 190 : 0, P = W - colW - 40;
+  const { min, max, ticks } = yAxis(pts, spec);
 
   // Time axis from the January or July before the first release to the one after the last.
   const half = (t: number, up: boolean) => {
@@ -89,95 +126,173 @@ export function TrendChart({ rows, models, measure }: { rows: ModelMeasure[]; mo
     const m = d.getUTCMonth() < 6 ? 0 : 6;
     return up ? Date.UTC(d.getUTCFullYear() + (m === 6 ? 1 : 0), m === 6 ? 0 : 6, 1) : Date.UTC(d.getUTCFullYear(), m, 1);
   };
-  const t0 = half(pts[0].t, false), t1 = half(pts[pts.length - 1].t, true);
-  const x = (t: number) => L + ((t - t0) / (t1 - t0)) * (W - L - R);
-  const y = (v: number) => T + (1 - (v - min) / (max - min)) * (H - T - B);
+  const t0 = half(dated[0].t!, false), t1 = half(dated[dated.length - 1].t!, true);
+  const x = (t: number) => L + 10 + ((t - t0) / (t1 - t0)) * (P - L - 20);
+  const y = (v: number) => T + (1 - (Math.min(max, Math.max(min, v)) - min) / (max - min)) * (H - T - B);
   const xTicks: number[] = [];
   for (let d = new Date(t0); d.getTime() <= t1; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 6, 1))) xTicks.push(d.getTime());
 
-  // Models released within three weeks of each other are set side by side, and their names are
-  // stacked in one column so that they do not collide.
-  const clusters: (typeof pts)[] = [];
-  for (const p of pts) {
-    const c = clusters[clusters.length - 1];
-    if (c && p.t - c[0].t < 21 * DAY) c.push(p);
-    else clusters.push([p]);
+  // Models released within three weeks of each other are set side by side.
+  const marks: (Point & { px: number; py: number })[] = [];
+  let cluster: Point[] = [];
+  const flush = () => {
+    const mid = x(cluster.reduce((s, p) => s + p.t!, 0) / cluster.length);
+    cluster.forEach((p, j) => marks.push({ ...p, px: mid + (j - (cluster.length - 1) / 2) * 20, py: y(p.v) }));
+    cluster = [];
+  };
+  for (const p of dated) {
+    if (cluster.length && p.t! - cluster[0].t! >= 21 * DAY) flush();
+    cluster.push(p);
   }
-  const mids = clusters.map((c) => x(c.reduce((s, p) => s + p.t, 0) / c.length));
-  const placed = clusters.flatMap((c, i) => {
-    const marks = c.map((p, j) => ({ ...p, px: mids[i] + (j - (c.length - 1) / 2) * 16, py: y(p.v) }));
-    // Names go to the right of the marks, or to the left when the next models are close and there is more room behind.
-    const next = i < clusters.length - 1 ? mids[i + 1] - mids[i] : Infinity, prev = i > 0 ? mids[i] - mids[i - 1] : mids[i] - L;
-    const left = next < 130 && prev > 130;
-    const edge = left ? Math.min(...marks.map((p) => p.px)) - 12 : Math.max(...marks.map((p) => p.px)) + 12;
-    const order = [...marks].sort((a, b) => a.py - b.py);
-    const ly = order.map((p) => p.py);
-    for (let k = 1; k < ly.length; k++) ly[k] = Math.max(ly[k], ly[k - 1] + 15);
-    const over = Math.max(0, ly[ly.length - 1] - (H - B - 6));
-    return order.map((p, k) => ({ ...p, left, lx: edge, ly: ly[k] - over }));
+  flush();
+  const colX = W - colW + 24;
+  period.forEach((p, j) => marks.push({ ...p, px: colX + j * 18, py: y(p.v) }));
+
+  // Labels: each goes to the right or left of its mark, moved up or down as little as needed to
+  // clear the marks and the labels already placed. Lowest-placed first, so the crowd fans out.
+  type Box = { x0: number; x1: number; y0: number; y1: number };
+  const hit = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+  const markBoxes: Box[] = marks.map((p) => ({ x0: p.px - 8, x1: p.px + 8, y0: p.py - 8, y1: p.py + 8 }));
+  const taken: Box[] = [];
+  const offsets = [0, -15, 15, -30, 30, -45, 45, -60, 60, -75, 75, -90, 90];
+  const labels = new Map<string, { lx: number; ly: number; left: boolean }>();
+  for (const p of [...marks].sort((a, b) => a.px - b.px)) {
+    const w = labelWidth(short(p.m.name), spec.format(p.v));
+    const inPeriod = isPeriod(p.m);
+    const lo = inPeriod ? W - colW : L, hi = inPeriod ? W : W - colW - 4;
+    let best: { lx: number; ly: number; left: boolean } | null = null;
+    search: for (const dy of offsets) {
+      for (const left of inPeriod ? [false] : [false, true]) {
+        const lx = left ? p.px - 12 : inPeriod ? colX + (period.length - 1) * 18 + 12 : p.px + 12;
+        const ly = p.py + dy;
+        const box = { x0: left ? lx - w : lx, x1: left ? lx : lx + w, y0: ly - 9, y1: ly + 6 };
+        if (box.x0 < lo || box.x1 > hi || box.y0 < 4 || box.y1 > H - B - 2) continue;
+        if (taken.some((b) => hit(b, box)) || markBoxes.some((b) => hit(b, box))) continue;
+        best = { lx, ly, left };
+        taken.push(box);
+        break search;
+      }
+    }
+    labels.set(p.r.model, best ?? { lx: p.px + 12, ly: p.py, left: false });
+  }
+
+  // A line through each maker's dated models, in release order.
+  const lines = makerOrder.flatMap((mk) => {
+    const ms = marks.filter((p) => p.m.maker === mk && !isPeriod(p.m) && p.m.kind === "Chat").sort((a, b) => a.t! - b.t!);
+    return ms.length > 1 ? [{ mk, d: ms.map((p, i) => `${i ? "L" : "M"}${p.px} ${p.py}`).join("") }] : [];
   });
 
   return (
-    <div className="overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full min-w-[720px]" role="img" aria-label={`${spec.label} for each model, by release date`}>
-        {yTicks.map((v) => (
-          <g key={v}>
-            <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} stroke={v === min ? "var(--rule)" : "var(--line)"} strokeWidth={1} />
-            <text x={L - 10} y={y(v) + 4} textAnchor="end" className="num fill-ink-faint font-mono text-[11px]">{measure === "spread" ? v.toFixed(1) : spec.format(v)}</text>
-          </g>
-        ))}
-        {xTicks.map((t) => (
-          <g key={t}>
-            <line x1={x(t)} x2={x(t)} y1={y(min)} y2={y(min) + 5} stroke="var(--rule)" strokeWidth={1} />
-            <text x={x(t)} y={y(min) + 21} textAnchor="middle" className="fill-ink-faint font-mono text-[11px]">
-              {new Date(t).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })}
+    <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={`${spec.label} for each model, by release date`}>
+      {ticks.map((v) => (
+        <g key={v}>
+          <line x1={L} x2={W} y1={y(v)} y2={y(v)} stroke={v === min ? "var(--rule)" : "var(--line)"} strokeWidth={1} />
+          <text x={L - 10} y={y(v) + 4} textAnchor="end" className="num fill-ink-faint font-mono text-[11px]">{tickText(measure, spec, v)}</text>
+        </g>
+      ))}
+      {xTicks.map((t) => (
+        <g key={t}>
+          <line x1={x(t)} x2={x(t)} y1={y(min)} y2={y(min) + 5} stroke="var(--rule)" strokeWidth={1} />
+          <text x={x(t)} y={y(min) + 21} textAnchor="middle" className="fill-ink-faint font-mono text-[11px]">
+            {new Date(t).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })}
+          </text>
+        </g>
+      ))}
+      {period.length > 0 && (
+        <g>
+          <rect x={W - colW} y={T - 30} width={colW} height={H - T - B + 30} fill="var(--surface)" opacity={0.6} />
+          <line x1={W - colW} x2={W - colW} y1={T - 30} y2={y(min)} stroke="var(--rule)" strokeWidth={1} />
+          <text x={W - colW + 12} y={T - 14} className="fill-ink-soft font-mono text-[10.5px] tracking-[0.06em] uppercase">Trained before 1931</text>
+          <text x={W - colW + 12} y={y(min) + 21} className="fill-ink-faint font-mono text-[11px]">no date axis</text>
+        </g>
+      )}
+      {lines.map(({ mk, d }) => (
+        <path key={mk} d={d} fill="none" stroke={makerStyle[mk].color} strokeOpacity={0.45} strokeWidth={1.5} strokeLinejoin="round" />
+      ))}
+      {marks.map((p) => {
+        const range = spec.range(p.r), s = styleOf(p.m), lab = labels.get(p.r.model)!;
+        const dy = lab.ly - p.py;
+        return (
+          <g key={p.r.model}>
+            <title>{hoverText(p, spec, measure)}</title>
+            {range && <line x1={p.px} x2={p.px} y1={y(range[1])} y2={y(range[0])} stroke={s.color} strokeOpacity={0.35} strokeWidth={3} strokeLinecap="round" />}
+            {Math.abs(dy) > 3 && <line x1={p.px + (lab.left ? -6 : 6)} y1={p.py} x2={lab.lx + (lab.left ? 2 : -2)} y2={lab.ly - 1} stroke="var(--rule)" strokeWidth={0.75} />}
+            <Mark shape={s.shape} color={s.color} hollow={p.m.kind === "Base"} x={p.px} y={p.py} />
+            {p.v > max && <path d={`M${p.px - 5} ${p.py - 12}L${p.px} ${p.py - 19}L${p.px + 5} ${p.py - 12}`} fill="none" stroke={s.color} strokeWidth={1.5} />}
+            {/* A halo in the page colour keeps grid lines from striking through a name. */}
+            <text x={lab.lx} y={lab.ly + 4} textAnchor={lab.left ? "end" : "start"} className="fill-ink text-[12px]" stroke="var(--bg)" strokeWidth={4} strokeLinejoin="round" style={{ paintOrder: "stroke" }}>
+              {short(p.m.name)} <tspan className="num font-mono text-[11px]" style={{ fill: s.color }}>{spec.format(p.v)}</tspan>
             </text>
           </g>
-        ))}
-        {ref !== null && (
-          <g>
-            <line x1={L} x2={W - R} y1={y(ref)} y2={y(ref)} stroke="var(--grid-talkie)" strokeWidth={1.5} strokeDasharray="2 5" strokeLinecap="round" />
-            <text x={W - R + 10} y={y(ref) + 4} className="fill-ink text-[12px]">Talkie 1930</text>
-            <text x={W - R + 10} y={y(ref) + 19} className="num fill-ink-soft font-mono text-[11px]">{spec.format(ref)}</text>
-          </g>
-        )}
-        {placed.map(({ r, m, v, px, py, left, lx, ly }) => {
-          const range = spec.range(r);
-          return (
-            <g key={r.model}>
-              <title>{`${m.name.replace(/ \(.*\)$/, "")}, released ${dateText(m.released!)}. ${spec.label}: ${spec.format(v)}${range ? ` (95% range ${spec.format(range[0])} to ${spec.format(range[1])})` : measure === "taken" ? ` of ${r.positions_in_key}` : ""}.`}</title>
-              <rect x={px - 9} y={T} width={18} height={H - T - B} fill="transparent" />
-              {range && <line x1={px} x2={px} y1={y(range[1])} y2={y(range[0])} stroke="var(--grid-frontier)" strokeOpacity={0.4} strokeWidth={2} strokeLinecap="round" />}
-              {Math.abs(ly - py) > 3 && <line x1={px} y1={py} x2={lx + (left ? 3 : -3)} y2={ly} stroke="var(--line)" strokeWidth={1} />}
-              <Mark maker={m.maker} x={px} y={py} />
-              {/* A halo in the page colour keeps grid and reference lines from striking through a name. */}
-              <text x={lx} y={ly + 4} textAnchor={left ? "end" : "start"} className="fill-ink text-[12px]" stroke="var(--bg)" strokeWidth={5} strokeLinejoin="round" style={{ paintOrder: "stroke" }}>
-                {short(m.name)} <tspan className="num fill-ink-soft font-mono text-[11px]">{spec.format(v)}</tspan>
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-    </div>
+        );
+      })}
+    </svg>
   );
 }
 
-export function TrendLegend() {
+/** Narrow screens: one row per model, highest value first. */
+function Ranked({ pts, spec, measure }: { pts: Point[]; spec: Spec; measure: ChartMeasure }) {
+  const W = 400, row = 30, T = 26, N = 132, V = 172, R = 14;
+  const sorted = [...pts].sort((a, b) => b.v - a.v);
+  const H = T + sorted.length * row + 6;
+  const { min, max, ticks } = yAxis(pts, spec);
+  const x = (v: number) => V + 10 + ((Math.min(max, Math.max(min, v)) - min) / (max - min)) * (W - V - 10 - R);
+  const shown = ticks.filter((_, i) => ticks.length <= 6 || i % 2 === 0);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={`${spec.label} for each model, highest first`}>
+      {shown.map((v) => (
+        <g key={v}>
+          <line x1={x(v)} x2={x(v)} y1={T - 6} y2={H} stroke="var(--line)" strokeWidth={1} />
+          <text x={x(v)} y={T - 12} textAnchor="middle" className="num fill-ink-faint font-mono text-[10.5px]">{tickText(measure, spec, v)}</text>
+        </g>
+      ))}
+      {sorted.map((p, i) => {
+        const cy = T + i * row + row / 2, s = styleOf(p.m), range = spec.range(p.r);
+        return (
+          <g key={p.r.model}>
+            <title>{hoverText(p, spec, measure)}</title>
+            <text x={0} y={cy + 4.5} className="fill-ink text-[13px]">{short(p.m.name.replace(/^GPT-6\.2 /, "GPT-6.2\u00a0"))}</text>
+            <text x={N + 34} y={cy + 4.5} textAnchor="end" className="num font-mono text-[12px]" style={{ fill: s.color }}>{spec.format(p.v)}</text>
+            {range && <line x1={x(range[0])} x2={x(range[1])} y1={cy} y2={cy} stroke={s.color} strokeOpacity={0.35} strokeWidth={3} strokeLinecap="round" />}
+            <Mark shape={s.shape} color={s.color} hollow={p.m.kind === "Base"} x={x(p.v)} y={cy} size={0.9} />
+            {p.v > max && <path d={`M${x(p.v) + 9} ${cy - 4}L${x(p.v) + 13} ${cy}L${x(p.v) + 9} ${cy + 4}`} fill="none" stroke={s.color} strokeWidth={1.5} />}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function TrendChart({ rows, models, measure }: { rows: ModelMeasure[]; models: Model[]; measure: ChartMeasure }) {
+  const spec = chartMeasures[measure];
+  const pts = points(rows, models, spec);
+  if (pts.filter((p) => p.t !== null && !isPeriod(p.m)).length < 2) return null;
+  return (
+    <>
+      <div className="hidden md:block"><Wide pts={pts} spec={spec} measure={measure} /></div>
+      <div className="md:hidden"><Ranked pts={pts} spec={spec} measure={measure} /></div>
+    </>
+  );
+}
+
+export function TrendLegend({ rows, models }: { rows: ModelMeasure[]; models: Model[] }) {
+  const shown = new Set(rows.flatMap((r) => models.filter((m) => m.id === r.model).map((m) => m.maker)));
+  const hasBase = rows.some((r) => models.find((m) => m.id === r.model)?.kind === "Base");
   const item = "inline-flex items-center gap-1.5";
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11.5px] text-ink-soft">
-      <li className={item}>
-        <span aria-hidden className="inline-block size-2.5 rounded-full" style={{ background: "var(--grid-frontier)" }} />
-        OpenAI
-      </li>
-      <li className={item}>
-        <span aria-hidden className="inline-block size-2.5 rounded-[2px]" style={{ background: "var(--grid-frontier)" }} />
-        Anthropic
-      </li>
-      <li className={item}>
-        <span aria-hidden className="inline-block h-0 w-4 border-t-2 border-dotted" style={{ borderColor: "var(--grid-talkie)" }} />
-        Talkie 1930 chat, trained on text from before 1931
-      </li>
+      {makerOrder.filter((mk) => shown.has(mk)).map((mk) => (
+        <li key={mk} className={item}>
+          <svg aria-hidden width={14} height={14} viewBox="-7 -7 14 14"><Mark shape={makerStyle[mk].shape} color={makerStyle[mk].color} hollow={false} x={0} y={0} size={0.8} /></svg>
+          {mk}
+        </li>
+      ))}
+      {hasBase && (
+        <li className={item}>
+          <svg aria-hidden width={14} height={14} viewBox="-7 -7 14 14"><Mark shape="circle" color="var(--ink-soft)" hollow x={0} y={0} size={0.75} /></svg>
+          Hollow: base model
+        </li>
+      )}
     </ul>
   );
 }

@@ -42,10 +42,16 @@ colour never appears without a text label.
 - Oxblood `#8A2D22`: theme names. Cobalt `#2450C8`: links and external IDs.
   Green `#217A4B`: verified. Amber `#B07C1F`: provisional or pilot.
 - Direction shapes (▲ ● ◆), each with its label.
+- Leaderboard charts: each maker has a colour and a mark shape, shown in a
+  legend (OpenAI blue circle, Anthropic orange square, Google green diamond,
+  Alibaba violet triangle, Talkie magenta circle). Base models have hollow marks.
 - Model answers have one colour rule: the side the answer took (green yes,
   violet no, grey other, amber outside the sources, pale grey unusable).
-  Amber is the passage grid's "no model gives it" colour. The grid's blue and
-  magenta name model families and are not reused. (Ben, 5 Dec 2026) No
+  Amber is the passage grid's "no model gives it" colour. (Ben, 5 Dec 2026) The
+  grid's teal (deep: all three groups; pale: two), blue, violet and magenta
+  name groups of models: all, two, only frontier, only open, only Talkie. Its
+  violet is the leaderboard's Alibaba colour, not the answers' "no". (Ben asked
+  for the split, 6 Dec 2026.) No
   colour toggles; valence appears as text in the hover card and on the
   response page. (Ben asked for one simple rule, 28 Sep 2026.)
 
