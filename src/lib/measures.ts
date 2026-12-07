@@ -40,7 +40,7 @@ export const tenFurther = (sorter: SorterId) => ({
   byQuestion: tenFiles[sorter].rows.filter((r) => r.wording === "stance"),
 });
 
-export const sorters: Record<SorterId, string> = { sol: "GPT-6.2 Sol", opus: "Claude Opus 5.5" };
+export const sorters: Record<SorterId, string> = { opus: "Claude Opus 5.5", sol: "GPT-6.2 Sol" };
 export const wordings: Record<Wording, string> = { stance: "Current", defend: "First" };
 
 /** One row per model for this wording, widest spread first. */

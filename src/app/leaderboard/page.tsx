@@ -24,7 +24,7 @@ function href(sorter: SorterId, wording: Wording, chart: ChartMeasure, set: Ques
   if (set !== "all") params.set("questions", set);
   if (chart !== "side") params.set("chart", chart);
   if (wording !== "stance") params.set("wording", wording);
-  if (sorter !== "sol") params.set("sorter", sorter);
+  if (sorter !== "opus") params.set("sorter", sorter);
   const q = params.toString();
   return q ? `/leaderboard?${q}` : "/leaderboard";
 }
@@ -70,7 +70,7 @@ function Head({ children, tip, className = th }: { children: string; tip: string
 export default async function LeaderboardPage({ searchParams }: PageProps<"/leaderboard">) {
   const params = await searchParams;
   const wording: Wording = params.wording === "defend" ? "defend" : "stance";
-  const sorter: SorterId = params.sorter === "opus" ? "opus" : "sol";
+  const sorter: SorterId = params.sorter === "sol" ? "sol" : "opus";
   const chart: ChartMeasure = params.chart === "taken" || params.chart === "spread" ? params.chart : "side";
   // The first wording was used only on the six pilot questions.
   const set: QuestionSet = params.questions === "pilot" || wording === "defend" ? "pilot" : "all";
@@ -92,7 +92,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           how widely their answers range across those positions.{" "}
           <Info lines={[
             <>These are early results: {set === "all" ? "16" : "6"} of the 40 planned questions.</>,
-            <>An AI model matched each answer to a position. Switch between the two sorters, GPT-6.2 Sol and Claude Opus 5.5, to see how far they agree. A sample of answers was also sorted by hand as a check.</>,
+            <>An AI model matched each answer to a position. Switch between the two sorters, Claude Opus 5.5 and GPT-6.2 Sol, to see how far they agree. A sample of answers was also sorted by hand as a check.</>,
             <>The lists of positions for ten of the sixteen questions are drafts.</>,
             <>With 50 answers, a share can move about 14 points either way by chance.</>,
           ]} />
