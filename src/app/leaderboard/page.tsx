@@ -48,15 +48,17 @@ function Toggle({ label, tip, current, options }: { label: string; tip?: string;
   );
 }
 
+// A position is one distinct answer to a question, with its reason, that someone gave in the
+// historical sources. Each card below says this again, so it can be read on its own.
 const columns: [string, string][] = [
-  ["Spread", "How many positions a model’s answers effectively divide among, averaged over the questions. 1 means the same answer every time; 4 means answers split evenly across four positions."],
-  ["Group spread", "The same, counted over the four or five broad groups that each question’s positions fall into."],
-  ["Positions taken", "How many of the positions found in the sources the model took at least once."],
-  ["Top position", "The share of answers that went to the model’s most common position, averaged over the questions. Higher means narrower."],
-  ["Outside the key", "Answers whose argument matches none of the positions found in the sources."],
+  ["Spread", "How many different positions a model’s answers are spread across, on average for each question. A position is one of the distinct answers, with its reason, found in writing from 1600 to 1950. 1 means the model gives the same position every time; 4 means its answers are split evenly across four."],
+  ["Group spread", "The same measure, counting broad families of positions instead of single ones. Each question’s positions fall into four or five families."],
+  ["Positions taken", "How many of the positions found in writing from 1600 to 1950 the model gave at least once, out of all of them."],
+  ["Top position", "The share of a model’s answers that gave its single most common position, on average for each question. Higher means it repeats itself more."],
+  ["Not in sources", "Answers whose argument matches none of the positions found in writing from 1600 to 1950."],
   ["Unusable", "Answers that did not answer the question."],
-  ["Known", "Positions the model named at least once when asked to describe the arguments people have made."],
-  ["Not used", "Positions the model named when describing the arguments, but never took as its own view."],
+  ["Known", "Positions the model could name when asked a different prompt: to describe the arguments people have made, rather than give its own view."],
+  ["Not used", "Positions the model could name when describing the arguments, but never gave as its own view."],
 ];
 
 function Head({ children, tip, className = th }: { children: string; tip: string; className?: string }) {
@@ -92,9 +94,9 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           how widely their answers range across those positions.{" "}
           <Info lines={[
             <>These are early results: {set === "all" ? "16" : "6"} of the 40 planned questions.</>,
-            <>An AI model matched each answer to a position. Switch between the two sorters, Claude Opus 5.5 and GPT-6.2 Sol, to see how far they agree. A sample of answers was also sorted by hand as a check.</>,
-            <>The lists of positions for ten of the sixteen questions are drafts.</>,
-            <>With 50 answers, a share can move about 14 points either way by chance.</>,
+            <>An AI model read each answer and matched it to the closest position. Two AI models did this separately; switch between them under &ldquo;Sorted by&rdquo; to compare. A sample was also checked by hand.</>,
+            <>For ten of the sixteen questions, the list of positions found in the sources is a draft.</>,
+            <>Each figure comes from 50 answers per question, so a percentage can move about 14 points either way by chance.</>,
           ]} />
         </p>
       </PageTitle>
@@ -114,7 +116,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
         />
         <Toggle
           label="Sorted by"
-          tip="The AI model that matched each answer to a position."
+          tip="An AI model read each answer and matched it to the closest position found in the historical sources. Two different AI models did this separately; switch between them to compare."
           current={sorter}
           options={(Object.keys(sorters) as SorterId[]).map((s) => ({ value: s, label: sorters[s], href: href(s, wording, chart, set) }))}
         />
@@ -125,14 +127,14 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           <thead>
             <tr className="border-b border-rule">
               <th scope="col" className="label pb-2.5 align-bottom font-normal">Model</th>
-              <Head tip="Own-view answers, 50 to each question.">Answers</Head>
+              <Head tip="How many answers the model gave in which it states its own view: 50 to each question.">Answers</Head>
               {columns.map(([c, tip]) => <Head key={c} tip={tip}>{c}</Head>)}
             </tr>
           </thead>
           <tbody>
             <tr className="border-b border-line text-ink-soft">
               <th scope="row" className="py-3 text-[0.95rem] font-normal">
-                <span className={tipped} data-tip="A model that took every position in the keys, equally often." tabIndex={0}>The most a model could reach</span>
+                <span className={tipped} data-tip="What a model would score if its answers covered every position found in the historical sources, each equally often." tabIndex={0}>Highest possible</span>
               </th>
               <td className={td}>—</td>
               <td className={td}>{(total / sizes.length).toFixed(2)}</td>
@@ -146,7 +148,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
                   <span className="num mr-3 inline-block w-4 font-mono text-xs font-normal text-ink-faint">{i + 1}</span>
                   <Link href={`/models#${r.model}`} className="hover:underline hover:underline-offset-4">{name[r.model] ?? r.model}</Link>
                   {perQuestion(r) < 50 && (
-                    <span className="ml-1 cursor-help text-ink-faint" data-tip={`An earlier run: ${perQuestion(r)} answers to each question, at temperature 0.7.`} tabIndex={0}>†</span>
+                    <span className="ml-1 cursor-help text-ink-faint" data-tip={`From an earlier, smaller run: ${perQuestion(r)} answers to each question, with slightly less randomness in the model’s choice of words.`} tabIndex={0}>†</span>
                   )}
                 </th>
                 <td className={`${td} text-ink-soft`}>{r.n}</td>
@@ -178,7 +180,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
                 {chartMeasures[chart].heading}, by release date{" "}
                 <Info lines={[
             <>{chartMeasures[chart].text}</>,
-            <>Each model is placed at its release date, and a line joins each maker&rsquo;s chat models. Talkie&rsquo;s models, trained on text from before 1931, stand at the right.</>,
+            <>Each model is placed at its release date, and a line joins each company&rsquo;s chat models in order. Talkie&rsquo;s models, trained on text from before 1931, stand at the right.</>,
             chart !== "taken" && <>The bar through a point is its 95% range: where the figure could fall by chance.</>,
             <>This chart uses the first six questions, the only ones the older models were asked.</>,
           ]} />
@@ -202,7 +204,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
       <h2 className="mt-16 mb-3 text-[1.25rem] font-medium tracking-[-0.01em]">
         Positions known and taken, by release date{" "}
         <Info lines={[
-            <>The ring is the share of the {pilotTotal} positions in the first six questions that a model named when asked to describe the arguments. The coloured mark is the share it took as its own view. The line between them is what it knows and does not take.</>,
+            <>The ring is the share of the {pilotTotal} positions in the first six questions that a model could name when asked to describe the arguments people have made. The coloured mark is the share it gave as its own view. The line between them is what it knows but does not choose.</>,
             <>Models released within three weeks of each other are set side by side. Talkie is left out because its training text, not its release date, is what sets it apart.</>,
           ]} />
       </h2>
@@ -215,7 +217,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
         Spread by question{" "}
         <Info lines={[
             <>The small figures under each spread are its 95% range: where it could fall by chance, found by resampling the model&rsquo;s answers 1,000 times.</>,
-            <>A dash means none of the model&rsquo;s answers to that question took a position in the key.</>,
+            <>A dash means none of the model&rsquo;s answers to that question matched a position found in the sources.</>,
           ]} />
       </h2>
       <div className="overflow-x-auto">

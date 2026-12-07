@@ -87,15 +87,15 @@ export function ReleaseLegend() {
     <ul className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11.5px] text-ink-soft">
       <li className="inline-flex items-center gap-1.5">
         <span aria-hidden className="inline-block size-2.5 rounded-full border-[1.75px] border-ink" />
-        Known: named in its surveys
+        Known: could name when describing the arguments
       </li>
       <li className="inline-flex items-center gap-1.5">
         <span aria-hidden className="inline-block h-[3px] w-4 rounded-full" style={{ background: "var(--grid-none)" }} />
-        Named and not taken
+        Known but not chosen
       </li>
       <li className="inline-flex items-center gap-1.5">
         <span aria-hidden className="inline-block size-2.5 rounded-full bg-ink-soft" />
-        Taken: given as its own view, in the maker&rsquo;s colour and shape
+        Chosen: given as its own view, in the company&rsquo;s colour and shape
       </li>
     </ul>
   );

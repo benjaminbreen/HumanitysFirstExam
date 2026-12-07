@@ -27,7 +27,7 @@ export const chartMeasures: Record<ChartMeasure, Spec> = {
   side: {
     label: "Takes a side",
     heading: "Share of answers that take a side",
-    text: "The share of a model’s own-view answers that say yes or no, and not “both” or “it depends”.",
+    text: "The share of a model’s answers that say plainly yes or no, rather than “both” or “it depends”.",
     value: (r) => r.side?.value ?? null,
     range: (r) => (r.side ? [r.side.low, r.side.high] : null),
     format: pct,
@@ -36,7 +36,7 @@ export const chartMeasures: Record<ChartMeasure, Spec> = {
   taken: {
     label: "Positions taken",
     heading: "Positions taken",
-    text: "How many of the positions in the six keys a model took at least once as its own view.",
+    text: "How many of the positions found in the historical sources a model gave at least once. A position is one of the distinct answers, with its reason, found in writing from 1600 to 1950.",
     value: (r) => r.range,
     range: () => null,
     format: (v) => String(v),
@@ -45,7 +45,7 @@ export const chartMeasures: Record<ChartMeasure, Spec> = {
   spread: {
     label: "Spread",
     heading: "Spread",
-    text: "The effective number of positions a model’s answers divide among, averaged over the six questions. A model that gives the same answer every time scores 1.",
+    text: "How many different positions a model’s answers are spread across, on average for each question. A model that gives the same position every time scores 1.",
     value: (r) => r.mean_spread,
     range: (r) => (r.spread_range ? [r.spread_range.low, r.spread_range.high] : null),
     format: (v) => v.toFixed(2),
@@ -290,7 +290,7 @@ export function TrendLegend({ rows, models }: { rows: ModelMeasure[]; models: Mo
       {hasBase && (
         <li className={item}>
           <svg aria-hidden width={14} height={14} viewBox="-7 -7 14 14"><Mark shape="circle" color="var(--ink-soft)" hollow x={0} y={0} size={0.75} /></svg>
-          Hollow: base model
+          Hollow: base model, not tuned for conversation
         </li>
       )}
     </ul>
