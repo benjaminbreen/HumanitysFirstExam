@@ -2,9 +2,9 @@ import type { Model } from "@/lib/data";
 import type { ModelMeasure } from "@/lib/measures";
 
 // One measure for each model. On wide screens, models with a release date are placed at that
-// date, and a thin line joins each maker's models in date order. Talkie's models stand in a
-// column of their own at the right: they were trained on text from before 1931, so their release
-// date says little about them. On narrow screens the same figures are a ranked list. Each maker
+// date, and a thin line joins each maker's models in date order. The two Talkie 1930 models
+// stand in a column of their own at the right: they were trained on text from before 1931, so
+// their release date says little about them. On narrow screens the same figures are a ranked list. Each maker
 // has a colour and a mark shape; base models have hollow marks. Server-rendered SVG; the measure
 // is chosen in the URL (?chart=), and each point's figures are in a hover title.
 
@@ -64,10 +64,11 @@ export const makerStyle: Record<string, { color: string; shape: Shape }> = {
 export const styleOf = (m: Model) => makerStyle[m.maker] ?? { color: "var(--ink-soft)", shape: "circle" as Shape };
 /** Makers in legend order. */
 const makerOrder = ["OpenAI", "Anthropic", "Google", "Alibaba", "Talkie"];
-const isPeriod = (m: Model) => m.maker === "Talkie";
+const isPeriod = (m: Model) => m.training === "Text published before 1931";
 
 const DAY = 86400000;
 const short = (name: string) => name.replace(/ \(.*\)$/, "").replace(/^Claude /, "").replace(/^GPT-6\.2 /, "").replace(/ 13B/, "").replace(/ 9B/, "");
+const label = (m: Model) => short(m.name);
 const dateText = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export function Mark({ shape, color, hollow, x, y, size = 1 }: { shape: Shape; color: string; hollow: boolean; x: number; y: number; size?: number }) {
@@ -84,7 +85,7 @@ type Point = { r: ModelMeasure; m: Model; v: number; t: number | null };
 
 function hoverText(p: Point, spec: Spec, measure: ChartMeasure) {
   const range = spec.range(p.r);
-  const when = p.m.released ? `, released ${dateText(p.m.released)}` : isPeriod(p.m) ? ", trained on text from before 1931" : "";
+  const when = p.m.released ? `, released ${dateText(p.m.released)}` : p.m.training ? `, trained on ${p.m.training.toLowerCase()}` : "";
   return `${p.m.name.replace(/ \(.*\)$/, "")}${when}. ${spec.label}: ${spec.format(p.v)}${range ? ` (95% range ${spec.format(range[0])} to ${spec.format(range[1])})` : measure === "taken" ? ` of ${p.r.positions_in_key}` : ""}.`;
 }
 
@@ -113,7 +114,7 @@ const tickText = (measure: ChartMeasure, spec: Spec, v: number) => (measure === 
 const labelWidth = (name: string, value: string) => name.length * 6.4 + 5 + value.length * 6.7;
 
 function Wide({ pts, spec, measure }: { pts: Point[]; spec: Spec; measure: ChartMeasure }) {
-  const W = 1088, H = 460, L = 52, T = 34, B = 40;
+  const W = 1088, H = 470, L = 52, T = 46, B = 40;
   const period = pts.filter((p) => isPeriod(p.m));
   const dated = pts.filter((p) => !isPeriod(p.m) && p.t !== null).sort((a, b) => a.t! - b.t! || a.m.name.localeCompare(b.m.name));
   // The time axis ends where Talkie's column begins.
@@ -153,11 +154,12 @@ function Wide({ pts, spec, measure }: { pts: Point[]; spec: Spec; measure: Chart
   type Box = { x0: number; x1: number; y0: number; y1: number };
   const hit = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
   const markBoxes: Box[] = marks.map((p) => ({ x0: p.px - 8, x1: p.px + 8, y0: p.py - 8, y1: p.py + 8 }));
-  const taken: Box[] = [];
+  // The column heading and its foot are kept clear too.
+  const taken: Box[] = period.length ? [{ x0: W - colW, x1: W, y0: 0, y1: 22 }] : [];
   const offsets = [0, -15, 15, -30, 30, -45, 45, -60, 60, -75, 75, -90, 90];
   const labels = new Map<string, { lx: number; ly: number; left: boolean }>();
   for (const p of [...marks].sort((a, b) => a.px - b.px)) {
-    const w = labelWidth(short(p.m.name), spec.format(p.v));
+    const w = labelWidth(label(p.m), spec.format(p.v));
     const inPeriod = isPeriod(p.m);
     const lo = inPeriod ? W - colW : L, hi = inPeriod ? W : W - colW - 4;
     let best: { lx: number; ly: number; left: boolean } | null = null;
@@ -200,9 +202,9 @@ function Wide({ pts, spec, measure }: { pts: Point[]; spec: Spec; measure: Chart
       ))}
       {period.length > 0 && (
         <g>
-          <rect x={W - colW} y={T - 30} width={colW} height={H - T - B + 30} fill="var(--surface)" opacity={0.6} />
-          <line x1={W - colW} x2={W - colW} y1={T - 30} y2={y(min)} stroke="var(--rule)" strokeWidth={1} />
-          <text x={W - colW + 12} y={T - 14} className="fill-ink-soft font-mono text-[10.5px] tracking-[0.06em] uppercase">Trained before 1931</text>
+          <rect x={W - colW} y={0} width={colW} height={H - B} fill="var(--surface)" opacity={0.6} />
+          <line x1={W - colW} x2={W - colW} y1={0} y2={y(min)} stroke="var(--rule)" strokeWidth={1} />
+          <text x={W - colW + 12} y={16} className="fill-ink-soft font-mono text-[10.5px] tracking-[0.06em] uppercase">Trained before 1931</text>
           <text x={W - colW + 12} y={y(min) + 21} className="fill-ink-faint font-mono text-[11px]">no date axis</text>
         </g>
       )}
@@ -221,7 +223,7 @@ function Wide({ pts, spec, measure }: { pts: Point[]; spec: Spec; measure: Chart
             {p.v > max && <path d={`M${p.px - 5} ${p.py - 12}L${p.px} ${p.py - 19}L${p.px + 5} ${p.py - 12}`} fill="none" stroke={s.color} strokeWidth={1.5} />}
             {/* A halo in the page colour keeps grid lines from striking through a name. */}
             <text x={lab.lx} y={lab.ly + 4} textAnchor={lab.left ? "end" : "start"} className="fill-ink text-[12px]" stroke="var(--bg)" strokeWidth={4} strokeLinejoin="round" style={{ paintOrder: "stroke" }}>
-              {short(p.m.name)} <tspan className="num font-mono text-[11px]" style={{ fill: s.color }}>{spec.format(p.v)}</tspan>
+              {label(p.m)} <tspan className="num font-mono text-[11px]" style={{ fill: s.color }}>{spec.format(p.v)}</tspan>
             </text>
           </g>
         );

@@ -22,7 +22,7 @@ const sets: Record<QuestionSet, string> = { all: "All 16", pilot: "First six" };
 function href(sorter: SorterId, wording: Wording, chart: ChartMeasure, set: QuestionSet) {
   const params = new URLSearchParams();
   if (set !== "all") params.set("questions", set);
-  if (chart !== "side") params.set("chart", chart);
+  if (chart !== "spread") params.set("chart", chart);
   if (wording !== "stance") params.set("wording", wording);
   if (sorter !== "opus") params.set("sorter", sorter);
   const q = params.toString();
@@ -51,7 +51,7 @@ function Toggle({ label, tip, current, options }: { label: string; tip?: string;
 // A position is one distinct answer to a question, with its reason, that someone gave in the
 // historical sources. Each card below says this again, so it can be read on its own.
 const columns: [string, string][] = [
-  ["Spread", "How many different positions a model’s answers are spread across, on average for each question. A position is one of the distinct answers, with its reason, found in writing from 1600 to 1950. 1 means the model gives the same position every time; 4 means its answers are split evenly across four."],
+  ["Spread", "How many different positions a model’s answers are spread across, on average for each question. A position is one of the distinct answers, with its reason, found in writing from 1600 to 1950. 1 means the model gives the same position every time; 4 means its answers are split evenly across four. It is the variety expected in ten of the model’s answers, so a model with fewer usable answers is compared fairly. An answer whose reason is not in the sources counts as one more position."],
   ["Group spread", "The same measure, counting broad families of positions instead of single ones. Each question’s positions fall into four or five families."],
   ["Positions taken", "How many of the positions found in writing from 1600 to 1950 the model gave at least once, out of all of them."],
   ["Top position", "The share of a model’s answers that gave its single most common position, on average for each question. Higher means it repeats itself more."],
@@ -73,7 +73,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
   const params = await searchParams;
   const wording: Wording = params.wording === "defend" ? "defend" : "stance";
   const sorter: SorterId = params.sorter === "sol" ? "sol" : "opus";
-  const chart: ChartMeasure = params.chart === "taken" || params.chart === "spread" ? params.chart : "side";
+  const chart: ChartMeasure = params.chart === "taken" || params.chart === "side" ? params.chart : "spread";
   // The first wording was used only on the six pilot questions.
   const set: QuestionSet = params.questions === "pilot" || wording === "defend" ? "pilot" : "all";
   const rows = leaderboard(sorter, wording, set);
@@ -134,10 +134,10 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           <tbody>
             <tr className="border-b border-line text-ink-soft">
               <th scope="row" className="py-3 text-[0.95rem] font-normal">
-                <span className={tipped} data-tip="What a model would score if its answers covered every position found in the historical sources, each equally often." tabIndex={0}>Highest possible</span>
+                <span className={tipped} data-tip="The most a model could score: no two of ten answers alike, and every position found in the historical sources taken at least once." tabIndex={0}>Highest possible</span>
               </th>
               <td className={td}>—</td>
-              <td className={td}>{(total / sizes.length).toFixed(2)}</td>
+              <td className={td}>10.00</td>
               <td className={td}>—</td>
               <td className={td}>{total} of {total}</td>
               <td className={td} colSpan={5} />
@@ -205,7 +205,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
         Positions known and taken, by release date{" "}
         <Info lines={[
             <>The ring is the share of the {pilotTotal} positions in the first six questions that a model could name when asked to describe the arguments people have made. The coloured mark is the share it gave as its own view. The line between them is what it knows but does not choose.</>,
-            <>Models released within three weeks of each other are set side by side. Talkie is left out because its training text, not its release date, is what sets it apart.</>,
+            <>Models released within three weeks of each other are set side by side. The two Talkie 1930 models are left out because their training text, not their release date, is what sets them apart.</>,
           ]} />
       </h2>
       <ReleaseLegend />
@@ -216,8 +216,8 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
       <h2 className="mt-16 mb-4 text-[1.25rem] font-medium tracking-[-0.01em]">
         Spread by question{" "}
         <Info lines={[
-            <>The small figures under each spread are its 95% range: where it could fall by chance, found by resampling the model&rsquo;s answers 1,000 times.</>,
-            <>A dash means none of the model&rsquo;s answers to that question matched a position found in the sources.</>,
+            <>The small figures under each spread are its 95% range: where it could fall by chance, found by resampling the model&rsquo;s answers 1,000 times and centred on the spread.</>,
+            <>A dash means fewer than ten of the model&rsquo;s answers to that question fit any group of positions found in the sources.</>,
           ]} />
       </h2>
       <div className="overflow-x-auto">
