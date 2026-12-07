@@ -580,7 +580,7 @@ export default function MethodPage() {
             </li>
             <li>
               <strong className="font-medium text-ink">Frontier and release-date trajectory:</strong> Claude Opus 5.5,
-              Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2 Astra, and Gemini 4 Neon across all 16 questions asked so far,
+              Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2 Astra, and Gemini 4 Neon across all {resultQuestionIds.length} questions asked so far,
               plus six earlier releases from GPT-4o (May 2024) to Claude Opus 4.5 (November 2025) on the first six
               questions.
             </li>
@@ -655,7 +655,7 @@ export default function MethodPage() {
           <p>
             The live site reports a pilot covering{" "}
             <strong className="font-medium text-ink">{resultQuestionIds.length} of {questions.length} questions</strong>:
-            six pilot questions with reviewed position keys (below) and ten further questions currently using draft
+            six pilot questions with reviewed position keys (below) and {resultQuestionIds.length - 6} further questions currently using draft
             keys.
           </p>
           <ul className="border-t border-line">

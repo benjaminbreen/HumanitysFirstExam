@@ -17,7 +17,7 @@ const link = "text-modern hover:underline hover:underline-offset-4";
 /** A column head or label that explains itself on hover, focus or tap. */
 const tipped = "cursor-help underline decoration-ink-faint decoration-dotted underline-offset-[5px]";
 
-const sets: Record<QuestionSet, string> = { all: "All 16", pilot: "First six" };
+const sets = (all: number): Record<QuestionSet, string> => ({ all: `All ${all}`, pilot: "First six" });
 
 function href(sorter: SorterId, wording: Wording, chart: ChartMeasure, set: QuestionSet) {
   const params = new URLSearchParams();
@@ -82,6 +82,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
   const dated = pilotRows.filter((r) => models.some((m) => m.id === r.model && m.released)).length;
   const sizes = keySizes(sorter, set);
   const total = sizes.reduce((s, [, n]) => s + n, 0);
+  const asked = keySizes(sorter, "all").length; // questions asked so far and sorted by this sorter
   const pilotTotal = keySizes(sorter, "pilot").reduce((s, [, n]) => s + n, 0);
   const perQuestion = (r: (typeof rows)[number]) => r.n / r.questions;
 
@@ -93,9 +94,9 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           one of the positions people took in sources from 1600 to 1950. Models are ranked by spread:
           how widely their answers range across those positions.{" "}
           <Info lines={[
-            <>These are early results: {set === "all" ? "16" : "6"} of the 40 planned questions.</>,
+            <>These are early results: {set === "all" ? asked : 6} of the 40 planned questions.</>,
             <>An AI model read each answer and matched it to the closest position. Two AI models did this separately; switch between them under &ldquo;Sorted by&rdquo; to compare. A sample was also checked by hand.</>,
-            <>For ten of the sixteen questions, the list of positions found in the sources is a draft.</>,
+            set === "all" && <>For {asked - 6} of the {asked} questions, the list of positions found in the sources is a draft.</>,
             <>Each figure comes from 50 answers per question, so a percentage can move about 14 points either way by chance.</>,
           ]} />
         </p>
@@ -106,7 +107,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           label="Questions"
           tip="Older models, from GPT-4o to Opus 4.5, were asked only the first six questions."
           current={set}
-          options={(Object.keys(sets) as QuestionSet[]).map((s) => ({ value: s, label: sets[s], href: href(sorter, s === "all" ? "stance" : wording, chart, s) }))}
+          options={(["all", "pilot"] as QuestionSet[]).map((s) => ({ value: s, label: sets(asked)[s], href: href(sorter, s === "all" ? "stance" : wording, chart, s) }))}
         />
         <Toggle
           label="Prompt wording"

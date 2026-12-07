@@ -26,7 +26,7 @@ export type ModelMeasure = {
 };
 type File = { rows: QuestionMeasure[]; summary: ModelMeasure[] };
 
-/** Which questions a table covers: all sixteen asked so far, or the six pilot questions. Older models were asked only the six. */
+/** Which questions a table covers: all those asked so far (20 for Opus, 16 for Sol), or the six pilot questions. Older models were asked only the six. */
 export type QuestionSet = "all" | "pilot";
 const sets: Record<QuestionSet, Record<SorterId, File>> = {
   pilot: { sol: solFile as unknown as File, opus: opusFile as unknown as File },

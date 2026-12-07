@@ -30,7 +30,8 @@ The 15 positions added on 5 December take their passages from research/keys/outs
 translations by Claude, not checked.
 
 The ten questions drafted on 5 and 6 December are built the same way from research/keys/drafts/,
-research/keys/search/, trial/runs/ten-*.jsonl and research/sorting/<sorter>-ten.jsonl. They carry
+research/keys/search/, trial/runs/ten-*.jsonl and research/sorting/<sorter>-ten.jsonl; the four
+of 7 December from trial/runs/more-*.jsonl and research/sorting/<sorter>-more.jsonl. They carry
 "draft": true. Only the models that were asked have answers there.
 """
 import glob
@@ -63,7 +64,8 @@ pools = {p["question"]: p for p in json.loads((ROOT / "research/keys/pools.json"
 labels = json.loads((ROOT / "data/labels.json").read_text())
 
 sorted_, sorter_model = {}, None
-for line in (ROOT / f"research/sorting/{sorter}-revised.jsonl").read_text().splitlines() + (ROOT / f"research/sorting/{sorter}-ten.jsonl").read_text().splitlines():
+_more = ROOT / f"research/sorting/{sorter}-more.jsonl"  # the four questions of 7 December; Opus only
+for line in (ROOT / f"research/sorting/{sorter}-revised.jsonl").read_text().splitlines() + (ROOT / f"research/sorting/{sorter}-ten.jsonl").read_text().splitlines() + (_more.read_text().splitlines() if _more.exists() else []):
     b = json.loads(line)
     sorter_model = b["sorter"]
     for r in b["results"]:
@@ -78,7 +80,7 @@ if (ROOT / "research/sorting/verdicts/haiku.jsonl").exists():
         VERDICTS[(_v["question"], _v["model"], _v["n"])] = {"neither": "other", "none": "other"}.get(_v["label"], _v["label"])
 
 answers = defaultdict(list)  # (question, mode, model) -> answers with their sorting
-for f in sorted(glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl")) + glob.glob(str(ROOT / "trial/runs/ten-*.jsonl"))):
+for f in sorted(glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl")) + glob.glob(str(ROOT / "trial/runs/ten-*.jsonl")) + glob.glob(str(ROOT / "trial/runs/more-*.jsonl"))):
     if not re.search(r"(-n50|-n50-t1|talkie-web-13b-base)\.jsonl$", f):
         continue
     # Talkie web: the run of 50 replaces the earlier run of 20 once it has all 600 answers.
@@ -160,10 +162,12 @@ keys = {}  # question -> (categories, groups, passages by id with a "display" te
 for q, lst in refs["lists"].items():
     keys[q] = (lst["categories"], refs["groups"][q], {p["id"]: p for p in pools[q]["passages"]}, False)
 for f in sorted(glob.glob(str(ROOT / "research/keys/drafts/Q*.json"))):
-    if Path(f).stem not in labels:  # a draft key with no short names yet (the four questions of 7 Dec) is not on the site
+    if Path(f).stem not in labels:  # a draft key with no short names yet is not on the site
         continue
     d = json.loads(Path(f).read_text())
     found = json.loads((ROOT / f"research/keys/search/{d['question']}.json").read_text())["passages"]
+    for _extra in sorted(glob.glob(str(ROOT / f"research/keys/search/{d['question']}-*.json"))):  # a second search for the same question
+        found = found + json.loads(Path(_extra).read_text())["passages"]
     keys[d["question"]] = (d["categories"], d["groups"], {p["id"]: {**p, "display": p.get("translation") or p["quote"]} for p in found}, True)
 
 out = {}

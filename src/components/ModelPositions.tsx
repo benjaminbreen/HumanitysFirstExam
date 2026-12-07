@@ -4,7 +4,7 @@ import { resultQuestionIds, resultsFor } from "@/lib/results";
 // position in that question's key, in the same order for every model so that grids can be compared.
 // Full colour: the model took the position in at least one in ten of its answers. Faint: less
 // often. Grey: never. Blank: the model has not been asked that question. The first six rows are
-// the pilot questions; a gap separates them from the ten further ones.
+// the pilot questions; a gap separates them from the later ones.
 
 const OFTEN = 0.1;
 const S = 11, G = 2;

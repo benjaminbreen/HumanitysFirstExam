@@ -4,6 +4,7 @@ import { ModelPositions, ModelPositionsLegend, positionCounts } from "@/componen
 import { PageTitle } from "@/components/PageTitle";
 import { styleOf } from "@/components/TrendChart";
 import { models } from "@/lib/data";
+import { resultQuestionIds } from "@/lib/results";
 
 export const metadata: Metadata = { title: "Models" };
 
@@ -21,7 +22,7 @@ export default function ModelsPage() {
         </p>
         <p className="mt-3">
           The grid beside each model shows which positions it took when asked for its own view. Each
-          row is one of the 16 questions asked so far, and each square is one position in that
+          row is one of the {resultQuestionIds.length} questions asked so far, and each square is one position in that
           question&rsquo;s key, in the same order for every model. The first six rows are the pilot
           questions. Hover over a square to see the position and how often the model took it.
         </p>

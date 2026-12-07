@@ -902,3 +902,17 @@ He reported several edge cases.
 The check does not confirm the new placements over the old ones. It shows
 that for these two answers a careful reader also moves between neighbouring
 positions.
+
+## Four more questions on the site, and the Qwen sort (7 December 2026)
+
+Q15, Q20, Q37 and Q38 are now on the site with the other 16. Claude Opus 5.5
+at Medium effort sorted the two Qwen models' answers to these four questions,
+so all ten current models have 50 sorted own-view answers on each of 20
+questions. Short position names for the four keys are in `data/labels.json`.
+`scripts/build-results.py` now also reads `research/sorting/opus-more.jsonl`
+and `trial/runs/more-*.jsonl`. The leaderboard's "All" table covers 20
+questions for Opus (265 positions); GPT-6.2 Sol sorted only the first 16.
+
+Mean spread over 20 questions: Talkie 1930 base 5.44, Talkie web base 5.22,
+Qwen base 4.76, Talkie 1930 chat 3.03, Qwen chat 2.55, Fable 5.2 1.61,
+Opus 5.5 1.61, Astra 1.59, Gemini 4 Neon 1.45, Sol 1.38.
