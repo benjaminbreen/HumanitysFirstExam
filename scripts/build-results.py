@@ -4,7 +4,7 @@
 
 Reads the answers (trial/runs/pilot-*.jsonl), the revised position keys
 (research/keys/references-revised.json, passages from pools.json), the short position names
-(viz/labels.json) and one sorter's results against the revised keys
+(data/labels.json) and one sorter's results against the revised keys
 (research/sorting/<sorter>-revised.jsonl). For each pilot question, prompt and model it counts the
 answers in each position and keeps one answer per position as an example.
 
@@ -57,7 +57,7 @@ IDS = [m[0] for m in MODELS]
 
 refs = json.loads((ROOT / "research/keys/references-revised.json").read_text())
 pools = {p["question"]: p for p in json.loads((ROOT / "research/keys/pools.json").read_text())}
-labels = json.loads((ROOT / "viz/labels.json").read_text())
+labels = json.loads((ROOT / "data/labels.json").read_text())
 
 sorted_, sorter_model = {}, None
 for line in (ROOT / f"research/sorting/{sorter}-revised.jsonl").read_text().splitlines() + (ROOT / f"research/sorting/{sorter}-ten.jsonl").read_text().splitlines():

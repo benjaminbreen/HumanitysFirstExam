@@ -30,7 +30,7 @@ SHORT = {"Q01": "Machine originality", "Q08": "Self-repair", "Q18": "Machines an
 refs = json.loads((ROOT / "research/keys/references.json").read_text())
 pools = {p["question"]: p for p in json.loads((ROOT / "research/keys/pools.json").read_text())}
 
-labels = json.loads((ROOT / "viz/labels.json").read_text())
+labels = json.loads((ROOT / "data/labels.json").read_text())
 questions = {}
 for q, lst in refs["lists"].items():
     group_of = {pid: g for g, ids in refs["groups"][q].items() for pid in ids}

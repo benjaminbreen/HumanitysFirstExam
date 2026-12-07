@@ -14,7 +14,7 @@ import worksFile from "@data/works.json";
 // through outputFileTracingIncludes in next.config.ts instead.
 const cwd: () => string = process.cwd;
 const LOCAL = path.join(cwd(), "trial", "corpus", "index");
-const DEPLOYED = path.join(cwd(), "search-index");
+const DEPLOYED = path.join(cwd(), "data", "search-index");
 const dir = () => (fs.existsSync(path.join(LOCAL, "manifest.json")) ? LOCAL : DEPLOYED);
 
 export type CorpusInfo = { id: string; label: string; count: number; dims: number; default?: boolean };
