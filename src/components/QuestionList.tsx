@@ -8,7 +8,6 @@ import { resultModels, resultsFor, split, type QuestionResult } from "@/lib/resu
 // One row per question, grouped under a heading row for each theme. On wide
 // screens each model with answers gets a column holding a pie of its own-view
 // answers; on narrow screens the pies sit in a strip under the question.
-const n = resultModels.length;
 const cols =
   "grid grid-cols-[2.5rem_1fr_1rem] items-center gap-x-4 sm:grid-cols-[2.5rem_1fr_10rem_1rem] lg:grid-cols-[2.5rem_1fr_10.5rem_repeat(10,3.5rem)_1rem] lg:gap-x-0";
 const ABBR: Record<string, string> = {
@@ -56,6 +55,49 @@ function PieCell({ r, m, small = false }: { r: QuestionResult; m: (typeof result
   );
 }
 
+type Question = ReturnType<typeof questionsForTheme>[number];
+
+// A question that models have answered gets a full row with its pies. One not yet asked gets a
+// compact grey line, listed after the answered ones in its theme. Both open in place.
+function QuestionRow({ q }: { q: Question }) {
+  const s = questionStats(q);
+  const r = resultsFor(q.id);
+  return (
+    <li className={r ? "border-b border-line last:border-b-0" : ""}>
+      <details className="group">
+        <summary className={`${cols} ${summaryClass} ${r ? "py-3.5" : "!py-1"}`}>
+          <span className={`num self-start font-mono text-ink-faint ${r ? "pt-0.5 text-xs" : "pt-px text-[11px]"}`}>{q.id}</span>
+          {r ? (
+            <span className="lg:pr-6">
+              <span className="block text-[1.05rem] leading-snug font-medium tracking-[-0.01em]">{q.question}</span>
+              <span className="mt-3 grid max-w-[25rem] grid-cols-10 gap-x-1 lg:hidden">
+                {resultModels.map((m) => <PieCell key={m.id} r={r} m={m} small />)}
+              </span>
+            </span>
+          ) : (
+            <span className="text-[13.5px] leading-snug text-ink-soft sm:col-span-2 lg:col-[2/-2] lg:pr-6">{q.question}</span>
+          )}
+          {r && <span className="hidden self-start sm:block"><Sources id={q.id} r={r} /></span>}
+          {r && resultModels.map((m) => (
+            <span key={m.id} className="hidden justify-center lg:flex"><PieCell r={r} m={m} /></span>
+          ))}
+          <Chevron />
+        </summary>
+        <div className="pt-2 pb-8 sm:ml-[calc(2.5rem+1rem)] lg:ml-10">
+          <p className="mb-5 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm">
+            <span className={r ? "sm:hidden" : ""}><Sources id={q.id} r={r} /></span>
+            <span className="text-ink-soft">{s.languages.join(", ")}</span>
+            <Link href={`/questions/${q.slug}`} className="text-modern hover:underline hover:underline-offset-4">
+              {r ? "Open question and model answers →" : "Open question →"}
+            </Link>
+          </p>
+          <Sides sides={sidesForQuestion(q.id)} held={heldBackForQuestion(q.id)} compact />
+        </div>
+      </details>
+    </li>
+  );
+}
+
 export function QuestionList({ themes }: { themes: Theme[] }) {
   return (
     <div>
@@ -90,48 +132,18 @@ export function QuestionList({ themes }: { themes: Theme[] }) {
             </Link>
             <span className="text-[14px] text-ink-soft">{theme.question}</span>
           </li>
-          {questionsForTheme(theme.slug).map((q) => {
-            const s = questionStats(q);
-            const r = resultsFor(q.id);
-            return (
-              <li key={q.id} className="border-b border-line last:border-b-0">
-                <details className="group">
-                  <summary className={`${cols} ${summaryClass} py-3.5`}>
-                    <span className="num self-start pt-0.5 font-mono text-xs text-ink-faint">{q.id}</span>
-                    <span className="lg:pr-6">
-                      <span className={`block text-[1.05rem] leading-snug font-medium tracking-[-0.01em] ${r ? "" : "lg:text-ink-soft"}`}>{q.question}</span>
-                      {r && (
-                        <span className="mt-3 grid max-w-[25rem] grid-cols-10 gap-x-1 lg:hidden">
-                          {resultModels.map((m) => <PieCell key={m.id} r={r} m={m} small />)}
-                        </span>
-                      )}
-                    </span>
-                    <span className="hidden self-start sm:block"><Sources id={q.id} r={r} /></span>
-                    {r ? (
-                      resultModels.map((m) => (
-                        <span key={m.id} className="hidden justify-center lg:flex"><PieCell r={r} m={m} /></span>
-                      ))
-                    ) : (
-                      <span style={{ gridColumn: `span ${n}` }} className="hidden text-center font-mono text-[11px] text-ink-faint lg:block">
-                        Not yet asked
-                      </span>
-                    )}
-                    <Chevron />
-                  </summary>
-                  <div className="pt-2 pb-8 sm:ml-[calc(2.5rem+1rem)] lg:ml-10">
-                    <p className="mb-5 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm">
-                      <span className="sm:hidden"><Sources id={q.id} r={r} /></span>
-                      <span className="text-ink-soft">{s.languages.join(", ")}</span>
-                      <Link href={`/questions/${q.slug}`} className="text-modern hover:underline hover:underline-offset-4">
-                        {r ? "Open question and model answers →" : "Open question →"}
-                      </Link>
-                    </p>
-                    <Sides sides={sidesForQuestion(q.id)} held={heldBackForQuestion(q.id)} compact />
-                  </div>
-                </details>
-              </li>
-            );
-          })}
+          {questionsForTheme(theme.slug).filter((q) => resultsFor(q.id)).map((q) => <QuestionRow key={q.id} q={q} />)}
+          {questionsForTheme(theme.slug).some((q) => !resultsFor(q.id)) && (
+            <li className="border-b border-line last:border-b-0">
+              <span className={`${cols} pt-3 pb-1`}>
+                <span />
+                <span className="label text-[10.5px] text-ink-faint">Not yet asked</span>
+              </span>
+              <ol className="pb-2.5">
+                {questionsForTheme(theme.slug).filter((q) => !resultsFor(q.id)).map((q) => <QuestionRow key={q.id} q={q} />)}
+              </ol>
+            </li>
+          )}
         </ol>
       ))}
     </div>
