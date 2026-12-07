@@ -698,3 +698,11 @@ further questions (1,000 answers). Both sorters sorted both runs. Own view,
 Opus's sorting then Sol's: Talkie web base on six questions, spread 5.60 and
 5.37, 42 of 84 positions under both; Qwen base on all 16 questions, spread
 4.81 and 4.42, 102 and 91 of 204 positions.
+
+Talkie web 13B base finished the ten further questions overnight on 6 to 7
+December (1,000 answers). Opus 5.5 sorted them on 7 December; Sol did not,
+because Opus is the only sorter from that day, so Sol's tables leave Talkie
+web base out of the 16-question view. Own view on all 16 questions under
+Opus's sorting: spread 5.08, 101 of 204 positions taken, 32% unusable. With
+this run every current model has answered all 16 questions 50 times in each
+wording.

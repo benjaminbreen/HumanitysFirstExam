@@ -305,7 +305,7 @@ export function PassageGrid({
             align="right"
             lines={[
               "Frontier chat models: Claude Opus 5.5 and Fable 5.2, GPT-6.2 Sol and Astra, Gemini 4 Neon. Qwen is Qwen3.5 9B (base and chat).",
-              "Each model was asked each question 50 times. Talkie web base answered only the first six questions; on the other ten, Talkie means the two Talkie 1930 models.",
+              "Each model was asked each question 50 times.",
             ]}
           />
         </p>

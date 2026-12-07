@@ -141,6 +141,8 @@ keys = {}  # question -> (categories, groups, passages by id with a "display" te
 for q, lst in refs["lists"].items():
     keys[q] = (lst["categories"], refs["groups"][q], {p["id"]: p for p in pools[q]["passages"]}, False)
 for f in sorted(glob.glob(str(ROOT / "research/keys/drafts/Q*.json"))):
+    if Path(f).stem not in labels:  # a draft key with no short names yet (the four questions of 7 Dec) is not on the site
+        continue
     d = json.loads(Path(f).read_text())
     found = json.loads((ROOT / f"research/keys/search/{d['question']}.json").read_text())["passages"]
     keys[d["question"]] = (d["categories"], d["groups"], {p["id"]: {**p, "display": p.get("translation") or p["quote"]} for p in found}, True)
