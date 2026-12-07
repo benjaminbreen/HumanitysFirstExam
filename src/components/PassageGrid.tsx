@@ -3,21 +3,14 @@ import { getWork, questionById_, stances, themes } from "@/lib/data";
 import { asked, resultModels, resultQuestionIds, resultsFor } from "@/lib/results";
 
 // One square per passage from the sources. For questions the models have been
-// asked, a square's colour says which groups of models, in their own-view
-// answers, gave the position that passage takes: the frontier models, the open
-// model (Qwen) or Talkie. Other questions' passages are grey.
-const GROUP: Record<string, "frontier" | "open" | "talkie"> = {
-  "claude-opus-5-5": "frontier", "claude-fable-5-2": "frontier", "gpt-6.2-sol": "frontier", "gpt-6.2-astra": "frontier", "gemini-4-neon": "frontier",
-  "qwen3.5-9b-chat": "open", "qwen3.5-9b-base": "open",
-  "talkie-1930-13b-base": "talkie", "talkie-1930-13b-chat": "talkie", "talkie-web-13b-base": "talkie",
-};
+// asked, a square's colour says whether any model, in its own-view answers,
+// gave the position that passage takes. Other questions' passages are grey.
+// Models trained on modern text: the frontier models and Qwen chat.
+const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon", "qwen3.5-9b-chat"];
 const name = Object.fromEntries(resultModels.map((m) => [m.id, m.name]));
 
 const kinds = [
-  { key: "all", label: "All three groups" },
-  { key: "two", label: "Two of the three groups" },
-  { key: "frontier", label: "Only frontier models" },
-  { key: "open", label: "Only the open model, Qwen" },
+  { key: "frontier", label: "Today’s frontier models or Qwen" },
   { key: "talkie", label: "Only Talkie, trained on pre-1931 text" },
   { key: "none", label: "No model" },
   { key: "empty", label: "Question not asked yet" },
@@ -34,8 +27,7 @@ function items(): Item[] {
     const r = resultsFor(q)!;
     for (const p of r.positions) {
       const by = resultModels.map((m) => m.id).filter((m) => r.modes.defend[m]?.counts[p.id]);
-      const groups = [...new Set(by.map((m) => GROUP[m]).filter(Boolean))];
-      const kind: Kind = groups.length === 3 ? "all" : groups.length === 2 ? "two" : groups[0] ?? "none";
+      const kind: Kind = by.some((m) => FRONTIER.includes(m)) ? "frontier" : by.length ? "talkie" : "none";
       const answer = by.length ? `“${p.short}”. Given by ${by.map((m) => name[m]).join(", ")}.` : r.draft ? `“${p.short}”. Given by none of the ${asked(r).length} models asked so far.` : `“${p.short}”. No model gives this answer.`;
       for (const s of p.passages) list.push({ q, author: s.author, title: s.title, year: s.year, kind, answer });
     }
@@ -89,10 +81,9 @@ export function PassageGrid() {
         ))}
       </ul>
       <figcaption className="mt-3 text-[12.5px] leading-snug text-ink-faint">
-        Frontier models: Claude Opus 5.5 and Fable 5.2, GPT-6.2 Sol and Astra, Gemini 4 Neon. Open
-        model: Qwen3.5 9B chat. Each model was asked each question 50 times. On ten of the 16
-        questions asked, Talkie means the two Talkie 1930 models; Talkie web base answered only
-        the first six.
+        Frontier models: Claude Opus 5.5 and Fable 5.2, GPT-6.2 Sol and Astra, Gemini 4 Neon. Qwen
+        is Qwen3.5 9B chat. Each model was asked each question 50 times. On ten of the 16 questions
+        asked, Talkie means the two Talkie 1930 models; Talkie web base answered only the first six.
       </figcaption>
     </figure>
   );

@@ -48,9 +48,9 @@ colour never appears without a text label.
 - Model answers have one colour rule: the side the answer took (green yes,
   violet no, grey other, amber outside the sources, pale grey unusable).
   Amber is the passage grid's "no model gives it" colour. (Ben, 5 Dec 2026) The
-  grid's ink and grey (all three groups of models; two of them), blue, brown
-  and magenta (only frontier, only the open model, only Talkie) are not reused
-  for other meanings; the brown is also Alibaba's on the leaderboard. (Ben, 6 Dec 2026.) No
+  grid's blue (a frontier model or Qwen gave it) and magenta (only Talkie)
+  name groups of models and are not reused. (Ben kept these four bright
+  colours over a seven-group split, 6 Dec 2026.) No
   colour toggles; valence appears as text in the hover card and on the
   response page. (Ben asked for one simple rule, 28 Sep 2026.)
 
