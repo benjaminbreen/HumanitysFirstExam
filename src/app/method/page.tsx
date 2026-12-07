@@ -37,7 +37,7 @@ export default function MethodPage() {
   return (
     <>
       <PageTitle title="Method">
-        <p>The method for the six-question pilot, approved 3 December 2026.</p>
+        <p>How the models are asked and how their answers are measured.</p>
       </PageTitle>
 
       <div className="max-w-2xl text-[1.05rem] leading-relaxed">

@@ -4,6 +4,8 @@
   python3 scripts/measures.py opus-ten      the ten questions drafted on 5 Dec 2026: keys from
                                             research/keys/drafts/, answers from trial/runs/ten-*.jsonl,
                                             written to data/measures-ten.json
+  python3 scripts/measures.py opus-all      all sixteen questions together: the pilot six (opus-revised)
+                                            and the ten (opus-ten), written to data/measures-all.json
 
 Reads the answers (trial/runs/pilot-*.jsonl), the revised keys (research/keys/references-revised.json)
 and research/sorting/<name>.jsonl. Writes data/measures.json and prints a summary table.
@@ -37,12 +39,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 name = sys.argv[1] if len(sys.argv) > 1 else "opus-revised"
-TEN = name.endswith("-ten")
+TEN, ALL = name.endswith("-ten"), name.endswith("-all")
+sorter = name.rsplit("-", 1)[0]
+drafts = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(ROOT / "research/keys/drafts/Q*.json")))]
+ten_keys = {"groups": {d["question"]: d["groups"] for d in drafts}, "lists": {d["question"]: {"categories": d["categories"]} for d in drafts}}
+TEN_QS = set(ten_keys["lists"])
 if TEN:
-    drafts = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(ROOT / "research/keys/drafts/Q*.json")))]
-    keys = {"groups": {d["question"]: d["groups"] for d in drafts}, "lists": {d["question"]: {"categories": d["categories"]} for d in drafts}}
+    keys = ten_keys
 else:
     keys = json.loads((ROOT / "research/keys/references-revised.json").read_text())
+    if ALL:
+        keys = {k: {**keys[k], **ten_keys[k]} for k in ("groups", "lists")}
 GROUPS = {q: {g["id"]: set(g["positions"]) for g in gs} for q, gs in keys["groups"].items()}
 NPOS = {q: len(l["categories"]) for q, l in keys["lists"].items()}
 QS = list(NPOS)
@@ -54,11 +61,12 @@ def group_dir(q, g):
     return "other" if len(c) > 1 and c[0][1] == c[1][1] else c[0][0]
 
 answers = {}
-for f in glob.glob(str(ROOT / ("trial/runs/ten-*.jsonl" if TEN else "trial/runs/pilot-*.jsonl"))):
+for f in glob.glob(str(ROOT / "trial/runs/ten-*.jsonl")) * (TEN or ALL) + glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl")) * (not TEN):
     for line in open(f):
         r = json.loads(line)
         answers[r["id"]] = r
-sorts = {r["answer"]: r for line in open(ROOT / f"research/sorting/{name}.jsonl") for r in json.loads(line)["results"]}
+sort_files = [f"{sorter}-revised", f"{sorter}-ten"] if ALL else [name]
+sorts = {r["answer"]: r for f in sort_files for line in open(ROOT / f"research/sorting/{f}.jsonl") for r in json.loads(line)["results"]}
 
 
 def opening(text):
@@ -107,7 +115,7 @@ for a, r in sorts.items():
 out = {"sorter": name, "note": "One sorter. Pilot numbers: data, not conclusions.", "rows": [], "summary": []}
 for (model, wording, q), rows in sorted(own.items()):
     n = len(rows)
-    if TEN and n < 50:  # a run still under way on this question is left out until all 50 answers are sorted
+    if q in TEN_QS and n < 50:  # a run still under way on this question is left out until all 50 answers are sorted
         continue
     kinds = Counter(k for k, *_ in rows)
     pos = Counter(p for k, _, p, _ in rows if k == "listed")
@@ -149,7 +157,7 @@ for model, wording in sorted({(r["model"], r["wording"]) for r in out["rows"]}):
         "mean_top": mean(lambda r: r["top"]), "known": sum(r["known"] for r in rs), "known_not_used": sum(r["known_not_used"] for r in rs),
     })
 
-(ROOT / ("data/measures-ten.json" if TEN else "data/measures.json")).write_text(json.dumps(out, indent=1) + "\n")
+(ROOT / ("data/measures-ten.json" if TEN else "data/measures-all.json" if ALL else "data/measures.json")).write_text(json.dumps(out, indent=1) + "\n")
 print("| Model | Wording | Questions | Answers | Listed | Group only | Unusable | Range | Mean spread | Mean group spread | Mean top | Known | Known, not used |")
 print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 for s in out["summary"]:

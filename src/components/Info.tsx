@@ -1,19 +1,24 @@
-// A small "About this page" control. It opens on hover, or on a tap or keypress (it is a
-// <details> element, so it needs no JavaScript), and shows a short card of plain sentences:
-// what is draft, who sorted the answers, how far a share could move by chance.
-export function Info({ label = "About this page", children }: { label?: string; children: React.ReactNode }) {
+// An "i" in a circle that opens a short card of plain sentences on hover, keyboard focus or tap.
+// It is built from inline elements only, so it can sit inside a heading or a paragraph.
+export function Info({ lines, align = "left" }: { lines: React.ReactNode[]; align?: "left" | "right" }) {
   return (
-    <details className="group relative inline-block">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-ink-soft select-none hover:text-ink [&::-webkit-details-marker]:hidden">
-        <span aria-hidden className="inline-flex size-[17px] items-center justify-center rounded-full border border-current font-serif text-[11.5px] leading-none italic">i</span>
-        {label}
-      </summary>
+    <span className="group/info relative inline-block align-baseline">
+      <button
+        type="button"
+        aria-label="More about this"
+        className="inline-flex size-[17px] translate-y-[1px] cursor-help items-center justify-center rounded-full border border-current font-serif text-[11.5px] leading-none font-normal text-ink-faint italic hover:text-ink focus-visible:text-ink"
+      >
+        i
+      </button>
       {/* The padding bridges the gap to the card, so the pointer can move onto it without closing it. */}
-      <div className="absolute top-full left-0 z-30 hidden w-[min(26rem,86vw)] pt-2 group-open:block group-hover:block">
-        <div className="space-y-2.5 border border-rule bg-bg p-4 text-[14px] leading-relaxed text-ink-soft shadow-[0_6px_24px_rgba(0,0,0,0.12)]">
-          {children}
-        </div>
-      </div>
-    </details>
+      <span
+        role="tooltip"
+        className={`absolute top-full z-40 hidden w-[min(22rem,86vw)] pt-2 group-focus-within/info:block group-hover/info:block ${align === "right" ? "right-0" : "-left-2"}`}
+      >
+        <span className="block space-y-2 rounded-[3px] border border-white/10 bg-[#141414] px-3.5 pt-2.5 pb-3 text-left text-[13px] leading-snug font-normal tracking-normal normal-case text-[#cfcec8] shadow-[0_8px_30px_rgba(0,0,0,0.22)] [&_a]:text-[#9fb4ff] [&_a]:hover:underline">
+          {lines.filter(Boolean).map((l, i) => <span key={i} className="block">{l}</span>)}
+        </span>
+      </span>
+    </span>
   );
 }

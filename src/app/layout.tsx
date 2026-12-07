@@ -9,6 +9,7 @@ import {
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Tips } from "@/components/Tips";
 import "./globals.css";
 
 const instrument = Instrument_Sans({
@@ -84,6 +85,7 @@ export default function RootLayout({
             </a>
           </div>
         </footer>
+        <Tips />
         <Analytics />
       </body>
     </html>
