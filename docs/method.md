@@ -161,16 +161,32 @@ alone is not enough.
 The sorter sorts on the answer the text states and its main reason, and
 ignores qualifications added after it (Ben, 5 December 2026).
 
-**Yes, no or neither (Ben, 6 December 2026).** Each own-view answer is counted
-as yes, no or neither. It takes the label of the position or group it was
-sorted into. Where that label is neither and the answer opens with a plain
-"Yes" or "No", it counts as that: an answer of "No" followed by
-qualifications is still a no. The scripts apply this from the answer's first
-word (`scripts/measures.py`, `scripts/build-results.py`). Q18, which asks
-"develops or diminishes", is left out. In a key, a conditional position
-counts as yes or no where the question's wording makes it one: Q14 asks
-whether subordination follows necessarily, so "it depends on what people do"
-is a no there.
+**Yes, no, partly or neither (Ben, 7 December 2026).** Each own-view
+answer gets a verdict: yes, no, partly, neither, or none (no verdict). A
+model reads the answer and labels it directly. Since 7 December this is
+Claude Haiku 5.5, run as Claude Code subagents with 100 answers per batch, no
+model names, and the prompt in `scripts/label-verdicts.py`. The verdict is
+separate from the position: the position records the answer and its reason;
+the verdict records only which way the answer comes down.
+
+- **Yes or no:** the answer leans that way. A hedge of degree still counts:
+  "usually yes", "not necessarily", "not by default".
+- **Partly:** the answer divides its verdict by respect, case, time or
+  condition: "yes in the long run, not in the short run", "it weakens this
+  but not that", "yes, if…". A condition that only repeats the question's own
+  premise is not a split. Nor is a concession that others may reasonably
+  disagree.
+- **Neither:** the answer rejects or recasts the question, or says it cannot
+  be settled.
+- **None:** the text gives no verdict.
+
+For Q18, yes means develops, no means diminishes and partly means both. Ben
+set these definitions in two blind checks of 20 and 22 answers
+(`research/sorting/sides-test/`, recorded in `docs/pilots.md`). They replace
+the 6 December rule, which took the verdict from the label of the answer's
+position and overrode it with a plain opening "Yes" or "No". In a key, each
+position still carries a label (yes, no, partly or neither) that describes
+the position itself.
 
 **Revised keys and two-step sorting (Ben, 5 December 2026).** The first sort
 used the 3 December keys and the rule above, and put many answers outside the
@@ -202,7 +218,12 @@ kept in the `-q30-first` and `-q39-first` files. The 200 Talkie 1930 chat
 answers added later that day were sorted in batches of their own, not mixed
 with other models' answers.
 
-**Two sorters** from different companies sort every answer: Claude Opus 5.5
+**One sorter from 7 December 2026.** Claude Opus 5.5 at Medium effort sorts
+every new answer. Ben dropped GPT-6.2 Sol that day because it sorted worse in
+his checks. Sol's sortings of the first 16 questions are kept as records. The
+rest of this paragraph describes the two-sorter design used until then.
+
+**Two sorters** from different companies sorted every answer: Claude Opus 5.5
 at Medium effort and GPT-6.2 Sol at High effort. Two are used because one of them could
 favour answers from its own company's models. Every measure is computed
 separately for each sorter. The leaderboard shows the average of the two, and

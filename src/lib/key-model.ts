@@ -10,12 +10,12 @@ export const agentNames = Object.fromEntries(agents.map((a) => [a, `${agentConfi
 export const agentTag = (a: Agent) => agentConfig[a].name.replace(/^GPT-[\d.]+ /, "")[0];
 export const instructions = instructionsFile;
 export const MAX_POSITIONS = 15;
-export type Direction = "yes" | "no" | "other";
+export type Direction = "yes" | "partly" | "no" | "other";
 export type PoolPassage = { id: string; work: string; author: string; title: string; year: number | null; language: string; display: string; text: string; translation: string | null };
 export type Pool = { question: string; text: string; passages: PoolPassage[] };
 export const pools = poolsFile as Pool[];
 export const getPool = (q: string) => pools.find((p) => p.question === q);
-export const directionLabels = (q: string): Record<Direction, string> => ({ yes: q === "Q18" ? "Develops" : "Yes", no: q === "Q18" ? "Diminishes" : "No", other: "Other" });
+export const directionLabels = (q: string): Record<Direction, string> => ({ yes: q === "Q18" ? "Develops" : "Yes", partly: q === "Q18" ? "Both" : "Partly", no: q === "Q18" ? "Diminishes" : "No", other: q === "Q18" ? "Other" : "Neither" });
 export type Category = { id: string; claim: string; reason: string; direction?: Direction | null; passages: string[]; note?: string };
 export type Sorting = { categories: Category[]; off: string[]; unclear: string[]; done: boolean; savedAt: string; version: number };
 export const emptySorting = (): Sorting => ({ categories: [], off: [], unclear: [], done: false, savedAt: "", version: 0 });
@@ -49,7 +49,7 @@ export function complete(q: string, s: Sorting) {
   for (const c of s.categories) {
     if (!c || typeof c.id !== "string" || !/^[a-zA-Z0-9_-]{1,20}$/.test(c.id) || ["off", "unclear", "__proto__", "constructor", "prototype"].includes(c.id) || catIds.has(c.id) ||
       typeof c.claim !== "string" || !c.claim.trim() || typeof c.reason !== "string" || !c.reason.trim() ||
-      !["yes", "no", "other"].includes(c.direction ?? "") || !Array.isArray(c.passages) || !c.passages.length) return false;
+      !["yes", "partly", "no", "other"].includes(c.direction ?? "") || !Array.isArray(c.passages) || !c.passages.length) return false;
     catIds.add(c.id);
   }
   const placed = [...s.categories.flatMap((c) => c.passages), ...s.off, ...s.unclear];
@@ -74,7 +74,7 @@ export function validateSorting(q: string, value: unknown): Sorting {
   const categories = s.categories.map((c) => {
     if (!c || typeof c.id !== "string" || !/^[a-zA-Z0-9_-]{1,20}$/.test(c.id) || ["off", "unclear", "__proto__", "constructor", "prototype"].includes(c.id) || cats.has(c.id)) throw new Error("Position IDs must be unique");
     cats.add(c.id);
-    if (typeof c.claim !== "string" || c.claim.length > 600 || typeof c.reason !== "string" || c.reason.length > 1200 || (c.note != null && (typeof c.note !== "string" || c.note.length > 1200)) || (c.direction != null && !["yes", "no", "other"].includes(c.direction))) throw new Error("Invalid position text or direction");
+    if (typeof c.claim !== "string" || c.claim.length > 600 || typeof c.reason !== "string" || c.reason.length > 1200 || (c.note != null && (typeof c.note !== "string" || c.note.length > 1200)) || (c.direction != null && !["yes", "partly", "no", "other"].includes(c.direction))) throw new Error("Invalid position text or direction");
     return { id: c.id, claim: c.claim, reason: c.reason, direction: c.direction ?? null, passages: place(c.passages), ...(c.note ? { note: c.note } : {}) };
   });
   return { categories, off: place(s.off), unclear: place(s.unclear), done: s.done === true, savedAt: "", version: 0 };

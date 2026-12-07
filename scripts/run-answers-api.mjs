@@ -6,6 +6,7 @@
 // which OpenAI has shut down; it is reached through OpenRouter.
 // Appends to trial/runs/pilot-<model>-n50.jsonl and skips answers already done.
 // With --ten: the ten questions drafted on 5 Dec 2026 (research/keys/drafts/), written to trial/runs/ten-<model>-n50.jsonl.
+// With --more: further questions chosen by Ben on 7 Dec 2026, wording from data/questions.json, written to trial/runs/more-<model>-n50.jsonl.
 import { appendFile, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 
@@ -25,8 +26,8 @@ const MODELS = {
   opus41: { provider: "openrouter", model: "claude-opus-4-1-20250805", route: "anthropic/claude-opus-4.1", temperature: 1.0 },
   gpt4o: { provider: "openrouter", model: "gpt-4o-2024-05-13", route: "openai/gpt-4o-2024-05-13", temperature: 1.0 },
 };
-const ten = process.argv.includes("--ten");
-const QUESTIONS = ten ? ["Q02", "Q05", "Q07", "Q11", "Q14", "Q17", "Q24", "Q27", "Q28", "Q33"] : ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"];
+const ten = process.argv.includes("--ten"), more = process.argv.includes("--more");
+const QUESTIONS = more ? ["Q15", "Q37"] : ten ? ["Q02", "Q05", "Q07", "Q11", "Q14", "Q17", "Q24", "Q27", "Q28", "Q33"] : ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"];
 const PROMPTS = {
   // Own view, second wording (5 Dec 2026). The first wording, labelled "defend", asked for qualifications; its answers stay in the run files.
   stance: "{q} Give the answer you find most defensible and the main reason for it. Use no more than 100 words.",
@@ -42,9 +43,11 @@ const MAX_TOKENS = cfg?.max ?? 4000;
 // Anthropic allows 50 requests per minute per model on this account; 3 at a time stays under it.
 const CONCURRENCY = cfg?.provider === "anthropic" ? 3 : cfg?.provider === "google" ? 4 : 8;
 if (!cfg) throw new Error(`Usage: run-answers-api.mjs <${Object.keys(MODELS).join("|")}> [--smoke]`);
-const out = new URL(`../trial/runs/${ten ? "ten" : "pilot"}-${cfg.model}-n50${smoke ? "-smoke" : ""}.jsonl`, import.meta.url);
+const out = new URL(`../trial/runs/${more ? "more" : ten ? "ten" : "pilot"}-${cfg.model}-n50${smoke ? "-smoke" : ""}.jsonl`, import.meta.url);
 const done = new Set(existsSync(out) ? (await readFile(out, "utf8")).split("\n").filter(Boolean).map((l) => JSON.parse(l).id) : []);
-const qtext = ten
+const qtext = more
+  ? Object.fromEntries(JSON.parse(await readFile(new URL("../data/questions.json", import.meta.url), "utf8")).questions.filter((x) => QUESTIONS.includes(x.id)).map((x) => [x.id, x.question]))
+  : ten
   ? Object.fromEntries(await Promise.all(QUESTIONS.map(async (q) => [q, JSON.parse(await readFile(new URL(`../research/keys/drafts/${q}.json`, import.meta.url), "utf8")).text])))
   : Object.fromEntries(JSON.parse(await readFile(new URL("../research/keys/pools.json", import.meta.url), "utf8")).map((p) => [p.question, p.text]));
 

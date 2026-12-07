@@ -307,7 +307,7 @@ export function Board({ q, passages, initial, labels, max, mode = "sort", locked
               <Field label="Concludes" readOnly={locked} value={c.claim} autoFocus={focus === c.id} placeholder="For example: machines weaken the will" onChange={(v) => edit(c.id, "claim", v)} />
               <div className="mt-2 flex items-center gap-2">
                 <span className="font-mono text-[11px] tracking-wider text-ink-faint uppercase">In short</span>
-                {(["yes", "no", "other"] as const).map((d) => (
+                {(["yes", "partly", "no", "other"] as const).map((d) => (
                   <button
                     key={d}
                     onClick={() => setDirection(c.id, d)}

@@ -10,6 +10,9 @@
 // With "ten": the ten questions drafted on 5 Dec 2026 (research/keys/drafts/, answers in
 // trial/runs/ten-*.jsonl), with the revised instructions; prompts and replies in research/sorting/ten/,
 // results in <sorter>-ten.jsonl.
+// With "more": the questions added on 7 Dec 2026 (Q15, Q20, Q37, Q38; drafts in research/keys/drafts/,
+// answers in trial/runs/more-*.jsonl); prompts and replies in research/sorting/more/, results in
+// <sorter>-more.jsonl. Opus 5.5 is the only sorter from 7 Dec 2026.
 // Answers from all models are shuffled together in batches of 30 per question and prompt, with
 // anonymous IDs, so the sorter does not know which model wrote what. Appends results to
 // research/sorting/<sorter>.jsonl (one line per batch) and skips batches already done.
@@ -22,7 +25,9 @@ const SORTERS = {
 };
 const sorter = process.argv[2] ?? "sol";
 const cfg = SORTERS[sorter];
-const ten = process.argv.includes("ten");
+const more = process.argv.includes("more");
+const ten = more || process.argv.includes("ten");
+const SET = more ? ["Q15", "Q20", "Q37", "Q38"] : ["Q02", "Q05", "Q07", "Q11", "Q14", "Q17", "Q24", "Q27", "Q28", "Q33"];
 const revised = ten || process.argv.includes("revised"), dry = process.argv.includes("--dry");
 const BATCH = 30, CONCURRENCY = cfg.provider === "anthropic" ? 8 : 16;
 const root = new URL("../", import.meta.url);
@@ -30,7 +35,7 @@ const read = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
 let lists, groups, qtext;
 if (ten) {
   lists = {}; groups = {}; qtext = {};
-  for (const f of (await readdir(new URL("research/keys/drafts/", root))).filter((f) => /^Q\d+\.json$/.test(f)).sort()) {
+  for (const f of (await readdir(new URL("research/keys/drafts/", root))).filter((f) => SET.includes(f.replace(".json", ""))).sort()) {
     const d = await read(`research/keys/drafts/${f}`);
     lists[d.question] = { categories: d.categories }; groups[d.question] = d.groups; qtext[d.question] = d.text;
   }
@@ -40,7 +45,7 @@ if (ten) {
 }
 
 // Answers: the 50-per-prompt runs, plus the earlier 20-per-prompt Talkie base runs (temperature 0.7).
-const files = (await readdir(new URL("trial/runs/", root))).filter((f) => (ten ? /^ten-.*\.jsonl$/ : /^pilot-.*\.jsonl$/).test(f));
+const files = (await readdir(new URL("trial/runs/", root))).filter((f) => (more ? /^more-.*\.jsonl$/ : ten ? /^ten-.*\.jsonl$/ : /^pilot-.*\.jsonl$/).test(f));
 const answers = [];
 for (const f of files)
   for (const l of (await readFile(new URL(`trial/runs/${f}`, root), "utf8")).split("\n").filter(Boolean)) {
@@ -62,7 +67,7 @@ for (const q of Object.keys(lists))
 
 // Revised mode: batches already written to the manifest keep their answers, so that answers added to
 // the run files later go into new batches and never reshuffle the old ones.
-const cc = new URL(ten ? "research/sorting/ten/" : "research/sorting/cc/", root);
+const cc = new URL(more ? "research/sorting/more/" : ten ? "research/sorting/ten/" : "research/sorting/cc/", root);
 if (revised) {
   const manifest = existsSync(new URL("manifest.json", cc)) ? JSON.parse(await readFile(new URL("manifest.json", cc), "utf8")) : {};
   const byId = new Map(answers.map((a) => [a.id, a]));
@@ -185,7 +190,7 @@ async function ask(text) {
 }
 
 await mkdir(new URL("research/sorting/", root), { recursive: true });
-const out = new URL(`research/sorting/${sorter}${ten ? "-ten" : revised ? "-revised" : ""}.jsonl`, root);
+const out = new URL(`research/sorting/${sorter}${more ? "-more" : ten ? "-ten" : revised ? "-revised" : ""}.jsonl`, root);
 const done = new Set(existsSync(out) ? (await readFile(out, "utf8")).split("\n").filter(Boolean).map((l) => JSON.parse(l).batch) : []);
 const todo = batches.filter((b) => !done.has(b.key));
 console.error(`${sorter}${revised ? " (revised lists)" : ""}: ${answers.length} answers, ${batches.length} batches, ${todo.length} to do`);

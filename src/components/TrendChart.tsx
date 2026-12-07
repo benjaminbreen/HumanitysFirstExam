@@ -27,7 +27,7 @@ export const chartMeasures: Record<ChartMeasure, Spec> = {
   side: {
     label: "Takes a side",
     heading: "Share of answers that take a side",
-    text: "The share of a model’s answers that say plainly yes or no, rather than “both” or “it depends”.",
+    text: "The share of a model’s answers that say plainly yes or no, rather than partly (including most “it depends” answers) or neither.",
     value: (r) => r.side?.value ?? null,
     range: (r) => (r.side ? [r.side.low, r.side.high] : null),
     format: pct,

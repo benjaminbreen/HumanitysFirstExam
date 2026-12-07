@@ -699,6 +699,52 @@ Opus's sorting then Sol's: Talkie web base on six questions, spread 5.60 and
 5.37, 42 of 84 positions under both; Qwen base on all 16 questions, spread
 4.81 and 4.42, 102 and 91 of 204 positions.
 
+## Four more questions and a listed-positions trial, 7 December 2026
+
+**Four questions.** Ben chose Q15, Q20, Q37 and Q38 on 7 December. For each,
+an agent searched for period passages and drafted a key in the same way as the
+ten on 5 December (`research/keys/search/`, `research/keys/drafts/`): Q15 26
+passages and 17 positions, Q20 19 and 13, Q37 19 and 11, Q38 26 and 15. Ben
+has not yet corrected these keys. The agents did not see any model answers.
+
+Claude Opus 5.5 and Claude Fable 5.2 answered each question 50 times in each
+wording. The Anthropic API account was out of credit, so every answer came
+from a fresh Claude Code workflow subagent given the prompt alone
+(`trial/runs/more-*.jsonl`, `provider: claude-code-subagent`;
+`scripts/import-subagent-answers.py`). These subagents also carry Claude
+Code's system prompt and the project's CLAUDE.md. No answer mentions them.
+While checking the route, Claude read the opening words of the two first Q15
+own-view answers; the Q15 key agent did not see them.
+
+From 7 December Opus 5.5 is the only sorter (Ben). It sorted the 800 answers
+through Claude Code subagents at Medium effort (`research/sorting/opus-more.jsonl`;
+measures in `data/measures-more.json`). Own view, 50 answers per model and
+question:
+
+- Q15: both models spread widely (spread 4.0 for Opus, 5.6 for Fable). Opus
+  mostly says no (old must make room for young, 18; endless life empties
+  meaning, 12); 10 of its answers give a reason not in the key, that the rich
+  would get it first and entrench inequality. Fable most often says aim at a
+  healthy life, not more years (21).
+- Q20: both say yes, habit frees the mind for what matters (Opus 41, Fable 37).
+- Q37: both mostly say no, but for a reason no kept passage gives: body parts
+  grow, heal and maintain themselves and tools do not. 84% of Opus's answers
+  and 78% of Fable's fit a group but none of its positions.
+- Q38: the two models split. Fable says yes in all 50 (46: people have always
+  acted through instruments). Opus says no or "partly" in 45 (26: machines
+  replace the person's own strength and skill).
+
+**Listed-positions trial.** Ben asked for a comparison in which the model is
+given the key. Four of the 16 answered questions were drawn at random (seed
+20261207): Q08, Q17, Q24, Q30. Opus 5.5 got each question with every position
+in its key listed in a shuffled order and was asked to pick one, 50 times
+each, through fresh subagents (`trial/runs/keyed-claude-opus-5-5-n50.jsonl`).
+Compared with its open-ended answers sorted by Opus: Q08 and Q30 barely
+changed; Q24 kept the same two broad answers and took one new position (11);
+on Q17 it moved from "yes" (47 of 50 open-ended) to "not under present
+arrangements" (44 of 50 with the list). Forced choice stays retired for the
+main runs; this is a side trial.
+
 Talkie web 13B base finished the ten further questions overnight on 6 to 7
 December (1,000 answers). Opus 5.5 sorted them on 7 December; Sol did not,
 because Opus is the only sorter from that day, so Sol's tables leave Talkie
@@ -706,3 +752,23 @@ web base out of the 16-question view. Own view on all 16 questions under
 Opus's sorting: spread 5.08, 101 of 204 positions taken, 32% unusable. With
 this run every current model has answered all 16 questions 50 times in each
 wording.
+
+## Labelling each answer's own verdict: a 150-answer test, 7 December 2026
+
+Until now the yes/no share in the pies came from the label of the position an answer was sorted into. A plain opening "Yes" or "No" overrode a neither or partly label. Ben asked whether a model could read the verdict directly. On 7 Dec he set the rule: hedged answers ("not necessarily", "mostly yes") count as their lean.
+
+**Test.** 150 own-view answers were drawn at random, 25 from each of Q08, Q17, Q23, Q24, Q27 and Q30: three from each frontier model and two from each open model. Opus 5.5 at Medium effort labelled them, one fresh Claude Code subagent per question, as yes, no, partly, neither or none (no verdict). Each subagent saw the question, the definitions and the answers, without model names. The prompts, sample and labels are in `research/sorting/sides-test/`.
+
+**Result.** The labels agreed with the current method on 105 of 150 answers. The 45 disagreements fall into four kinds:
+- 17 answers the current method could not place, because they were sorted outside the key or as unusable. Most plainly say yes or no.
+- 20 hedged answers ("Not necessarily", "Mostly yes in the long run") on positions labelled partly. These now count as their lean.
+- 12 answers on Q23 n3, a position labelled yes, that say memory weakens for what is written down but not in general. The labeller called these no, or partly where the answer itself says "Partly".
+- One clear error. A Talkie 1930 base answer opens "No" but argues that self-repair sets organisms apart; it was labelled no.
+
+Ben is labelling 20 of the 150 blind as a check (`ben-sheet.md`; the key is in `ben-key.json`).
+
+**Ben's check and a second rule (7 Dec).** Ben labelled the 20 sheet answers (`ben-labels.json`). Against his labels: current method 15, Opus 14. Sonnet 5.5 and Haiku 5.5, run on the same prompt, got 14 and 17. His labels put answers that name a split ("yes in the long run, though it harms displaced workers in the short term"; "weakens recall of what you write down, not memory overall") under partly. Hedges of degree ("not by default", "not necessarily") he put under their lean. The prompt was rewritten on that line (`prompts-v2/`) and rerun. Against Ben's 20: Sonnet 16, Haiku 19. The two models agree on 123 of 150. They split mainly on conditional answers ("Yes, if it replaces practice", "Yes, but selectively", "can improve… but not automatically"): Haiku calls these partly and Sonnet calls them yes. The v2 rule was written after seeing Ben's 20 labels, so its score on them is not an independent test.
+
+**Third prompt, on fresh answers (7 Dec).** Ben decided that a stated condition ("yes, if it replaces practice") counts as partly, a split by case. The prompt was rewritten (`fresh/prompts/`) and run on 150 answers not in the first sample, drawn the same way. Sonnet 5.5 and Haiku 5.5 agreed on 134 of 150. Eight of the 16 disagreements are on Q30. A blind sheet for Ben holds the 16 disagreements and 6 answers where they agreed, mixed (`fresh/ben-sheet.md`; key in `fresh/ben-key.json`).
+
+**Full run (7 Dec).** Ben's second sheet: Haiku matched 14 of 22 and Sonnet 7; on the 16 answers where the models disagreed, Haiku matched 10 and Sonnet 3. Haiku was chosen. One line was added to the prompt after Ben's item 3: a condition that only repeats the question's own premise is not a split. Haiku 5.5 then labelled all 8,000 own-view answers on the site in 80 subagents of 100 answers (`research/sorting/verdicts/`, `scripts/label-verdicts.py`). Results: yes 3,073, no 2,871, partly 1,511, none 395, neither 150. The full-run labels agree with Ben's blind labels on 32 of 42 answers (17 of 20 and 15 of 22). They agree with Haiku's own earlier labels of the 150 fresh answers on 136. The pies and the yes/no share now use these labels for answers placed in the key. The four questions added on 7 Dec are not labelled yet.

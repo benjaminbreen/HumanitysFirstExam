@@ -1,0 +1,238 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does making an action habitual increase a person's freedom to act?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: habit becomes a compulsion, a need or a chain, so the more a person acts from habit the less free he is.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: habit grows unnoticed into a chain or tyranny that the person can no longer resist.",
+    "reason": "Each repetition adds strength by small, unperceived steps, until custom becomes necessity and the person is no longer master of his own actions."
+   },
+   {
+    "id": "p2",
+    "claim": "No: the only habit to allow is having no habits, so that a person keeps control of his liberty.",
+    "reason": "Habit adds new needs to those of nature and ties a person to fixed times and ways, so that he cannot do whatever he wills."
+   },
+   {
+    "id": "p3",
+    "claim": "No: habit is an inner compulsion, and as a rule all habit is to be rejected.",
+    "reason": "Habit impairs the freedom of the mind, takes the moral worth from good actions and makes a person act mechanically, like an animal; it is allowed only as an exception, as in old age."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: habitual action is automatic, and freedom belongs to acts the whole self decides, which too much habit crowds out.",
+  "positions": [
+   {
+    "id": "p4",
+    "claim": "No: extreme habituation makes a slave of a person.",
+    "reason": "Too much habit turns thought and action mechanical, suppresses the will and leaves people helpless in unusual cases; habit is useful only in that it saves effort for other things."
+   },
+   {
+    "id": "p5",
+    "claim": "No: habitual acts are useful automatism, but they are not free acts.",
+    "reason": "Free acts come from the whole personality; habitual acts run by a local mechanism without the self taking part, and by letting habit act where the whole self should, people often give up their freedom."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: habit takes routine off the mind and will, which are then free for new problems and decisive moments.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "Yes: habit takes routine decisions off the mind, leaving it free for what matters.",
+    "reason": "Thought and effort of will are limited; when daily details run by habit, the higher powers are kept for new problems and decisive moments, and a person is spared the misery of deciding everything."
+   },
+   {
+    "id": "p7",
+    "claim": "Yes: in human beings one habit can hold another in check, and this frees consciousness from automatism.",
+    "reason": "An animal's habits only perform their movements; human habits, language above all, can be set against other habits, so consciousness is not absorbed in the act."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes: habit gives the will power over passions and impulses and makes the good easy, which is a fuller freedom.",
+  "positions": [
+   {
+    "id": "p8",
+    "claim": "Yes: habit frees a person from being ruled by his feelings; the habit of right is liberty embodied.",
+    "reason": "What is made habitual no longer attracts or repels a person or occupies him; habit is unfree only in form, or when it is a bad habit."
+   },
+   {
+    "id": "p9",
+    "claim": "Yes: habits formed by the will give it mastery over passions and automatic tendencies.",
+    "reason": "Each act of restraint makes the next easier, so use can change nature; the will, habitually exerted, shapes the mind's automatic workings until conduct expresses the motives a person has chosen, which makes him a free agent."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: by habit virtue stops being an effort and becomes a desire for the good.",
+    "reason": "Practice turns the will to act into an inclination, so that the good is done from love, which is a freer and deeper form of action than effortful willing."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Neither: whether habit frees depends on its kind or how long it lasts, or freedom lies beyond good habits as well as bad.",
+  "positions": [
+   {
+    "id": "p11",
+    "claim": "It depends on the kind of habit.",
+    "reason": "A habit is an ability; if it can be used in new situations it serves action, but a habit that only repeats old acts is enslavement to ruts, even when the ruts once led to good."
+   },
+   {
+    "id": "p12",
+    "claim": "Only short-lived habits free a person; permanent habits are a tyranny.",
+    "reason": "Short habits let a person know many things fully and then part from them; habits forced to last by office, company or a fixed home thicken the air of life; yet a life without any habits would be exile."
+   },
+   {
+    "id": "p13",
+    "claim": "Good habits free a person from bad ones, but they are also a bondage that must in the end be overcome.",
+    "reason": "Repeated good acts build tendencies that control the senses and make a person safe from evil, but liberation means freedom from the bondage of good as well as of evil: a golden chain is still a chain."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does making an action habitual increase a person's freedom to act? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Yes, within limits. Habit frees attention. When routine actions like walking, writing, or playing scales no longer need deliberate thought, the mind is left free to plan, judge, and attend to what is new. A pianist with no trained fingering cannot interpret the music, because every note takes all of her effort. Habit therefore widens the range of what a person can actually do and choose. The risk is that habits harden and stop answering to reflection. But a habit that was chosen, and can be revised, extends a person's freedom rather than reducing it."
+ },
+ {
+  "id": "a02",
+  "text": "Yes, within limits. Making routine actions habitual increases a person's freedom to act, because it frees attention and will for choices that matter. Someone who must think through every step of dressing, walking or writing has little capacity left for judgment. Habit hands the routine work to automatic skill, so the person can attend to new situations, and a trained pianist can improvise because her fingers no longer need directing. The condition is that the habits are chosen and can be revised. Habits taken on without reflection, or ones that can no longer be broken, narrow freedom instead."
+ },
+ {
+  "id": "a03",
+  "text": "Yes, on balance. Habit removes the need for deliberate attention and effort in performing an action, so the action becomes available whenever the person wills it, and attention is released for other purposes. A practised pianist is free to interpret the music because her fingers no longer require thought; a novice is not. The freedom gained is a power to act, which matters more than the mere absence of a fixed tendency. The qualification is that a habit must stay answerable to the person's judgment: one that can no longer be suspended or revised at will has become a constraint."
+ },
+ {
+  "id": "a04",
+  "text": "Yes, on balance. Habit frees attention and effort: an action made habitual no longer needs deliberation at each step, so the will can direct itself to higher or more distant ends, and the person can actually do what they intend instead of being defeated by clumsiness, hesitation or passing impulse. A trained pianist is freer at the keyboard than a beginner. The qualification is that this holds only for habits a person has chosen or endorses and can still revise; a habit that has escaped review narrows freedom. But the capacity to act reliably on one's own purposes is itself built from habits."
+ },
+ {
+  "id": "a05",
+  "text": "Yes. Making an action habitual frees attention and will for choices that need them. A person who has made walking, writing or playing scales automatic no longer spends deliberate effort on each step, so they can attend to where they are going, what they are saying or how the music should sound. Habit also widens what a person can do at all: a skilled pianist can play pieces a beginner cannot attempt. The risk is that habits become rigid and run against a person's considered aims, but well-chosen habits remain open to revision, and they enlarge rather than shrink the range of action a person can actually take."
+ },
+ {
+  "id": "a06",
+  "text": "Yes, within limits. Making an action habitual frees a person to act more fully, because it moves routine execution out of conscious deliberation. Someone who has made walking, writing or playing scales automatic no longer spends attention on them, and can direct that attention to choices that matter: what to say, where to go, how to interpret the music. Freedom to act depends on capacity as well as on the absence of constraint, and habit builds capacity. The risk is that habits harden into compulsions that override choice. Habits that a person can still notice and revise enlarge freedom rather than shrink it."
+ },
+ {
+  "id": "a07",
+  "text": "Yes, on balance. Habit makes an action reliably available: what once demanded effort, attention and deliberation can now be done at will, so the person can actually carry out what they choose and can direct attention to higher aims. A pianist who has made scales habitual is freer to play what she intends than a novice who must think about each finger. Freedom to act requires the power to act, and habit supplies that power. The qualification is that this holds only while the habit stays answerable to the person's judgment; a habit that can no longer be suspended becomes compulsion."
+ },
+ {
+  "id": "a08",
+  "text": "Yes, on balance. Habit frees a person by removing the effort and attention an action once demanded. A skilled pianist or fluent reader no longer struggles with each movement, so the action is available whenever wanted and the mind is released for choices about higher ends. Freedom to act requires the ability to act reliably, and habit supplies that ability. The qualification is that this holds only while the habit remains answerable to the person's judgment; a habit that can no longer be suspended or revised, such as a compulsion, reduces freedom instead of enlarging it."
+ },
+ {
+  "id": "a09",
+  "text": "Yes. Making an action habitual increases a person's freedom to act, because habit frees attention and effort for choice. A person who must deliberate over every step of walking, writing, or playing an instrument is bound by those small tasks. Once they become automatic, the mind is free to direct them toward chosen ends, to improvise, and to take on harder tasks. A pianist with trained fingers can interpret music, while a beginner can only find the keys. Habit can harden into compulsion, but well-chosen habits widen what a person can do, so they extend freedom more than they limit it."
+ },
+ {
+  "id": "a10",
+  "text": "Yes, on balance. Habit increases freedom to act because it removes the effort and attention an action once required, leaving the will free to direct itself to other and higher ends. A pianist who must think about each finger cannot attend to the music; a person who must deliberate over every routine act has little capacity left for real choices. Habit also makes actions reliably available that were once beyond one's power. The cost is that a habit can run against one's present judgment, but that is a reason to form habits carefully, not evidence that habit as such diminishes freedom."
+ },
+ {
+  "id": "a11",
+  "text": "Yes, on balance. Habit frees action by removing the need to deliberate over and effortfully execute each step: the pianist who no longer thinks about fingering can attend to the music, and the person for whom honesty is habitual is not pulled about by every temptation. Skills and settled dispositions widen what a person can actually do and reserve attention for choices that matter. The condition is that the habit was formed or endorsed by the person's own judgment and stays open to revision. A habit that can no longer be examined or broken, such as a compulsion, reduces freedom instead."
+ },
+ {
+  "id": "a12",
+  "text": "Yes, within limits. Habit frees a person to act because it moves routine actions out of deliberate attention. A practised pianist does not choose each finger's movement, so she is free to shape the phrasing. A person who has made honesty or exercise habitual no longer has to overcome reluctance each time, so the action is available to them in a way it is not to someone who must summon willpower. Freedom to act means having the real capacity to carry out what one intends. Habit builds that capacity. The risk is habits one has not chosen, which can bind instead of free."
+ },
+ {
+  "id": "a13",
+  "text": "Yes. Habit increases freedom to act, provided the habit was chosen and can still be revised. The main reason is that deliberation is limited. When routine actions such as walking, writing, or basic courtesy run without conscious effort, attention is left for the choices that matter. A pianist who has made scales automatic can interpret the music. A beginner is stuck on finger placement. Habit becomes bondage only when a person can no longer notice or change it. The remedy for that is reflection, which keeps habits under review. Giving up habits altogether would not help."
+ },
+ {
+  "id": "a14",
+  "text": "Yes, within limits. Making an action habitual increases a person's freedom to act, because habit frees attention and effort for deliberate choice. Someone who has made walking, writing, or a skill habitual does not have to plan each step. That leaves the mind free for judgment, for new projects, and for responding to circumstances. Without habits, every act would demand deliberation, and the person would be stuck among small decisions. The risk is that habits fixed without reflection can narrow choice. The answer is to choose habits deliberately, not to avoid them. Good habits widen the range of what a person can do."
+ },
+ {
+  "id": "a15",
+  "text": "Yes. Habit increases a person's freedom to act, within limits. Freedom to act needs more than the absence of outside constraint. It needs the practical ability to carry out what one chooses. A person who must think through every movement of walking, writing or playing an instrument can barely act at all. Habit hands routine actions to automatic skill, so attention is free for judgment and for new purposes. The pianist's trained fingers let her interpret the music instead of hunting for notes. The risk is that habits harden into compulsions. So habits formed deliberately and open to revision enlarge freedom, and unexamined ones can shrink it."
+ },
+ {
+  "id": "a16",
+  "text": "Yes, within limits. Habit frees a person to act by taking routine operations off conscious attention. Someone who has made walking, writing, or playing scales automatic no longer spends deliberation on them, and can direct thought and will toward new choices and harder tasks. A pianist with trained fingers can interpret a piece freely, while a beginner is held back by the mechanics. The main reason is that attention and effort are limited, and habit saves them. The risk is that habits can harden into compulsion, so freedom grows only when a person chooses and can revise the habits they form."
+ },
+ {
+  "id": "a17",
+  "text": "Yes, within limits. Habit frees a person by taking routine actions off conscious deliberation. Someone who has made walking, writing, or basic courtesy automatic no longer spends attention on them, so their mind is free to choose and act on harder matters. A pianist whose fingering is habitual can attend to interpretation. Without habits, every act would demand effort and decision, and a person would be stuck at the level of the simplest tasks. Habit lowers the cost of acting, so the person has more options in practice. The risk is that a habit can harden past the point where reflection can change it."
+ },
+ {
+  "id": "a18",
+  "text": "Yes. Habit increases freedom to act because it frees attention and effort. An action that once needed deliberate control, such as walking, writing or playing a scale, becomes something a person can do easily and reliably. That leaves the mind free to choose new ends and to act on them. Someone who must think through every step of every routine is less free, because their deliberation is used up on basics. Habit can harden into compulsion, but well-formed habits are the means by which intentions become dependable actions, and that widens what a person can actually do."
+ },
+ {
+  "id": "a19",
+  "text": "Yes, within limits. Habit frees a person to act by taking routine actions off the load of conscious deliberation. Someone who has made walking, writing, or a skill habitual no longer spends attention on each step. That attention is then free for choices that matter, and the person can carry out intentions that would otherwise fail through effort or distraction. The main reason is that freedom to act needs more than the absence of constraint. It needs the capacity to carry out what one chooses, and habit builds that capacity. The risk is that habits harden past the point where reflection can revise them."
+ },
+ {
+  "id": "a20",
+  "text": "Yes, on balance. Habit removes the need for deliberate effort and attention in performing an action, so the person can do it reliably when they choose and can direct their attention to other ends. A pianist who has made scales habitual is free to play music; a novice is not. The freedom gained is a power to act, not merely an absence of constraint. The cost is real: a habit can run without consent and resist revision. But a habit acquired on purpose and still answerable to the person's judgment enlarges what they can do more than it restricts it."
+ },
+ {
+  "id": "a21",
+  "text": "Yes. Habit increases freedom to act. A person who must think through every step of tying shoes, writing, or playing an instrument has no attention left for choosing what to do with these skills. When basic actions become automatic, the mind is released to deliberate about ends, notice new possibilities, and respond to circumstances. Habit gives the will reliable means. Without them, intentions fail in the execution. The risk is real: habits can harden into compulsions that override choice. But a well-formed habit can usually be noticed and revised, and its main effect is to widen the range of what a person can actually do."
+ },
+ {
+  "id": "a22",
+  "text": "Yes, on balance. Habit makes an action effortless and reliable, which frees attention and will for other things and puts the action dependably within the person's power: a trained pianist can play what a novice cannot, however much the novice wishes to. Freedom to act requires the ability to do the thing, and habit supplies that ability. The cost is that a habit can become hard to break, so the gain holds only where the person formed the habit deliberately and can still revise it. A habit one endorses extends freedom; a compulsion one cannot review reduces it."
+ },
+ {
+  "id": "a23",
+  "text": "Yes, on balance. Habit hands the execution of an action over to routine, so it no longer needs deliberate attention or effort. That frees attention and will for choices that do need them, and it puts skilled actions within reach that a person could not perform at all while still thinking through each step: a practised pianist can choose how to phrase a passage because her fingers no longer need directing. The freedom holds so long as the habit remains one the person endorses and could revise. A habit that resists the person's own judgment, as a compulsion does, reduces freedom instead."
+ },
+ {
+  "id": "a24",
+  "text": "Yes, within limits. Habit frees a person to act by taking routine actions off conscious deliberation. Someone who must decide each morning whether and how to dress, walk or write spends their attention on mechanics and has little left for choice. Once those actions are habitual, the mind can turn to new ends, and the person can act quickly and reliably on what they intend. The freedom gained is a freedom of capacity: more things become possible to do. The limit is that habits can harden past revision, so freedom grows only when the person can still notice and change a habit that no longer serves them."
+ },
+ {
+  "id": "a25",
+  "text": "Yes, on balance. Habit frees a person by removing the need to deliberate over and struggle with each routine act: what is habitual is done easily, reliably, and without consuming attention or willpower, which leaves those limited powers available for choices that matter. A skilled pianist or a person of settled honesty can do things the unpractised cannot. The qualification is that this holds only while the habit remains one the person endorses and could revise; a habit that can no longer be suspended on reflection has become a constraint. Freedom is increased by habits we govern, not by those that govern us."
+ },
+ {
+  "id": "a26",
+  "text": "Yes, on balance. Habit frees attention and effort: an action that once required deliberate concentration can be performed reliably and at will, leaving the mind available for choosing ends rather than struggling with means. A pianist who has made scales habitual can play what she intends; a novice cannot. Freedom to act requires the capacity to carry out what one wills, and habit supplies that capacity. The cost is real, since a habit can run on against one's present judgment, but a habit formed deliberately and still open to revision extends the will's reach rather than replacing it."
+ },
+ {
+  "id": "a27",
+  "text": "Yes. Habit increases freedom to act because it removes the effort and attention that an unpractised action demands, so the will can carry out what it chooses and turn to other things. A pianist who no longer has to think about fingering is free to shape the music; a person with settled habits of honesty or thrift is not defeated by each passing impulse. The condition is that the habit was formed deliberately and can still be revised on reflection. A habit acquired without choice, or one that can no longer be broken, narrows freedom instead of extending it."
+ },
+ {
+  "id": "a28",
+  "text": "Yes. Habit increases freedom to act, though it narrows choice in the moment. When basic actions become automatic, such as walking, reading, playing scales, or keeping promises, attention is freed for deliberation about things that matter. Someone who must think through every step can attempt little. Someone whose skills and virtues are settled can act on intentions quickly and reliably, and can take on harder tasks. The main reason is that freedom depends on capacity as well as on the absence of constraint, and habit builds capacity. A badly chosen habit can still enslave, so the habits worth forming are the ones a person would endorse on reflection."
+ },
+ {
+  "id": "a29",
+  "text": "Yes, on balance. Habit removes the effort, hesitation and attention that an unpractised action demands, so the action becomes reliably available when the person wills it, and the attention it frees can go to choices that need deliberation. A trained pianist is freer to play what she intends than a novice who must think about each finger. The freedom lasts only while the habit stays answerable to the person's judgment: a habit she can no longer suspend or revise, such as a compulsion, narrows her freedom instead. Habit enlarges the power to act while it remains under the will's control."
+ },
+ {
+  "id": "a30",
+  "text": "Yes, within limits. Habit frees a person to act by taking routine work off conscious deliberation. Someone who has made walking, reading, or playing scales automatic no longer spends attention on them, so attention is left for choice, judgment, and new aims. A pianist whose fingering is habitual can attend to interpretation. Without habits, every act would demand effort and leave little capacity for anything else. The main reason, then, is that freedom depends on available attention, and habit supplies it. The danger is that habits chosen badly can bind us, so freedom also requires the ability to examine and revise them."
+ }
+]

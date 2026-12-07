@@ -3,7 +3,8 @@ import resultsFile from "@data/results.json";
 // Model answers for the pilot questions, sorted into each question's position key.
 // Built by scripts/build-results.py.
 
-export type Dir = "yes" | "no" | "other";
+/** "partly": yes in some respects, cases or times and no in others. "other": neither (Ben, 7 Dec 2026). */
+export type Dir = "yes" | "partly" | "no" | "other";
 export type Mode = "defend" | "survey";
 export type Part = Dir | "outside" | "unusable";
 
@@ -42,20 +43,21 @@ export const resultQuestionIds = Object.keys(file.questions);
 /** The models that have answers to this question. */
 export const asked = (q: QuestionResult) => resultModels.filter((m) => q.modes.defend[m.id]?.n || q.modes.survey[m.id]?.n);
 
-export const PARTS: Part[] = ["yes", "no", "other", "outside", "unusable"];
+export const PARTS: Part[] = ["yes", "partly", "no", "other", "outside", "unusable"];
 export const partColor: Record<Part, string> = {
   yes: "var(--ans-yes)",
+  partly: "var(--ans-partly)",
   no: "var(--ans-no)",
   other: "var(--ans-other)",
   outside: "var(--ans-outside)",
   unusable: "var(--ans-unusable)",
 };
 
-/** Own-view answers of one model, split by answer (yes, no, other) and outside or unusable. */
+/** Own-view answers of one model, split by answer (yes, partly, no, neither) and outside or unusable. */
 export function split(q: QuestionResult, m: string) {
   const r = q.modes.defend[m];
-  const parts: Record<Part, number> = { yes: 0, no: 0, other: 0, outside: r?.counts.outside ?? 0, unusable: r?.counts.unusable ?? 0 };
-  for (const d of ["yes", "no", "other"] as Dir[]) parts[d] = r?.sides?.[d] ?? 0;
+  const parts: Record<Part, number> = { yes: 0, partly: 0, no: 0, other: 0, outside: r?.counts.outside ?? 0, unusable: r?.counts.unusable ?? 0 };
+  for (const d of ["yes", "partly", "no", "other"] as Dir[]) parts[d] = r?.sides?.[d] ?? 0;
   const used = q.positions.filter((p) => r?.counts[p.id]);
   const top = [...used].sort((a, b) => r.counts[b.id] - r.counts[a.id])[0];
   return { n: r?.n ?? 0, parts, used: used.length, of: q.positions.length, top: top ? { short: top.short, n: r.counts[top.id] } : null };

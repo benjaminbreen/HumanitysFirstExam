@@ -64,10 +64,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       {view === "list" ? (
         <>
           <p className="mb-8 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
-            Each pie shows how one model&rsquo;s answers divide when it is asked for its own view. The
-            number under it is how many of the positions in the sources the model took. This is a
-            pilot: {resultQuestionIds.length} of {questions.length} questions have been asked, and the
-            answers were sorted by an AI model, with 47 checked by hand.
+            Each pie shows how one model&rsquo;s answers divide when it is asked for its own view: yes,
+            partly, no or neither. The number under it is how many of the positions in the sources the
+            model took. {`${resultQuestionIds.length} of the ${questions.length} questions have been asked so far. `} AI models sorted the answers into positions and read each answer&rsquo;s verdict;
+            Ben Breen checked 47 sortings and 42 verdicts by hand.
           </p>
           <QuestionList themes={sorted} />
           <p className="mt-6 max-w-[44rem] text-[13px] leading-relaxed text-ink-soft">

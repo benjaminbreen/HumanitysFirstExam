@@ -16,9 +16,12 @@ has a direction: the one most of its positions have, or "other" on a tie (as in 
 Every answer, in full, with the rows it counts in, goes to data/answers/<question>.json for the
 site's page of all answers.
 
-Side (Ben, 6 Dec 2026): an own-view answer counts as yes, no or neither. It takes the direction
-of its position or group. Where that is neither ("other") and the answer opens with a plain Yes
-or No, it counts as that, since an answer of "No" followed by qualifications is still a no.
+Side (Ben, 7 Dec 2026): an own-view answer placed in the key counts as yes, no, partly or neither
+("other"). This is the answer's own verdict, labelled by Claude Haiku 5.5
+(research/sorting/verdicts/haiku.jsonl, scripts/label-verdicts.py); "none" (no verdict) is shown as
+neither. Answers outside the key or unusable keep their own slices. Where no verdict label exists,
+the older rule applies: the direction of the answer's position or group, overridden by a plain
+opening Yes or No (6 Dec 2026).
 Q18 (develops or diminishes) is left out of this rule. Counts are under "sides". The groups of outside arguments
 made for the first sort (outside-clusters.json) do not cover these answers and are left out.
 
@@ -68,6 +71,12 @@ for line in (ROOT / f"research/sorting/{sorter}-revised.jsonl").read_text().spli
 
 _web50 = ROOT / "trial/runs/pilot-talkie-web-13b-base-n50-t1.jsonl"
 WEB50 = _web50.exists() and sum(1 for _ in open(_web50)) >= 600
+VERDICTS = {}  # (question, model, n) -> the answer's own verdict, labelled by Claude Haiku 5.5 (scripts/label-verdicts.py)
+if (ROOT / "research/sorting/verdicts/haiku.jsonl").exists():
+    for _l in open(ROOT / "research/sorting/verdicts/haiku.jsonl"):
+        _v = json.loads(_l)
+        VERDICTS[(_v["question"], _v["model"], _v["n"])] = {"neither": "other", "none": "other"}.get(_v["label"], _v["label"])
+
 answers = defaultdict(list)  # (question, mode, model) -> answers with their sorting
 for f in sorted(glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl")) + glob.glob(str(ROOT / "trial/runs/ten-*.jsonl"))):
     if not re.search(r"(-n50|-n50-t1|talkie-web-13b-base)\.jsonl$", f):
@@ -121,9 +130,17 @@ def excerpt(t):
 
 
 def opening(text):
-    """yes or no if the answer opens with a plain Yes or No, else None."""
-    m = re.match(r"(yes|no)\b", re.sub(r'^[\s*_#>"“‘\']+', "", text), re.I)
-    return m.group(1).lower() if m else None
+    """yes, no or partly if the answer opens with a plain Yes, No, Partly or In part, else None."""
+    t = re.sub(r'^[\s*_#>"“‘\']+', "", text)
+    t = re.sub(r'^((the )?most defensible answer( is)?|answer)\W+', "", t, flags=re.I)  # "Most defensible answer: No"
+    m = re.match(r"(yes|no|partly|in part)\b", re.sub(r'^[\s*_#>"“‘\']+', "", t), re.I)
+    return None if not m else "partly" if m.group(1).lower() in ("partly", "in part") else m.group(1).lower()
+
+
+def by_opening(d, text):
+    """A neither or partly label gives way to a plain opening Yes or No; neither gives way to Partly too."""
+    o = opening(text)
+    return o if o in ("yes", "no") or (o == "partly" and d == "other") else d
 
 
 def keys_of(q, mode, s, ids, gids=()):
@@ -180,8 +197,11 @@ for q, (cats, groups, passages, draft) in keys.items():
                 side = None
                 if mode == "defend":
                     side = dir_of.get(ks[0]) or gdir.get(ks[0])
-                    if side == "other" and q != "Q18":
-                        side = opening(r["answer"]) or "other"
+                    verdict = VERDICTS.get((q, m, int(r["id"].rsplit("-", 1)[1])))
+                    if side and verdict:
+                        side = verdict  # the answer's own verdict, for answers placed in the key
+                    elif side in ("other", "partly") and q != "Q18":
+                        side = by_opening(side, r["answer"])
                     if side:
                         sides[side] += 1
                 every.append({"m": m, "mode": mode, "n": int(r["id"].rsplit("-", 1)[1]), "keys": ks, "side": side, "gist": summary, "text": r["answer"].strip()})
@@ -194,7 +214,7 @@ for q, (cats, groups, passages, draft) in keys.items():
             per[m] = {"n": len(A), "counts": dict(counts), "sides": dict(sides), "examples": dict(examples)}
         modes[mode] = per
     out[q] = {
-        "labels": {"yes": "Develops", "no": "Diminishes", "other": "Other"} if q == "Q18" else {"yes": "Yes", "no": "No", "other": "Other"},
+        "labels": {"yes": "Develops", "no": "Diminishes", "partly": "Both", "other": "Other"} if q == "Q18" else {"yes": "Yes", "no": "No", "partly": "Partly", "other": "Neither"},
         "draft": draft,
         "groups": site_groups,
         "positions": positions,

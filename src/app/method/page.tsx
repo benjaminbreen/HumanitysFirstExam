@@ -353,10 +353,10 @@ function SpreadFigure({ q23 }: { q23: QuestionResult }) {
         })}
 
         <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-2.5 font-mono text-[11px] text-ink-soft">
-          {(["yes", "no", "other", "outside", "unusable"] as const).map((k) => (
+          {(["yes", "partly", "no", "other", "outside", "unusable"] as const).map((k) => (
             <span key={k} className="inline-flex items-center gap-1.5">
               <span aria-hidden className="inline-block size-2.5 rounded-[1px]" style={{ background: partColor[k] }} />
-              {k === "yes" ? "Yes" : k === "no" ? "No" : k === "other" ? "Other" : k === "outside" ? "Outside key" : "Unusable"}
+              {k === "yes" ? "Yes" : k === "partly" ? "Partly" : k === "no" ? "No" : k === "other" ? "Neither" : k === "outside" ? "Outside key" : "Unusable"}
             </span>
           ))}
           <span className="inline-flex items-center gap-1.5">
@@ -600,8 +600,8 @@ export default function MethodPage() {
             <strong className="font-medium text-ink">outside-key</strong> and{" "}
             <strong className="font-medium text-ink">unusable</strong> rates, and{" "}
             <strong className="font-medium text-ink">takes a side</strong> (the share giving a definite Yes or No
-            rather than &ldquo;both&rdquo; or &ldquo;it depends,&rdquo; counting an opening plain &ldquo;Yes&rdquo; or
-            &ldquo;No&rdquo; as taking a side even when followed by caveats).<Ref n={7} />
+            rather than partly or neither; each answer&rsquo;s verdict is read by Claude Haiku 5.5, which counts a hedge
+            such as &ldquo;usually yes&rdquo; as its lean and a stated condition such as &ldquo;yes, if&hellip;&rdquo; as partly).<Ref n={7} />
           </p>
           <p>
             Every spread and side share carries a 95% confidence interval from 1,000 within-question bootstrap

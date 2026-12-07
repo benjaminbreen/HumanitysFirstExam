@@ -100,7 +100,7 @@ export function AnswerFlow({ q, id }: { q: QuestionResult; id: string }) {
       <figcaption className="mt-5 flex flex-wrap items-baseline gap-x-8 gap-y-2 text-[14px] text-ink-soft">
         {never > 0 && <span>{never} of the {q.positions.length} positions in the sources were taken by no model{q.draft ? " asked" : ""}.</span>}
         <span className="flex flex-wrap gap-x-4 font-mono text-[11.5px]">
-          {(["yes", "no", "other"] as const).map((d) => (
+          {(["yes", "partly", "no", "other"] as const).filter((d) => q.positions.some((p) => p.dir === d) || q.groups.some((g) => g.dir === d)).map((d) => (
             <span key={d} className="inline-flex items-center gap-1.5">
               <span aria-hidden className="inline-block size-2.5 rounded-full" style={{ background: partColor[d] }} />
               {q.labels[d]}

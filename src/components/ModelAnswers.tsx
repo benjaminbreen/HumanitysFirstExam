@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AnswerFlow } from "@/components/AnswerFlow";
-import { Pie, pieLabel } from "@/components/Pie";
+import { Pie, pieSummary } from "@/components/Pie";
 import {
   clusterer,
   partColor,
@@ -202,7 +202,7 @@ export function ModelAnswers({ q, mode, href, all }: { q: QuestionResult; mode: 
             const used = q.positions.filter((p) => res[m.id]?.counts[p.id]).length;
             return (
               <span key={m.id} className="flex flex-col items-center gap-1.5">
-                {mode === "defend" && <Pie parts={s.parts} n={s.n} r={18} label={pieLabel(m.name, s)} />}
+                {mode === "defend" && <Pie parts={s.parts} n={s.n} r={18} name={m.name} summary={pieSummary(s)} />}
                 <span className="num font-mono text-[10.5px] whitespace-nowrap text-ink-faint">
                   <b className="font-medium text-ink">{used}</b> of {q.positions.length}
                 </span>
@@ -211,7 +211,7 @@ export function ModelAnswers({ q, mode, href, all }: { q: QuestionResult; mode: 
           })}
         </div>
 
-        {(["yes", "no", "other"] as Dir[]).map((d) => {
+        {(["yes", "partly", "no", "other"] as Dir[]).map((d) => {
           const ps = q.positions.filter((p) => p.dir === d);
           if (!ps.length) return null;
           return (
@@ -293,7 +293,7 @@ export function ModelAnswers({ q, mode, href, all }: { q: QuestionResult; mode: 
 
       <p className="mt-6 max-w-[44rem] text-[13px] leading-relaxed text-ink-soft">
         Positions are the distinct answers, each with its reason, found in writing of 1600&ndash;1950. The short names are ours; open a row for the full claim and its source.
-        The pies count an answer that opens with a plain yes or no as that answer, even when its reason matches a position listed under {q.labels.other}.
+        The pie colours give each answer&rsquo;s own verdict, read by an AI model (Claude Haiku 5.5). The rows below sort answers by the position their reason matches, so a row can hold answers with different verdicts.
       </p>
     </div>
   );

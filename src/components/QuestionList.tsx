@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Pie, PieLegend, pieLabel } from "@/components/Pie";
+import { Pie, PieLegend, pieSummary } from "@/components/Pie";
 import { Chevron, summaryClass } from "@/components/Row";
 import { Sides } from "@/components/Sides";
 import { heldBackForQuestion, questionStats, questionsForTheme, sidesForQuestion, type Theme } from "@/lib/data";
@@ -24,7 +24,7 @@ function Sources({ id, r }: { id: string; r?: QuestionResult }) {
       <span className={cls}>
         <b className="font-medium text-ink">{r.positions.length} positions</b>
         <br />
-        {c("yes")} {r.labels.yes.toLowerCase()} · {c("no")} {r.labels.no.toLowerCase()} · {c("other")} other
+        {(["yes", "partly", "no", "other"] as const).filter((d) => d === "yes" || d === "no" || c(d)).map((d) => `${c(d)} ${r.labels[d].toLowerCase()}`).join(" · ")}
       </span>
     );
   }
@@ -48,7 +48,7 @@ function PieCell({ r, m, small = false }: { r: QuestionResult; m: (typeof result
   if (!s.n) return <span title={`${m.name}: not asked yet`} className="font-mono text-[11px] text-ink-faint">{small ? "" : "–"}</span>;
   return (
     <span className="flex flex-col items-center gap-1">
-      <Pie parts={s.parts} n={s.n} r={small ? 9 : 15} label={pieLabel(m.name, s)} />
+      <Pie parts={s.parts} n={s.n} r={small ? 9 : 15} name={m.name} summary={pieSummary(s)} />
       <span className="num font-mono text-[10.5px] whitespace-nowrap text-ink-faint">
         {small ? ABBR[m.id] : <><b className="font-medium text-ink">{s.used}</b> of {s.of}</>}
       </span>
