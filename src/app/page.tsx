@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FaceToggle } from "@/components/FaceToggle";
 import { QuestionList } from "@/components/QuestionList";
-import { PassageGrid } from "@/components/PassageGrid";
+import { PassageGrid, isGridOrder } from "@/components/PassageGrid";
 import { ThemeCards, ThemeControls, type View } from "@/components/ThemeIndex";
 import { isThemeSort, questions, themeSorts, themes } from "@/lib/data";
 import { resultQuestionIds } from "@/lib/results";
@@ -12,6 +12,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   const params = await searchParams;
   const view: View = params.view === "cards" ? "cards" : "list";
   const sort = view === "cards" && isThemeSort(params.sort) ? params.sort : "order";
+  const grid = isGridOrder(params.grid) ? params.grid : "coverage";
   const sorted = [...themes].sort(themeSorts[sort].compare);
 
   return (
@@ -49,7 +50,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </p>
         </div>
         <div className="mb-16 lg:mb-0">
-          <PassageGrid />
+          <PassageGrid order={grid} view={view} sort={sort} />
         </div>
       </div>
 
@@ -65,7 +66,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           <p className="mb-8 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
             Each pie shows how one model&rsquo;s answers divide when it is asked for its own view. The
             number under it is how many of the positions in the sources the model took. This is a
-            pilot: {resultQuestionIds.length} of {questions.length} questions have been asked, ten of them not yet of Talkie web base, and the
+            pilot: {resultQuestionIds.length} of {questions.length} questions have been asked, ten of them not yet of Talkie web base or Qwen3.5 9B base, and the
             answers were sorted by an AI model, with 47 checked by hand.
           </p>
           <QuestionList themes={sorted} />

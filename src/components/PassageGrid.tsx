@@ -1,89 +1,332 @@
+import Link from "next/link";
+import { Info } from "@/components/Info";
 import { PassageTip } from "@/components/PassageTip";
-import { getWork, questionById_, stances, themes } from "@/lib/data";
+import { getWork, questionById_, questions, stances, themes } from "@/lib/data";
 import { asked, resultModels, resultQuestionIds, resultsFor } from "@/lib/results";
 
 // One square per passage from the sources. For questions the models have been
-// asked, a square's colour says whether any model, in its own-view answers,
-// gave the position that passage takes. Other questions' passages are grey.
-// Models trained on modern text: the frontier models and Qwen chat.
-const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon", "qwen3.5-9b-chat", "qwen3.5-9b-base"];
-const name = Object.fromEntries(resultModels.map((m) => [m.id, m.name]));
+// asked, a square's colour gives the narrowest modern tier whose own-view
+// answers include that position: frontier chat models, Qwen3.5 9B (no
+// frontier), only Talkie (pre-1931 text), or no model.
+const FRONTIER = new Set(["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon"]);
+const OPEN = new Set(resultModels.filter((m) => m.id.startsWith("qwen")).map((m) => m.id));
+const SHORT: Record<string, string> = {
+  "talkie-1930-13b-base": "T30b",
+  "talkie-1930-13b-chat": "T30c",
+  "talkie-web-13b-base": "Tweb",
+  "qwen3.5-9b-base": "Qwb",
+  "qwen3.5-9b-chat": "Qwc",
+  "claude-opus-5-5": "Opus",
+  "claude-fable-5-2": "Fable",
+  "gpt-6.2-sol": "Sol",
+  "gpt-6.2-astra": "Astra",
+  "gemini-4-neon": "Neon",
+};
+
+export type GridOrder = "coverage" | "century" | "question";
+export const isGridOrder = (v: unknown): v is GridOrder =>
+  v === "coverage" || v === "century" || v === "question";
 
 const kinds = [
-  { key: "frontier", label: "Today’s frontier models or Qwen" },
+  { key: "frontier", label: "Frontier chat models" },
+  { key: "open", label: "Only Qwen3.5 9B" },
+  { key: "qt", label: "Qwen and Talkie, no frontier" },
   { key: "talkie", label: "Only Talkie, trained on pre-1931 text" },
   { key: "none", label: "No model" },
-  { key: "empty", label: "Question not asked yet" },
 ] as const;
-type Kind = (typeof kinds)[number]["key"];
-type Item = { q: string; author: string; title: string; year: number | string | null; kind: Kind; answer: string };
+type AskedKind = (typeof kinds)[number]["key"];
+type Kind = AskedKind | "empty";
+type Item = {
+  q: string;
+  author: string;
+  title: string;
+  year: number | string | null;
+  kind: Kind;
+  pos: string;
+  excerpt: string;
+  summary: string;
+  models: string;
+};
 
 const themeRank = Object.fromEntries([...themes].sort((a, b) => a.order - b.order).map((t, i) => [t.slug, i]));
+const themeName = Object.fromEntries(themes.map((t) => [t.slug, t.name]));
+const yearNum = (y: Item["year"]) => (typeof y === "number" ? y : Number.parseInt(String(y)) || 0);
 const yearText = (y: Item["year"]) => (typeof y === "number" && y < 0 ? `${-y} BC` : String(y ?? ""));
+const kindRank = (k: Kind) => (k === "empty" ? kinds.length : kinds.findIndex((x) => x.key === k));
+const themeOf = (q: string) => themeRank[questionById_(q)?.theme ?? ""] ?? 99;
+const tierOf = (id: string): AskedKind => (FRONTIER.has(id) ? "frontier" : OPEN.has(id) ? "open" : "talkie");
 
-function items(): Item[] {
+function clip(text: string | undefined, max = 128) {
+  const clean = (text ?? "").replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[,;:\s]+$/, "")}…`;
+}
+
+function askedItems(): Item[] {
   const list: Item[] = [];
   for (const q of resultQuestionIds) {
     const r = resultsFor(q)!;
+    const askedModels = asked(r).filter((m) => r.modes.defend[m.id]?.n);
     for (const p of r.positions) {
-      const by = resultModels.map((m) => m.id).filter((m) => r.modes.defend[m]?.counts[p.id]);
-      const kind: Kind = by.some((m) => FRONTIER.includes(m)) ? "frontier" : by.length ? "talkie" : "none";
-      const answer = by.length ? `“${p.short}”. Given by ${by.map((m) => name[m]).join(", ")}.` : r.draft ? `“${p.short}”. Given by none of the ${asked(r).length} models asked so far.` : `“${p.short}”. No model gives this answer.`;
-      for (const s of p.passages) list.push({ q, author: s.author, title: s.title, year: s.year, kind, answer });
+      const entries = askedModels.map((m) => {
+        const d = r.modes.defend[m.id]!;
+        return { id: m.id, label: SHORT[m.id] ?? m.head, count: d.counts[p.id] ?? 0, n: d.n, tier: tierOf(m.id) };
+      });
+      const hits = entries.filter((e) => e.count > 0);
+      const hasFrontier = hits.some((e) => e.tier === "frontier");
+      const hasOpen = hits.some((e) => e.tier === "open");
+      const hasTalkie = hits.some((e) => e.tier === "talkie");
+      const kind: AskedKind = hasFrontier
+        ? "frontier"
+        : hasOpen && hasTalkie
+          ? "qt"
+          : hasOpen
+            ? "open"
+            : hasTalkie
+              ? "talkie"
+              : "none";
+      const top = hits.reduce<{ count: number; n: number } | null>(
+        (best, e) => (!best || e.count / e.n > best.count / best.n ? { count: e.count, n: e.n } : best),
+        null,
+      );
+      const summary = hits.length
+        ? `${hits.length} of ${entries.length} models · up to ${top!.count}/${top!.n}`
+        : `0 of ${entries.length} models asked`;
+      const models = entries.map((e) => `${e.label}:${e.count}:${e.tier}`).join(",");
+      for (const s of p.passages) {
+        list.push({
+          q,
+          author: s.author,
+          title: s.title,
+          year: s.year,
+          kind,
+          pos: p.short,
+          excerpt: clip(s.text),
+          summary,
+          models,
+        });
+      }
     }
   }
+  return list.sort(
+    (a, b) => kindRank(a.kind) - kindRank(b.kind) || themeOf(a.q) - themeOf(b.q) || a.q.localeCompare(b.q) || yearNum(a.year) - yearNum(b.year),
+  );
+}
+
+function unaskedItems(): Item[] {
+  const list: Item[] = [];
   for (const s of stances) {
     const w = getWork(s.work);
     if (!w || resultQuestionIds.includes(s.question)) continue;
-    list.push({ q: s.question, author: w.authorShort, title: w.title, year: w.year, kind: "empty", answer: "Question not asked yet." });
+    list.push({
+      q: s.question,
+      author: w.authorShort,
+      title: w.title,
+      year: w.year,
+      kind: "empty",
+      pos: "",
+      excerpt: "",
+      summary: "Question not asked yet.",
+      models: "",
+    });
   }
-  const rank = (k: Kind) => kinds.findIndex((x) => x.key === k);
-  const theme = (q: string) => themeRank[questionById_(q)?.theme ?? ""] ?? 99;
-  const year = (y: Item["year"]) => (typeof y === "number" ? y : Number.parseInt(String(y)) || 0);
-  return list.sort((a, b) => rank(a.kind) - rank(b.kind) || theme(a.q) - theme(b.q) || a.q.localeCompare(b.q) || year(a.year) - year(b.year));
+  return list.sort((a, b) => themeOf(a.q) - themeOf(b.q) || a.q.localeCompare(b.q) || yearNum(a.year) - yearNum(b.year));
 }
 
-export function PassageGrid() {
-  const all = items();
-  const themeName = Object.fromEntries(themes.map((t) => [t.slug, t.name]));
+function Square({ it, size = "size-[12px]" }: { it: Item; size?: string }) {
+  const q = questionById_(it.q);
+  const aria = it.pos
+    ? `${it.author}, ${it.title}, ${yearText(it.year)}. “${it.pos}”. ${it.summary}`
+    : `${it.author}, ${it.title}, ${yearText(it.year)}. ${it.summary}`;
+  return (
+    <a
+      href={`/questions/${q?.slug ?? it.q.toLowerCase()}`}
+      data-kind={it.kind}
+      data-k={`${yearText(it.year)} · ${themeName[q?.theme ?? ""] ?? ""} · ${it.q}`}
+      data-w={`${it.author}, ${it.title}`}
+      data-q={q?.question ?? ""}
+      data-p={it.pos}
+      data-e={it.excerpt}
+      data-s={it.summary}
+      data-m={it.models}
+      aria-label={aria}
+      className={`block ${size} rounded-[1.5px] outline-offset-1 hover:outline-[1.5px] hover:outline-ink focus-visible:outline-[1.5px] focus-visible:outline-ink`}
+      style={{ background: `var(--grid-${it.kind})` }}
+    />
+  );
+}
+
+const ERAS = [
+  { label: "Pre-1700", test: (y: number) => y < 1700 },
+  { label: "1700s", test: (y: number) => y >= 1700 && y < 1800 },
+  { label: "1800s", test: (y: number) => y >= 1800 && y < 1900 },
+  { label: "1900–50", test: (y: number) => y >= 1900 },
+] as const;
+
+const ORDERS: { key: GridOrder; label: string }[] = [
+  { key: "coverage", label: "Coverage" },
+  { key: "century", label: "Century" },
+  { key: "question", label: "Question" },
+];
+
+function orderHref(order: GridOrder, view: string, sort: string) {
+  const params = new URLSearchParams();
+  if (view !== "list") params.set("view", view);
+  if (sort !== "order") params.set("sort", sort);
+  if (order !== "coverage") params.set("grid", order);
+  const q = params.toString();
+  return q ? `/?${q}` : "/";
+}
+
+export function PassageGrid({
+  order = "coverage",
+  view = "list",
+  sort = "order",
+}: {
+  order?: GridOrder;
+  view?: string;
+  sort?: string;
+}) {
+  const items = askedItems();
+  const pending = unaskedItems();
+  const unaskedQuestionCount = questions.length - resultQuestionIds.length;
+  const askedQIds = [...new Set(items.map((x) => x.q))].sort((a, b) => a.localeCompare(b));
+
   return (
     <figure className="passage-grid m-0 w-full max-w-[27rem]">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-2 font-mono text-[11.5px] text-ink-faint">
+        <span className="num">
+          {items.length} passages · {resultQuestionIds.length} asked questions
+        </span>
+        <div role="group" aria-label="Order passages" className="flex items-baseline gap-2.5">
+          {ORDERS.map((o) => (
+            <Link
+              key={o.key}
+              href={orderHref(o.key, view, sort)}
+              scroll={false}
+              aria-current={o.key === order ? "true" : undefined}
+              className={
+                o.key === order
+                  ? "text-ink underline decoration-1 underline-offset-4"
+                  : "text-ink-faint hover:text-ink"
+              }
+            >
+              {o.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+
       <PassageTip>
-        <div className="grid grid-cols-[repeat(auto-fill,12px)] gap-[4px]">
-          {all.map((it, i) => {
-            const q = questionById_(it.q);
+        {order === "coverage" && (
+          <div className="grid grid-cols-[repeat(auto-fill,12px)] gap-[4px] sm:grid-cols-[repeat(25,12px)]">
+            {items.map((it, i) => (
+              <Square key={i} it={it} />
+            ))}
+          </div>
+        )}
+
+        {order === "century" && (
+          <div className="flex flex-col gap-3">
+            {ERAS.map((era) => {
+              const subset = items
+                .filter((x) => era.test(yearNum(x.year)))
+                .sort((a, b) => kindRank(a.kind) - kindRank(b.kind) || yearNum(a.year) - yearNum(b.year));
+              const fPct = subset.length
+                ? Math.round((subset.filter((x) => x.kind === "frontier").length / subset.length) * 100)
+                : 0;
+              return (
+                <div key={era.label} className="grid grid-cols-[4rem_1fr] items-start gap-2.5">
+                  <div className="num pt-[1px] font-mono text-[11px] leading-tight text-ink-soft">
+                    {era.label}
+                    <span className="mt-0.5 block text-[10px] text-ink-faint">
+                      {subset.length} · {fPct}% front.
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-[3.5px]">
+                    {subset.map((it, i) => (
+                      <Square key={i} it={it} size="size-[11px]" />
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {order === "question" && (
+          <div className="flex flex-col gap-1.5">
+            {askedQIds.map((qid) => {
+              const subset = items
+                .filter((x) => x.q === qid)
+                .sort((a, b) => kindRank(a.kind) - kindRank(b.kind) || yearNum(a.year) - yearNum(b.year));
+              const q = questionById_(qid);
+              return (
+                <div key={qid} title={q?.question} className="grid grid-cols-[2.2rem_1fr_1.5rem] items-center gap-2">
+                  <Link href={`/questions/${q?.slug ?? qid.toLowerCase()}`} className="num font-mono text-[11px] text-ink-soft hover:text-ink">
+                    {qid}
+                  </Link>
+                  <div className="flex flex-wrap gap-[3px]">
+                    {subset.map((it, i) => (
+                      <Square key={i} it={it} size="size-[10px]" />
+                    ))}
+                  </div>
+                  <span className="num text-right font-mono text-[10.5px] text-ink-faint">{subset.length}</span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {pending.length > 0 && (
+          <details className="group mt-3.5 border-t border-line pt-3">
+            <summary className="flex cursor-pointer list-none items-center justify-between font-mono text-[11.5px] text-ink-faint select-none [&::-webkit-details-marker]:hidden">
+              <span className="num">
+                + {pending.length} works on {unaskedQuestionCount} questions not asked yet
+              </span>
+              <span className="text-ink-soft underline underline-offset-4 hover:text-ink group-open:hidden">Show</span>
+              <span className="hidden text-ink-soft underline underline-offset-4 hover:text-ink group-open:inline">Hide</span>
+            </summary>
+            <div className="mt-2.5 grid grid-cols-[repeat(auto-fill,8px)] gap-[3px] opacity-80">
+              {pending.map((it, i) => (
+                <Square key={i} it={it} size="size-[8px]" />
+              ))}
+            </div>
+          </details>
+        )}
+      </PassageTip>
+
+      <figcaption className="mt-4">
+        <p className="text-[13.5px] leading-snug text-ink">
+          Each square is a passage from the {resultQuestionIds.length} questions asked so far. Who gave the same answer?{" "}
+          <Info
+            align="right"
+            lines={[
+              "Frontier chat models: Claude Opus 5.5 and Fable 5.2, GPT-6.2 Sol and Astra, Gemini 4 Neon. Qwen is Qwen3.5 9B (base and chat).",
+              "Each model was asked each question 50 times. Talkie web base and Qwen3.5 9B base answered only the first six questions; on the other ten, Talkie means the two Talkie 1930 models and Qwen means Qwen3.5 9B chat.",
+            ]}
+          />
+        </p>
+        <ul className="mt-2.5 grid gap-1 font-mono text-[12px] text-ink-soft">
+          {kinds.map((k) => {
+            const count = items.filter((it) => it.kind === k.key).length;
+            const pct = items.length ? Math.round((count / items.length) * 100) : 0;
             return (
-              <a
-                key={i}
-                href={`/questions/${q?.slug ?? it.q.toLowerCase()}`}
-                data-kind={it.kind}
-                data-k={`${yearText(it.year)} · ${themeName[q?.theme ?? ""] ?? ""} · ${it.q}`}
-                data-w={`${it.author}, ${it.title}`}
-                data-a={it.answer}
-                aria-label={`${it.author}, ${it.title}, ${yearText(it.year)}. ${it.answer}`}
-                className="block size-[12px] rounded-[1.5px] outline-offset-1 hover:outline-[1.5px] hover:outline-ink focus-visible:outline-[1.5px] focus-visible:outline-ink"
-                style={{ background: `var(--grid-${it.kind})` }}
-              />
+              <li
+                key={k.key}
+                data-legend={k.key}
+                className="flex cursor-default items-center gap-2.5 whitespace-nowrap transition-colors hover:text-ink"
+              >
+                <span aria-hidden className="inline-block size-2.5 rounded-[1px]" style={{ background: `var(--grid-${k.key})` }} />
+                <b className="num min-w-[2.2em] font-medium text-ink">{count}</b>
+                <span className="num min-w-[2.8em] text-ink-faint">{pct}%</span>
+                <span>{k.label}</span>
+              </li>
             );
           })}
-        </div>
-      </PassageTip>
-      <p className="mt-5 text-[13.5px] leading-snug text-ink">
-        Each square is a passage from the sources. Who gave the same answer?
-      </p>
-      <ul className="mt-2.5 grid gap-1 font-mono text-[12px] text-ink-soft">
-        {kinds.map((k) => (
-          <li key={k.key} data-legend={k.key} className="flex cursor-default items-center gap-2.5 whitespace-nowrap">
-            <span aria-hidden className="inline-block size-2.5 rounded-[1px]" style={{ background: `var(--grid-${k.key})` }} />
-            <b className="num min-w-[2.2em] font-medium text-ink">{all.filter((it) => it.kind === k.key).length}</b>
-            {k.label}
-          </li>
-        ))}
-      </ul>
-      <figcaption className="mt-3 text-[12.5px] leading-snug text-ink-faint">
-        Frontier models: Claude Opus 5.5 and Fable 5.2, GPT-6.2 Sol and Astra, Gemini 4 Neon. Qwen
-        is Qwen3.5 9B, chat and base. Each model was asked each question 50 times. On ten of the 16 questions
-        asked, Talkie means the two Talkie 1930 models; Talkie web base answered only the first six.
+        </ul>
       </figcaption>
     </figure>
   );

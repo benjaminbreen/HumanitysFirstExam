@@ -26,9 +26,14 @@ function targets(q: QuestionResult): Target[] {
 
 const SHORT: Record<string, string> = {
   "talkie-1930-13b-base": "T1930 base", "talkie-1930-13b-chat": "T1930 chat", "talkie-web-13b-base": "Tweb base",
-  "claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra",
+  "qwen3.5-9b-base": "Qwen base", "qwen3.5-9b-chat": "Qwen chat",
+  "claude-opus-5-5": "Opus 5.5", "claude-fable-5-2": "Fable 5.2", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra", "gemini-4-neon": "Neon",
 };
-const LONG: Record<string, string> = { ...SHORT, "talkie-1930-13b-base": "Talkie 1930 base", "talkie-1930-13b-chat": "Talkie 1930 chat", "talkie-web-13b-base": "Talkie web base" };
+const LONG: Record<string, string> = {
+  ...SHORT,
+  "talkie-1930-13b-base": "Talkie 1930 base", "talkie-1930-13b-chat": "Talkie 1930 chat", "talkie-web-13b-base": "Talkie web base",
+  "qwen3.5-9b-base": "Qwen3.5 9B base", "qwen3.5-9b-chat": "Qwen3.5 9B chat", "gemini-4-neon": "Gemini 4 Neon",
+};
 
 function Figure({ q, id, wide }: { q: QuestionResult; id: string; wide: boolean }) {
   const T = targets(q);
