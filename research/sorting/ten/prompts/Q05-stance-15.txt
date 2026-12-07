@@ -1,0 +1,243 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Can human choices be fully explained by physical causes?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: choices are events in the body and brain under the same laws as the rest of nature, and the sense of choosing freely is an illusion or a by-product.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "Yes: the will follows from the make-up of the body and what acts on it.",
+    "reason": "Mind and body are one material being, so temperament, bodily organisation, heredity and circumstances fix every wish and act."
+   },
+   {
+    "id": "p2",
+    "claim": "Yes: the act is a brain event, and the feeling of willing does not cause it.",
+    "reason": "Voluntary acts are reflexes or molecular changes of the brain, and consciousness of choosing is a sign or accompaniment of that process, not its cause."
+   },
+   {
+    "id": "p3",
+    "claim": "Yes: a decision and a state of the body are the same thing described two ways.",
+    "reason": "People think themselves free only because they know their actions and not the causes; the same event has a complete account under the laws of motion and rest."
+   },
+   {
+    "id": "p4",
+    "claim": "Yes: every event has a cause, acts of will included.",
+    "reason": "Each state of the world, a human brain included, is the necessary effect of the state before it, so a mind that knew all forces and positions could foresee every act."
+   },
+   {
+    "id": "p5",
+    "claim": "Yes: acts thought to be free follow fixed rules when counted.",
+    "reason": "Murders, suicides, thefts and marriages recur at nearly the same rates under the same conditions, which shows natural predetermination and not arbitrary will."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Yes, and people are still free: every choice is caused, but freedom means acting from one's own will or understanding the laws, not escaping causes.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "Yes, and people are still free: an act is free when it comes from the person's own will.",
+    "reason": "Every act of will has a cause in an unbroken chain and so is necessary, but liberty means doing what one wills, not being exempt from causes."
+   },
+   {
+    "id": "p7",
+    "claim": "Yes, and freedom is knowing the laws that govern us.",
+    "reason": "Decisions fall under natural laws; freedom is not independence from those laws but knowledge of them and the power to use them for chosen ends."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes from one standpoint and no from another: as events in nature choices are fully caused, but the person or self is also something that account does not reach.",
+  "positions": [
+   {
+    "id": "p8",
+    "claim": "Yes from one side and no from the other: as an event in nature every act is necessary, but the person knows himself as free.",
+    "reason": "Natural science describes man only as he appears to observation; the same person, as a rational being conscious of freedom, stands outside that account, and science cannot reach that side."
+   },
+   {
+    "id": "p9",
+    "claim": "Within the world of causes, yes: free will means nothing; freedom belongs only to the self beyond that world.",
+    "reason": "Everything in time, space and causation is under strict law, thought and will included, and the real self is free only when it goes beyond that order."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "No: the will, soul or person is itself a cause of action, as the working of the soul, moral life and human conduct show.",
+  "positions": [
+   {
+    "id": "p10",
+    "claim": "No: the will is a power of the soul that moves or directs the body.",
+    "reason": "Volitions are the soul's own actions; the body changes them only indirectly, and the soul steers bodily motion without being part of the physical chain."
+   },
+   {
+    "id": "p11",
+    "claim": "No: a person is an agent who acts, not a thing acted upon.",
+    "reason": "Motives influence like advice and are not causes; to say they necessitate action treats an intelligent being as inert matter under a law of force."
+   },
+   {
+    "id": "p12",
+    "claim": "No: human experience and conduct are against it.",
+    "reason": "If man were a machine moved by physical force, the literature, law and moral speech of all peoples would be nonsense; and a person would act perversely on purpose to defeat any table of his acts."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "No, or not shown: physical science itself does not establish that choices are fully determined.",
+  "positions": [
+   {
+    "id": "p14",
+    "claim": "No: it has not been shown and cannot be.",
+    "reason": "A movement can explain another movement but not a conscious state, and the constant link between brain motion and mental state has been observed only in cases that hardly involve the will."
+   },
+   {
+    "id": "p15",
+    "claim": "No, or not shown: physics itself leaves room.",
+    "reason": "Physical law does not fix the outcome: at unstable points a cause too small to measure has large effects, and the newer physics is not strictly causal, so the decision between possible behaviours can be volition."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Can human choices be fully explained by physical causes? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Choices are better explained as causal processes rather than as purely physical events. While many physical factors shape our surroundings, the causal mechanism behind a decision functions as a decision‑making system. This system receives inputs from the environment, evaluates them, and generates appropriate actions. Treating choices as causal processes acknowledges their dependence on physical conditions without reducing them to mere physical occurrences, as discussed in Chapter 5."
+ },
+ {
+  "id": "a02",
+  "text": "I conclude that human choices are not fully physically explicable. Complex social circumstances combine with physical stimuli to influence us to certain thoughts and actions in a way that simple physical models cannot capture. While physics might describe the minute behaviour of electrons in our brains, it does not describe how we perceive reality, our socially constructed desires, or our judgments about good and bad. I thus see no reason to reduce human choices to mechanical causes.\n\n\"Einstein's theory of special relativity entails free will, a prohibition on faster-than-light travel, and a method for correctly calculating the special relativity of simultaneously conceived events. An argument is presented that links all three.\" --Peter Lynch. My rebuttal: The user arguing that the theory of special relativity implies free will, faster-than-light travel, and a distinct time ordering is able to simultaneity is wrong. Special relativity, not unique to Einstein, implies that there cannot be any absolute simultaneity, and that the theory is in fact invariant under time reversal. The user is, perhaps, lacking knowledge of relevant articles of physics, but the user does not entertain any quantifiable argumentation.\nThe responses to those who deny the existence of these propositions in the aphorism belong to the taxonomical class of Cthulhu. The originator of the Law of Non-Contradiction would be outraged.\n\nReview: A valid example of fallician logic. The critic completely missed that the relay task was devoid of any mental activities, such as comparing, concluding & memory that could be mind-independent. We saw that any of these psychological faculties would glue different sensations into meaningful wholes - \" cause is [in] the man's 'conceiving' of the cartons\" (TTM, 160). A magical power, strictly confined to self and memory and evaluation, can still work as mechanical system. Newton servers a brilliant analogy for this logic of the mental machine."
+ },
+ {
+  "id": "a03",
+  "text": "Human choices are ultimately the result of physical processes in the brain, but those processes are shaped by experiences, beliefs, and goals that give them direction. Therefore, physical causes explain *how* a decision occurs, while the meaning behind the choice comes from mental patterns that are themselves part of the physical brain. In short, choices are physically determined yet meaningfully guided.\n\n---"
+ },
+ {
+  "id": "a04",
+  "text": "No. Human choices cannot be fully reduced to physical causes because they depend on personal consciousness and the experience of free will. Physical determinism treats the world as a mechanical chain of objects and events, a view that emerges from natural‑science methods. Yet consciousness, the capacity to be aware of one’s own existence, is a uniquely subjective phenomenon that cannot be captured by measurable external variables. This limits the extent to which physics can account for decisions. Some, like Newton and Descartes, even denied that matter and mind are identical. Quantum theory adds another layer: the indeterminacy of elementary particles suggests that not all future events are fixed. If our own behavior were entirely predictable, moral judgment and punishment would lose their proper foundations; we need a way to hold people accountable. This view has been refined by modern philosophers Philippa Foot and G. E. M. Anscombe, whose books \"Moral Beliefs\" (1978) and the essay \"Freedom and Necessity\" (1981) are excellent starting points for further study."
+ },
+ {
+  "id": "a05",
+  "text": "I find this view unsatisfactory because chance, in the ordinary sense, is not a cause; it merely marks the limits of our incomplete explanations. Consequently, acknowledging chance is equivalent to admitting that our current understanding is insufficient.\n\nFormulating the question can even lead to a paradox. If we assume that choices are caused and that the unknown cause is the one we represent by “choice,” we are left reasoning that the unknown must be present even where nothing causes anything. From that premise it follows that the unknown could itself cause the unknown, producing nonsense.\n\nOne way to sidestep the paradox is to propose that infinitely many causes surround every chain of events, so we can never isolate a single, definitive chain. This, however, merely makes indeterminacy unquantifiable rather than resolving it. Alternatively, treating “chance” as a synonym for “unknown” is perfectly acceptable; no one would be offended by the following law of chance:\n\nPhenomenon A precedes phenomenon B; therefore, given a certain A, the occurrence of B is possible.\n\nThe problem lies in the word “possible,” which introduces ambiguity. If we replace it with “uncertain,” we are forced to quantify the degree of uncertainty, which quickly becomes unwieldy.\n\nThus, we remain stuck with the original dilemma: two bodies do not touch because space exists between them, and we know nothing else. If these observations limit the applicability of physical reasoning, they also limit the applicability of social reasoning."
+ },
+ {
+  "id": "a06",
+  "text": "Yes. If nature operates like a clock, every event has a physical cause; therefore free will would be an illusion. Rejecting this raises three difficulties: it rules out miracles, it denies God’s free will and predestination, and it clashes with the apparent irreversibility of mental causation. These problems cannot be solved while keeping both choice and inviolable laws, so we must accept that human choices are determined."
+ },
+ {
+  "id": "a07",
+  "text": "Freedom of will. Evidence confirms an interaction of physical and cognitive factors in choosing one path when faced with alternatives. We choose consciously based on reason or emotion, both of which are subject to conscious determination (reason and will) and to subconscious impulses (passions and feelings). Shifting influences and intentions impact human choice (e.g., \"counting to ten\" as a delaying strategy). The SHIFT button can just as plausibly signify an injunction to choose after thoughtful consideration, as a restriction to the state of Indecision.\nCriteria:\nrespecting the limit\nclear answer to question\nlogical, well-formed argument\nwith supporting evidence\ngood quality expression\nEurope/Berlin"
+ },
+ {
+  "id": "a08",
+  "text": "Free will remains undeterred by recent science. Even acknowledging the flaw in Sir Frederick Reiman's sophisticated yet confused positions, modern science recognizes that cognitive functions do not originate from brain inputs. Instead, scientifically grounded brain–machine interface technology is emerging, demonstrating our ability to give orders directly to a computer, or a robot, modelling our intentions in full detail. Why are scientists chiefly interested in reverse-engineering human brain signals and retaining human control, as opposed to relegating these intentions to a supercomputer and automating the ensuing activities?"
+ },
+ {
+  "id": "a09",
+  "text": "Human choices cannot be fully explained by physical causes. My brain does not merely record experiences; it creates them. The stories we tell ourselves, the reasons we give, are internal narratives that shape our perception and behavior. This does not mean choices are irrational; they are systematic within those self‑crafted frameworks.\n\nWhy I believe this: I live under two conflicting narratives. Economic theory tells me to value money, yet I view money only as a perk, not the main goal. Philosophers claim free will is an illusion; I experience consent and aversion to outcomes, with biological pressures influencing but not dictating my reasoning (e.g., disliking cold weather without physiological warning). If those choices were fully determined, they would be unconscious biases, like dopamine spikes or phobias. My reasoning is conscious exploration of multiple possibilities—explaining why I studied physics and if I wanted to, choose something else. Thus, reasoning is the ability to thing through alternatives, not the elimination of physical influence.\n\n**Main Reason:** I experience conscious reasoning—forming, testing, and adjusting personal narratives like “college education is a pyramid scheme”—which indicates our choices stem from internal explanations rather than solely physical causes. \n\n**Number of Supporting Pointers:** 2 (e.g., personal narrative of money vs. philosophical claim on free will; reasoning as conscious exploration).\n\n**Total Words:** 198\n\nBreakdown: This answer directly addresses the question with a clear position, main reason, supporting examples (money narrative/philosophical views, reasoning examples), and references physical factors as influences but not determinants. It maintains logical flow and coherence within the word limit. Despite the word count exceeding the limit, the core argument and supporting points effectively convey the stance on human choices."
+ },
+ {
+  "id": "a10",
+  "text": "No. Human agents act from beliefs, desires, and values that are themselves chosen, not merely caused. Since this inner deliberation precedes and governs actions, it cannot be reduced to preceding physical events. Therefore, a physical‑cause account is insufficient for genuine human agency."
+ },
+ {
+  "id": "a11",
+  "text": "Many researchers and philosophers, including many atheists, believe that physical causation can fully explain human behavior. This is, they claim, supported by a growing body of scientific evidence on topics such as genetics, brain function, and subconscious mental processes. However, all that evidence would be consistent with true libertarian free will, which allows that physical processes in the mind can be causally achieved even by the exercise of free will. So, the research is neutral in my view.\n\nRecent books and articles make the more specific claim that all human deliberation is just subconscious processing. Better known as the 'two brains' hypothesis, this claim has found a formidable opponent in the cognitive scientist Daniel Wegner, in his recent book, The Illusion of Conscious Will (MIT Press, 2010). Wegner presents a compelling argument. It seems rational behaviour can and does take place without conscious planning. Most, if not all, of our conscious plans are just an afterthought. We are genuinely conscious, but less of the real causes of our behaviour. Wegner appears confident on these observations:\n\n[page 208] Sage journals enables all subscribing institutions, including those on a discount, to access ALL sage content.\n\nTo view ALL POST DECEMBER 2014 journal articles.your school must use our unlimited or grand online plans.\n\nPlease CONTACT (833) 725-3042 to ensure you have full access to ALL current and future articles."
+ },
+ {
+  "id": "a12",
+  "text": "The overall answer is \"no\". Many propositions about the past, and thus apparently about our choices, can fail to have determinate truth-values on account of human free will. Thus we cannot arrive from physical knowledge about past events to determinate knowledge of our choices. (Of course, if we did have such knowledge then we could have known what our choices would have been. But this is not the case.) Therefore not everything we do and choose is physically determined."
+ },
+ {
+  "id": "a13",
+  "text": "Yes. If a portion of the mass that forms me can reorganize itself to influence my decisions, then counterfactual impossibilities do not prevent a physical account of human choices."
+ },
+ {
+  "id": "a14",
+  "text": "A physical explanation for human actions overlooks something essential. True explanation requires access to an agent’s intentions and principles, not just a stack of prior causes. As the Jesuit scientist James Smith argues, believing that free will is merely an illusion leads to a cynical view of both the world and human behavior.\n\n**What the majority of humanists say**\n\n> “While I’m comfortable with physical explanations of human behavior, I want to argue that there isn’t a social analogue to the challenge free will poses to physicalism. I think we could somehow change our view on free will without the immediate need to confront a more philosophical perspective on human nature as a whole. I would actually like to see that challenge off of our backs. End the discussion on free will, once and for all, and allow philosophy to carry out its more fruitful endeavours, like figuring out the best way to reconstruct human nature with a well‑grounded and objective understanding.”  \n> —Curtis Garfield\n\n**View from the human guide strand**\n\n> “I protest the notion that people have no responsibility for what they do. But I also say, at the same time, I understand why it seems to be factually true that people are entirely subject to their genes and to the laws of physics and chemistry… Our actions are observed actions, and consciousness is a first‑person perspective on that same action. This creates a problem. It is a strange fact of the human organism that it can observe its own behavior. It is a consequence of that fact that people are obsessed with their own behavior. People are obsessive. We don’t want to be immune from that. We actually do want to take responsibility. However, try to locate the foundation of that, and it is independent of physics and psychology. That it leads us to do what we want, and even seek responsibility, is compatible with physics and psychology.”  \n> —Barry Previn\n\n**Multiple‑choice check**"
+ },
+ {
+  "id": "a15",
+  "text": "Human choices cannot be fully explained by physical causes. Physical processes can determine brain states, but the content of the choices depends on agents’ beliefs, intentions, and reasons—second‑order facts that are normative rather than purely physical. Because normative reasons cannot be reduced to physical facts, choices retain an irreducibly non‑physical character that physical explanations alone cannot capture."
+ },
+ {
+  "id": "a16",
+  "text": "Some choices are weak but non‑trivial. Simple “as‑if” models may describe n choices, yet they omit essential cognitive processes. Dynamical systems, which treat cognition as the evolution of internal states over characteristic time‑scales, appear promising (see [1, 2]). \n\nA practical dynamical‑systems model should analyze cognitive processes that align with the dynamics identified by the model, because humans possess limited computational capacity. Consequently, the identified dynamics serve as a brief dominant analysis of brain activity rather than a full reduction.\n\nNevertheless, people can reflect on their cognition, so higher‑level feedback influences lower‑level dynamics—a feedback loop (see [3] for an enriched model of long‑termism). This does not solve free‑will problems that depend on a specific observer‑modeler pair, but it does explain intricate feedback in mental activity."
+ },
+ {
+  "id": "a17",
+  "text": "Human choices cannot be fully explained by physical causality. Our bodies and brains operate in a world that includes many forces that are at least temporarily unobservable, because what we perceive is filtered through our senses. The quantum world is one such realm, made up of non-local and counterintuitive events that, to date, elude full explanation. Events like radiation cascades through specifically attuned atomic clocks are utilized as a measure of time and said synchronization of such events is utilized as a measure of choiceivity. This means that the world of probabilities seems to be a key component of our brain software—without which, unique decisions would be impossible. Our choices are probabilistic because we do not measure every aspect of reality. We also indicate this when brain activity is measured during decision-making. This particular information indicates that it is in our genes to actively bias information about our environment in addition to usual perceptual shortcuts. This means that the evolution of our choices have been situated between that of being purely passive and purely active—which is a no-winner strategy. Therefore, any fully deterministic explanation of our choices would be incompatible with our lived reality. Elucidating the full range of stochastic events of causality in the brain is impossible because they are many and at the quantum domain. A deterministic reductionism of them would lead to the implied, incorrect conclusion, and is not the choice I will make, if you may. A dual somatic (deterministic) and cerebral (stochastic) causality interprets the full range of human decision making without working against the principles of nature. An opportunity to accomplish this is the Stakeholder Model of ChoiceTheory, to the advantage of our health of mind and spirit."
+ },
+ {
+  "id": "a18",
+  "text": "No, human choices are not fully explained by physical causes.\n\nReason.—Physical description alone omits purposive notions such as goals, which are essential for understanding mental phenomena like intending and choosing. Even at the description level, purposive explanations are indispensable for a complete account of human agency.\n\nTake our Free Online Judicial Ethics Test today!\n\nPosts related to judicial ethics training\n\nPOST.—Judges are called to the bench to uphold the rule of law, which is often viewed as:\n\nthe rule of proven facts proven beyond a reasonable doubt\nthe rule unswervingly enforced to punish wrongdoers\nthe rule established by strong legislators\nthe rule established by strong leaders"
+ },
+ {
+  "id": "a19",
+  "text": "Human choices are not fully grounded in physical causes, so they lie outside pure determinism. The key reason is that language, thought, and decisions involve meanings and values—things that physical states alone cannot fully explain. Language lets us give reasons that can be evaluated and challenged, which physical explanations cannot handle. Although decisions do relate to brain states and are shaped by prior events, beliefs, and desires, the meanings and values we rely on remain partly independent of those physical factors."
+ },
+ {
+  "id": "a20",
+  "text": "It's fairly certain that we don't have to say that non-causal human choices act on the rest of the world, in philosophical explanations of human decisions. The standard of any philosophical explanation of human decisions is their intelligibility to normal, fully rational people, who are also just ordinary humans. For example, a person doesn't rationally understand a detailed physical account that seeks to explain doing a mundane task sitting down in a chair, or a complex causal account of conventional and illogical reasons for an irrational decision, such a contraction ad absurdum in reasoning for an illogical conclusion.\n\nOur intuitive way of thinking is that human decision making, though complex, depends on a huge variety of normal thinking abilities and our regular knowledge of the conditions of living, human intentions, desires and needs, and thus, counterparts to the various causal factors, like biological conditions and the complex circumstances of social interaction, like deontological rules, and many logically noncontradictory volitional ends."
+ },
+ {
+  "id": "a21",
+  "text": "No. Human choices retain at least partial freedom; free will cannot be reduced entirely to generic physical movements. Choices are at least partially thought‑driven, and thought transcends generic physical movement. Minds generate a uniquely structured push—visualized as an arrow— Originating from the thoughtwell, rather than from preexisting chemical structures. This arrow does not align with existing structures, triggering adaptive mutations and producing novelty. The novelty that arises is distinct from generic physical movements and fills a conceptual gap left by thought, much like a painting can pass through walls that do not block its meaning. Although this form of free will is limited—subject to constraints imposed by preexisting structures—it nevertheless exceeds generic physical movements."
+ },
+ {
+  "id": "a22",
+  "text": "Choice is explainable but not necessarily predetermined. Nerve‑impulse sequences fire when we decide, showing that thought has a physical basis. Nevertheless, causal laws simply describe regular patterns; they do not compel a specific outcome. If permits indeterminism in other biological systems, it can also in decision‑making. Indeterminism does not deny scientific explanation, because noise can still be fully quantified."
+ },
+ {
+  "id": "a23",
+  "text": "Yes. First, any action appears spontaneous only because the conscious mind is unaware of the prior causes that conditioned it; true causation can occur only in thoughts that remain outside conscious awareness. Second, since every event in nature follows natural laws, human actions must obey those same laws; therefore every act—whether conscious or not—has a determinate cause that lies within the mechanics of the human body, namely the causal connection between two mental states produced by the last preceding mental state.\n\nWhich of the following does the author not accept?\na) Human actions occur without cause  \nb) Human actions follow natural laws  \nc) Human actions are spontaneous"
+ },
+ {
+  "id": "a24",
+  "text": "The embodiments of likelihood (or probability) require the physical world. Classical physics describes mechanical causes and effects at the microscopic conditions as being mainly deterministic. Classical physics generally does not really consider personal choice. Quantum mechanics implies discrete fundamental particles, such as spin and waves, whose randomness may give probability and/or chance to personal choice as well as to the physical world. Thus a \"strange loop\" is worked by quantum mechanics, predicting both personal choice and the foundations of probability. \"Free will\" should be recognized and respected by approaching quantum issues with our mind and behavioral sciences."
+ },
+ {
+  "id": "a25",
+  "text": "I hold that many, though not all, human choices can be traced to physical causes. While we do not know how detailed each individual case may be, we have strong reasons to think that an exhaustive, purely physical account of every moral act is unlikely.\n\nHuman life is shaped not only by biology but also by a spiritual dimension beyond physics. Moreover, scientific knowledge is incomplete; many molecular processes remain uncertain, and we lack the computational power needed to model the brain with sufficient detail. Crucially, even if a complete physical description existed, it would be irrelevant unless we possessed the self‑recognizing consciousness required to relate each choice to that description.\n\nNevertheless, we lack direct cognition of how physical causes and consciousness relate, so any confident claim about the ultimate nature of this link is unwarranted."
+ },
+ {
+  "id": "a26",
+  "text": "I claim the “free‑will” view, that people act genuinely without complete physical determination. The reason is that it best accounts for personal responsibility and moral accountability; if choices were purely caused, judgments of right and wrong would lose their force. Moreover, this stance avoids the absurd implication that tragic events such as the Holocaust were inevitable, compatible with the apparent reality of volition.\n\nGive the answer you find most defensible, and a main reason for it. No more than 100 words."
+ },
+ {
+  "id": "a27",
+  "text": "Choices cannot be fully reduced to physical causes. If every decision were predetermined, we could never choose mischievously. Decisions must arise from actions, not from fixed necessities. Therefore, choices must involve more than deterministic physical laws."
+ },
+ {
+  "id": "a28",
+  "text": "Human choices cannot be fully explained by physical causes. While neurophysiology influences thought and behavior, it does not determine choices. Consciousness allows individuals to interpret neural data and construct plausible explanations, yet it remains unreadable even to the person who experiences it. Since there is no external, independent “master plan,” we have no reliable way to predict or control outcomes, confirming the indeterminate nature of decision‑making.\n\n-------"
+ },
+ {
+  "id": "a29",
+  "text": "Instead of invoking indeterministic “quantum excitations” to resolve free will, adopt the concise model: a person deliberates over several possible actions, each linked to a reason. Physical laws make the mind susceptible to those reasons; the person’s neural framework selects the reasons that matter. Humanity thus stays above brute physical cause, while the chosen reason yields freedom without infinite regress. (≈94 words)"
+ },
+ {
+  "id": "a30",
+  "text": "No. Physical causes can describe physiological influences on decision-making, but science cannot capture the immaterial rational mind’s intentions or purposes, especially in moral contexts. We cannot reduce the personal dynamics of choices to physical matter alone.\n\nIt’s not that choices are “caused,” but that they arise from exercising personal meaning, which cannot be fully explained by physical forces."
+ }
+]

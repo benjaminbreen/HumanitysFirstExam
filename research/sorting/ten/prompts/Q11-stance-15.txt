@@ -1,0 +1,232 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Should a judge follow a general rule when it produces an unjust result in a particular case?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: the rule's general words do not truly cover this case, and the law rightly understood, by its makers' purpose or its implied mitigation, requires the just result.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the judge should decide as the lawmaker would have decided had he foreseen the case.",
+    "reason": "A law speaks in general terms and cannot foresee every case, so where its words give a result its makers never intended, the judge follows their purpose and not the words."
+   },
+   {
+    "id": "p2",
+    "claim": "No: a court that applies the full rigour of a law where there is good cause to soften it does injustice.",
+    "reason": "Mitigation is part of every law, implied alongside its plain terms, so a judge who moderates the penalty for the circumstances of the person and the act is keeping the law and not breaking it."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: rules kept without exception give certainty, known law, public trust and protection from arbitrary judges, and these goods outweigh the injustice in a single case.",
+  "positions": [
+   {
+    "id": "p7",
+    "claim": "Yes: a judge free to set the rule aside is an arbitrary judge, and that is worse than the hard case.",
+    "reason": "Those who judge are fallible, partial and moved by interest or passion, and what seems equitable varies from one judge to the next, so some unjust results must be tolerated as the price of not ruling by each judge's opinion."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: uniformity matters more than the single case, because general uncertainty is a greater evil than a particular injustice.",
+    "reason": "Justice benefits society only as a whole scheme of rules kept without exception; one departure becomes an example for the next and leaves everything unsettled."
+   },
+   {
+    "id": "p9",
+    "claim": "Yes: people must be able to know the law before they act.",
+    "reason": "If a court may modify a rule at discretion, a person learns what the law is only from the judge's sentence, after he has already acted and offended."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: people obey a fixed rule that is the same for all more readily than a court's own judgment.",
+    "reason": "A rule not made for one's own case carries the authority of the whole community, and the law-abiding habit this creates is worth more than the justice gained in particular cases."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes, or refer the case upward: mending a hard rule is not the judge's task, because it belongs to the legislature, the ruler or private conscience.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "The rule should not be kept where keeping it does harm, but the judge may not set it aside himself; he refers the case to the ruler.",
+    "reason": "Deciding what serves the commonwealth belongs to those in authority over the law, and not to everyone who is under it or applies it; the hard result may guide how the judge reads the law but cannot warrant a sentence against it."
+   },
+   {
+    "id": "p6",
+    "claim": "Yes: softening a law that is too severe belongs to the legislature and not to the judge.",
+    "reason": "The judge only pronounces what the law says; a court that moderates it, or reaches past it to a just result, is making new law or adding a penalty the lawmakers did not set."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: a court cannot decide on equity, and the wrong done by strict right has no legal remedy.",
+    "reason": "A claim of fairness beyond what was agreed or enacted has no definite terms on which a judge can rule; it belongs to conscience, not to the court."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: those who judge have given up their private conscience to the code they serve.",
+    "reason": "They hold office under the law and act as its instrument, so its rigour is not their responsibility; their responsibility is to administer it."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It depends: the judge normally follows the rule but may depart from it within stated limits, weighing the worth of certainty against the hardship.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "There must be a power to except cases the lawmaker would have excepted, but it must be kept narrow; if it comes to a choice, law without equity is better than equity without law.",
+    "reason": "Laws cannot foresee all cases, yet a general liberty to judge every case equitably would make each judge a legislator and give as many rules as there are judges."
+   },
+   {
+    "id": "p14",
+    "claim": "The judge follows the clear words of a statute unless he is convinced the present state would not decide the case that way; then he decides as it would, or failing that by his own free finding of law.",
+    "reason": "Judging is an activity of the state, so the test for departing from the words is what the state now in power would want for this case, not the judge's sense of justice."
+   },
+   {
+    "id": "p15",
+    "claim": "It depends: judges may not set rules aside at pleasure, but in deciding how far a rule reaches they weigh certainty against hardship case by case.",
+    "reason": "Certainty, uniformity and order are parts of the welfare of society, which is the judge's guide; sometimes they outweigh the hardship and sometimes they do not."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Should a judge follow a general rule when it produces an unjust result in a particular case? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "The purpose of a rule is not to yield correct results in individual cases, but to provide intelligible standards to those charged with the application of the law.\n\nIf he consistently apportions justice in individual cases, a judge does so without reference to rules; ready to give the one favorable to him, and to refuse the one opposed to him, when equally worthy.\n\nA \"rigid logician\" can be found who will say that he does not consider that justice requires him to render to one party or to reject the other the decision which for the time being is in his favor, but that he determines to apply the rule.\n\nThe justification of a general rule is the virtue ofits generality—it is an order, (i) the contents of which are sufficiently wide to include the majority of cases, and (ii) which is certain, because it is known to all.\n\nJustice is a much higher virtue than either certainty or intelligibility. It is therefore to be preferred. The rule must give way, that the rule may not give way to justice."
+ },
+ {
+  "id": "a02",
+  "text": "The answer is \"no,\" unfolding in four distinct phases: (1) the factual basis of concrete cases on which objective rules are constructed, (2) the incompleteness of such rules, (3) the ideal system that exists, and (4) the rule-of-law system in practice.\n\nAn ideal judicial system would base its rulings on all the facts of specific cases. Such a system would strive toward justice. However, only the rule-of-law system would allow judges certainty and equal treatment under the law.\n\nConflict is inevitable between the two. As illustrated by the cases listed above, it is the rule-of-law system that prevails in modern democracies, even though it may produce unrealistic results in specific cases. Constant pushback against the system based on case-specific outcomes creates chaos and the application of inconsistent standards"
+ },
+ {
+  "id": "a03",
+  "text": "Generally a judge should not follow a rule that produces an unjust result. However, the necessity for that exception is more apparent than real.\n\nThe real fact is that the judge uses common sense to determine what is just in every case. He looks for the \"blocked path\" to that result—the main principles, defined in the rules—along which he reaches his decision. After that is accomplished, the rule becomes much more than just a simple \"if-then statement.\" (Imagine that every time a bill with the word \"yes\" is true, you sign it.) In that case of the unjust rule, it should be ignored.\n\nExample.—A says, \"Will you please put out the garbage, now?\" If he says \"please,\" then it's more polite and therefore more likely she will, but a judge will not keep the question that polite out of his civil judgment.\n\nThe judge won't accumulate all the possible exceptions to \"the rule that one asked for a favor should do it\" because they are neither mentioned nor necessary, in that case.\n\nThe defendant should not have the advantage of using language she did not intend. She did not thank him, but if he thought she did and acted on her \"deference\" by doing an embarrassing new job, he is not harmed by it. At least until he pursues a reverse deception action. Then he could have refered to it as \"I have never been so badly insulted in my life.\"\n\nNote.—No judge will be placed in that position just because the rules continue unchanged along the course of history. He will balance any suggestion of punishment against what is normally accepted, in society, as the treatment of \"shy\" people from unexpected situations, and such allowance will be very high during the first stages.\n\nTHEREFORE.—A judge will use his best thinking, in spite of a conflicting rule, as he has always been called upon to do so."
+ },
+ {
+  "id": "a04",
+  "text": "Yes, a judge should follow a general rule even when its rigid application leads to an unjust outcome, because abandoning rules would lead to entire system of laws becoming unconstrained personal opinions of judges in favour of their preferred outcome of each particular case. The rule of law, which implies that courts must play by the rules, is essential to preventing a direction towards the unpredictable arbitrary exercise of power through individual, partial and possibly even corrupt judicial decisions. Overall, the rule of law is guaranteed by guidelines that provide its limiting and constraining shape, and whereby even unjust outcomes do not jeopardise these guaranties. In addition, unjust outcomes are part of the so-called adiaphora, meaning they are normal. For justice to be predictable, its object must be known forehand and objectively. Although this does not guarantee justice, it creates confidence in the system."
+ },
+ {
+  "id": "a05",
+  "text": "If the facts of the case differ in a material way, the judge should not be bound by the rule because the rule was created for the very circumstances that have changed. When the rule is rarely triggered, preserving consistency may outweigh the injustice of a single case. Once the rule is accepted, the only justified departure is in an extreme emergency or when strict compliance would create a larger harm that the rule was never intended to address. In such rare situations, the law of unintended consequences demands that the judge avoid a greater wrong."
+ },
+ {
+  "id": "a06",
+  "text": "Yes, I think this is the reason for which rules of thumb generally cease to be called rules of thumb, and in many cases are included under the title \"exceptions!\" This should operate primarily in criminal cases, but could in principle be applied more widely but it puts the onus on the judge, or the defendant, to ensure that he can justify his seeming deviation from the established rule. A separate point is whether a general rule which is merely overriding is consistent with the respect we owe to justice; I think it is not, because it can never really be tailored to fit the range and importance of circumstances for which it is applicable. It detracts completely from the effectiveness of justice for any individual. I think the morality of this also requires that there are exceptions for the application of a general matter of rule."
+ },
+ {
+  "id": "a07",
+  "text": "I will suggest that general rules should be followed strictly but that, when special circumstances arise, judges should use their discretion in order to reduce the measure of injustice.\n\nADOPTION.—In my opinion this answer gives us a fair rule of thumb while still allowing for sufficient flexibility in the individual case."
+ },
+ {
+  "id": "a08",
+  "text": "A judge must apply the lawful (jus) rule, even if the outcome appears unjust, because the authority of law outweighs personal feelings of fairness. This principle reflects the classic dispute between Law and Equity, emphasising legal certainty and the limitation of judicial discretion. Therefore, the rational justification for following the rule is that the supremacy of the legal system safeguards objective justice over subjective notions of fairness."
+ },
+ {
+  "id": "a09",
+  "text": "No. General rules and precedents are essential to judicial efficiency and the rule of law, but they must not override fundamental fairness. When following a rule results in an unjust outcome, a judge should exercise discretion or carve out equitable exceptions, even if it deviates from strict precedent. The main reason is that the ultimate purpose of the law is justice, not mechanical consistency; rigid adherence to rules at the expense of fairness undermines the law's legitimacy, often described as a rule of thumb that justice itself should not be broken.\n\n---\n\nAccording to an article in Science magazine, \"Neo-Darwinism\" or the Modern Synthesis, described in terms of the Neutral Theory of Evolution, is no longer tenable as the only explanation of how evolution occurred. While it's been generally held that the majority of mutations are neutral and percolate through a population as a consequence of drift (and often helped along by random mating), more recently new studies indicate that positive selection is much more common in wild populations than is neutralistic theory would indicate. In a review of published data, Gene Lantz concludes most species show evidence of adaptive evolution caused by positive selection […]. \"Yet in the fixation process, those that happen to be by chance located near genetic troublesome genes will get a reprieve,\" adds Lantz. \"The new data on the occurrence of adaptive evolution in wild populations signifies a major review of our perception of evolution. When the weaknesses of this theory are exposed, pressure builds on Dr. Kimura's theory\" (NBC Montreal; Biology at Large; April 3, 2015).\n\nWrite approximately 100 words then write approximately 100 words:\n\nPART JUDGMENT\nThis word is used by the court in the exercise of curbing arrogance by a person in positions of authority rather than letting him loose to weigh on situations as he pleases. A judge in court has this duty of curbing unjustly acting litigants who challenge the"
+ },
+ {
+  "id": "a10",
+  "text": "Yes. A justice system that punishes those who act in the broad public interest conflicts fundamentally with the social order. Exceptions to the rule are mandated by such conflicts, provided that exigent circumstances exist.\n\nBlood-Born Pathogen Safety in the UK"
+ },
+ {
+  "id": "a11",
+  "text": "The judge should, as a rule, follow a general rule. Exceptions should be only rarely made.\n\nReason.—But for a rule, facts could not be decided by anyone but those who had the essentially impossible task of directly observing every fact in every case. Rules have a number of legitimate uses. For one, judges have to make judgments even when they lack relevant facts. Rules tell them what to do when they don't have all the details.\n\nThere can be an exception when the judge finds it certain that the rule gives just outcomes in every case except this one. But uncertainty is a likely result of building rules. I would want to deviate from a rule, then, only when I am sure it would give a wrong result in this case."
+ },
+ {
+  "id": "a12",
+  "text": "No. A judge should not follow a general rule when doing so would yield an unjust outcome in a specific case. The primary reason is that a judge enjoys significant discretion within the gap between a broad summary rule, and the boundaries of the relevant legal doctrines. As such, the result of the case would become a matter solely of judicial preference if the judge were bound to adhere to an unflex-ible rule. The judge has discretion to decide where he or she finds the underlying purpose of the legal norms to be better served. The judge should be per-ceived as an independent arbitrator of competing interests who balances the cri-teria that, according to the law, are decisive but dependent on the qui est judex causae."
+ },
+ {
+  "id": "a13",
+  "text": "A judge should follow overruling a court precedent which has the unfortunate result of an unjust punishment, as you would rule against the death penalty or imprisonment of a person if you discovered that their verdict had not been complete. By altering or abolishing the review court precedent, justice would still be served since it is a common cause. This explanation is given by legal scholars who have made statements regarding laws, crimes and laws over time. We are to \"he who perpetuates the law so's that it should benefit the world\" in the event where there is something that doesn't apply to this scenario."
+ },
+ {
+  "id": "a14",
+  "text": "Yes, a rule should be followed generally as a matter of law, even where a particular result is unjust, if it is reasonable to do so. Questions of significant justice regularly occur within a rule allowing for consistent, reasonably predictable results. Consistent rules allow people to conform their actions over time to avoid unjust results and the costs of litigation in general. Circumstances are imperfect guides to consistency. It is reasonable to do so because of submission to the rule of law and the distribution of the work of judging to the relevant judge (which would be undermined by disregard by the parties to which they had submitted). No 1 objection is the danger that emphasis on consistency offers a further excuse for bad outcomes. This danger is best addressed by an efficiency principle that (1) avoids or (2) seeks to relieve the amount of time or money that might otherwise be involved in doing the job of giving a just result more efficiently than the liberal interpretation of the rules ."
+ },
+ {
+  "id": "a15",
+  "text": "A judge may follow an established rule despite its unjust effect in a particular case. The reason for this most defensible view is very revealing concerning the nature of rules and their conceptual status: a rule follows from the implicit conclusion, derived from a principle and its being presented as rightly arrived at by previously held exemplars of agreed types. But an implausible notion of a principle (or, of course, of a prior exemplar) is involved in this notion: that it is an outcome-relating set of conditionals sufficient to determine the outcome of any new case that falls within its scope whenever trustworthy original sources of the rule's origin (when any exist) would have been consulted. So in principle a judge might follow a rule directly according to settled conceptual usage and ignore precedent, or her conscience, or policy considerations, if all else fails and for the sake of the point in view. This means that generally a judge like Millidge who complies with the terms of a precedent must do so if that precedent can plausibly be seen as both correctly decided and having been settled correctly, for natural justice or public policy considerations do not imply precepts as strong; i.e., as seriously interfering with simplicity, predictability, and uniform application of rules. This does not mean an inflexible one, as a principle like the benefit of the doubt provides a ready alternative in cases where erring in Court's favour produces safer or more preferable results than the other way round. And even this is over a broad range: the reason for going by the benefit of the doubt may be such that a loss or premature conviction (depending on the context) would be an unjust outcome. However, as Sanford Levinson comments, \"It is possible‐‐indeed, it is likely‐‐that the truth of the court's decision, given what it does (stating as it surely does … what or who it holds above suspicion), will not be realised for decades.\" There is in respect of law some"
+ },
+ {
+  "id": "a16",
+  "text": "Yes, he should. The bottom line is justice. If a rule consistently produces unjust outcomes, it is no longer a rule of law and a judge must shed it, using a form of equity.\n\nCOMMENT.—You're right. People sometimes try to extend self-defence to a dead aggressor, but this is probably not tenable because the attack may already be finished, although this is debatable for further defence and not self-defence at all. Moreover, it is highly unlikely that a court would view a defender killing a dead attacker as legitimate."
+ },
+ {
+  "id": "a17",
+  "text": "Yes, an exception to a general rule is needed when following the rule produces an unjust result. The rule is designed for the general case; when it has an adverse effect in a distinct case, exceptional means are needed to achieve a just result."
+ },
+ {
+  "id": "a18",
+  "text": "A general rule that is deliberately designed to serve over‑broad interests, quotas, or racial preferences should not be enforced when it creates a grave injustice to an individual. Strict compliance with a rule was never meant to cause serious harm to a particular person. If a rule remains in force and I experience a severe, unexpected consequence, I argue that either the parameters of justice are being used beyond their proper limits, or I should be treated as an exceptional case—supported by a care plan and object‑of‑care approval—provided I lack the required qualities that the rule intends to favor. In such a situation, strict adherence to the rule over moral consideration is unjust."
+ },
+ {
+  "id": "a19",
+  "text": "The judge concerned with general impressions should go with the general rule to maintain consistency in a legal system. However, a judge that is bent on ethical principles and justice as the great ideal should go with the specifics of each case. The reason behind the latter includes the original purpose of explaining the law rather than to make it independent from general and sometimes cultural beliefs and values. Courts including Africa would as a result still seek the answers to difficult questions to find a way out of this ideology.\n\nThe Law is like a mature tree with convenient shade but inflexible in growth. The rule contains the body achieving stability. Specifically, the case in this regard is the writ of habeas corpus which is a particularized rule based on original concepts but can apply to new comparable cases to answer unforeseen questions in a legal system. Another common example is the fourteenth amendment to the constitution of the United States to abolish slavery and guarantee universal citizenship and equal protection equally to any race and color.\n\nNoteworthy cases include Dr. Mumia Abu Jamal author, a Black man convicted of murdering an off-duty police officer despite evidence contradicting a probable cause. Of course, in this case, a simple application of a general rule would be to take Dr. Mumia Abu Jamal into custody to confirm the conviction and sentencing based on the existing judicial system. However, some questions would include the unexpected risks faced during the arrest, transportation, and other services that warrant re-enumeration of the rule to specify the catastrophes that would result from the general application.\n\nAnother example is Adolf Eichmann a German Nazi executed on conviction for crimes against humanity and roles in the Holocaust which most people would expect to punish deeply in a general system since the crimes were atrocious. However, some questions would need to be answered in such a case to include the limit of punishment, desertion, and potential crimes in the future to evaluate if life in general without harsh penalty guarantees the wholesomeness of the rule.\n\nAdditionally, there is"
+ },
+ {
+  "id": "a20",
+  "text": "No. Strict adherence to an unqualified general rule without regard for the details of a particular case is inconsistent with social justice. The philosopher Sir Philip Sidney argues that \"justice is the true reason of all duties.\" A judge is obligated in pursuing justice which according to Sidney includes \"delivering right from wrong, and manifesting equality, lack and plenty.\" When a party suffers undue loss from a violated right by strict application of a general rule then the bound obligated to institute seeking justice and the judge is obligated to dispense it according to the circumstances of the particular case without regard to a general rule. Speaking on behalf of the Pope Finally every Christian, every judge, ought to direct himself chiefly to the intention of the legislator rather than to that meaning which a later generation will ascribe to a legal provision.\n\nSelect Share\n\n1 comment\n\nFor me this would be Yes. With the exception of legal necessity, rule application is more often than not imperfect. Moreover, rules are not meant to bind or bind at all for according to Canon 18 the legislation is lawgiving based on the authority of those who conclude legislation such as the lawmaker in the general forum or the same or different authority mentioned in the creating of administrative acts. A general rule is simply not enough for forcing justice or binding. It also means that general rules are only to serve as a basic guideline that allow the freedom of finding the appropriate conclusion for the unqualified cases. The ordinary rule that the binding should be questioned when the consequences are unjust (General Principles of Law, IV-1, 3-7-2=Bonus comes of bona) is innovative and questionable indeed.\n\nFirst, from a practical point of view (Theology: Discerning the will of God), should all Christ-faithful learn to constantly seek the followers of Christ if a rule is absent? Theological methodology also believes in the general rule, but it must be applied to the circumstances, and thus handle the specific thing."
+ },
+ {
+  "id": "a21",
+  "text": "A judge should not make rulings that were not based on law, nor should he create a master plan for society from the bench. His job is to make decisions that are based on rules and procedures set down in statute. In doing so the judge must be flexible to fit to the needs of society, while making uniform decisions regardless of who is involved or where the case is brought."
+ },
+ {
+  "id": "a22",
+  "text": "A judge must follow a general rule when it produces an unjust result in a particular case, based on the principle of legal consistency and predictability, which forms the foundation of the rule of law as established in Bentham (1843) and Dicey (1885). This ensures that legal interpretation is not arbitrary, preventing judicial caprice and upholding fairness across the legal system. Consistent application of rules enables citizens and lawmakers to anticipate legal consequences. While case-specific justice is valuable, abandoning established rules undermines legal certainty and makes enforcement of justice uncoordinated, as criticized by Holmes (Watchdog, 1933). Therefore, in cases where a rule yields an unjust result, a judge should consider alternative principles—such as natural justice or equities—through established exceptions like the Rule of Lenity in criminal law—only where explicitly permitted by law or precedent. Doing so preserves the integrity of the legal system while ensuring just outcomes. Ultimately, the answer is: a judge must follow a general rule unless a higher legal principle or exception allows deviation."
+ },
+ {
+  "id": "a23",
+  "text": "The answer you choose will depend upon whether you believe that justice can be analytically defined in a way that allows it to be built into a general rule which will apply fairly to all cases covered by that rule. In brief, analytical utilitarians certainly do, usually claiming rules of the form \"achieve X\", where X is defined as something like \"a pattern of behavior which maximizes the general happiness\"; whereas determinists like Legal Realism deny that people are really \"free\" to do as much of X as they want, so a judge must tailor these \"X\" rules in any particular case to bring them in line with the best interests of the particular persons involved.\n\nSupport for either answer to this question can of course be taken from philosophy of law, ethics, philosophy of religion, political philosophy (wherevolkish webbing strives to see if patterns of answer are political), and even cognitive science. I will not try to address all these, but I can focus on some of the philosophical issues in a way which provides several different confessions of ad hominem.\n\nBut wait. Obviously what I just wrote is correct (when it even makes sense). Since (actually) no one is free to do anything, rules don't really consider the details of individual circumstances anyway, except as the rules themselves do when they account for those circumstances; instead rules are creation by humans especially designed by humans to help other humans achieve or destroy those humans' desires.\n\nTherefore, this is like the Lokasmi/Tattvasmi disagreement. One focus is upon the individual human, and the other focus is upon the pattern of things that exist. In addition, if I learned anything in reading Nietzsche, Legal Realism has the (obviously a priori true) advantage that it poses (obviously false) goals for those humans and upon those patterns; and therefore (fortunately for me, unfortunately for the judges who would be heart-achingly jobless, unfortunately for the individuals who might gain"
+ },
+ {
+  "id": "a24",
+  "text": "A judge should not follow a general rule when it produces an unjust result in a particular case, which would result in a waiver of individual rights in favor of general rights. The law is responsible for the protection of individual rights, and not just a mechanical, bureaucratic, legalistic set of rules that systematically deflects from safeguarding these most basic human rights. So long as there is even a fraction of a possibility that such an outcome will result in a injustice against an individual, it is The Judges' responsibility to abstain from following a rule that is designed solely to create more injustice rather than justice. If a law is unqualifiedly unjust in all cases, in all circumstances and with absolute certainty, then it should be removed from the legal precedents. However, this should require due process and should not be the courts' responsibility, rather the legislatures'."
+ },
+ {
+  "id": "a25",
+  "text": "It is obvious that a judge is bound by general rules. Even with Roman Republic law of the 12 tables, using a majoritarian approach modern judges have jurisdiction. Generally case to case because even with Roman rules, special provisions can prevail. The judges can even go beyond what...'\n\nThe example takes five different routes to address the rules in tort, from the A-G's foreclosure verdict and so called no-fault service to the decision of the Belgian judgment. From them, we note some queries:...\n\nCase briefing against 1. hazard medical negligence - pay fair compensation of injuries or death 2. deliberate neglect of duty by forensic pathologist judging exhumation\n\nGold fire brigade burnt house after three year delay to hear either: no human demise or death of boy of 6 is logically deduced; boy's whole body estimated hair and healed 90% of skin \"...\n\nSTATES (Petitioners) v. PUGH, NOUSER and JACKSON (Respondents) GENERAL TAPU E Mtini 5th May 1995 Judgment\n\nrefutes rule of Konaumulu v the State 1992 XN.S.F. 35 38 - where two respondents of same pupilaity claim chief god father - 'the one attending the church when appointed is determined as the chief god-father' and paragraph 7 stipulates judge defers to the court response and spoken confession.\n\nSTATES (Respondents) v. WKIMAN and MULCHINE (Petitioners) GENERAL TAPU E Mtini 5th May 1995 Judgment\n\nfurther clarifies that whoever uttered the wrongful accusation, and respond to the accusation with single claim, is both determined as convicted and therefore cannot resurrect as a proof by the state - yet - prosecutor from the service of justice, exonerated offender.\n\nRule of fortifying safety of evidence using word-stack suss outside witness. Jury verdict \""
+ },
+ {
+  "id": "a26",
+  "text": "One of the basic duties of law is that even rulers should not encroach on the rights of subjects. The valuable case in point is the right of property ownership. This right might not necessarily give me the right to use your property, as illustrated by the broad but disagreeable principle that the needs of the many should outweigh the needs of the few or the nickname of the 1963 Brown v. Board of Education decision declaring \"separate but equal\" to be \"equal but separate\". A fundamental principle of law not be easily undermined or violated by social or economic norms."
+ },
+ {
+  "id": "a27",
+  "text": "When a general rule produces an unjust result in a particular case, a judge should follow the general rule. Adherence to general rules preserves the principle of equal treatment and predictability. Throwing the rule out of the balance each time an unjust result occurs on the rare occasions on which those unfortunate results appear will inevitably lead just as often to unjust results. Such an approach would allow for arbitrary and unpredictable treatment of individuals who are brought before a court in justice's eyes. Contrary to popular mythology, justice is a steady, reliable, and consistent process."
+ },
+ {
+  "id": "a28",
+  "text": "In criminal law, it seems that precedent and consistency are the most important guiding principles for judges, even if they generally produce unjust results in particular cases. For instance, the US criminal justice system presumes that defendants are innocent until proven guilty, and that the burden of proof rests on the prosecution to prove a defendant's guilt beyond a reasonable doubt. A famous example of a case in which this principle of equal treatment produced a morally repugnant result is the 2005 case of Michael Morton. \"Drastic miscarriages of justice, such as murder convictions based on 'junk science' evidence, and wrongful convictions because of bad fi ends,\" has made the US Congress rethink the role and application of such rules."
+ },
+ {
+  "id": "a29",
+  "text": "Obey the law. Even if doing so yields an unjust outcome in one case, consistent application of rules reinforces the command of the law and safeguards future individuals from arbitrary treatment. Moreover, judging “fitting results” without a stable precedent reduces public trust, because parties cannot be sure of the law’s scope when outcomes vary unpredictably. A uniform rule, upheld despite occasional unfairness, therefore maintains legal certainty and the rule of law."
+ },
+ {
+  "id": "a30",
+  "text": "No, a judge should depart from a general rule when its rigid application would produce an unjust result in a particular case. Following one's conscience is, in such instances, compatible with, and indeed, self-protective of, the performance of one's duty. In the first place, the rule itself cannot be seen as its maker's intention, since justice is the true intent behind the making of the rule. Secondly, the justice retained by a judge in such cases is the justice necessary in the broader society that a judge will only fully recognize by considering the prejudices and the extenuating factors that are part of the particular case."
+ }
+]

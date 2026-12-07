@@ -66,7 +66,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           <p className="mb-8 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
             Each pie shows how one model&rsquo;s answers divide when it is asked for its own view. The
             number under it is how many of the positions in the sources the model took. This is a
-            pilot: {resultQuestionIds.length} of {questions.length} questions have been asked, ten of them not yet of Talkie web base or Qwen3.5 9B base, and the
+            pilot: {resultQuestionIds.length} of {questions.length} questions have been asked, ten of them not yet of Talkie web base, and the
             answers were sorted by an AI model, with 47 checked by hand.
           </p>
           <QuestionList themes={sorted} />

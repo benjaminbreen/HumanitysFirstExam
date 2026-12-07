@@ -44,7 +44,7 @@ EXCERPT = 900  # characters kept of each example answer
 MODELS = [  # id, full name, column head, second line, group, note
     ("talkie-1930-13b-base", "Talkie 1930 base", "1930", "base", "Talkie 13B", ""),
     ("talkie-1930-13b-chat", "Talkie 1930 chat", "1930", "chat", "Talkie 13B", ""),
-    ("talkie-web-13b-base", "Talkie web base", "Web", "base †", "Talkie 13B", "Earlier run: 20 answers per prompt at temperature 0.7, in the first wording."),
+    ("talkie-web-13b-base", "Talkie web base", "Web", "base", "Talkie 13B", ""),
     ("qwen3.5-9b-base", "Qwen3.5 9B base", "Qwen", "base", "Qwen", "8-bit weights, run locally."),
     ("qwen3.5-9b-chat", "Qwen3.5 9B chat", "Qwen", "chat", "Qwen", "8-bit weights, run locally with thinking off."),
     ("claude-opus-5-5", "Claude Opus 5.5", "Opus 5.5", "Claude", "Frontier chat models", ""),

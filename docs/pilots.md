@@ -690,3 +690,11 @@ topped it up, Sol sorted them that evening (own view, spread 5.08, 40 of 84
 positions taken, 6% unusable) together with the 600 Talkie web base answers
 (spread 5.37, 42 of 84, 18% unusable). Those 1,180 answers cost about $4. The 50-answer Talkie web base run was
 under way and stays off the site until it has all 600 answers.
+
+Later on 6 December: Talkie web 13B base finished its run of 50 on the six
+pilot questions (600 answers at temperature 1.0, current wording), which now
+replaces the earlier run of 20 on the site. Qwen3.5 9B base finished the ten
+further questions (1,000 answers). Both sorters sorted both runs. Own view,
+Opus's sorting then Sol's: Talkie web base on six questions, spread 5.60 and
+5.37, 42 of 84 positions under both; Qwen base on all 16 questions, spread
+4.81 and 4.42, 102 and 91 of 204 positions.

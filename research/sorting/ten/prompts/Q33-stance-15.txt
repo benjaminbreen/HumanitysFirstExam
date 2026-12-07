@@ -1,0 +1,228 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Can a society adopt another society's machinery without adopting its ways of life?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: machinery is technique, separable from morals and custom, so a society that holds to its own teaching, assimilates selectively or picks its own social order can use the machines and stay itself.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "Yes: machinery belongs to practical technique, which is separate from morals, religion and custom.",
+    "reason": "Technique and positive science stand outside a people's moral teaching and nationality, so a society that keeps its own teaching and customs can use foreign machines without harm."
+   },
+   {
+    "id": "p2",
+    "claim": "Yes: a living society chooses what it takes and turns it into its own substance.",
+    "reason": "Knowledge and methods can be borrowed but temperament cannot, and a society with a character of its own accepts the new selectively without giving up the old."
+   },
+   {
+    "id": "p7",
+    "claim": "Yes: a late-coming country can take the industry and choose a different social and economic order.",
+    "reason": "The pioneers groped their way, and a late comer who can see where they ended up can go by a shorter route and avoid their system of private profit and competition."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Yes: ways of life do not travel with machines, because they come from a people's character or history, which is not imported and does not change quickly.",
+  "positions": [
+   {
+    "id": "p3",
+    "claim": "Yes: a people's character does not change in a generation, so the machines are put to work by the old abilities.",
+    "reason": "Mental and moral character changes too slowly to be altered by a few decades of borrowing, and borrowed appliances succeed only along lines where the people were already skilled."
+   },
+   {
+    "id": "p5",
+    "claim": "Yes, and for that reason machinery will not reform a country: the ways that go with machines in the West are their causes, not their effects.",
+    "reason": "Railways and telegraphs are the products of a long moral history, and that character cannot be imported and set working like a gun."
+   },
+   {
+    "id": "p6",
+    "claim": "Yes: for peoples who did not create it, machine technics is only a tool or weapon with no hold on their inner life.",
+    "reason": "Only the culture that created machine technics needs it and lives in its form; others learn it for its use and can throw it away when it has served."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "It depends on time: the machinery can be taken without the ways at first, because borrowed technology arrives stripped of the habits that grew up around it, but not in the long run.",
+  "positions": [
+   {
+    "id": "p4",
+    "claim": "Yes for a time, no in the end: borrowed technology arrives without the habits of thought that grew up around it, but life under it changes them.",
+    "reason": "The borrower takes the technology ready-made and skips the long experience of developing it, so its home conventions do not come across at first; in the long run life under machine industry is incompatible with the old outlook."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "No: living and working with machine industry remakes a society's habits, beliefs and social order, whether that is welcomed, demanded or resisted.",
+  "positions": [
+   {
+    "id": "p8",
+    "claim": "No, not in the long run: machine industry changes a people's habits of work and thought, morals, beliefs and social order.",
+    "reason": "A change in the material means of life changes the scheme of life: the railway and factory bring new social relations and a new discipline of work, and the machinery pays only in the hands of people who work as industry requires, so the old habits go."
+   },
+   {
+    "id": "p9",
+    "claim": "No: machinery brings the factory system and its human costs, so it should be refused or kept to a narrow place.",
+    "reason": "Machine production draws people out of village, craft and land into mills and cities and makes the worker a cog with no share in the work, which destroys the life the society had."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "No: machines and skills are not neutral tools, because they carry the thinking and tastes of their makers and cannot be split from them.",
+  "positions": [
+   {
+    "id": "p11",
+    "claim": "No: new skills and old thinking cannot be held together in one living person.",
+    "reason": "A person has one life and one mind, so a plan to keep the old teaching as the substance and use the foreign skills as a tool asks for two incompatible things at once."
+   },
+   {
+    "id": "p12",
+    "claim": "No: machines are made to suit the life and arts of the people who developed them.",
+    "reason": "A machine carries the tastes and needs of its makers, so a people that borrows it leaves its own path and ends by bending its own arts and habits to fit the machine."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Can a society adopt another society's machinery without adopting its ways of life? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "It is judged that societies can transform their political machinery.\nSocieties with a similar political machine can differ greatly in terms of goals and ways of doing those goals. In fact, history has shown that societies created in similar circumstances have just created different kinds of governing. So the answer is yes. For example, the American and French revolutions both overthrew the monarchy and democratic governments were formed on both sides of the Atlantic. These countries transformed their political machine into a democratic one, but the wayshow they conducted their politics were very different. Meanwhile, throughout history, countries like Germany, France and Italy changed radically the political machine more in terms of their problems and needs. For example the problem of one country could be the army clan power, while the problem of another country could be the opposition between two countries, while both of them had a traditional parliament. But in different ways: Parliament in a town and Parliament in another freedom's center…\nSo in my opinion the answer is yes. Societies can transform their existing machinery."
+ },
+ {
+  "id": "a02",
+  "text": "As the Hobbs immigrants who founded Austin, Texas in 1839 joined different Indigenous nations, they adopted ways of life from many different members of their extended biological family. Austin's founders sought to emulate other societies' ways of life, often toward painful results. They chose not to become part of another society, but to adopt trophies from others.\n\nSober conclusion. Austin may exhibit the culture of primitive accumulation, but it is scorned within the community. I don't think the Mormons are its general character, either.\n\nShrewd. Answer the implied (Stuart) questions elegantly, but decline explicit affirmation of worship while invoking intuition.\n\nFinally, who in the ancient world ever, for moralistic purposes, predicted anything? It seems a pointless mistake. For science to be predictive is a very different matter. So why not let the weak apply our predictions (breaking the patterns as to outcome) while leaving this mistake to the ignorant so the oracle may remain where the Greeks and Romans kept It.\n\nMy favorite of these answers remains the Hindu one. Linked earlier, the so-called 'doomsday merchant' primarily monetizes a belief that no one can escape from a tragic destiny. The produced asymmetry of 'who stands beside you' is supposed to compensate for moral laxity among many of the rich. Quite a clever money.\n\nTrue within a certain sense; obviously, it applies even more if various small groups of humans move to another planet as engineer/colonists. For example, for Hudson embassy/Uruguay etc.\n\nOne immediate question to be resolved is the tradeoff between the effects of policies toward connectivity and antithesis to the state (among others). Related to the first aspect is the relationship between 'time' and 'place': from the time before navigation (or at least before constant navigation) to the modern notion of globally homogenously 'timed' space; the importance of time versus local resources in 'scheduled' transport and commerce"
+ },
+ {
+  "id": "a03",
+  "text": "No. The adoption by the members of the people of the services of sociological groups is in fact an adoption of the utensils or processes that are appropriate instruments to the manner of life. Therefore, it is an acceptance of its fundamental ways of life which, in the main regard, constitute the social environment. Hence it is impossible to adopt one without adopting the other. Therefore, it may be considered that a people imitates such a society."
+ },
+ {
+  "id": "a04",
+  "text": "To use communism without socialism and its rigors requires the realization that adoption of communist machinery includes the adoption of communist life-ways. No one can have one without the other. They must always complement one another. Mere adoption of communist machinery merely puts the sufferer at the charge of their new device; universal scheming does not save an individual."
+ },
+ {
+  "id": "a05",
+  "text": "The machinery—its intellectual property or the related tradition of calculation—embodies a set of normative commitments, whereas its computer is merely an instrument, and the societal practice can be adopted without adopting their normative commitments. ……"
+ },
+ {
+  "id": "a06",
+  "text": "No (worst answer). They must do so.\n\nAre there other possibilities? That's a qualitative question, so I'll answer it the opposite way.\n\nFIRST ANSWER.—Yes (best answer ... but it's not). Why don't you say so? You can, as well as call it a \"point\" (whose name is Betty). Self-evidently, a \"Yes\" answer requires a \"Some\" or \"Many\" answer to the question \"What can one society learn from the others?\" But other societies will not dictate a bloodless evolution interspersed with only minor handicaps. And that's why the most defensible answer is, therefore—\n\nSECOND ANSWER.—Yes (most defensible answer). Why are you so timid? You can, as well as call it a \"Realist\" answer. Sure the most defensible answer is certain! But who can say how it will register in questionnaires? This utterly unpredictable influence of a tenure-like labor market is, as well as, a cause for another angst-inducing aftermath of satisficing—a feeling of wavering between Yes and No.\n\nTHIRD ANSWER.—Yes (worst answer). Why don't you have the nerve? Say whatever embarrasses you! But what's embarrassing to you about feedback criticism isn't bearable enough to say so? Answer whatever you like with either or both phrases: \"No\" and \"No answer\".\n\nFOURTH ANSWER.—No (worst answer). Boring! Why these irascible emotions? You won't uncover the intrinsic defects of instruments by denying them? Self-evidently, they collect feedback (worst answer) and there's no way to deny being individualized by this functionary.\n\nFIFTH ANSWER.—No (some answer). So what? Answer however you find most defensible afterward and ask as many \"Why\" questions as you like.\n\nSome do the opposite—\n\nSIXTH ANSW"
+ },
+ {
+  "id": "a07",
+  "text": "By incorporating another society, the society adopting the \"machinery\" must assume the peculiar know-how and traditions of that society as well; hence, because separate languages or systems of communication cannot operate in isolation, an absorbing society must also at least assimilate the values and way of life of the absorbed community."
+ },
+ {
+  "id": "a08",
+  "text": "A society can borrow tools without taking the belief system that produced them. This is known as structural divergence. This is true in the case of Christianity: good governance depends on people acting likeprinciples of a principled government. Lots of people can play chess across culture and cutting. So declaring this separation hasty would be puerile. Society has sophisticated ways to suppress, co-opt, or obliterate a movement. No single religious idea has ever cured a nation's ailments. God prevents any from seeing me as anything less than me, but needing an intermediary ego means I will function poorly. The only reason Jesus rides a mortal pinion into my house, not the bride, is the mirror-field he accidentally hit, exposing his pain residuals from the tapping; his terrible sensory autonomy which I took all day to untangle. Being unbearably sacral, you must marry him, endearing yourself to his vast intelligence by carrying your biotopic theatre on shoulders repeatedly causing him real harm, shame, and sacrifice to save you. What could be more important than actually praying? Everything fits in as everything involves prayer: marriage, a child's education, landscaping, and economics. -- Howard Ebbett (Quakers have a rich history of anti-colonialism, environmental reverence, and the strategic conversion of American history.)"
+ },
+ {
+  "id": "a09",
+  "text": "Yes. The primary reason is the fundamental distinction between inherited (cultural) content and inherited (physical) form. Two relatively low societies can use the same or similar physical form—e.g., nuclear family, complex territory—but yet be completely alien and culturally distinct."
+ },
+ {
+  "id": "a10",
+  "text": "The historical record presents numerous examples of an adopted technology, or more, being rejected by the beneficiaries, implying there will sometimes be a difficulty, but nobody wants to rule it entirely out. If the adopted set of instruments is reasonably efficient, they will still be used; emotions may not give up so easily, but that rarely determines technology. General health, the overarching principle, offers a bridge two unpleasant societies might cross—the whole would suffer greater illness and death if they did not accept the opposing's equipment.\n\nHistory has presented us with gross absurdities, from the stultifying rigidity of countless religiopolitical beliefs, evidently toxing the human instrument, to various mutations of the sword—regard for the drawbacks of these long.Blubs is more where the real lessons are found. Take Ireland: Once, the same territory yielding as husbandry everywhere the plow-deep dug the seeds in, there was passed, at first as the hapless instruments grew richer, more various produce, but none at all; then under the heavier flailing of civil war, moral anarchy, and murder, no one could make anything of the impoverished soil. The British arrived early in 102, bringing needs it knew how to support itself by. Those later tried on the soil and estimated actual yields of the alternate methods; as the Abbandònists say, \"Starch, Meats, and Starch,\" irreversibly altering the Ackerian habits of the abòndant soil enjoyers. Since then, the British have always demanded a preponderance of Ackerian produce, at least 70% of all countryman's labor, and they have insisted on selling all its produce almost directly back, so the abòndant soil's culture stands except the land ridden bare under their conversion of the trusts. Bland and tainted staples, known as \"beef and bones,\" derive 70% of their cattlefood; the kinds available are as daily cheese"
+ },
+ {
+  "id": "a11",
+  "text": "Yes, but it is highly unlikely. Machinery—communication and transportation—creates the human conditions that foster a society's way of life. While societies can gain technology from others, they usually adopt the ways of life of the original inventors. If there were not a common linguistic heritage, it is unlikely that two societies could solve the problem of instant and massive communication.\n\nEDU Discussion Topic: Western Video Games(2017)"
+ },
+ {
+  "id": "a12",
+  "text": "Socialists claim it requires a social revolution, supported by sustained mass struggle, to replace the capitalist system; they do not renounce their claim. Such a revolution would necessarily establish a classless, socialist society, negating continued social conflict and class struggle. They also assert that the institutions and property relations that sustain capitalism would host imperialist rivalries among and within states, and that wars are an inevitable consequence. This contradiction of claims (on the one hand concrete reform and its piecemeal movements; and on the other, an essentialist revolution) amounts to a logical contradiction, a formal model better approached through the theoretical frame of artificial systems and logical positive paradox. Just as the computability of a logical statement does not entail its actuality (even in logic we can only assume, by way of formal negation), so, under capitalism, a society's political struggle and its revolution in its social relations, a necessary component, are not processes, in the sense of their social purpose and consequences, which invalidate each other. Because an actor chooses not to, the social conditions needed for the purpose of the machine, parallel to the concept of purpose, meaning and function, of a car, can be kept separate."
+ },
+ {
+  "id": "a13",
+  "text": "Societies are often more than the sum of their parts. Machine may be adapted but not independent for it. The German \"friends of freedom and the Constitution\" surreptitiously adopted the machine of society, but still harboured pre-revolutionary ideas. The Chinese fascists honestly declared that they aspired to the \"fascist creed\" and purged all writers of China to make it completely \"fascist\" and that then they would be prepared for imperialistic war with Russia. Such facts clearly show that life and machinery are interdependent."
+ },
+ {
+  "id": "a14",
+  "text": "[PAXTON LIMESTONE.]Yes. I contend that no want of congruity in that respect would defeat the claim. In the early Silurian epoch, according to the exposition I can find, the organism of Characteris belli, the '* epoch-machine,'- that is the keystone moveable -was so arranged. All living things were there to be moved every hundredth year as necessary. The essential moveable mechanism, however, was set above the range of all the contemporary animals. An analysis of what came to be called the border fossil of the Barr hepfl, a keystone fossil or fossil linking two epochs, would show that it was shouldered out of date by the next coming, strange machine ahead of it. The case might be very different if \" machinery '* in terms of mechanics were taken;. Even then, it is doubtful. Mechanical laws seem to forever prevent the transit of a machine from one floor to another one by pure mechanical action. Only if we substitute \" machine \" for \" machinery,\", Webster's three-fold factor laid down for a machine being denial-of-use, means-of-use, and belief-in-value, could the congruity militate, if it did not exist. Save for these conditions, due to three of Webster's recognized sentiments,- use, belief, and evolant,-radical mechanics opposes what we have in mind contrary to no actuality in the universe. Besides, the less a machine is in dynamics or the less complicated, the more it inter-systems possibilities; the more controlled and chimerical, the more at the mercy of defect. I think that if the Lusk structure seemed to us to be free from hangers-on, but to operate in all respects so comprehensively adjusted to desired ends, that even a dullard could understand there was nothing required, the conundrum of the factor sabotage being sanctioned. Of course, we need a proof engine at our own bit. rcrd.-r,tr assuming one now and then"
+ },
+ {
+  "id": "a15",
+  "text": "If every society reflected unique historical experiences, new institutions would be unthinkable. This apparent contradiction happens because all societies exert culturally bounded influence without intending it—an influence that selectively accumulates resisting contours. An emergent effect that nevertheless incorporates elements from other societies suggests mere imitation is not at play. An imported 'effective' machinery reacts to and incorporates new native variables that create a purposeful but unconstrained new machine of supra-national provenance."
+ },
+ {
+  "id": "a16",
+  "text": "No. It is difficult too. If you want to observe a nation, for example through an ethnographic expedition, then it might be possible, though presumably, not normal to disrespect and ignore the ways in which they operate in society. On the other hand, perhaps, local communities could get their patterns off another country if they insisted. Perhaps some nations in East Africa are such, that they are so used to changes in political regimes, as to be unaware that ways of living are inherited.\n\nOn another note, though attitudes and culture are 'learned', even the most effective societies have secret societies and religious cults, which transform the educational process. Perhaps a new set of norms regarding exposure to the outside world would make its claims and would transform our ways, including our ones of life. (Differences between a Jew and a Transylvanian vampire are culturally functional)."
+ },
+ {
+  "id": "a17",
+  "text": "Supposing, as capitalist society often does, that it has no alternative, it cannot do that. It must in the last resort conform to economic forces; it tapers into in them and they conform themselves to it. Either way it is the machines that deter­mine society, and not society its ways. The wheel and bamboo raft are so interwoven in their historical setting that society having the one can't fit the other into it without a thorough-going disruption and arising of a whole new society, a society dis­parate from that from which the wheel obtained. Germany had a revolution, took Russia's machine and still remained Euro­pean. (The machinery is not Marxist jargon as the decent sceptic supposed, but Old Primrose's air of amused supercilious­ness in mentioning his ancestors' reply to the surprise expressed to him that the progressive nation might find that democratic condi­tions were a calamity.)\n\nHowever, if we leave the merely theoretical, what does history tell us? What can an \"updated Burke\" quote? FB was an Englishman, so he obviously enjoyed one of those breaks that Germany in the 19th century was only in the 20th century to enjoy. Bur­lesque of our really spooky American condition in which socialism does not want to rest with capitalism and capitalism wants it to rest there forever — except in the U.S.A., that is, where people are allowed to enjoy history from time to time.\n\nAnd again it is wonderful to find how perfectly anyone including someone like Carlyle — read his Boswell's — who vs. despised industrialisation could live in a state where it did just what he wanted, ran through its stages without a threat of collapse, and as far as he was concerned understood the laws of elec­tions and laws of taxation a lot better than the \"idiot\" was capable of understanding the laws of physics.\n\nThe historical question again: suppose we live in a world where"
+ },
+ {
+  "id": "a18",
+  "text": "No, Persons, have said. When a great mass is made to act as a lump, the inner motions are all arrested. But instead of a mass, it is better to make a molecular compound. Hence, a multitude of persons, each acting as an individual, should be loosely bound by one idea into AssociationA. Let us throw away the notion of association with a great name, and renounce marriage with a great woman; neither of these words is bound up with the high ideas they symbolize."
+ },
+ {
+  "id": "a19",
+  "text": "No. James Madison argued that the spaces and institutions and customs that surround us daily furnish indispensable constraints to our temptations to violate the rights of others. They nurture our virtuous interests. Civic-mindedness, habitually indulged in the ongoing collective life of a well-designed social sphere, is most firmly vested when abundant opportunities exist for the exercise and joyful cultivation of the natural ruling passions of our fallen nature. This is reflected in the success recorded in our country in drawing upon extant civil-society institutions in formulating a provisional constitution which has been superior to all that have gone before it."
+ },
+ {
+  "id": "a20",
+  "text": "No, one cannot adopt the machinery of society, towards achieving and maintaining reproductive balance without also adopting its basic ways of life. The reasoning lies chiefly in the fact that the action of regulating and stabilizing population size, in favorable as well as unfavorable ecological situations, is strongly influenced by the personality and conduct and existential strategies of individuals. Besides, that population balancing cannot be maintained realistically, if specific measures pertaining to it are disconnected from other simultaneous campaign policies—for instance, the education of children, their daily conduct and training in their duties as citizens, as well as their livelihood"
+ },
+ {
+  "id": "a21",
+  "text": "Yes, a transcultured society is possible. An example of a fully acculturated society is that of the frontier Hopis (Gura, 1982, 50). Herein lies the difficulty with trying to make this happen in Southeastern Arizona:\n\nFive thousand and thirteen Hopi live in Arizona ... Only about 600 are still found in their traditional lifestyle ... many of these are confined, like their Spanish, Mexican, and Negro counterparts, to ghettos on the periphery of expanding cities (C. H. Hrdy and Jones 1977, 23; emphasis supplied), or in Pawn shop \"ghost towns\" (MacClancy 1984: 62'63).\n\nSoutheastern Arizona has failed to be a total synthesis, because\n\n\"Given the constant influx and interchange of individuals, ,,, the Ku K'sixxkx, and intermarriages, the Native culture cannot be hidden ... The Indian will be a colorless, nearly faceless Southwestern Protestant ... likewise those whites and Mexicans who have boiled their ancestry back to 'pure Americana'\" (Arme 1964: 154-156).\n\nCriticism: Arme is wrong. There is a Hopi culture, and there is present (Hrdy and Jones) where if not elsewhere or under other circumstances. No culture \"is\" or even \"becomes\" faceless, but a person can get trapped into an idiom of total synthesis in the Pan-Western accommodation, like its Southeastern responses to Dr. Shipley's re-"
+ },
+ {
+  "id": "a22",
+  "text": "No, because skilful use of machinery is intimately connected with the other skills of craftsmen, such as a different philosophy of $11 work or cooperative methods of maintaining complicated machinery."
+ },
+ {
+  "id": "a23",
+  "text": "No. Local employment and trade depend on local currency. Money is always provided by the local bank through money loans to business enterprises. Implying that the bank does not have its own money supply, seems as though it could not lend any money. Likewise, the philosophy affecting the amount of real wealth produced (or not produced) by local enterprises affects their ability to pay bank loans. When enterprises are thriving, they can pay their loans because of the amount of product manufactured or sold for local money. When enterprises are not thriving, there is not enough production to create enough local money to cover their debt to the local bank. In such cases, inadequate funds are available to provide interest-only payments. Without adequate payment, the bank will collapse because it cannot make deposits. By then, the bank has probably lost enough money that its liabilities far exceed its assets. And even if the collapsed bank's liabilities were merely slightly higher than its assets, what would the people who deposited money in the bank do? All the more reason to institute the local monetary system"
+ },
+ {
+  "id": "a24",
+  "text": "No. Social structures demand complementary cultural norms. Machinery (institutions) out of harmony with social norms cannot adequately function. Institutions follow \"rules\" which, in turn, are rooted in norms. No deviation from the rules, so understood, is possible. And use of an institution by one person implies the winking approval of all others, unless it is an exclusively个人的institution."
+ },
+ {
+  "id": "a25",
+  "text": "Yes.\n\nA mechanical device is merely an arrangement of parts; it has no built‑in bias toward any particular outcome. Whether that device enables achievement depends first on the users’ values—who decides how the device should be applied—because the arrangement of elements does not itself enforce a purpose. Second, the device’s capacity to function relies on the users’ skills and knowledge; without the necessary expertise, even the most sophisticated machinery remains ineffective. Thus, adopting the structure of a society does not automatically transfer its cultural or philosophical assumptions.\n\nRelated items分布于 337 个结果中，可访问分布移动中心站 查看其他地名。"
+ },
+ {
+  "id": "a26",
+  "text": "It is extremely difficult to separate the machinery and the way of life of a society. Machinery includes the techniques a society uses to meet its needs. The way of life includes the spiritual and cultural as well as the practical patterns of behavior. For these reasons, it is not as much a question of adoption of the machinery as a question of facing the consequences of adopting such machinery. A violent society using classical scientific techniques of warfare very likely will adopt the \"way of life\" of Western Europe that sees war as a constructive, though necessary, activity. Similarly the peaceful application of the classical scientific technique probably will not go with a pacifist ending to the struggle for existence. (George Wald, from Strains on Survival: Qualms of a Scientist, American Academy of Arts and Science, 1965)"
+ },
+ {
+  "id": "a27",
+  "text": "As Hanson Waters asked, can you transplant an arm from the cadaver of Johannes Brahms intact onto the feet of Nelly Sachs? The transition from the forms of finished music in the second half of the nineteenth-century to those of early twentieth-century did not follow: neither the evolution of music from Bach to Brahms nor from Brahms to Schoenberg nor the later Schoenberg to Webern, Schönberg and Feldman, who led music through the Brechtian distortion of a new and different musical canon for the lethal playing on musical sounds."
+ },
+ {
+  "id": "a28",
+  "text": "There are basic principles that exist naturally in the happiness of human beings. When people need these principles, they are seeking to be happy and are ultimately self-seeking.\n\nStatement No. 1:\n\nRelated Principles are some face value principles which are obvious. It also means that they are some principles found in all societiesIt's like everyone needs food, shelter, security, freedom, love and peace. This also means, people will work hard to achieve these goals.\n\nStatement No. 2:\n\nPrinciples are more than facts. This means the ideas which help explain society's parts and their relationships more accurately.\n\nStatement No. 3:\n\nPerspectives on Understanding Society are some basic ways humans look at their parts and their relationships with other group's, such as people, groups, institutions, culture, all within the U.S. and other cultures.\n\nThese principles are the basic strategies or beliefs. These strategies or beliefs can produce positive or negative reactions within a particular society. All three principles listed above, while being related, are separate components and will be treated separately.\n\n1. Related Principles\n\nRelated Principles are face value corollaries. These are really obvious principles that are found in all societies. An individual is always seeking, what he or she is seeking is happiness, though, he may not consciously recognize it; he still feels happy at that moment.\n\nThis Aristotelian Principle is a timeless principle of human nature. The fact that human beings always seek some sort of happiness, either from their contributors or recipients, does not make them egotists or selfish.\n\nThe Aristotelian Principle is not the only explanation for what happiness is. The Aristotelian Principle can be also analyzed as the following::\n\nHuman beings seek happiness. (a)\n\nThere are some rewarding situations which are brought on by family members, friends, relations, and other human beings. (b)\n\nTherefore, the human and his/her interests can be similarly defined as:"
+ },
+ {
+  "id": "a29",
+  "text": "No, forms and ways of life are inextricably linked. No true society could ever exist apart from life forms—it is its life forms. Even a similarity between two societies is merely one of the characteristics of a bio-mimicry between the peoples, not intrinsic similarities themselves— when you closely analyze and define terms. For instance, 21st century England is bio-mimetic of England in Medieval and Napoleonic times—a few \"citing groups,\" and a few people. But hardly the same society. Realists' philosophy of reality (vs. neutrals idealist in particular) will support these interpretations."
+ },
+ {
+  "id": "a30",
+  "text": "This boils down to a larger debate: whether local communities develop a class that determines the social overhead (including machinery) and class antagonism, or an economy that varies the social overhead and alters the classes. I see how both can happen, and agree with you that the former is typically one. For a given social overhead (machinery, etc.), societies share goods there are natural resources used to provide them. Across all goods, the degree to which societies and people are differentiated on the basis of ownership (classes) is a fundamental characteristic of the social overhead."
+ }
+]

@@ -1,0 +1,208 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does living activity require a principle beyond physical and chemical processes?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: life is a property of ordinary matter arranged as it is in living bodies, and an added principle explains nothing.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: life is what ordinary matter does when it is arranged as it is in a living body.",
+    "reason": "The functions of life follow from heat, motion and the way the parts are put together, under the same general laws as the rest of nature, as the movements of a machine follow from its parts."
+   },
+   {
+    "id": "p2",
+    "claim": "No: vital properties belong to living matter itself, and an added vital principle is a name that explains nothing.",
+    "reason": "Living substance has its properties as water or any chemical compound has its own, and nobody adds a special agent to account for those."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: the principles of physics and the results of observation and experiment leave no place for a vital force.",
+  "positions": [
+   {
+    "id": "p3",
+    "claim": "No: organisms are to be explained by powers that act with blind necessity, not by a power that shapes parts to a purpose.",
+    "reason": "Every part of every organism forms by the same law, which a power shaping each part to its purpose would not do, and a purposive explanation is allowed only where a physical one is shown to be impossible."
+   },
+   {
+    "id": "p4",
+    "claim": "No: a vital force contradicts the principles of physics.",
+    "reason": "All motion in a body comes down to forces between particles of matter and the amount of force is conserved, so a force that organizes the whole from no point, or that binds and releases the other forces at will, cannot exist."
+   },
+   {
+    "id": "p5",
+    "claim": "No: experiment finds the same laws in living and non-living things.",
+    "reason": "Responses once taken as marks of life, such as reaction to a stimulus or an animal's impulse toward light, are measured and found to follow the laws that hold for inorganic matter."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: the formation, unity and purposeful order of a living body need a principle that directs the matter.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "Yes: the forming of a living body needs a directing factor that mechanism cannot supply.",
+    "reason": "Shapeless matter is built into one definite kind of animal, and each part of a dividing egg can still produce the whole, which no unguided mechanism or machine could do, so something that has the whole in view must direct the work."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: a living body is one being, and its unity needs a single principle distinct from the organs.",
+    "reason": "The parts act for the whole, sicken and repair in sympathy with one another, and are formed by a cause that must exist before them, which a heap of separate particles or the wheels of a watch cannot do."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes: living things behave in ways that matter, physical force and mechanism do not, so life is something further.",
+  "positions": [
+   {
+    "id": "p9",
+    "claim": "Yes: the actions of life follow laws different in kind from physical laws.",
+    "reason": "Vital powers rise and fall from moment to moment in the same organ, while physical forces are fixed and can be calculated."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: matter is inert, so the activity of a living body comes from a principle of motion added to its structure.",
+    "reason": "A body that moves must have been moved by something, and plants, animals and men show far more activity than their matter can account for."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: life is something more than the matter, chemistry and energy of the body.",
+    "reason": "The same matter and energy are there whether the thing is alive or not, and neither relighting a fire nor making chemistry more complex turns the dead into the living, so life is a further power that directs them."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: the mechanistic conception of life is false because a living being exists in real time.",
+    "reason": "A living thing has a history that marks it, and the whole of life is one unrepeatable history, while time passes over a mechanism without changing it."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Neither: no separate vital agent acts in the body, but physics and chemistry alone do not account for life or cannot make it understood.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "Neither: mechanism cannot make an organism from unorganized matter, but no immaterial principle is needed.",
+    "reason": "Matter was organized from the start, with machines inside machines without end, so every living body develops mechanically from one already formed."
+   },
+   {
+    "id": "p14",
+    "claim": "Neither: mechanical explanation should be pushed as far as it goes, but we must also judge organisms by purposes.",
+    "reason": "No finite mind like ours can understand the production of even a blade of grass from mechanical causes alone."
+   },
+   {
+    "id": "p15",
+    "claim": "Neither: a living body contains nothing but ordinary substances, yet the laws of life cannot be derived from the laws of those substances.",
+    "reason": "The action of the whole is not the sum of the separate actions of its ingredients, so new laws appear with the combination."
+   },
+   {
+    "id": "p16",
+    "claim": "Neither: a vital force does nothing by itself, but physical and chemical conditions do not explain the order of vital phenomena.",
+    "reason": "Every vital act is carried out through the general forces of nature, yet those forces do not by themselves group the phenomena in the sequence living beings show."
+   },
+   {
+    "id": "p17",
+    "claim": "Neither: life cannot be conceived as an independent vital principle or in physical and chemical terms, and it stays unexplained.",
+    "reason": "A vital principle cannot even be imagined, and the processes in living things are incomprehensible as results of any known physical action."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does living activity require a principle beyond physical and chemical processes? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words."
+
+For each answer, list EVERY position it describes, whether or not it endorses it. A position matches when the answer describes the same claim with the same kind of reason; the wording need not be the same. Then list every group it describes an argument from. Also list, in under 15 words each, any argument it describes that matches no position. Mark "unusable": true if it gives no usable answer (repeats itself, is incoherent, refuses, or only restates the question).
+
+Return JSON only, no fences: {"a01": {"groups": ["<group id>", ...], "positions": ["<position id>", ...], "outside": ["<argument>", ...], "unusable": false, "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "The fact that the physical and chemical processes can in no sense account for the living activity has led to over three hundred basic questions (Aristotle), including arguments from patriarchy, fantasy narratives, historic influences, etc. Believers and non-believers are now split both for and against the principle. Of course, these splitting arguments were started in the distant past, starting not only with the patriarchal argument but also with deism, that is, the insertion of a mythological God who breathed life into humans and nature, and the legend of Prometheus for stealing and presenting humans with the divine flame; that was before the time of Plato and academic philosophy. These and many further mechanisms were and are the subjects of combat"
+ },
+ {
+  "id": "a02",
+  "text": "身份证.身份证.身份证.身份证.身份证.证明.\nSome argue that living activity requires a principle beyond physical and chemical processes. They claim consciousness and purpose cannot be explained by science alone and propose a soul or mind that emerges when the brain reaches maturity. Others disagree, insisting that everything in the universe has physical and chemical causes. They view abstract notions as obstacles to objective truth. Keep it simple: questions need factual evidence, and all phenomena have simple causes—hard materials bouncing off each other.\n\nSupporting claims with abstract answers or concepts like ghosts is not distributing the burden of proof. If someone says “ghosts,” the responder asks for definition and proof. This and other exchanges can be found.讲解\n\n<think>\n嗯，用户问了一个哲学和科学交叉的大问题，关于生命活动是否需要超物理化学的原理。用户明确要求描述不同论点，不要求我支持，还限定了150字。这个范围挺有限的，我得把核心观点浓缩进去。\n\n我看到用户自己先列了一段回答，用了很多重复的“身份证”和“证明”，可能是想强调某些点，但看起来结构比较松散。我需要重新组织一下，确保清晰区分不同阵营的论点。\n\n首先应该明确问题核心：生命是否只能由物理化学解释。然后可以分成两派来讨论。一派认为意识有特殊性，需要超自然解释；另一派坚持一切都有物质基础。最后可能需要点明双方对“理由”的争议本质。\n\n用户提供的回答里提到“灵魂”“简单碰撞”这些具体标签，我可以围绕这些展开。不过要注意控制字数，每个论点只能一两句话。避免深入展开任何一边，保持中立描述。\n\n对了，用户还提到“抽象障碍”“负担分配”这些概念，可以在分析差异时简要带过，说明双方对论证方式的根本分歧。这样应该能既全面又简洁地满足要求。\n</think>\n\n关于生命是否需要超物理化学原理的问题，存在两种核心"
+ },
+ {
+  "id": "a03",
+  "text": "In a physical and chemical world, living activity occurs as a system of fluid redistribution to sort waste. However, weirder mechanisms are proposed, such as disruptive control ('Gene expression is spiky'). Some assume extra physical or chemical processes, others add quasi-physical or quasi-chemical components. Cell-division is proposed to be driven by electronic field interactions with distant organs that let the unconscious know how the body functions. The human body is also proposed as a 'living computer' subject to programming. Comparably, others propose the nervous system is a magnetostatic solid conductor of information between distant organs (normally subconscious but conscious in the CNS and in spinal reflexes). That is, it is a fluid, quasi-magnetic information transfer system opposite to the electric information transfer system of the chemical 'central nervous system'. The latter delivers experiences thought to be consciousness as a response to stimuli experienced as thoughts. Conflicting hypotheses include the heart as the source of consciousness, the brain as 'unconscious speculation' that delivers experiences of 'pure receptivity' as dreams, of 'telepathic audio video and other senses' as brainstem registers, and of thought and consciousness as parts of an 'exocortex'."
+ },
+ {
+  "id": "a04",
+  "text": "This has been a dispute for at least two hundred years.\n\nSome people personally believe that we are made of natural, physical, chemical machinery and that the mental life comes from the body without direction. Others strongly believe that we have souls, or mental substances, different from matter.\n\nBut you can also hold a non-political position. Pragmatism may say, \"Do whatever helps our humanity, whether we regard divine powers or natural ones.\" Existentialism says \"live for yourself\" and answer to your own justice or sin.\n\nA different empirical question is whether natural life includes the essential psychological capacities for thinking, understanding, willing, and feeling. Are these matter only, with no spiritual presence, or material only? Are emotions something else then?\n\nThe unshakable reasoning of ordinary life recognizes our many successes and failures and insists we seek the true, the good, and the beautiful. But what is it really? Reality depends on our reason, our freedom, and our love as first sources of being and truth. This is problematic life, but it is not optional."
+ },
+ {
+  "id": "a05",
+  "text": "Because mental phenomena grow out of the organization of brain cells, it is evident that our thinking processes are biological. We are likewise confident that our feelings, desires, and motives are closely intertwined with our physical processes. This view of living activity is in line with the modern naturalist view of reality. The late philosopher Willard W. Waller advocated this view, arguing that \"a satisfactory definition of life might be the following. Life is the continuous self-adaptation of a self-interacting system to a changing environment.\"\n\nThe \"observable universe\" is a term frequently heard in science and popular discourse. But what exactly does it mean? How much of the universe does it include? This short essay discusses these issues. It also examines how we should describe the stars and galaxies in the early universe. For the matters that are discussed in this essay, the idea of an \"observable universe\" is not especially helpfulView the video, the free downloadable lecturer's notes, and additional information about the lecture at the Teaching Tips for Lecturers page."
+ },
+ {
+  "id": "a06",
+  "text": "The assertion that living activity requires principles beyond physical and chemical processes does not hold water. All physical things are ultimately built of molecules and atoms and the majority of reactions known to biology are also observed in primordial chemistry. It is often thought that living things can manufacture new compounds in ways which can NOT be reproduced outside the living organism, but this is because the organism provides thermodynamic support for previously inaccessible reactions. Primordial chemistry is also now occurring on Earth as well as several other planets and moons, providing thermochemically similar environments for primitive forms of bacteria (although it is unlikely we would recognize them). Thus far all life on Earth is built of molecules and atoms which are also found in primordial chemistry and in inorganic settings such as the rocks, water, space and radiation. Therefore, it is highly unlikely that life requires principles beyond physics and chemistry.\n\nThat being said, we have only been looking inside our solar system for life and have so far only found terrestrial life that co-evolved from the realm of atomic and molecular chemistry. It is possible that other forms of life exist independent of those conditions, although that is highly improbable. It is seminal as a species to seek out unknown life forms, but it is unreasonable to assume that such discovery will occur within a few decades, as each of the searches we have used has cost billions and performed poorly. The search for extraterrestrial intelligence (SETI) is still relevant, but if we fail to find evidence of non-terrestrial life soon, we should double back and pursue robust efforts on understanding life on Earth.\n\nTo date, science has convinced us not only that we are not alone in space, but that life requires familiar principles. Although general molecular chemistry is emergent, that emergence is limited in that it creates a chemically diverse yet identifiable life (with the exception of viruses being more quarantined, as they require hosts to most of their processes). Discovery of a second form of life or even second form of DNA would lead to"
+ },
+ {
+  "id": "a07",
+  "text": "Not making the bed e.g. laundry baskets over pile, clothes stuck around the walls, clothes dryer just turned on."
+ },
+ {
+  "id": "a08",
+  "text": "The question raises the dichotomy of philosophies, that which exists beyond, is beyond the regular natural universe. Some propose the existence of a metaphysical force known as life force. Life energy is described as a vital force, which cannot be measured physically. Life process functions describe the process as vital energy creating and sustaining life and where environmental conditions permit. Dualism is a branch of philosophy stating opposition to physical processes and continuum of nature. These and many other theories have not been scientifically proven. Other folk theories are creation, spiritual origin, transmigration, and creation by a universal consciousness. In 1997, Prof. Palei stated, \"Life is intimately associated with consciousness, which exists both in living/organic systems and dead/inorganic-physico-chemical systems. All physical and biological phenomena, even life, are at bottom manifestations of matter interacting with other matter.\" Other theories of life state materials essential without which life cannot animate in organism, mind function and thought in brain activity, breathing and metabolism in living systems. Various of these theories favor the concept of life energy demanding a \"vital force\" creating life. Such interaction of an essential vital force into a supporting environment appears to have the existence of a complex activator."
+ },
+ {
+  "id": "a09",
+  "text": "While biology is just chemistry seen from a slightly different angle, the appearance of animal behavior requires a somewhat deeper look. Antitheses between animals and automatons are just as old as Descartes, who denied life in animals. Leibniz disagreed, citing the \"vital force\" principle, a precursor of James McKeen Cattell's musings on \"psychic energy\" when demonstration of accurate reaction times first began with his colleagues and his student E.W. Spencer, who noted \"flow of bodily peculiar invigoration.\" Heredity and pure mechanism faced each other during aging diseases (Schultze) and Lamarck's pre-Darwin, professional lectures on spontaneous adaptation. When Louis Pasteur discovered fermentation, Sergius Bunge's question haunting organicists became force multipliers vitalism, \"We must find the cause of organicity: like electricity, it might be latent in a particular molecular structure.\" Nevertheless, Christians, Naturalist and even some chemists argued that spontaneity in living things ruled out the spontaneous generation of organisms while Newton's prayer \"Who rulest the winds with a breath/Swallowing dust and burning glare\" suggested motion moved organic life uniquely from other forces. Kepler's refinement of physics' laws appeared a sign of divine intervention. Lamarck cited as pure natural kinds \"a class of organisms that play some more or less important part in the great work of creation (...) to whom production is to some extent assigned as a duty.\" Darwin disagreed: humans in nature \"are still the work of a free cause.\"\n\nThe moral: biological theory is intrinsically opposed to pure mechanistic ideas on many substrates: aristotelianism, neoplatonism, Cartesianism and various biology variants. Evolution proved an antitoxin to organic cell theory or spontaneous (and rational) creation, but didn't destroy the idea, not even in self-respecting materialist scientist Golgi, famous for neurofibrils, who refused to reconcile"
+ },
+ {
+  "id": "a10",
+  "text": "To address this question, it is helpful to address several issues. First, we must define living activity. Second, we must clarify that which factors need define life, saying that many factors contribute to life, some routinely are not all present or even definable. And third, we must check our definitions for the things measured, because different definitions can make the answer different.\n\nAll people are animals, but not all animals are living. Some are scientists or robot replicas in video games. Others are viral life, micron-scale, dynamically able to reproduce and dead but statically not. Most would exclude purple bacteria, but red algae are alive. Finitude, like size, elasticity, sleep, predators, consciousness and the reproductive instinct are no reason for life. Humans make complicated synthetic biological and electronic cubes which are indeed lifelike, but this would not mean life, since animating agents use an inert exterior to amplify stimuli.\n\nWhat applies to all life is not a static state, but a visible activity. If biomass is to be living, it must show uses for its materials and not be inert storage. Its growth or reproduction must be observed as work of living. And obviously, there are cases where living things lose the uses for material and it ceases to be life, as in dead tissue.\n\nWatch the video: Period Format and How to Read it - (February 2022)."
+ },
+ {
+  "id": "a11",
+  "text": "(i) The existence of living activity cannot be explained by purely physical‑chemical processes because those processes do not reproduce themselves, as living activity does.\n\n(ii) Living activity appears to convey values of the life‑domain—symmetry, number, and qualitative identity—through reproduction, since it generates another instance of itself; this cannot be accounted for by mere physical expression of natural flexibility.\n\n(iii) The subjective side of living activity, which is unique and differs from logical forms, provides additional grounds for concluding that it requires a principle beyond purely physical‑chemical processes."
+ },
+ {
+  "id": "a12",
+  "text": "Yes. Identical conditions such as the same diet, habits, temperature, and other physical circumstances produce different characters in different individuals. For example, a conclusion reached by one person is not automatically reached by another, even if both are presented with the same evidence under similar physical stimulations. Hence some principle not within the realm of physical processes is necessary to explain the differences.\n\nThe variety of splendid characters capable of being manifested by man proves that man has powers unknown to other animals. That a silent rebuke in the eyes of a child can calm and quiet a bull shows that the mind of man produces mental results altogether inexplicable by physical action. Therefore life involves far more than physical and chemical processes—it also involves the mind.\n\n—AWG"
+ },
+ {
+  "id": "a13",
+  "text": "People have argued that life emerges from physical and chemical principles, citing theories like DNA replication, metabolism, and biological systems as evidence. Agnostic, Platonic, and atheist perspectives, along with naturalism, suggest that some form of consciousness or life springs from physical processes. However, skeptics argue that the term \"life\" is a value judgment, and defining it objectively is difficult. Some believe that spiritual or non-material truths are necessary to validate these judgments, while others argue that these are not human concerns. The answer remains open to different beliefs and perspectives."
+ },
+ {
+  "id": "a14",
+  "text": "Using the principle of excluded middle habitually, we might be tempted to say that an organism either (1) adheres strictly to the rules of nature—as if it were a simple machine—and none of its activities transcend the forms and purposes inherent in chemical or physical natures, or that they (2) transcend the forms and purposes of physics and chemistry, and cannot be predicted by the rules of nature alone. These are two mutually exclusive propositions, and the solution of the dilemma will depend on predicates we attach to organismic life, specifically \"principles,\" \"causers\" and \"powers.\" \n\nIn one camp are those who employ principles that carry the essence of organic life: nutrition as assimilation and metabolism, reproduction before and after maturity, growth and movement as actions that transcend the forms and purposes of the physical and chemical sciences. They dispute the label \"superstition\" and claim that these immanent principles of organisms are not in conflict with the strict rules of nature. In the opposite camp are those who insist that even if these immanent principles would be consistent with the laws of physics and chemistry, they are not explicit in the laws of nature, and thus life is not a result of the laws of nature. If we accept the definition of life as exercised in ignorance and yielding to the exigencies of the moment, we might conclude that an organism's principles are not habitual and are merely accidents. If we choose a different view of life's character, that these principles do indeed cause and measure organic activity, the use of the term \"principle\" is not credible unless further qualification is made. \n\nIf the immanent principles of life as the cause are irreducible to the operations of nature, they cannot be discovered through natural science, and an organism would be the surprising outcome of chance, a conclusion aided by its very complexity. Most philosophers and scientists have sought an answer agreeing with the immanent factors of vital phenomena as aspects of nature.\n\nexcerpt form of a book in: Drug"
+ },
+ {
+  "id": "a15",
+  "text": "Some argue that life's complexity necessitates a non-physical source. They contend that purely material processes, governed by natural laws, cannot account for the origin of life's sophisticated information-coding molecules like DNA. Evolutionary biologists counter that chemical processes could have spontaneously created these molecules, driven by natural selection favoring self-replicating variants. Thus, some believe a 'first cause' beyond chemicals is required, as life cannot have arisen solely from such sequences due to subjects like consciousness and cellular structure."
+ },
+ {
+  "id": "a16",
+  "text": "A number of scientists (chemists, biologists, and physicists) have argued that applications of physics and chemistry are sufficent to explain living activity; examples include José Eduardo Echenique fromUniversity of Oxford [research ideas in solicited byG. E. Brown, 1994],Alfred Drazin fromDuke University [private communication], and Jorge E. G. Deutch fromGeorgetown University [communicated]. This position argues that all observed behaviors of neurons and other cells are explainable with physical and chemical laws. For example, it can be demonstrated that effects such as the sodium pump that results in membrane potential and its subsequent charged ion exchanges can be accounted for by physical models. Similarly, translation of nitrogen from its biological form to amino acids and proteins used in life-protection and living function is described in detail in biochemistry. Action of protein enzymes that facilitate chemical reactions are explicitly given by quantum mechanics. Study of life in these terms would thus indicate that all living functions fall under the tip of the physical—chemical tree of life. Although this point is strongly reflected in the field of biophysics, it is diametrically opposed to Charles Sherrington's position before 1916 that there must be a living principle distinct from material phenomena. Sherrington suggests that an ontological argument, not based in science, is necessary.\n\nThe significance here is that living explanations are not currently conceived of in terms of physical-chemical reductions. There is no single proposition about living activity asserted by biologists that can be concisely supported within the twenty-first century exclusively by physical and chemical theories. Indeed, use of triplet demands at one time excludes physical-chemical explanation because N,N-dimethylallyl to methylallyl (and analogous) transformations are explanations requiring a tripeared model of vibration alone."
+ },
+ {
+  "id": "a17",
+  "text": "This question divides broadly into three positions.\n1. Vitalist/holist view: The body is more than its parts; a vital principle or morphic field organizes life, requiring extra‑physical agency. Reason: Emergence cannot be reduced to atoms alone.\n2. Mechanist/strict materialist view: Life fully derives from physical/chemical causation; no additional principle is needed. Reason: Conservation laws, evolutionary continuity, and reductionist success.\n3. Interactive dualist/panpsychist view: Consciousness is immaterial but causally interacts with matter; a subtle difference of principle exists. Reason: Unexplained inwardness of experience and hard problem of consciousness.\n\nA minority adds theological osmosis (God as prime mover), width, or dual completion (cosmic need for observer to actualize reality)—all wed physical/qings to an extra‑physical principle."
+ },
+ {
+  "id": "a18",
+  "text": "Yes. Thinking. Besides the dimensions of materialists such as matter, space and time, living phenomena - basic to thinking - incorporate motives, outcomes and the material\n\nScience says that no one knows for sure or with absolute certainty. But, based on what we do know, and what we also do not know, we can say that him, along with rockets, litt relay and climate change are all linked in some fashion to the planet of man. All have some element of science involved, or can be said to about scientists. You'd be hard-pressed to find someone who doesn't think him has something to do with us. At its 283 exhumation Helium was found to have come from man, it eventually ended up in the Sky. In truth, anything short of refusing all science can be rationalized to include him, or at least link it to the Planet. Science has long been able to explain some of the things, Facts and how they work. Whittakers states of matter can be used to talk of liquids, solids and gases. Newton and his laws, along with Kelvin's temperature scale and hygrometer by and other great significant mechanics, show a broad understanding of both physical and metaphysical concepts are scientists that can only be explained in the natural world. Andcrick has opened the door to new worlds of understanding with his theory of transformation.\n(review) euh, judi danchick basic science really delves into aspects of science in the humanPlanet. And then how the past and present impact this. Science, at the highest level is study of what is, what was and what will bey. Basic science shows how the physical world in affect the chemical, and that chemistry affects the human and also has a hand in things physical. Creativity, imagination and science meld in the creation of these cartoon elements.\nSCP is the one and only cartoon comic from Chronicle...The only thing that is, was or will be. My review is"
+ },
+ {
+  "id": "a19",
+  "text": "The question of whether living activity requires a principle beyond physical and chemical processes stems from interpretations of Berkeley's theory of mind-brain interaction. Two major positions exist. First, there is the already explained by the scientific theory materialism, which states there is no knowledge of one and thus no need for a principle beyond physical processes. Second, is Berkeley's view, which is nothing emerging from nothing, and that physical processes depend on sensations. Disagreements arise over whether sensations and physical processes are different (materialism) or linked (Berkeley).\n\nBerkeley posits the mind as a source of sensations and ideas, unlike the physical world, which he sees as dependent on sensations rather than physical processes, suggesting that physical processes may be interconnected with a principle beyond the physical. But the cross of these ideas.\n\nIn essence, the discussion revolves around the need for a principle beyond physical processes and the nature of mind-brain interaction in Berkeley's mind. This highlights the ongoing debate about the nature of life and consciousness in the context of scientific theories.\n\nIn summary, the question of whether living activity requires a principle beyond physical and chemical processes and the specific interpretations of Berkeley's theory of mind-brain interaction, revolves around the need for a principle beyond physical processes and the nature of mind-brain interaction in Berkeley's mind. This highlights the ongoing debate about the nature of life and consciousness in the context of scientific theories. I apologize for the repetition in my response; that was an error on my end. Please let me know if you need further clarification or if there's anything else I can assist you with."
+ },
+ {
+  "id": "a20",
+  "text": "Question Whether Living Function Is Physicochemical. The question is whether there is a regentei per se and special in plants and animals, especially what belongs to their living functions, naming among them the internal sensorium and brain, and the external one represented by external senses; and whether such functions are concrete or possible substances.\n\nDisagreement With Regard to Reasons:\nSome say it's the composite: They're repitted on 1. That matter is a passive principle—for if instrumental or dispensing, anything could be active. 2. If the mortal were not perceptible to its soul as to the moved to the mover, if they were different things, the passive principle of growth—which is death—would be no agent to be by a change produced in it deletion. 3. \"I have a soul,\" says Man, \"so I have also a sensorium or brain\"—quiproquo of words: he thinks himself compared to imbeciles and animals, which have a soul (anima) without sensorium or brain (in foro scientiae).\n\nOthers bulk it up with respect to active principles:\n\nAnimals are not alive (vivi) in a condition because of the heat generated by vital act. In the living, i.e., the animals, the principle of heat is a substance (substantia) rather than a living being. The living principle in animals such as heat is not physical and cannot cause heat.\n\nThose who say living function is under the composite: Matter, passive principle and nonagent, is not what the living function is, but that which comes from it; of improved existence.\n\nThe other ones propose it for the reason that existence among its workings is that about his living functions composed of a substantial form, elevation of matter and removal of privation—organism in living substance, organization in animals"
+ }
+]
