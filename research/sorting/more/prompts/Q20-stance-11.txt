@@ -1,0 +1,158 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does making an action habitual increase a person's freedom to act?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: habit becomes a compulsion, a need or a chain, so the more a person acts from habit the less free he is.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: habit grows unnoticed into a chain or tyranny that the person can no longer resist.",
+    "reason": "Each repetition adds strength by small, unperceived steps, until custom becomes necessity and the person is no longer master of his own actions."
+   },
+   {
+    "id": "p2",
+    "claim": "No: the only habit to allow is having no habits, so that a person keeps control of his liberty.",
+    "reason": "Habit adds new needs to those of nature and ties a person to fixed times and ways, so that he cannot do whatever he wills."
+   },
+   {
+    "id": "p3",
+    "claim": "No: habit is an inner compulsion, and as a rule all habit is to be rejected.",
+    "reason": "Habit impairs the freedom of the mind, takes the moral worth from good actions and makes a person act mechanically, like an animal; it is allowed only as an exception, as in old age."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: habitual action is automatic, and freedom belongs to acts the whole self decides, which too much habit crowds out.",
+  "positions": [
+   {
+    "id": "p4",
+    "claim": "No: extreme habituation makes a slave of a person.",
+    "reason": "Too much habit turns thought and action mechanical, suppresses the will and leaves people helpless in unusual cases; habit is useful only in that it saves effort for other things."
+   },
+   {
+    "id": "p5",
+    "claim": "No: habitual acts are useful automatism, but they are not free acts.",
+    "reason": "Free acts come from the whole personality; habitual acts run by a local mechanism without the self taking part, and by letting habit act where the whole self should, people often give up their freedom."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: habit takes routine off the mind and will, which are then free for new problems and decisive moments.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "Yes: habit takes routine decisions off the mind, leaving it free for what matters.",
+    "reason": "Thought and effort of will are limited; when daily details run by habit, the higher powers are kept for new problems and decisive moments, and a person is spared the misery of deciding everything."
+   },
+   {
+    "id": "p7",
+    "claim": "Yes: in human beings one habit can hold another in check, and this frees consciousness from automatism.",
+    "reason": "An animal's habits only perform their movements; human habits, language above all, can be set against other habits, so consciousness is not absorbed in the act."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes: habit gives the will power over passions and impulses and makes the good easy, which is a fuller freedom.",
+  "positions": [
+   {
+    "id": "p8",
+    "claim": "Yes: habit frees a person from being ruled by his feelings; the habit of right is liberty embodied.",
+    "reason": "What is made habitual no longer attracts or repels a person or occupies him; habit is unfree only in form, or when it is a bad habit."
+   },
+   {
+    "id": "p9",
+    "claim": "Yes: habits formed by the will give it mastery over passions and automatic tendencies.",
+    "reason": "Each act of restraint makes the next easier, so use can change nature; the will, habitually exerted, shapes the mind's automatic workings until conduct expresses the motives a person has chosen, which makes him a free agent."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: by habit virtue stops being an effort and becomes a desire for the good.",
+    "reason": "Practice turns the will to act into an inclination, so that the good is done from love, which is a freer and deeper form of action than effortful willing."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Neither: whether habit frees depends on its kind or how long it lasts, or freedom lies beyond good habits as well as bad.",
+  "positions": [
+   {
+    "id": "p11",
+    "claim": "It depends on the kind of habit.",
+    "reason": "A habit is an ability; if it can be used in new situations it serves action, but a habit that only repeats old acts is enslavement to ruts, even when the ruts once led to good."
+   },
+   {
+    "id": "p12",
+    "claim": "Only short-lived habits free a person; permanent habits are a tyranny.",
+    "reason": "Short habits let a person know many things fully and then part from them; habits forced to last by office, company or a fixed home thicken the air of life; yet a life without any habits would be exile."
+   },
+   {
+    "id": "p13",
+    "claim": "Good habits free a person from bad ones, but they are also a bondage that must in the end be overcome.",
+    "reason": "Repeated good acts build tendencies that control the senses and make a person safe from evil, but liberation means freedom from the bondage of good as well as of evil: a golden chain is still a chain."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does making an action habitual increase a person's freedom to act? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Yes, when a habit is deliberately chosen, it increases a person’s freedom to act. Although mindless or compulsive habits restrict agency, constructive habits automate difficult or routine actions—such as playing an instrument, exercising, or managing impulses. By offloading these tasks from conscious deliberation, habits conserve finite cognitive bandwidth and willpower. This frees the mind to pursue complex decisions and higher-level goals that would otherwise be exhausting or impossible. Ultimately, practical freedom depends not on deliberating over every small action, but on expanding one's effective capacity to act—which skillful habits directly enable."
+ },
+ {
+  "id": "a02",
+  "text": "Yes, making a deliberately chosen action habitual increases a person's freedom to act. The main reason is cognitive economy: human attention and willpower are finite. Automating routine or foundational behaviors removes the friction of repeated deliberation, freeing mental bandwidth for complex, creative, and higher-order choices. While habit reduces moment-to-moment conscious choice regarding that specific action, it expands overall agency. Just as a pianist’s habitual scales enable spontaneous improvisation, well-chosen habits build the practical capacity to achieve long-term goals that unassisted willpower could not sustain."
+ },
+ {
+  "id": "a03",
+  "text": "Yes, provided the habit aligns with a person’s considered values. While habits reduce conscious deliberation in the moment, human willpower and attention are finite resources. By automating routine or difficult behaviors, habits eliminate constant decision fatigue and internal friction. This frees up cognitive bandwidth and energy, enabling the agent to direct their conscious choices toward more complex, creative, or meaningful pursuits. Rather than restricting autonomy, well-chosen habits expand practical freedom by reliably translating a person’s long-term intentions into consistent action."
+ },
+ {
+  "id": "a04",
+  "text": "Habitual action is more dependent on custom and routine, as the meaning of the word “habitual” implies. Therefore, we are limited by our own success in following through when we make a choice repeatedly.\nThere is another way of satisfying the desire to be free. What is it?\n[This question comes from a reader, Martin. You could write it out in answer form, or make a presentation or dramatization to illustrate it. Make sure all persons in teacher's group can see your presentation: at his/her workstation. You could dramatize the question, yourself, by acting it out. Leave 100 words or so for reactions from audience members or the teacher, or write them out.\nHere is my presentation:]\nThese well known words were written by John F. Kennedy on January 20, 1961, the day he was sworn in as our 35th president. He spoke these words to show the power of the individual. Millions of people stood outside the capital building, giving new meaning to this phrase \"My Fellow Countrymen.\" The streets were teeming with non-motorized wheelchairs and crutches, wagons, and men who put their hands at their hats and wove their stoops to make pace lines. His most memorable words, \"Ask not what your country can do for you; ask what you can do for your country.\" challenged each person who heard them. This is the way an individual can make a difference.\nKeep in mind the following reasons you ask for answers:\n1. It doesn't entertain, but gives you the answer you asked.\n2. Rephrasing (always probing) a question given an ambiguous answer can lead to further clarification.\n3. You are giving reasons why you ask for answers,\n4. You're not looking for sneaky answers.\n5. If a reader answered with a reference book, perhaps he will give a clue as to direction of solution.\n6. The questions can be used by any person during discussion.\n[Act out question if you choose"
+ },
+ {
+  "id": "a05",
+  "text": "yes!, because we do not make our actions habitual by force; they go with the natural state in a case of our voluntary choice. These are all under our control, while the properties that go with the free will of man have nothing to do with it. Making an action habitual to a person is like drilling a nature habits nature. An idle person, thinks he is more tied hand and foot, hand and foot than one who has been led by the Spirit to action. Abraham Lincoln -- what he, even he has gone through life. -- it is never too late to live! He to whom habits of life go on a will are more likely to meet the requirements of the will. For instance, a person who practices putting habits well, which requires just as much opportunitie as putting a few balls through the magazine, and is equally is equally trivial. A man is comfortable in his actions (and indeed can be nothing else) when he has despised the world and its vanities to consider what is entire (and that none) obeys new daily requirements, obeys them without dispute: otherwise he is a living lifeless statue. How shameless and absurd would a professor of anatomy be who would argue in a disquieting or just as \"I refuse to dissect I am naturally compelled to do so: My hands and my heart refuse it: This is very unnatural and I wish I could be transformed! \". How could the professor then make head or tail of his art, or any other? Then, can man, who is free of the flesh of Christ, make some kind of complaint about daily problems.a complaint against the present sway of nature and the changing changes which she is perpetually raising?\nHUMAN ACTION--METHODS USED IN TALKING AND WRITING ABOUT IT.[27.1]\nActions have various causes: some act under the influence of rational motives, others under the influence of arbitrary motives, such as anger, pride, virtuosity, & c. In"
+ },
+ {
+  "id": "a06",
+  "text": "Yes, a person is more free when he can act intuitively, quickly, simply, and consistenly.\nREFERENCE#12—Held, David. \"Computers Different From Brains.\" Scientific American,\nJune 1998. pp. 47-52.\nREADING TIME: 1 hour\nKey concepts from this reading include:\n- • Generalizers—models or algorithms that are used in the process of identifying and learning.\n- • Exploring visualizations—how graphs show relationships between different elements and entities in a data structure.\n- • Reconfigurable computers and self-organizing systems.\nSections 1-3. (pp. 47-52) Read and answer the following questions:\nQ1—How do people in society interact? How does technology provide the cognitive tools to help us design and control the way we relate to and interact in our culture?\nQ2—Computers deal not only with abstract things, but also with the\nreal world. What do you foresee as the next weapon in the armory of abstract models and how will it affect your life?\nQ3—“Generalizing is a sort of translation from the rough to the smooth, from the raw data to the abstraction,” write Held and Meyer in their Foreword on pp. 48-49. What are these rough and smooth aspects of abstraction and how does a generalizer find, maintain, and preserve them?\nQ4—How would \"visually exploring\" tools (like graphs) help us mange more, as well as better? To help us design and control better?Can such tools assist us in creating changes in systems that have traditionally been fantasizing and just as untouchable as images of reality on the inner surfaces of the Peircean glass walls of everyday life?\nQ5—How can the computer processing involved in visualization have a limited working memory? How do these issues play out within the software engineering process where a user works with model elements and parameters?\nQ6—"
+ },
+ {
+  "id": "a07",
+  "text": "Yes, making an action habitual generally increases a person’s freedom to act. The main reason is that habit automates routine behaviors and foundational skills, conserving finite cognitive energy and willpower. Rather than eroding agency, this automation expands practical freedom: performing basic tasks effortlessly frees conscious attention for higher-order decisions, creativity, and complex goals. While compulsive habits can restrict us, intentional habits reduce internal friction and build the reliable capacity needed to enact our values, ultimately broadening what we are able to do."
+ },
+ {
+  "id": "a08",
+  "text": "Yes, it does, for it removes from the action barrier postures that would otherwise continue to prohibit choice. So he can freely choose to do the action instead of the barrier postures. I find this most defensible because itfits with my view that understanding one factor as part of a structure rather than a whole can increase one's taxonomy so that one puts factors into two rather than four categories; as a result one can defend our view of man as a complex of organized facts [by breaking a comprehensive structure into groups both micro- and macro-, naturally asking oneself how they are interrelated]. Further, building a structure to act relatively rather than absolutely is cognitively false [and describes the social reality more], because threat has the determining power no matter how you look at it. Finally, why teach that people tend to be restricted from doing what they like when we could teach the opposite? It is not, and should not be, a law of nature that one must obey.\"\n[Question 11 was omitted, as it had already been examined in a previous essay].\n14. FUNCTIONS OF A THEORY\n(Total marks—16; twice 8). A constitution prescribes, defines, or establishes the rules for the functioning of an institution or a structure. It is a normative rubric, containing stipulations for the maximum acceptable deviation, throwing light on the envisaged purpose of a code of laws governing that institution. Functional theories of social behaviour bear an analogy here, although the individual's level is more prominent when one deals with normative ideology. In any case we may establish the categories and sub-categories of a \"function report\" produced for university management by a responsible department, designating respectively, the functions of the theory and of the member of the faculty of a certain university.\nNow: a manager, before depositing his college budget in Bank A or B, would rather try to invest some of the funds directly, so that he does not run the risk of business failure altogether, which might stir the wrath of his"
+ },
+ {
+  "id": "a09",
+  "text": "The act of making a movement habitual is functionally different from the formation of new habits and is not covered within the question. The answer to be given is limited to the formation and innervations of new physiological habits.\nSome habits may suggest the idea that they operate with such ease and refinement that they seem to relieve a person from the necessity of exercising his freedom of will, leaving to him just passive freedom to adapt himself to the needs and changes of the moment. Their repetition even broadens and deepens the impression that habits are privileged forms of adaptation. In both instances, or both together, habits operate freely, however, and there is no apparent barrier to the exercise of freedom on their part.\nMan has to be well protected from rushing upon conclusions too rapidly and from acting upon hypotheses precipitately. We cannot conclude that he is thereby recalled from freedom, or that our repeated steps presently rob his free choice of capacity and his freedom of power. He retains everywhere the whole of his free power to advance, and he can redirect his courses whenever freedom may seem to him an adventurer. Habits and freedom have not to be thought of as an either-or; they are to be mutually allied with each other.\nTHE CRITICAL PERIOD AS A PHASE OF DRASTIC CHANGE\nIn tracing the steps of an exploratory movement we follow its initiation together with its sensory interpretation and with the elaborate changes made upon it in the regions of the thalamus and the associations with other series of sensations. After the first stages of its adaptation, however, this exploratory movement loses its spontaneity; it no longer responds to any initiative impulse. The nervous mechanism which on the previous occasion had pulled and pressed the arm on with volition and in a distracted state of mind, is now so significantly adapted that it acts with definite force. Each one of the nervous impulses of this mechanism and the walking of the arm in obedience to it are so coordinated with others of the same kind that the movements of the body have become executable by"
+ },
+ {
+  "id": "a10",
+  "text": "I do not find either answer very defensible for I side neither with behaviorism nor with the common sense notion that behaviorism refutes but rather with the French broad-spectrum position of understanding behavior, especially human behavior, in terms of social and cultural values and norms even if, in individual free choices and pursuits, obvious traces of these are absent.\nBehaviorism, far from presenting the cumulative difficulty ofpleasing the environment, including others and the future, denies the influence of values, norms, and customs is, moreover, a modern, superficial, non-Christian science. Behaviorist's \"environment\" includes mainly immediate sons and schools. It also sometimes includes a nursery school, usually limited to a year, immediate parents, even less extended, the neighborhood a larger, more diversified, but secular world, and one's \"peers,\" i.e., other adults. Usually the behaviorist has but a couple of courses aware of the whole pattern of one's cultural inheritance. He is generally ignoring, even rejecting, the environment of upbringing and the influence of heredity. Itis hard to believe, therefore, that the behaviorist sees himself in terms of a chosen or designed way of life—the way of life of the people of God. In his eyes, how to act and how to move through the world of behavior is mainly a cultural matter. A person develops a way of life, if he does at all, by imitation of his peers. If he does so successfully, he will be free—meaning, that he will be esteemed so by his peers. Without such success, so goes the theory, life will be marked by much anxiety, frustration, unrealized desires, etc. When the behaviorist puts the stamp \"free\" upon an achievement, it is because it has won the acceptance, not only of one's peers, but, if this is unlikely, the applause of the larger peer environment. Freedom thus consists almost entirely in winning the approval of other people. It is assertive; it comes before"
+ }
+]

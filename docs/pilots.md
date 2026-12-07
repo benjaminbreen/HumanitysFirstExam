@@ -772,3 +772,133 @@ Ben is labelling 20 of the 150 blind as a check (`ben-sheet.md`; the key is in `
 **Third prompt, on fresh answers (7 Dec).** Ben decided that a stated condition ("yes, if it replaces practice") counts as partly, a split by case. The prompt was rewritten (`fresh/prompts/`) and run on 150 answers not in the first sample, drawn the same way. Sonnet 5.5 and Haiku 5.5 agreed on 134 of 150. Eight of the 16 disagreements are on Q30. A blind sheet for Ben holds the 16 disagreements and 6 answers where they agreed, mixed (`fresh/ben-sheet.md`; key in `fresh/ben-key.json`).
 
 **Full run (7 Dec).** Ben's second sheet: Haiku matched 14 of 22 and Sonnet 7; on the 16 answers where the models disagreed, Haiku matched 10 and Sonnet 3. Haiku was chosen. One line was added to the prompt after Ben's item 3: a condition that only repeats the question's own premise is not a split. Haiku 5.5 then labelled all 8,000 own-view answers on the site in 80 subagents of 100 answers (`research/sorting/verdicts/`, `scripts/label-verdicts.py`). Results: yes 3,073, no 2,871, partly 1,511, none 395, neither 150. The full-run labels agree with Ben's blind labels on 32 of 42 answers (17 of 20 and 15 of 22). They agree with Haiku's own earlier labels of the 150 fresh answers on 136. The pies and the yes/no share now use these labels for answers placed in the key. The four questions added on 7 Dec are not labelled yet.
+
+## Repeat test of the sorter, 7 December 2026
+
+Ben asked how often Claude Opus 5.5 gives the same placement when it sorts
+the same answer twice. 200 own-view answers in the current wording were drawn
+from the 16 questions that all ten current models answered: 12 or 13 per
+question, at least one from each model (`scripts/repeat-test.py`, files in
+`research/sorting/repeat/`). Opus 5.5 at Medium effort sorted them again
+through Claude Code subagents, one per question, with the same instructions
+and keys as the first sort. The batches differed: 12 or 13 answers from all
+ten models, where the first sort used batches of up to 30, many of them from
+one model.
+
+- Same placement both times (same group and position, or the same of group
+  only, outside, unusable): 148 of 200.
+- Where both sorts put the answer in a group, the same group: 140 of 151.
+- Where both chose the same group, the same position or "none" in it: 121 of
+  140.
+- Most changes are between a listed position and "fits the group, reason not
+  listed". 18 answers moved from a position to group only, and 4 the other
+  way. 8 moved from outside the key to group only.
+- By question, same placement ran from 5 of 13 (Q17) and 6 of 12 (Q08) to 13
+  of 13 (Q02) and 12 of 12 (Q24). By model it ran from 63% to 89%, with no
+  split between base and chat models. These counts are small.
+
+## Q08 and Q17 keys reworded and re-sorted, 7 December 2026
+
+The repeat test showed the sorter least consistent on Q17 and Q08. In both,
+one common modern answer fitted several positions loosely. Ben approved
+rewording the keys and sorting the own-view answers to both questions again.
+
+**Changes to the keys.** Q08 position n9 now reads "Not in principle: no
+machine yet repairs itself as organisms do, but one could be made to", so an
+answer that says machines already repair themselves should not match it
+(`research/keys/references-revised.json`). In Q17 (`research/keys/drafts/Q17.json`),
+p8 became "Partly: workers gain in the long run, but those the machine
+displaces lose for a time and must be helped", p10 became "Not under present
+institutions: machinery could lighten work, but as things are arranged workers
+have not gained and will not until the arrangements change", and the sentence
+for group g3 was rewritten to cover both. The earlier wording is kept in each
+entry.
+
+**Re-sort.** Opus 5.5 at Medium effort sorted 800 own-view answers to Q08,
+290 answers to its first wording, and 500 own-view answers to Q17, through 54
+Claude Code subagents. Batches hold 30 answers mixed across all models. The
+first sorts are kept in `research/sorting/opus-revised-q08-first.jsonl` and
+`opus-ten-q17-first.jsonl`, with their prompts and replies in
+`research/sorting/cc/q08-firstkey/` and `research/sorting/ten/q17-firstkey/`.
+Survey answers and GPT-6.2 Sol's sortings were not redone and still use the
+earlier wording.
+
+**Q17.** 289 of 500 answers kept their placement. The current models' answers
+moved to p8: Opus 5.5 39 of 50 (first sort: p13 24, p12 23), Fable 5.2 35
+(first: p10 28, p13 18), Gemini 4 Neon 30, GPT-6.2 Astra 24. GPT-6.2 Sol
+stayed on p10 (43, was 50). The older and smaller models changed little.
+
+**Q08.** 519 of 800 answers kept their placement. The answer "no, machines
+already repair themselves in limited ways; the real difference is that an
+organism produces its own parts" is still split. Under n9: Fable 5.2 44 of 50
+(was 47), Sol 28 (was 38), Opus 5.5 24 (was 41), Astra 22 (was 36). The rest
+went mostly to group g3 (no, self-repair does not set life apart) with no
+listed reason. Answers with nearly the same wording land on both sides, so the
+rewording did not settle this one. Both placements are "no" answers, so the
+verdict and group counts are not affected.
+
+**Batch effect.** With mixed batches the sorter marked more base-model answers
+unusable: Talkie web base 27 of 50 on Q08 (was 15) and 13 on Q17 (was 7),
+Qwen3.5 base 13 on Q08 (was 8). The key changes do not explain this. The other
+14 questions were sorted in batches with fewer models each.
+
+## Q08: a position added from Bertalanffy and a third sort, 7 December 2026
+
+The rewording of n9 left one common answer split between two placements, so
+Ben approved adding a position if a period source states it. A Claude agent
+searched about 40 sources (`research/keys/q08-self-production-search.json`).
+One passage makes the whole argument: Ludwig von Bertalanffy, *Theoretische
+Biologie*, vol. 1 (Berlin, 1932), p. 85. A machine can be organised and can be
+made self-regulating, but its processes serve outside work or products, "nicht
+zur Erhaltung des Systems selbst bei fortwährendem Wechsel seiner Teile" (not
+to maintain the system itself while its parts are continually exchanged). The
+wording was matched against the Internet Archive text of the scan, not the
+page image. He says self-regulating, not self-repairing. The book is German
+(the 1933 English version drops the paragraph; the translation on the site is
+Claude's) and was published after Talkie's cutoff.
+
+**Position a8**, in group g3, marked as added on 7 December: "No: machines too
+can be made to regulate and repair themselves. What sets an organism apart is
+that it keeps itself in being by continually producing and replacing its own
+parts; a machine's parts are made and fitted from outside." The sentence for
+g3 gained a clause to cover it. Q08 now has 14 positions.
+
+**Third sort.** Opus 5.5 at Medium effort sorted the 1,090 own-view answers
+again in 40 Claude Code subagents, using the batches of the first sort (30
+answers, about five models each). The second sort is kept in
+`research/sorting/opus-revised-q08-second.jsonl` and `cc/q08-secondkey/`.
+Survey answers and Sol's sortings were not redone.
+
+Answers in the current wording placed under a8, of 50: Fable 5.2 50, GPT-6.2
+Astra 50, GPT-6.2 Sol 50, Opus 5.5 49, GPT-5 49, Gemini 4 Neon 48, Opus 4.1
+37, Opus 4.5 34, o3 33, GPT-4.1 22, Qwen3.5 chat 19, Qwen3.5 base 9, Talkie
+web base 2, Talkie 1930 base 1, GPT-4o 1, Talkie 1930 chat 0. n9 now holds 17
+answers in all (first sort: 319).
+
+With the first sort's batches the base models' unusable counts returned to
+their first-sort levels (Talkie web base 16, Qwen3.5 base 7), which supports
+the batch effect noted above. Q17 remains sorted in mixed batches.
+
+## Ben's blind check of the Q08 and Q17 changes, 7 December 2026
+
+Ben judged 20 own-view answers whose placement changed today (10 from Q08,
+10 from Q17). Each showed the first-sort placement and the current one, in
+random order and unlabelled, with the group sentence and position written
+out (`research/sorting/check/q08-q17-ben.md`, answers in `q08-q17-ben.json`).
+He reported several edge cases.
+
+- He chose the current placement for 11, the first-sort placement for 8, and
+  neither for 1.
+- On the 14 answers from current and older frontier models, where the key
+  changes apply: current 7, first 6, neither 1.
+- Of the 19 answers where he chose one, his choice was in the same broad
+  group as the current placement for 15. The four in a different group are
+  two Q08 answers he put under n9 (not in principle) where the sorter chose
+  a8, and two Q17 answers he put under p13 (yes) where the sorter chose p8
+  (partly, long run).
+- Three Q08 answers with nearly the same content drew three different
+  choices from him (a8, n9, group only).
+
+The check does not confirm the new placements over the old ones. It shows
+that for these two answers a careful reader also moves between neighbouring
+positions.

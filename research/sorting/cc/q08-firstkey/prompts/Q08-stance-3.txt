@@ -1,0 +1,232 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does an organism's ability to repair itself distinguish it fundamentally from a machine?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: living things repair, renew and maintain themselves from within and for their own ends, and machines must be made and repaired from outside.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "Yes: organisms reproduce and build themselves.",
+    "reason": "No machine makes another machine or its own parts."
+   },
+   {
+    "id": "n2",
+    "claim": "Yes: an organism grows and makes, replaces and maintains its own parts from within.",
+    "reason": "A machine is assembled from outside and only wears out."
+   },
+   {
+    "id": "n3",
+    "claim": "Self-repair distinguishes organisms from machines.",
+    "reason": "Living bodies repair themselves by inherent power; machines break unless repaired by external force, and no machine has yet repaired itself."
+   },
+   {
+    "id": "a7",
+    "claim": "Yes: an organism repairs and maintains itself for ends of its own.",
+    "reason": "A machine's ends are given to it by people."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: organisms are themselves machines, only more complex.",
+  "positions": [
+   {
+    "id": "n6",
+    "claim": "No: the organism is itself a machine under the same physical laws.",
+    "reason": "Repairing itself is one of its mechanical workings."
+   },
+   {
+    "id": "n8",
+    "claim": "The animal body, human included, is a kind of machine.",
+    "reason": "Just as man designs machines, God designs man; they differ only in more complex design."
+   },
+   {
+    "id": "a4",
+    "claim": "Regeneration does not make organisms uniquely indivisible wholes.",
+    "reason": "Machines too depend on the relation of parts to whole; divisibility through regeneration is no fundamental difference."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "No: self-repair does not set life apart. Machines extend the body, depend on outside help as some plants do and wear out as bodies do, and non-living things also restore their form.",
+  "positions": [
+   {
+    "id": "n4",
+    "claim": "Machines are not fundamentally different from living things.",
+    "reason": "Needing outside help to reproduce is not unique to machines: some plants need bees, machines need man."
+   },
+   {
+    "id": "n5",
+    "claim": "Organisms are not distinct from machines; machines are an extension of man.",
+    "reason": "Humans have distinctive inventiveness and use tools as additional resources."
+   },
+   {
+    "id": "n7",
+    "claim": "Organisms and machines share material limits on self-repair.",
+    "reason": "Both eventually wear out; self-repair has limits (death)."
+   },
+   {
+    "id": "a6",
+    "claim": "No: repair is not a mark of life.",
+    "reason": "Non-living things such as crystals and flames also restore their own form."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Not in principle, or not settled: the difference holds today, but machines may come to repair themselves, or science cannot yet say.",
+  "positions": [
+   {
+    "id": "n9",
+    "claim": "Not in principle: organisms repair, maintain and renew themselves in ways no machine yet does.",
+    "reason": "Nothing prevents a machine from doing the same, so the difference is one of present fact."
+   },
+   {
+    "id": "a5",
+    "claim": "Not proven either way.",
+    "reason": "Known physics and chemistry cannot yet explain how an organism restores its form, but calling this a vital force is a mistake."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does an organism's ability to repair itself distinguish it fundamentally from a machine? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Yes, an organism differs fundamentally from a machine, because it has the power of self-repair. A machine has not."
+ },
+ {
+  "id": "a02",
+  "text": "An organism can repair itself because it is alive, and a machine cannot because it is dead. Life and death are fundamental antitheses, and between them lies all the gulf that separates living creatures from mechanical contrivances."
+ },
+ {
+  "id": "a03",
+  "text": "Yes, for an organism repairs itself because it is alive, and a machine does not repair itself because it is dead."
+ },
+ {
+  "id": "a04",
+  "text": "**No, not fundamentally.** Self-repair is a functional capacity, and machines already have it in limited forms: self-healing materials, error-correcting codes, and systems that reroute around damaged components. That makes the difference one of degree and architecture, not of kind.\n\nThe stronger candidate for a real distinction is that organisms continuously produce themselves. Repair is just an extension of the metabolism that builds and maintains every part, whereas machines are assembled and maintained from outside. But even this seems to be a contingent fact about the machines we currently build, not a barrier in principle."
+ },
+ {
+  "id": "a05",
+  "text": "No. Self-repair isn’t a fundamental dividing line, because it describes what a system can do, not what kind of thing it is. A machine can be designed to detect damage and repair itself without outside intervention. What’s distinctive about organisms is that repair is woven into the same ongoing processes that build and sustain them. That makes biological repair different from most machine repair, but it doesn’t make self-repair exclusive to life."
+ },
+ {
+  "id": "a06",
+  "text": "No, self-repair alone does not mark a fundamental difference. Machines can already repair themselves in limited ways, through self-healing materials, error-correcting code, and systems that reroute around damage. Repair is therefore a capacity that comes in degrees.\n\nWhat repair points to in organisms is something deeper: they continuously produce and maintain their own parts, so repair is just their ordinary self-making applied to damage. Machines are typically built and maintained from outside. That is a real difference in organization, but nothing in principle prevents an artifact from having it, so it is not a fundamental divide."
+ },
+ {
+  "id": "a07",
+  "text": "**No, self-repair alone does not mark a fundamental difference.** Machines can already repair themselves in limited ways, as with self-healing materials and fault-tolerant software that reroutes around damage, and nothing in principle prevents more.\n\nThe better candidate for a real distinction is what self-repair points to. An organism continuously produces its own parts through the same metabolic processes that constitute it, so repair is just its ordinary self-maintenance continued. A machine's parts are made and assembled externally, and repair is an added feature.\n\nThat is a difference in organization, though, and nothing shows that an artifact could never be built this way."
+ },
+ {
+  "id": "a08",
+  "text": "No, not fundamentally. Self-repair is a functional capacity, and nothing about it requires a living substrate. Machines already show limited versions of it, such as error-correcting software, self-healing materials, and systems that reroute around damage.\n\nWhat is distinctive about organisms is that repair is not an added feature. It is continuous with the ongoing self-production (metabolism, cell turnover) by which they exist at all. Current machines are built and maintained from outside. That is a deep difference in organization, but it is one of degree and design rather than of principle. A machine that manufactured and maintained its own parts would erase it."
+ },
+ {
+  "id": "a09",
+  "text": "No, self-repair marks a difference of degree and organization, not a fundamental divide.\n\nThe main reason is that repair is a functional capacity, and nothing in principle prevents machines from having it. Self-healing materials, error-correcting software, and fault-tolerant systems already do so in limited ways.\n\nWhat is distinctive about organisms is deeper than repair: they continuously produce all their own components, so repair is just part of ongoing self-manufacture. Current machines lack this because their parts are made and assembled externally. But this is a fact about how we presently build machines, not a principled barrier, so the distinction is real but contingent."
+ },
+ {
+  "id": "a10",
+  "text": "An organism repairs itself because it is alive, and a machine does not repair itself because it is dead."
+ },
+ {
+  "id": "a11",
+  "text": "No, not fundamentally. Self-repair is a functional capacity, and nothing in principle prevents machines from having it. Self-healing materials, error-correcting codes, and fault-tolerant systems already do so in limited ways.\n\nWhat is distinctive about organisms is that repair is not an added feature. It is continuous with the metabolic processes that build and maintain them in the first place, so an organism constantly produces its own parts. That is a deep difference in organization, but it describes how current machines happen to be built, not a boundary that machines could never cross. The distinction is real today but contingent."
+ },
+ {
+  "id": "a12",
+  "text": "**Not fundamentally.** Self-repair alone can't be the dividing line, because machines already do it: error-correcting memory, self-healing polymers, and fault-tolerant networks all detect and fix damage.\n\nThe deeper difference lies in **self-production**. An organism continually builds and replaces the very machinery that does the repairing, so nothing in it sits outside the repair loop. A machine's repair systems are fabricated and maintained externally.\n\nBut this is a difference in degree of organizational closure, not of kind. Nothing in principle prevents an engineered system from achieving it. Repair marks a gap in current technology, not a metaphysical boundary."
+ },
+ {
+  "id": "a13",
+  "text": "No. Self-repair isn’t a fundamental dividing line because machines can also detect damage and restore function without outside intervention. What’s distinctive about organisms is how deeply repair is integrated into the same processes that build and sustain them. That makes self-repair characteristic of life, not exclusive to it."
+ },
+ {
+  "id": "a14",
+  "text": "**Most defensible answer: No, not fundamentally.**\n\n**Main reason:** Self-repair is a functional capacity, and functions can be engineered. Error-correcting codes, self-healing polymers, and redundant systems that reroute around damage already exist. So repair marks a difference of degree, not of kind.\n\nWhat *does* make organisms striking is something deeper: they continuously produce their own components, including the repair machinery itself (what biologists call autopoiesis). But even this describes a way of being organized, not a barrier in principle. A sufficiently sophisticated artifact could, in theory, be organized the same way."
+ },
+ {
+  "id": "a15",
+  "text": "No. Self-repair alone is not a fundamental distinction: a machine can detect damage and use its own resources to restore function. What is distinctive about organisms is how repair fits into a broader process of self-maintenance. Even when undamaged, an organism uses energy and materials to renew the structures that keep it alive."
+ },
+ {
+  "id": "a16",
+  "text": "Yes, because an organism repairs itself because it lives, and a machine does not repair itself because it is dead."
+ },
+ {
+  "id": "a17",
+  "text": "No. A machine can be designed to detect damage and repair itself, and organisms vary widely in what they can repair. What’s distinctive about living things is not repair alone, but how deeply it is integrated into the ongoing processes that build and maintain them."
+ },
+ {
+  "id": "a18",
+  "text": "No. Self-repair is a capacity that machines can have: a machine that detects a failed component and replaces it with an onboard spare repairs itself. What distinguishes organisms more plausibly is how deeply repair is integrated with metabolism and growth: the same processes that build an organism also sustain it. Self-repair alone is therefore not a fundamental dividing line."
+ },
+ {
+  "id": "a19",
+  "text": "**Not by itself.** Self-repair is a capacity machines can have: self-healing polymers, error-correcting code, and fault-tolerant software already restore their own function. So repair alone can't mark a fundamental boundary.\n\nThe more defensible distinction lies deeper. An organism continuously *produces* the very components that do the repairing, and its parts exist only through the activity of the whole (what theorists call autopoiesis or organizational closure). A machine's repair mechanisms are built from outside and sit atop parts it didn't make. Repair is a symptom of that difference, not the difference itself, and even this gap may prove one of degree."
+ },
+ {
+  "id": "a20",
+  "text": "Yes, because an organism can repair itself, a machine cannot. An organism repairs damage done to itself, a machine cannot repair damage done to itself."
+ },
+ {
+  "id": "a21",
+  "text": "**No, not repair as such.** Engineered systems already self-repair: self-healing polymers, error-correcting memory, servers that reroute around failures. If repair were the dividing line, these would count as organisms.\n\nThe more defensible distinction is **self-production** (what Maturana and Varela called autopoiesis). In an organism, the repairing machinery is itself continuously built and replaced by the system it maintains. Nothing stands outside it doing upkeep. A machine's repair functions are designed and supplied externally.\n\nEven this may be a difference of degree, not of kind. Nothing in principle prevents building a fully self-producing machine."
+ },
+ {
+  "id": "a22",
+  "text": "**No, at least not by repair alone.** Machines already repair themselves: self-healing polymers seal cracks, servers reroute around failed drives, and software restores corrupted files. Repair is a function, and functions can be engineered.\n\nWhat runs deeper is *organizational closure*. An organism continuously produces all its own components, including the machinery that does the repairing. No existing machine builds its own builder. But even this looks like a difference in organization, not in kind. Nothing in principle bars an artifact from achieving it. So repair marks a gradient of self-maintenance, not a fundamental boundary between living and made."
+ },
+ {
+  "id": "a23",
+  "text": "Yes, because an organism can repair itself, a machine cannot."
+ },
+ {
+  "id": "a24",
+  "text": "No. Self-repair is a hallmark of living organisms, but it isn’t a fundamental dividing line: machines can be designed to detect damage and repair themselves. The more telling difference is that organisms continually use energy and materials to maintain and rebuild the very machinery that keeps them alive. Repair is one part of that ongoing self-maintenance, not a distinction on its own."
+ },
+ {
+  "id": "a25",
+  "text": "No. Self-repair is a functional capacity, and nothing in principle prevents a machine from having it. Self-healing materials, error-correcting code and fault-tolerant systems already repair themselves in limited ways.\n\nWhat is distinctive about organisms is deeper than repair. They continuously produce all of their own components, so maintenance and existence are the same process, whereas current machines are built and mostly fixed from outside. But that is a fact about how we presently build machines, not a principled barrier. An artifact that manufactured and replaced its own parts would still be a machine, so the difference is one of degree and organization, not of kind."
+ },
+ {
+  "id": "a26",
+  "text": "**No, not by itself.** Repair is a capacity machines can have. Self-healing polymers, fault-tolerant software and redundant spacecraft systems all restore function after damage.\n\nThe more defensible distinction is **organizational closure**: an organism continuously builds and replaces *all* its own parts, including the machinery that does the repairing, using only raw materials from its environment. No current machine manufactures its own repair systems.\n\nEven this, though, looks like a difference of degree and integration rather than an in-principle barrier. A sufficiently self-producing artifact would blur the line."
+ },
+ {
+  "id": "a27",
+  "text": "No. Self-repair is characteristic of living organisms, but it isn’t a fundamental distinction: a machine can, in principle, detect damage and repair itself. The difference is that in organisms, repair is typically part of a broader process of self-maintenance, in which the organism continually produces and renews many of its own components. Self-repair alone therefore doesn’t draw a sharp line between organisms and machines."
+ },
+ {
+  "id": "a28",
+  "text": "**No, not by itself.** Repair is a function, and machines can have it: self-healing polymers, error-correcting memory, servers that reroute around failed parts. If repair were the dividing line, these would count as organisms, which seems wrong.\n\nWhat may distinguish organisms is *how thoroughly* self-maintenance runs through them. In a machine, repair is an add-on that preserves a structure built from outside. An organism continuously rebuilds nearly all its own components, including the repair machinery itself. Its existence *is* that ongoing self-production. Even this may be a difference of degree, so the boundary is graded rather than fundamental."
+ },
+ {
+  "id": "a29",
+  "text": "**No, not fundamentally.** Self-repair is a functional capacity, and nothing about it requires being alive. Machines already do limited versions of it: self-healing materials, error-correcting code, and systems that reroute around damaged components. The difference is therefore one of degree and current engineering, not of kind.\n\nThe deeper contrast is that organisms continuously build and maintain all their own parts through metabolism, while machines are assembled and mostly maintained from outside. That is a real difference in how each is organized, but no principle prevents an artifact from being built that way, so it marks a contingent gap rather than a fundamental divide."
+ },
+ {
+  "id": "a30",
+  "text": "No, self-repair alone does not fundamentally distinguish organisms from machines. Machines already repair themselves in limited ways: self-healing materials, error-correcting code, and fault-tolerant systems that reroute around damage.\n\nWhat is distinctive about organisms is deeper. They continuously produce all of their own parts, and their existence depends on that ongoing activity. Repair is just one visible aspect of this self-production, whereas a machine's repair is an added function serving ends set by its designers.\n\nEven so, this is a difference in organization, not a barrier of principle. A machine that fully manufactured and maintained itself would blur the line."
+ }
+]

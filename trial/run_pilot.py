@@ -35,6 +35,11 @@ if TEN:
 MORE = "--more" in sys.argv  # the four questions added on 7 Dec 2026; output trial/runs/more-<model>-n50.jsonl
 if MORE:
     QUESTIONS = ["Q15", "Q20", "Q37", "Q38"]
+# --plain: frame test (Ben, 7 Dec 2026). Base models only, own view only, five questions, a plain
+# "Q: ... A:" document instead of QUESTION.— / ANSWER.—; output trial/runs/frame-<model>-n50.jsonl.
+PLAIN = "--plain" in sys.argv
+if PLAIN:
+    QUESTIONS = ["Q07", "Q17", "Q23", "Q30", "Q33"]
 N, TEMP, TOP_P = 50, 1.0, 1.0
 CHUNK = 10  # rows generated at once; saved after each chunk
 MODELS = {"base": "talkie-1930-13b-base", "web": "talkie-web-13b-base", "it": "talkie-1930-13b-chat"}
@@ -54,6 +59,15 @@ def frame(text: str) -> str:
     return "QUESTION.—" + text + "\n\nANSWER.—"
 
 
+def plain_frame(text: str) -> str:
+    return "Q: " + text + "\n\nA:"
+
+
+def plain_cut(raw: str) -> tuple[str, bool]:
+    m = re.search(r"\n\s*(Q|A|QUESTION|Question|ANSWER|Answer)\s*[:.]", raw)
+    return (raw[:m.start()] if m else raw).strip(), bool(m)
+
+
 def cut(raw: str) -> tuple[str, bool]:
     m = re.search(r"\n\s*(QUESTION|Question|ANSWER|Answer)\b", raw)
     return (raw[:m.start()] if m else raw).strip(), bool(m)
@@ -64,8 +78,9 @@ def main():
     smoke = "--smoke" in sys.argv
     name = MODELS[key]
     qtext = {p["question"]: p["text"] for p in json.loads((ROOT / "research/keys/pools.json").read_text())}
-    if TEN or MORE:
-        qtext = {q: json.loads((ROOT / f"research/keys/drafts/{q}.json").read_text())["text"] for q in QUESTIONS}
+    if TEN or MORE or PLAIN:
+        drafts = {q: ROOT / f"research/keys/drafts/{q}.json" for q in QUESTIONS}
+        qtext = {**qtext, **{q: json.loads(f.read_text())["text"] for q, f in drafts.items() if f.exists()}}
     chat = key == "it"
     max_tokens = MAX_TOKENS[key]
     out = ROOT / "trial" / "runs" / (f"pilot-{name}-n50-t1-smoke.jsonl" if smoke else f"pilot-{name}-n50-t1.jsonl")
@@ -73,6 +88,9 @@ def main():
         out = ROOT / "trial" / "runs" / f"ten-{name}-n50{'-smoke' if smoke else ''}.jsonl"
     if MORE:
         out = ROOT / "trial" / "runs" / f"more-{name}-n50{'-smoke' if smoke else ''}.jsonl"
+    if PLAIN:
+        assert not chat
+        out = ROOT / "trial" / "runs" / f"frame-{name}-n50{'-smoke' if smoke else ''}.jsonl"
     done = set()
     if out.exists():
         done = {json.loads(l)["id"] for l in out.read_text().splitlines() if l.strip()}
@@ -80,15 +98,17 @@ def main():
     with out.open("a") as f:
         for q in QUESTIONS[:1] if smoke else QUESTIONS:
             for mode, tmpl in PROMPTS.items():
+                if PLAIN and mode != "stance":
+                    continue
                 n = 3 if smoke else N
                 # The text-continuing models also have an earlier 20-answer run with ids "<name>-Qxx-...";
                 # the 50-answer run carries "-n50" so the two never share an id.
-                idname = name if chat else f"{name}-n50"
+                idname = name if chat else f"{name}-n50" + ("-plain" if PLAIN else "")
                 ids = [f"{idname}-{q}-{mode}-{i + 1:02d}" for i in range(n)]
                 if all(i in done for i in ids):
                     continue
                 text = tmpl.format(q=qtext[q])
-                prompt = format_chat([{"role": "user", "content": text}]) if chat else frame(text)
+                prompt = format_chat([{"role": "user", "content": text}]) if chat else (plain_frame if PLAIN else frame)(text)
                 # Rows are generated CHUNK at a time and saved after each chunk. Rows are independent
                 # samples from the same prompt, and no seed is set, so chunking does not change them.
                 todo = [i for i in ids if i not in done]
@@ -98,13 +118,14 @@ def main():
                                   temperature=TEMP, top_p=TOP_P)
                   for did, toks in zip(part, rows):
                       raw = m.tok.decode(toks)
-                      answer, stopped = (raw.strip(), False) if chat else cut(raw)
+                      answer, stopped = (raw.strip(), False) if chat else (plain_cut if PLAIN else cut)(raw)
                       rec = {"id": did, "model": name, "weights": m.meta["source"] + " (8-bit MLX)",
                              "kind": "chat" if chat else "base",
                              "date": date.today().isoformat(), "question": q, "prompt_type": mode,
                              "prompt": prompt, "temperature": TEMP, "top_p": TOP_P, "max_tokens": max_tokens,
                              "tokens": len(toks), "hit_max_tokens": len(toks) >= max_tokens,
-                             "cut_at_next_heading": stopped, "answer": answer, "raw": raw}
+                             "cut_at_next_heading": stopped, "frame": "plain Q:/A:" if PLAIN else "QUESTION.—/ANSWER.—",
+                             "answer": answer, "raw": raw}
                       f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                   f.flush()
                   print(name, q, mode, len(part), "saved", f"peak {mx.get_peak_memory() / 2**30:.1f} GB", file=sys.stderr, flush=True)

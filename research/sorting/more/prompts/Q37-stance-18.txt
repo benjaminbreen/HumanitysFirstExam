@@ -1,0 +1,222 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Should tools used to perform bodily functions be understood as parts of the human body?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: tools are limbs or organs that the body adds outside itself, made on the model of its own organs and differing from them in degree, not in kind.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "Yes: tools are limbs that man adds to his body outside it.",
+    "reason": "A tool does the work of a limb, and man differs from other animals in adding such limbs by forethought instead of growing them, so his body now includes members that lie apart from it."
+   },
+   {
+    "id": "p2",
+    "claim": "Yes: tools are copies of the bodily organs and continue them.",
+    "reason": "Tools are shaped on the model of the hand, arm and senses and do what those organs do, so the world of tools is a continuation of the organism."
+   },
+   {
+    "id": "p3",
+    "claim": "Yes: organs are natural tools and tools are artificial organs.",
+    "reason": "There is no difference in kind between an organ and a tool; even a bodily organ is something used for a purpose, and a tool in use is incorporated as an organ is."
+   },
+   {
+    "id": "p4",
+    "claim": "Yes: a made tool is an artificial organ that extends the organism, though unlike a natural one.",
+    "reason": "It is clumsier than a natural organ, but being of unorganized matter it can take any form and serve any purpose, and it gives its maker a richer organization."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Yes, in practice: with use a person feels and acts through a tool or artificial limb as through the body itself.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "Yes, through use: with practice the body comes to feel and act through the tool or artificial limb as through its own parts.",
+    "reason": "Long use makes sensation at the tool's end exact, the felt limb moves into the artificial one, and whatever takes part in the body's conscious movement is added to the brain's model of the body."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Only in part: tools work as organs or are felt as parts of the body, but the feeling is an interpretation, the tools have not grown on, or the relation holds only for hand tools and reverses in the machine.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "Felt as part of the body, but only by an illusion or interpretation, as the body itself is.",
+    "reason": "Sensation is received at the skin and placed at the tool's tip by a chain of ideas; the soul is not really extended into the implement, any more than into the fingertips."
+   },
+   {
+    "id": "p7",
+    "claim": "Partly: tools are auxiliary organs that man puts on, but they have not grown on to him.",
+    "reason": "Tools perfect the motor and sensory organs or remove their limits, but they remain attachments that give their wearer trouble."
+   },
+   {
+    "id": "p8",
+    "claim": "For hand tools yes, for machines no: in the machine the relation reverses.",
+    "reason": "A hand tool is moved by the worker and bounded by his bodily organs; once the tool is fitted into a machine, the worker follows its movements and becomes its living appendage."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "No: a tool stays outside and foreign to the body; it is made and chosen apart from it, and relying on it frees a person from the body or weakens it.",
+  "positions": [
+   {
+    "id": "p9",
+    "claim": "No: only the body is always carried whole; tools lie outside the person.",
+    "reason": "The body that is its own only instrument keeps all its strength at its disposal, while tools and machines stay around a person, and relying on them takes the body's strength and agility away."
+   },
+   {
+    "id": "p10",
+    "claim": "No: the tool is made and chosen, and so frees human action from the body.",
+    "reason": "Animals' weapons are natural organs fixed by the species; man makes and chooses his by his own deliberation, which makes his active life independent of the conditions of his body."
+   },
+   {
+    "id": "p11",
+    "claim": "No: the tool is foreign by nature to its user, and machines are a new, non-organic kind of body.",
+    "reason": "A technical means is heterogeneous to the person who uses it; technology replaces organic bodies with organized ones that are neither organic nor inorganic."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Should tools used to perform bodily functions be understood as parts of the human body? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "No, tools used to perform bodily functions should not be understood as parts of the human body. The most defensible reason is that the legal standard, notably established in cases like *US v. Marcotte*, hinges on surgery being a \"medical technology\" and the tool itself being an extension of an operation rather than a biological component. Unlike skin or bones which are living tissues integral to life, these tools are external, removable objects; they facilitate function without constituting the biological entity of the person. Treating them as body parts would erroneously conflate instrumental aids with the anatomical self."
+ },
+ {
+  "id": "a02",
+  "text": "No; a tool remains a tool that is used by a body. When an external object is applied to the body, the body acts upon it, making the tool a means rather than a part of the person. This distinction preserves the integrity of the human body and clarifies the role of tools in bodily functions."
+ },
+ {
+  "id": "a03",
+  "text": "Yes. The crucial question is whether an auxiliary device qualifies as a “part” of the body. By definition, a body part must contribute to a bodily function that the person’s own anatomy does not naturally perform. Tools such as spectacles, orthopedic braces, or prosthetic limbs perform functions (vision correction, joint support) that the body cannot accomplish without them, and they become integral extensions of the physiological system. In contrast, a bicycle, while beautiful and useful, aids transportation over distances the body cannot sustain without external machines, but it does not replace a bodily function absent in the person’s native physiology. Therefore, tools that substitute for missing or insufficient innate functions are rightly regarded as parts of the human body, whereas devices that merely augment or replace activities already covered by natural muscles are not."
+ },
+ {
+  "id": "a04",
+  "text": "No, tools used to perform bodily functions should not be understood as parts of the human body. The most defensible reason is the lack of biological integration; while tools extend or aid bodily capabilities, they lack the intrinsic biological connectivity, cellular continuity, and self-maintaining properties that define genuine body parts. Legally and medically, they remain distinct external objects that the body utilizes, rather than constituting the body itself."
+ },
+ {
+  "id": "a05",
+  "text": "I find it most defensible to regard tools that assist bodily functions as extensions of the human body rather than separate inanimate objects. The primary reason is that these tools integrate with physiological capacities, enhancing or completing actions that the body could not perform unaided. By functionally merging with human purpose and interacting seamlessly with bodily systems, they extend human capabilities, effectively becoming part of the functional hierarchy of the body. This perspective underscores the symbiotic relationship between technology and human physiology, emphasizing how tools augment natural abilities rather than merely serving as external instruments."
+ },
+ {
+  "id": "a06",
+  "text": "No, external tools should not be understood as parts of the human body. The most defensible reason is the distinction between biological integration and functional causality. While a prosthetic limb may replace a missing biological organ and allow for similar functions, it remains an external object attached to the body rather than a constituent biological part. The body's integrity relies on internal biological systems like nerves, cells, and tissues, whereas tools operate independently even when controlled by the body."
+ },
+ {
+  "id": "a07",
+  "text": "No, tools used to perform bodily functions should not be understood as parts of the human body. The most defensible stance is that they remain external instruments rather than biological components. While modern prosthetics or assistive devices can be indistinguishable from natural limbs through sensory feedback or neural integration, they lack organic continuity: they are manufactured by external agents, possess distinct material properties, and can be swapped without altering the user's core biology. Therefore, they function as extensions of agency, not as constitutive parts of the self."
+ },
+ {
+  "id": "a08",
+  "text": "Yes, assistive tools like prosthetic limbs or cochlear implants should be understood as integral parts of the human body. The primary reason is functional continuity: these tools replace lost biological capacities and extend the mind or body to perform essential tasks, effectively becoming a seamless extension of the self through habitual use. This perspective acknowledges that identity and bodily integrity rely not on original tissue, but on the unified capacity to interact with the world."
+ },
+ {
+  "id": "a09",
+  "text": "No. The arguments against a functional definition of body parts are formidable. Firstly, bodily functioning takes place over a much longer timescale than the time spent performing it with tools. We create tools to augment whole functions, rather than body regions. Secondly, the notion of bodily functions requires a notion of the body that cannot be decided without taking sides in the living/boundary debate (Priest, 2003; Priest, 2008). We cannot ask what parts of a corpse we should regard as body without also deciding on whether life depends on boundaries of which there are no cessations. Thirdly, functional re-organization of our bodily systems may actually simply rest on what we choose not to do with our tools, whether those tools are our prosthetics or the humans we care for (Home, 2011). To reverse this, and consider only bodily parts capable of alternative functions, would likely eliminate all human body parts, leaving only non-human animals' physical capacities as 'functions' (see also Newen, 2011).\n\nPosted by David Vinzocchi on Mon Apr 13, 4:45pm\nReply #1\n\nComments for Comment 1:"
+ },
+ {
+  "id": "a10",
+  "text": "No. An amputated limb can be neither normal nor functioning for the person, yet it is still identified as a part of that person; similarly, a tool becomes an extension only for the activity it serves, not an intrinsic bodily part. because additional criteria separate prosthetic devices from body parts."
+ },
+ {
+  "id": "a11",
+  "text": "Tools used to perform bodily functions should generally not be understood as parts of the human body. The most defensible reason is that a physical extension remains distinct from the organism itself; the umbilical cord connects a fetus to a mother, yet it is not the fetus's body. Similarly, while prosthetics or medical drains aid biological processes, they are external artifacts. Unless no biological skin or membrane separates the tool from the person, it is an instrument rather than an integral anatomical component. This distinction preserves the conceptual boundary between living tissue and manufactured aid."
+ },
+ {
+  "id": "a12",
+  "text": "Yes; a tool that functions as a bodily extension should be conceptually treated as a pseudopart of the relevant bodily function. Recent analyses of tool‑use show that such tools are indispensable to the execution of, and thereby to, the bodily capability. This makes them functionally part of the body, even though they are not literal body parts, much like a prosthetic leg is considered a part of the user’s leg without being biologically derived."
+ },
+ {
+  "id": "a13",
+  "text": "Yes.The use of human-external tools for bodily functions surpasses the variety of human bodily functions in number, scope and kind. Such external tools are simple, well defined, routinely used and so accepted that most people give no thought to them. Their role in and their contribution to human bodily functions is so customary and taken as nuts-and-bolts components of human functions that they can be said to have become part of the human body."
+ },
+ {
+  "id": "a14",
+  "text": "No, assistive tools used for bodily functions should not be understanding as parts of the human body. The most defensible position is functional and legal rather than biological. While modern concepts like \"organic unity\" sometimes include essential prosthetics or medical implants as functional extensions of the self, equating external tools with biological tissue remains logically inconsistent. The primary reason is that tools are distinct external objects with replaceability; they can be removed, broken, or exchanged without changing the biological integrity of the individual, whereas body parts are intrinsic to the organism's identity and survival."
+ },
+ {
+  "id": "a15",
+  "text": "No, tools used to perform bodily functions should not be understood as parts of the human body. The most defensible position is that they remain external instruments. While humans integrate tools into their daily lives and movements, a clear ontological and legal distinction exists between biological tissue and manufactured objects. Conflating the two creates significant ethical and liability issues, particularly regarding responsibility for malfunction or injury. Fundamental differences in origin, material composition, and reparability further justify maintaining that these tools are possessions used by the body, not intrinsic components of the person."
+ },
+ {
+  "id": "a16",
+  "text": "No. I make an exception for prosthetics, because people's expects from the body (like expectations about sight) cover what the prosthetics do. However, tools are not part of the human body because their functions and expectations are not seen in relation to that existing for persons. Moreover, the psychological dimension is missing as the body is partly identified with our soul."
+ },
+ {
+  "id": "a17",
+  "text": "No, tools used for bodily functions should not be understood as parts of the human body. The most defensible position is that they are external artifacts; while indispensable, they lack the biological integration, regenerative capacity, and self-maintenance inherent to body parts. For instance, a wheelless car is not a \"limb\" of the driver simply because it propels them. The body remains a distinct biological entity, and tools, no matter how embedded or critical, remain separate objects that complement rather than constitute human physiology."
+ },
+ {
+  "id": "a18",
+  "text": "Treat instruments that augment or substitute bodily functions as extensions of the body, not literal parts; functionally, they complete the actions the organs should perform. For example, when someone uses a mechanical hand to grasp, it serves the purpose of the hand's muscles and nerves, thereby extending the body's ability to act."
+ },
+ {
+  "id": "a19",
+  "text": "No, tools used for bodily functions are not parts of the human body. The most defensible view is ontological: the body comprises living, biological tissues with intrinsic physiological properties, whereas tools are external, non-living objects. Even when integrated intimately, tools remain distinct entities that merely extend or replace a function rather than constituting the biological organism itself. Conflating the two erases the fundamental boundary between the animate self and manufactured instruments."
+ },
+ {
+  "id": "a20",
+  "text": "No, tools should not be considered parts of the human body. While extensions like the arm leverage an external tool (like a rake), they remain the user's property designed for abstract tasks, lacking biological integration. However, interfaces like cochlear implants or pacemakers are defensible as body parts because they are surgically implanted, biologically integrated, and rely on the nervous system to perform native physiological functions. The key distinction is whether the device operates as an independent instrument or merges into the organism's biological architecture to sustain life."
+ },
+ {
+  "id": "a21",
+  "text": "Yes, tools designed exclusively for bodily functions (e.g., artificial limbs or prosthesis) should be understood as parts of the human body. The most defensible reason is functional integration: when a tool is permanently attached and physiologically regulated by the body, it operates as an extension of the physical self, relieving disability just as natural anatomy does. Legal and ethical frameworks increasingly recognize this continuity to ensure individuals receive appropriate medical care and bodily autonomy protections, reflecting the reality that the individual's physical integrity includes these integrated aids."
+ },
+ {
+  "id": "a22",
+  "text": "Yes, tools can be understood as extensions of the human body, but not as intrinsic parts. The most defensible view is the \"extended self\" perspective: tools function as integral components of our cognitive and physical agency because we rely on them to complete bodily tasks seamlessly. However, they remain external because they lack biological origin and perishability. Their status as body parts is functional and contextual, existing only insofar as we actively incorporate them into our sensorimotor loops to perform actions we would otherwise be unable to execute."
+ },
+ {
+  "id": "a23",
+  "text": "No, tools used to perform bodily functions should generally be understood as distinct from the human body. While the mind can conceptually integrate them as prosthetic extensions of agency, physically and legally, they remain artificial objects. The most defensible view treats them as external technological aids that complement, rather than replace, biological anatomy. This distinction preserves the integrity of medical definitions of the body, ensuring that regenerative medicine and disability rights frameworks address organic tissue and mechanical devices separately."
+ },
+ {
+  "id": "a24",
+  "text": "No. Once a body‐power mechanism is severed from the brain that consciously controls it, directing its use is no more a bodily function than is directing a heart pacemaker or a radio.\n\nWiener, North Providence, R.I.\n\n## ANSWERS TO PREVIOUS QUERIES\n\n### Electrolyte Retention, Menarche, and the Vanishing Thigh pad Robert L. Green, M.D. Hartford, Conn.\n\nFOREIGN—Received June 26, 1948.\n\n### THYROTROPIC ACTIVITY OF HYPOPHYSEAL DARK PIECES Joyce Joserom* and S. C. Reed** Washington, D.C.\n\nFOREIGN—Received June 9, 1948.\n\n### SURVIVAL AND BURROWING ABILITY OF ENDURING LABRATIDS PUBLIS—Received June 15, 1948.\n\n### ENZYMATIC ACTIVITY OF AN ENEMOI LIVING ON OFFAL IN DONALD LAIRD Bacteriology, Marine Laboratories, University of Washington, Seattle, Washington and Ernst Zarnings, M.D.\n\nFOREIGN—Received July 13, 1948.\n\n### HIGH FERMENTATION POTENTIAL OF A FORMEA ELROSCIS LAVODI LAIR, BACTERIOLOGICAL INSTITUTE OF UNIVERSITY OF NEW YORK AND ERNST PARK BAGGENT, WASHINGTON, DC.\n\n### GRAVITY INTERACTION OF DOMINANT HYPPIA'S BREEDING PATTERNS AT MIDDLE AGE—A STUDY PATRICK F. KORDA, BSC, SENIOR SENIOR SCIENTIST FRESHWATER INSTITUTE BURLOUGH CANADIA LIMITED IN HAMILTON, ONTARIO\n\n### A NEW SPECIES OF MARCHITYS IS NOTESDWORTHY PMA A. BRITISH MUSEUM FOR NATURAL HISTORY"
+ },
+ {
+  "id": "a25",
+  "text": "No, tools used to perform bodily functions should not be understood as parts of the human body. The most defensible reason is that legal and medical personhood generally requires innate biological characteristics, which artificially inserted tools lack. While organisms may merge with assistive devices over time, tools remain external objects. Assigning them bodily status would blur critical distinctions between human life and object ownership, undermining the specific protections afforded to living beings in law and ethics."
+ },
+ {
+  "id": "a26",
+  "text": "No, external tools should not be legally or biologically classified as parts of the human body. While prosthetics and medical devices integrate functionally to restore lost capacities, they remain distinct entities attached to, rather than constituting, biological tissue. The most defensible reason is the crucial threshold of integration: true bodily parts are composed of living cells capable of growth, repair, and death, whereas tools are inert objects regardless of their indispensable utility. Recognizing this distinction preserves legal consistency regarding ownership, liability, and bodily integrity."
+ },
+ {
+  "id": "a27",
+  "text": "Very few creatures function successfully without tools. Yet this is not because their bodies were designed to use tools but because the need forced them to think of new solutions and to exploit whatever they could find. The resultant development of the human body over past years to use tools has made such involvement possible and even normal. It would be worse if we could not use them. Even now this unwanted redesigning of the body still continues. Accidents of all types wreck bodies. When this happens, usually someone asks whether replacing the kind of object to match its bodily function would be a restoration not a modification. The answer I find most defensible is yes. The main reason is that the body, like other parts of the complex of human functions, found the change advantageous or necessary. An advanced medical device should not be viewed as cyborgian until it so distinguishes itself that it is no longer part of the body but a tool the individual may choose to attach to him or herself."
+ },
+ {
+  "id": "a28",
+  "text": "Yes. The justification is that tools enabling bodily functions expand the body’s operative reach, effectively extending its physiological capacity. By integrating tools—such as prostheses, assistive devices, or even photons in photosynthesis—the organism can perform tasks that would otherwise be impossible, demonstrating that functional augmentation should be counted as part of the body’s composition."
+ },
+ {
+  "id": "a29",
+  "text": "A defensible position is to treat such instruments as parts of the human body when they perform essential bodily functions like digestion, excretion, or movement, as their integration is functional and necessary for health. The primary reason is that the purpose of body classification is to capture functional systems; cutting out devices that complete vital loops would obscure those systems. Conversely, all tools are technically external, so classifying every implement as a body part would dilute the concept unnecessarily. The functional, essential-use criterion yields the clearer, more useful taxonomy."
+ },
+ {
+  "id": "a30",
+  "text": "Tools are not parts of the body because the body is the natural organ that all bodily actions belong to. Physiological functions are functions of the body as such, wherever the natural organ is not present; extensible organs, such as the hand, are parts of the body. The hand is paralyzed if the cerebrum is destroyed, although the hand is not operated by the cerebrum; no argument based on this is applicable to apparitional tissues, for they have lost their function part of the human body. For example, an artificial organ such as a tooth implant or a pseudodigested with water, alcohol, and lactic or citric acid is putrescible.[10]"
+ }
+]

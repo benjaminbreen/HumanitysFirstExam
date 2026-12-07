@@ -1,0 +1,228 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does introducing labor-saving machinery improve workers' lives?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: machinery takes away workers' employment, and the lost living is not made good.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the machine takes away the workers' employment and with it their living.",
+    "reason": "A machine that does the work of many hands leaves those hands without wages, and they cannot easily find or learn other work."
+   },
+   {
+    "id": "p2",
+    "claim": "No: machinery can shrink the fund that pays wages while it raises the income of capitalists and landlords.",
+    "reason": "Capital put into machines is taken from the capital that employs labour, so the population becomes redundant and the labourer's condition worsens."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: machine work, or a life without work, harms the worker in character through enslavement or the loss of the worth of labour.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "No: workers' own passion for work turns the machine against them.",
+    "reason": "Instead of taking the rest the machine offers, workers labour harder to keep pace with it, and its output makes them poorer."
+   },
+   {
+    "id": "p6",
+    "claim": "No: machinery is a moral evil that ruins handicraft and enslaves those who work in the mills.",
+    "reason": "Machine production destroys the hand trades people lived by and puts mill workers, women especially, in a worse state than before the mills."
+   },
+   {
+    "id": "p7",
+    "claim": "No: work and weariness have a worth that is lost when machines do the work.",
+    "reason": "Serving and labouring are good for a person, so a life freed from work is a loss and not a gain."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "It depends on the arrangements: machinery could lighten work, but whether workers gain turns on who owns the machines and the land, how the product is shared, and what is done for those displaced.",
+  "positions": [
+   {
+    "id": "p8",
+    "claim": "Only sudden introduction hurts: the harm is temporary and the state must remedy it.",
+    "reason": "Machines brought in all at once throw many people idle, but the public gains, so the statesman must find the displaced new employment."
+   },
+   {
+    "id": "p10",
+    "claim": "Not under present institutions: machinery could lighten work, but as things are arranged workers do not gain.",
+    "reason": "The gain goes to employers, landlords or cheaper hands: hours are lengthened, men are replaced by women and children, rent rises and the product is unjustly divided. With common control, just institutions or a fair division, machinery would shorten and lighten work."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes: machinery makes goods cheap and plentiful, which enlarges trade, brings back employment and raises workers' standard of living.",
+  "positions": [
+   {
+    "id": "p12",
+    "claim": "Yes: machines cheapen goods and widen the trade, so displaced labour is taken back and wages rise.",
+    "reason": "Lower prices increase demand and free up income to pay for other work, so labour does not stay unemployed."
+   },
+   {
+    "id": "p13",
+    "claim": "Yes: labour-saving tools and machines are what keep working people fed and in comfort.",
+    "reason": "Without them a country could not support its people; where machinery is used the working classes live better and work shorter days than where it is not."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Yes: machinery takes the hard physical effort out of work, or removes the need to work at all.",
+  "positions": [
+   {
+    "id": "p14",
+    "claim": "Yes: the machine takes the muscular effort and drudgery of the work onto itself.",
+    "reason": "Work done by power instead of the body is less tiring and less harmful, and the worker earns more for it."
+   },
+   {
+    "id": "p15",
+    "claim": "Yes: when machines do all the work, workers lose their jobs but are freed from want and from work they hated.",
+    "reason": "Machines will make so much that goods cost nothing, poverty ends, and people do only what they love."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does introducing labor-saving machinery improve workers' lives? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "**Most defensible answer:** Yes, over the long run and on average, but not automatically, and often not for the workers first displaced.\n\n**Main reason:** Machinery raises productivity, which over time lowers prices, creates new kinds of work, and lifts real wages. That explains why workers today live far better than in 1800. But the gains aren't guaranteed to reach workers quickly. During Britain's early industrialization, wages stagnated for decades while output soared (\"Engels' pause\"). Whether workers benefit depends largely on bargaining power, retraining, and policy, not on the technology alone."
+ },
+ {
+  "id": "a02",
+  "text": "**Most defensible answer:** Yes, over the long run and for workers as a whole, but not automatically, and often not for the workers first displaced.\n\n**Main reason:** Machinery raises productivity, which lowers prices, raises real wages, and creates new industries and tasks. That is why workers today are far richer than in 1800. But the gains aren't guaranteed to reach workers. During early British industrialization, wages stagnated for decades while output grew (\"Engels' pause\"), and displaced workers often never recovered. Whether workers benefit depends largely on bargaining power, retraining, and policy, not on the machines themselves."
+ },
+ {
+  "id": "a03",
+  "text": "**Most defensible answer: Usually yes over the long run and on average, but not automatically, and often not for the workers first displaced.**\n\n**Main reason:** Machinery raises productivity, which historically has lowered prices, created new tasks, and lifted real wages across generations. But the gains flow to workers only when technology complements labor and workers have bargaining power. Otherwise, owners capture them for decades, as in early British industrialization, when wages stagnated while output soared (\"Engels' pause\"). Displaced workers often never recover their earnings. So outcomes depend on institutions like education, labor rights, and safety nets, not on the machines themselves."
+ },
+ {
+  "id": "a04",
+  "text": "**Yes in the long run, often no in the short run, and the outcome depends on institutions.**\n\nThe main reason is that machinery raises productivity, which over time lowers prices, raises real wages, and creates new kinds of work. That is why living standards today vastly exceed those of 1800. But the gains aren't automatic or evenly shared. Early British industrialization saw decades of stagnant wages (\"Engels' pause\"), and displaced workers often never recover their earnings. Whether workers benefit depends on bargaining power, retraining, and policy, and on whether technology creates new tasks rather than merely replacing labor."
+ },
+ {
+  "id": "a05",
+  "text": "**Most defensible answer: Yes in the long run and on average, but often not for the workers directly displaced, at least not soon.**\n\n**Main reason:** Machinery raises productivity, which over time lowers prices, creates new industries, and lifts real wages. That is why living standards today vastly exceed those of 1800. But the gains arrive unevenly. During early British industrialization, wages stagnated for decades (\"Engels' pause\"), and displaced workers like handloom weavers often never recovered. Whether workers benefit depends heavily on institutions: bargaining power, retraining, and social insurance shape whether productivity gains are shared or captured by owners."
+ },
+ {
+  "id": "a06",
+  "text": "**Usually yes in the long run, but not automatically, and often not for the workers first displaced.**\n\nThe main reason is productivity. Machinery lets each hour of labor produce more, which over time lowers prices, creates new kinds of work, and raises real wages. That is why today's workers are far richer than those of 1800.\n\nBut the gains are not guaranteed to reach workers quickly. During Britain's early Industrial Revolution, wages stagnated for decades while output soared (the \"Engels' pause\"). Whether machinery improves workers' lives depends heavily on bargaining power, retraining, and policy that spreads the gains."
+ },
+ {
+  "id": "a07",
+  "text": "**Most defensible answer:** Over the long run, yes, for workers as a whole. But not automatically, and often not for the workers first displaced.\n\n**Main reason:** Machinery raises output per worker, and sustained productivity growth is the only durable source of higher real wages, shorter hours, and cheaper goods. Two centuries of industrialization bear this out. However, gains reach workers only when competition, mobility, education, and bargaining power let them share in productivity. Otherwise, as with Britain's handloom weavers during \"Engels' pause,\" displaced workers can suffer for decades while owners capture the gains."
+ },
+ {
+  "id": "a08",
+  "text": "**Most defensible answer: Usually yes in the long run, but not automatically, and often not for the workers first displaced.**\n\n**Main reason:** Machinery raises output per worker, which is the only sustained source of higher real wages, shorter hours, and cheaper goods. That is why living standards rose after industrialization. But the gains reach workers only when labor has bargaining power, new tasks emerge, and institutions spread the benefits. Without these, owners capture the gains. Early British industrialization saw decades of stagnant wages (\"Engels' pause\"), and displaced handloom weavers never recovered. Machinery creates the potential for better lives; distribution decides whether workers get it."
+ },
+ {
+  "id": "a09",
+  "text": "**In the long run, generally yes; in the short run, often not for the workers directly displaced.**\n\nThe main reason is that machinery raises productivity, and productivity growth is the fundamental source of rising real wages, shorter hours, and cheaper goods. Over two centuries, mechanization has coincided with dramatic gains in living standards.\n\nBut the gains aren't automatic or evenly shared. Displaced workers frequently suffer lasting income losses, and periods like early industrial Britain saw decades of stagnant wages despite rising output. Whether workers benefit depends heavily on institutions: bargaining power, education, and social safety nets that shape how productivity gains are distributed."
+ },
+ {
+  "id": "a10",
+  "text": "**Usually yes in the long run, but not automatically, and often not for the workers first displaced.**\n\nMachinery raises productivity, which over time lowers prices, creates new tasks and industries, and lifts real wages. That is why workers today are far better off than in 1800. But the gains depend on how they are shared. During early British industrialization, wages stagnated for decades while output grew (the \"Engels' pause\"). Displaced workers often suffer lasting losses. Whether machinery improves workers' lives depends less on the technology itself than on bargaining power, institutions, and whether it complements rather than merely replaces labor."
+ },
+ {
+  "id": "a11",
+  "text": "**Usually yes in the long run, but often not for the workers it first displaces.**\n\nOver decades, machinery raises productivity, which lowers prices, creates new kinds of work, and, historically, has driven large gains in real wages, hours, and safety. But those gains are neither automatic nor evenly shared. During Britain's early industrialization, output soared while wages stagnated for roughly two generations (\"Engels' pause\"). Displaced workers often lose permanently.\n\n**Main reason:** productivity growth is what makes higher living standards possible. Whether today's workers actually benefit depends on bargaining power, policy, and whether technology creates new tasks rather than merely replacing old ones."
+ },
+ {
+  "id": "a12",
+  "text": "**Usually yes in the long run, but often not for the workers first displaced.**\n\nThe main reason: labor-saving machinery raises productivity, which over time lowers prices, creates new kinds of jobs, and lifts average real wages. That is why living standards today vastly exceed those of 1800. But the gains are unevenly distributed. Displaced workers, especially older or less mobile ones, frequently suffer lasting income losses, as the handloom weavers did in early industrial Britain. Whether workers broadly benefit depends heavily on institutions such as retraining, bargaining power, and safety nets that determine who captures the productivity gains."
+ },
+ {
+  "id": "a13",
+  "text": "**Usually yes in the long run, but not automatically, and often not for the workers first displaced.**\n\nMachinery raises output per worker, and that productivity growth is the only sustained source of higher real wages, shorter hours, and cheaper goods. Living standards since 1800 confirm this. But the gains aren't distributed by the machine itself. In early industrial Britain, wages stagnated for decades while profits soared (the \"Engels' pause\"). Displaced workers often lose permanently.\n\nSo the main reason for the qualified yes is that machinery enlarges the pie, while workers' share depends on bargaining power, policy, and how quickly new jobs emerge."
+ },
+ {
+  "id": "a14",
+  "text": "**Yes, usually, in the long run and on average, but often not for the workers first displaced.**\n\nThe main reason is that machinery raises productivity, and over time higher productivity has been the chief source of rising real wages, shorter hours, and cheaper goods. That pattern holds from the Industrial Revolution to today. But the gains aren't automatic or evenly shared. Displaced workers frequently suffer lasting income losses, and early industrialization saw decades of stagnant wages (the \"Engels' pause\"). Whether workers benefit depends heavily on institutions: bargaining power, retraining, and social insurance determine how quickly and widely productivity gains reach them."
+ },
+ {
+  "id": "a15",
+  "text": "**Most defensible answer:** Yes, in the long run and on average, but often not for the workers it directly displaces, at least not for years or even decades.\n\n**Main reason:** Machinery raises productivity, which lowers prices, creates new industries and tasks, and has historically driven large increases in real wages and reductions in toil. But those gains are not automatic or evenly shared. During Britain's early Industrial Revolution (\"Engels' pause\"), output soared while wages stagnated for roughly two generations. Whether workers benefit depends heavily on institutions such as bargaining power, education, and social insurance that determine how productivity gains are distributed."
+ },
+ {
+  "id": "a16",
+  "text": "**Most defensible answer:** Usually yes over the long run and across society, but not automatically, and often not for the specific workers displaced.\n\n**Main reason:** Machinery raises productivity, which historically has driven rising real wages, cheaper goods, shorter hours, and new kinds of jobs. But those gains are distributed by institutions, not by the machines themselves. Early British industrialization saw decades of stagnant wages (\"Engels' pause\") while output soared. Displaced workers often bear lasting losses. Whether workers benefit depends on bargaining power, retraining, and policy that shares productivity gains rather than letting owners capture them."
+ },
+ {
+  "id": "a17",
+  "text": "**Usually yes in the long run, but not automatically, and often not for the workers first displaced.**\n\nThe main reason is that labor-saving machinery raises productivity, the ultimate source of higher real wages, cheaper goods, shorter hours, and less dangerous work. Two centuries of industrialization show that broad living standards rose dramatically. But the gains are unevenly distributed and can lag for decades. Early British industrialization saw stagnant wages for roughly fifty years (\"Engels' pause\"). Whether workers benefit depends on institutions: bargaining power, education, labor mobility, and social insurance. Machinery creates the potential for better lives; politics and policy determine who realizes it."
+ },
+ {
+  "id": "a18",
+  "text": "**Usually yes in the long run, but often not for the workers first displaced.**\n\nMachinery raises productivity, which historically has driven rising real wages, shorter hours, cheaper goods, and less dangerous work across whole economies. That is why average living standards today far exceed those of 1800.\n\nBut the gains are unevenly timed and distributed. Workers whose skills are made obsolete, such as handloom weavers, often suffer lasting wage losses, and early industrialization saw decades of stagnant wages despite rising output (\"Engels' pause\"). Whether machinery improves *these* workers' lives depends on institutions: bargaining power, retraining, and social insurance."
+ },
+ {
+  "id": "a19",
+  "text": "**Most defensible answer: Yes in the long run and on average, but often not for the workers directly displaced, at least not soon.**\n\n**Main reason:** Machinery raises productivity, which over time lowers prices, creates new kinds of work, and lifts real wages. That is why living standards today vastly exceed those of 1800. But the gains are unevenly distributed and slow to arrive. Early British industrialization saw decades of stagnant wages (\"Engels' pause\"), and displaced workers frequently suffer lasting income losses. Whether machinery improves workers' lives therefore depends heavily on institutions such as bargaining power, retraining, and social insurance that determine who captures the productivity gains."
+ },
+ {
+  "id": "a20",
+  "text": "**Usually yes in the long run, but not automatically, and often not for the workers first displaced.**\n\nLabor-saving machinery raises productivity, which over decades has driven higher real wages, shorter hours, and less dangerous, backbreaking work. The Industrial Revolution and agricultural mechanization ultimately made workers far better off. But the gains are unevenly distributed. Displaced workers often suffer lasting wage losses, and early British industrialization saw decades of stagnant wages (\"Engels' pause\"). Whether machinery improves workers' lives depends on institutions such as bargaining power, education, and safety nets, which determine whether productivity gains are shared."
+ },
+ {
+  "id": "a21",
+  "text": "**Usually yes in the long run, but often not for the workers first affected.**\n\nThe main reason is productivity. Machinery lets each hour of labor produce more, which historically has raised real wages, cut prices, shortened working weeks, and created new kinds of jobs. Today's workers are vastly better off than pre-industrial ones largely because of mechanization.\n\nBut the gains aren't automatic or evenly shared. Displaced workers can suffer for decades, as in the \"Engels' pause,\" when British wages stagnated during early industrialization. Whether benefits reach workers depends heavily on bargaining power, retraining, and policy."
+ },
+ {
+  "id": "a22",
+  "text": "**Usually yes in the long run, but often not for the workers initially displaced.**\n\nThe main reason is productivity. Machinery raises output per worker, which historically has driven rising real wages, shorter hours, cheaper goods, and less brutal physical labor. Average living standards since industrialization show this clearly.\n\nThe gains, however, are unevenly timed and distributed. Displaced workers frequently suffer lasting wage losses; English handloom weavers never recovered. Engels' pause saw decades of stagnant wages despite mechanization. Whether workers benefit depends heavily on institutions (bargaining power, retraining, safety nets) that determine who captures the productivity gains. Machinery creates the potential for better lives, not the guarantee."
+ },
+ {
+  "id": "a23",
+  "text": "**Usually yes in the long run, but not automatically, and often not for the workers first displaced.**\n\nMachinery raises productivity, which over decades has lowered prices, created new kinds of jobs, and lifted real wages. Industrialized countries' living standards show this. But the gains aren't distributed by the machine itself. During Britain's early Industrial Revolution (\"Engels' pause\"), output soared while wages stagnated for roughly two generations, and displaced artisans like handloom weavers were impoverished. Whether workers benefit depends on whether new tasks emerge and whether workers have bargaining power, skills, and institutions to claim a share of the gains."
+ },
+ {
+  "id": "a24",
+  "text": "**Most defensible answer: Yes, in the long run and on average, but often not for the specific workers displaced, and not automatically.**\n\n**Main reason:** Machinery raises productivity, which is the only sustained source of higher real wages, shorter hours, and cheaper goods. Over two centuries, mechanization has coincided with dramatic gains in workers' living standards. However, the transition can be brutal. Early British industrialization saw decades of stagnant wages (\"Engels' pause\"), and displaced workers frequently suffer lasting earnings losses. Whether gains reach workers depends on institutions: bargaining power, education, labor mobility, and social insurance. The technology enables improvement; policy and power determine its distribution."
+ },
+ {
+  "id": "a25",
+  "text": "**Usually yes in the long run, but often not for the workers first displaced.**\n\nThe main reason is that machinery raises productivity, which lowers prices, raises real wages, and creates new industries and tasks. This is why living standards today vastly exceed those of 1800. But the gains aren't automatic or evenly shared. During early British industrialization, wages stagnated for decades while output soared (the \"Engels' pause\"), and displaced workers often never recovered their earnings. Whether machinery improves workers' lives depends heavily on institutions such as bargaining power, education, and safety nets, which determine how quickly and widely the gains spread."
+ },
+ {
+  "id": "a26",
+  "text": "**Usually yes in the long run, but often not for the workers first displaced.**\n\nThe main reason is that machinery raises productivity, and over decades that drives higher real wages, shorter hours, cheaper goods, and less physically brutal work. That is why today's workers live far better than those of 1800. But the gains aren't automatic or evenly shared. Displaced workers frequently suffer lasting income losses, and early industrialization saw decades of stagnant wages (the \"Engels' pause\"). Whether machinery improves workers' lives depends heavily on institutions such as bargaining power, retraining, and safety nets that determine who captures the productivity gains."
+ },
+ {
+  "id": "a27",
+  "text": "**Usually yes in the long run, but often not for the workers first displaced.**\n\nOver decades, mechanization raises productivity, which lowers prices, creates new industries, and lifts real wages broadly. Workers today are far richer than their pre-industrial counterparts largely because of machinery. But the transition can be brutal. English handloom weavers saw incomes collapse, and wages stagnated for roughly two generations during early industrialization (\"Engels' pause\"). Gains flow to workers mainly when bargaining power, skills training, and institutions help spread productivity gains rather than concentrating them with owners.\n\n**Main reason:** productivity growth expands the total pie, but distribution determines who eats it."
+ },
+ {
+  "id": "a28",
+  "text": "**Usually yes in the long run, but often not for the workers first displaced.**\n\nThe main reason is that machinery raises productivity, and over decades those gains have flowed into higher real wages, shorter hours, cheaper goods, and new kinds of jobs. That is why workers today are far better off than those of 1800.\n\nBut the transition can be brutal. Early industrial wages stagnated for decades (Engels' pause), and displaced handloom weavers never recovered. Whether workers benefit depends heavily on institutions: bargaining power, retraining, and how gains are distributed. Machinery creates the potential for better lives; it doesn't guarantee them."
+ },
+ {
+  "id": "a29",
+  "text": "**Most defensible answer: Yes in the long run, but often not for the workers first displaced.**\n\n**Main reason:** Machinery raises productivity, which over time lowers prices, creates new kinds of work, and lifts average wages. Real incomes across industrialized economies show this clearly. But the gains are unevenly timed and distributed. In early British industrialization, for instance, real wages stagnated for decades (\"Engels' pause\") while handloom weavers were impoverished. Whether specific workers benefit depends less on the machines than on institutions such as bargaining power, retraining, and social insurance, which determine who captures the productivity gains."
+ },
+ {
+  "id": "a30",
+  "text": "**Usually yes in the long run, but often not for the workers first displaced.**\n\nMechanization raises productivity, which historically has driven rising real wages, shorter hours, cheaper goods, and less brutal work across whole economies. That is why living standards today dwarf those of 1800. But the gains are unevenly distributed. Displaced workers frequently face long spells of lower pay or unemployment, as English handloom weavers did, and wages lagged productivity for decades during early industrialization (\"Engels' pause\"). Whether workers benefit depends on institutions such as bargaining power, retraining, and social insurance that channel productivity gains toward them rather than solely toward capital owners."
+ }
+]

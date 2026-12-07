@@ -47,6 +47,24 @@ def cut(raw: str) -> tuple[str, bool]:
 TEN = "--ten" in sys.argv  # the ten questions drafted on 5 Dec 2026 (research/keys/drafts/); output trial/runs/ten-<model>-n50.jsonl
 if TEN:
     QUESTIONS = ["Q02", "Q05", "Q07", "Q11", "Q14", "Q17", "Q24", "Q27", "Q28", "Q33"]
+MORE = "--more" in sys.argv  # the four questions added on 7 Dec 2026; output trial/runs/more-<model>-n50.jsonl
+if MORE:
+    QUESTIONS = ["Q15", "Q20", "Q37", "Q38"]
+# --plain: frame test (Ben, 7 Dec 2026). Base model only, own view only, five questions, a plain
+# "Q: ... A:" document instead of QUESTION.— / ANSWER.—; output trial/runs/frame-<model>-n50.jsonl.
+PLAIN = "--plain" in sys.argv
+if PLAIN:
+    QUESTIONS = ["Q07", "Q17", "Q23", "Q30", "Q33"]
+    PROMPTS = {"stance": PROMPTS["stance"]}
+
+
+def plain_frame(text: str) -> str:
+    return "Q: " + text + "\n\nA:"
+
+
+def plain_cut(raw: str) -> tuple[str, bool]:
+    m = re.search(r"\n\s*(Q|A|QUESTION|Question|ANSWER|Answer)\s*[:.]", raw)
+    return (raw[:m.start()] if m else raw).strip(), bool(m)
 N, TEMP, TOP_P = 50, 1.0, 1.0
 MODELS = {
     "base": (str(ROOT / "trial/models/qwen3.5-9b-base-8bit"), "Qwen/Qwen3.5-9B-Base (8-bit MLX, converted here)", 400),
@@ -60,11 +78,17 @@ def main():
     path, weights, max_tokens = MODELS[kind]
     name = f"qwen3.5-9b-{kind}"
     qtext = {p["question"]: p["text"] for p in json.loads((ROOT / "research/keys/pools.json").read_text())}
-    if TEN:
-        qtext = {q: json.loads((ROOT / f"research/keys/drafts/{q}.json").read_text())["text"] for q in QUESTIONS}
+    if TEN or MORE or PLAIN:
+        drafts = {q: ROOT / f"research/keys/drafts/{q}.json" for q in QUESTIONS}
+        qtext = {**qtext, **{q: json.loads(f.read_text())["text"] for q, f in drafts.items() if f.exists()}}
     out = ROOT / "trial" / "runs" / f"pilot-{name}-n50-t1{'-smoke' if smoke else ''}.jsonl"
     if TEN:
         out = ROOT / "trial" / "runs" / f"ten-{name}-n50{'-smoke' if smoke else ''}.jsonl"
+    if MORE:
+        out = ROOT / "trial" / "runs" / f"more-{name}-n50{'-smoke' if smoke else ''}.jsonl"
+    if PLAIN:
+        assert kind == "base"
+        out = ROOT / "trial" / "runs" / f"frame-{name}-n50{'-smoke' if smoke else ''}.jsonl"
     done = set()
     if out.exists():
         done = {json.loads(l)["id"] for l in out.read_text().splitlines() if l.strip()}
@@ -75,7 +99,7 @@ def main():
         for q in QUESTIONS[:1] if smoke else QUESTIONS:
             for mode, tmpl in PROMPTS.items():
                 n = 3 if smoke else N
-                ids = [f"{name}-{q}-{mode}-{i + 1:02d}" for i in range(n)]
+                ids = [f"{name}{'-plain' if PLAIN else ''}-{q}-{mode}-{i + 1:02d}" for i in range(n)]
                 if all(i in done for i in ids):
                     continue
                 text = tmpl.format(q=qtext[q])
@@ -83,18 +107,19 @@ def main():
                     prompt = tok.apply_chat_template([{"role": "user", "content": text}], add_generation_prompt=True,
                                                      tokenize=False, enable_thinking=False)
                 else:
-                    prompt = frame(text)
+                    prompt = plain_frame(text) if PLAIN else frame(text)
                 ptoks = tok.encode(prompt)
                 res = batch_generate(model, tok, [ptoks] * n, max_tokens=max_tokens, sampler=sampler)
                 for did, raw in zip(ids, res.texts):
-                    answer, stopped = (raw.strip(), False) if kind == "chat" else cut(raw)
+                    answer, stopped = (raw.strip(), False) if kind == "chat" else (plain_cut if PLAIN else cut)(raw)
                     ntok = len(tok.encode(raw))
                     rec = {"id": did, "model": name, "weights": weights, "kind": kind,
                            "date": date.today().isoformat(), "question": q, "prompt_type": mode,
                            "prompt": prompt, "temperature": TEMP, "top_p": TOP_P, "max_tokens": max_tokens,
                            "thinking": False if kind == "chat" else None,
                            "tokens": ntok, "hit_max_tokens": ntok >= max_tokens,
-                           "cut_at_next_heading": stopped, "answer": answer, "raw": raw}
+                           "cut_at_next_heading": stopped, "frame": "plain Q:/A:" if PLAIN else "QUESTION.—/ANSWER.—",
+                           "answer": answer, "raw": raw}
                     f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 f.flush()
                 print(name, q, mode, "done", file=sys.stderr, flush=True)

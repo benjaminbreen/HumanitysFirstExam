@@ -1,0 +1,180 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Should a useful invention be restricted if its harmful consequences cannot be reliably controlled?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: restriction cannot work, because the invention will be made or used anyway, rivals will take it up, and agreements to give it up break under pressure.",
+  "positions": [
+   {
+    "id": "p2",
+    "claim": "No: an invention cannot be held back once it is known.",
+    "reason": "Invention goes on whatever anyone does; mankind does not go back on a discovery, and if one person withheld it another would produce it."
+   },
+   {
+    "id": "p3",
+    "claim": "No: a ban on a powerful weapon by agreement between nations will not hold.",
+    "reason": "A nation in danger uses whatever weapon it has whatever it has signed, no powerful weapon has ever been given up, and the same materials or machines stay in peaceful use."
+   },
+   {
+    "id": "p4",
+    "claim": "No: holding back a useful machine only hands the advantage abroad.",
+    "reason": "Capital denied its best return at home goes abroad and neighbours adopt the machine, so the workers end worse off than the machine would have left them."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: restriction is wrong in principle, because the fault lies in the use and not the invention, no line can be drawn between this invention and every other, and a ban may forbid the lesser evil.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: an invention should not be suppressed because it can be abused or because some people object to it.",
+    "reason": "Every useful art can be abused or hurts someone, so the principle has no stopping point and would forbid all arts and manufactures."
+   },
+   {
+    "id": "p6",
+    "claim": "No: an invention should not be banned before its effects are known, or out of horror at it.",
+    "reason": "A ban made in ignorance or from sentiment may forbid something more merciful than what stays permitted, and the same reproach was made against earlier inventions now accepted."
+   },
+   {
+    "id": "p8",
+    "claim": "No: the attack should be on how the invention is used and owned, not on the invention.",
+    "reason": "The harm comes from the social arrangement under which the machine is employed, and destroying machines leaves that arrangement in place and invites repression."
+   },
+   {
+    "id": "p9",
+    "claim": "No: machines should not be destroyed or held back, because they are part of what a human being is.",
+    "reason": "Tools and machines are limbs kept outside the body, so to restrict them is to maim ourselves."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: the invention should be suppressed, banned or destroyed by those in authority, because its harm cannot be defended against or will soon be past checking.",
+  "positions": [
+   {
+    "id": "p10",
+    "claim": "Yes: knowledge of the invention should be kept secret or refused outright.",
+    "reason": "Not everyone who would get it is good, there is no defence against it in bad hands, and its ordinary effect is slaughter that no advantage repays."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: the more advanced forms of the invention should be destroyed now, even though they are harmless at present.",
+    "reason": "It is developing faster than anything before it, and it can only be checked while people still have the power to check it."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: rulers should banish the invention from their states.",
+    "reason": "The disorders it has already caused are great and grow from day to day."
+   },
+   {
+    "id": "p13",
+    "claim": "Yes: the practice should not be permitted.",
+    "reason": "It takes over a power that belongs to God, its promoters claim a safety they cannot know, and it makes people run into a real danger to avoid a possible one."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes, without a ban: people should refuse the invention or keep it to a narrow place, because it corrupts or degrades those who use it.",
+  "positions": [
+   {
+    "id": "p14",
+    "claim": "Yes, by one's own refusal: people should decline the invention and stop using its products, without a law.",
+    "reason": "Using it corrupts the user and the society, and one device brings others after it, so the wise course is not to begin."
+   },
+   {
+    "id": "p15",
+    "claim": "Yes, in part: the invention should be kept to the work it suits and kept out of the rest.",
+    "reason": "It should serve people and not master them, and the work it would take over is what gives workers skill, standing and contentment."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Neither or it depends: do not ban it outright, but put it under public control, or prohibit only the rare invention that is truly fatal.",
+  "positions": [
+   {
+    "id": "p7",
+    "claim": "It depends: only a truly fatal invention should be prohibited, and the nations would do that by common consent.",
+    "reason": "Rulers have no interest in conquest by wholesale destruction, while an ordinary art should not be rejected for harm done in particular cases; gunpowder made wars shorter and battles less bloody."
+   },
+   {
+    "id": "p16",
+    "claim": "Neither ban it nor leave it free: put it under public control with real power to direct and inspect.",
+    "reason": "Opposing it outright fails and yielding to it is ruinous, and promises without enforcement cannot be relied on, so an authority must hold and direct it, even at some cost to its peaceful use."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Should a useful invention be restricted if its harmful consequences cannot be reliably controlled? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "The benefits of a patented invention do not justify a market monopoly when it is also possible to exploit the same invention without using the monopoly power of a patent. The benefits of the invention must certainly convince the inventor to initiate development work. However, permission to supervise and prudently restrain the market in order to realise the invention’s original benefits is unconvincing, when, in most cases, the patent holder is not capable of supervising the market or efficiently using the patent to realise the invention’s benefits in the way intended by the patentee. Therefore, patents should not be issued if any degree of supervision and restraint of the market is not possible, and an exclusive right to research, development, and commercialisation is not available. The goal of patents should only be to stimulate investment in research and development.\nNB. (2) Doctors and psychotherapists are highly likely to face an ethical dilemma when treating depressed patients (and their families) who refuse to take the drugs their GP or Mrs Paul recommends. You are asked, therefore, to apply to (a) medical doctors and (b) councillors the main ethical theory discussed or applied by Bentham, Mill, or Singer.\nMake sure that you present the effect of your answer in especial situations. Do so using either of the following two approaches or a combination of the two:\n1. Give a plausible [some, all, none] of such cases and show how far their [depression, families’ will to change, repugnant consequences of the treatment] affects [the doctor’s principles, his treatment of them].\n2. Use ayala’s ‘personal’ approach to describe, from your personal experience or observation, ordinary people’s views on such a dilemma situation. Use the term ‘ideology’ in your answer.\n1. Using the question as the following (‘Patient A. rejects his doctor’s prescription of drug X because he thinks it will reduce his muscle strength. Patient B. refuses it because she thinks it will cause insomnia, although"
+ },
+ {
+  "id": "a02",
+  "text": "No. An important health‑benefit invention—such as a hormone drug—should not be limited, even though its side effects can be hazardous. If the drug were prohibited, its valuable therapy would disappear for all users. That would cause far greater harm to many people than the risk posed by a few individuals suffering adverse effects. Controlling a widely beneficial product is therefore preferable to eliminating it entirely."
+ },
+ {
+  "id": "a03",
+  "text": "Yes, a useful invention should be restricted if its harmful consequences cannot be reliably controlled. The most defensible reason is the **precautionary principle**: when an activity carries a significant threat of irreversible or uncontrollable harm, the burden of proof must fall on those proposing the innovation, not those opposing it. Allowing unmanageable risks prioritizes potential gains over human safety and ecological stability, potentially causing catastrophic damage that no amount of subsequent regulation can repair. Protection of basic well-being must precede exploitation of novelty."
+ },
+ {
+  "id": "a04",
+  "text": "Yes. The precautionary principle demands that uncertainty about serious or irreversible environmental harms be judged against uncertain benefits. Allowing employment or technological gains to outweigh uncertain, potentially catastrophic damage is unacceptable. Even if scholars such as Francis Bacon advocate minimizing risk, the ethical obligation to protect health and the environment overrides speculative advantages. Consequently, when an invention’s hazards are hard to predict, restricting its use safeguards the public and preserves the precaution principle, making this the most defensible policy."
+ },
+ {
+  "id": "a05",
+  "text": "Yes, if the potential harm is serious enough to outweigh the benefits lost through restriction. The main reason is that an invention’s usefulness does not, by itself, justify exposing others to risks they cannot avoid and its users cannot contain. Restrictions should be proportionate: limit high-risk uses rather than ban the invention outright when narrower limits can protect people."
+ },
+ {
+  "id": "a06",
+  "text": "Yes, because harmful consequences cannot be reliably controlled, a useful invention should not be restricted."
+ },
+ {
+  "id": "a07",
+  "text": "Yes. An inventor's concern to improve human life ultimately requires ethical risk management. A good artifact creates more good than harm. A good designer provides benefits that outweigh risks. A bad device does the opposite, regardless of how \"well-intentioned\" the inventor may have been. The outcome, not the intentions, determines the device's goodness. A poor outcome is a bad outcome even if the inventor had good intentions. Since \"good intentions\" and I are synonyms for charity, let us also phrase the above point: charity must combat chaos. A historical example will help. For thousands of years, different cultures managed tuberculosis by closing the sick into underground dungeons. It certainly killed many people. I ask the reader to recall that the ingenuity of medieval engineers dwarfed that of modern man. Nevertheless, given the alternative of death by tuberculosis, generally uncontrolled, such a design may be considered ethical. The critical assumption in this example is that man can control the disease. However, suppose we learn that tuberculosis is incurable. Is the problem different now? This is what occurred when man discovered radiation. Engin ..."
+ },
+ {
+  "id": "a08",
+  "text": "Yes, a useful invention should be restricted if its uncontrolled harms are severe. The main reason is the moral duty to protect people from disproportionate, irreversible, or non-consensual harm. While utility and innovation are valuable, they do not justify exposing society to unmanageable dangers. Without reliable control, we cannot ensure that an invention’s benefits will actually outweigh its costs, making restriction necessary until adequate safeguards exist."
+ },
+ {
+  "id": "a09",
+  "text": "Yes, if the potential harm is serious and cannot be reliably controlled. The main reason is that an invention’s benefits do not justify imposing a substantial, involuntary risk on others. Restrictions should be no broader than necessary and should be revisited if better safeguards become available."
+ },
+ {
+  "id": "a10",
+  "text": "**Yes, but only when the potential harm is severe and irreversible, not merely uncontrollable.**\n\nNearly every useful invention, from cars to the internet, has harms we can't fully control. Restricting all of them would sacrifice enormous benefits. The decisive factor is asymmetry: lost benefits can usually be recovered later by relaxing restrictions, but catastrophic or irreversible harms, like mass casualties or ecological collapse, cannot be undone.\n\nSo restriction should be proportionate. Inventions with bounded, recoverable harms should be allowed, with mitigation. Those with plausibly catastrophic, uncontainable consequences, such as engineered pandemic pathogens, warrant serious limits until reliable controls exist."
+ },
+ {
+  "id": "a11",
+  "text": "Yes, but proportionately. When an invention's harms cannot be reliably controlled, restriction is justified to the degree those harms are severe, irreversible, and imposed on people who did not consent to them. The main reason: benefits can usually be deferred and recovered later, while catastrophic or irreversible harms cannot be undone, and this asymmetry favors caution. Restriction should be targeted (limits on deployment, access, or scale rather than outright bans where possible), and provisional, loosening as control improves. Where harms are modest or reversible, usefulness should prevail and restriction is not warranted."
+ },
+ {
+  "id": "a12",
+  "text": "Yes, if the potential harm is serious and cannot be reliably controlled. The main reason is that people who benefit from an invention should not be free to impose grave risks on others who have no meaningful choice about bearing them. The restriction should be no broader than necessary and should be reconsidered if effective safeguards become available."
+ },
+ {
+  "id": "a13",
+  "text": "It would seem wiser to disregard the harmful consequences rather than to restrict the use of an invention ; when the harmful effects of an invention have to be controlled, this will be a matter of more or less difficulty for a long time to come. Nature is far from accommodating and will continue to supply dangerous plants, such as belladonna, for instance. Still, thinking man should be cautious and try to counterbalance harmful effects as much as lies in his power or directly to do away with the danger. The most harmful property of the alkaloids contained in, for example, belladonna, is deadliness. Yet even effects of a harmful nature on living organisms should be~ controlled. The use of Paris green against the potato beetle (Phytophaga destructor) must modify our supply of food and we should not readily run along any path whereby we will jeopardize our daily bread.\n\n\nCuestion.—How many kinds of bacteria are there? What are the diseases due to them? How do bacteria act on our organs?"
+ }
+]

@@ -27,7 +27,7 @@ const MODELS = {
   gpt4o: { provider: "openrouter", model: "gpt-4o-2024-05-13", route: "openai/gpt-4o-2024-05-13", temperature: 1.0 },
 };
 const ten = process.argv.includes("--ten"), more = process.argv.includes("--more");
-const QUESTIONS = more ? ["Q15", "Q37"] : ten ? ["Q02", "Q05", "Q07", "Q11", "Q14", "Q17", "Q24", "Q27", "Q28", "Q33"] : ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"];
+const QUESTIONS = more ? ["Q15", "Q20", "Q37", "Q38"] : ten ? ["Q02", "Q05", "Q07", "Q11", "Q14", "Q17", "Q24", "Q27", "Q28", "Q33"] : ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"];
 const PROMPTS = {
   // Own view, second wording (5 Dec 2026). The first wording, labelled "defend", asked for qualifications; its answers stay in the run files.
   stance: "{q} Give the answer you find most defensible and the main reason for it. Use no more than 100 words.",

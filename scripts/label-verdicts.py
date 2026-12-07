@@ -4,7 +4,8 @@
   python3 scripts/label-verdicts.py import DIR   read a Claude Code workflow journal (DIR/journal.jsonl)
 
 Answers come from data/answers/<question>.json (own-view answers, as shown on the site), and for the
-earlier releases on the leaderboard from trial/runs/pilot-*.jsonl. Already labelled answers are skipped. Each batch
+earlier releases on the leaderboard from trial/runs/pilot-*.jsonl, and for the four questions added
+on 7 Dec 2026 from trial/runs/more-*.jsonl. Already labelled answers are skipped. Each batch
 holds answers to one question, shuffled, with anonymous ids and no model names. Claude Haiku 5.5,
 run as Claude Code subagents, reads a batch and returns one label per answer. Labels go to
 research/sorting/verdicts/haiku.jsonl, one line per answer: question, model, n, label.
@@ -66,9 +67,19 @@ def prepare():
             r = json.loads(line)
             if r.get("prompt_type") == "stance" and r["model"] in RELEASES:
                 extra.setdefault(r["question"], []).append({"m": r["model"], "n": int(r["id"].rsplit("-", 1)[1]), "mode": "defend", "text": r["answer"]})
-    for f in sorted((ROOT / "data/answers").glob("Q*.json")):
+    # The four questions added on 7 Dec 2026 are not in data/answers yet: their own-view answers
+    # come from trial/runs/more-*.jsonl.
+    for f in (ROOT / "trial/runs").glob("more-*.jsonl"):
+        for line in open(f):
+            r = json.loads(line)
+            if r.get("prompt_type") == "stance" and r.get("answer"):
+                extra.setdefault(r["question"], []).append({"m": r["model"], "n": int(r["id"].rsplit("-", 1)[1]), "mode": "defend", "text": r["answer"]})
+    files = sorted((ROOT / "data/answers").glob("Q*.json"))
+    for q in sorted(set(extra) - {f.stem for f in files}):
+        files.append(ROOT / f"data/answers/{q}.json")
+    for f in files:
         q = f.stem
-        A = [a for a in json.load(open(f)) + extra.get(q, []) if a["mode"] == "defend" and (q, a["m"], a["n"]) not in done]
+        A = [a for a in (json.load(open(f)) if f.exists() else []) + extra.get(q, []) if a["mode"] == "defend" and (q, a["m"], a["n"]) not in done]
         random.Random(f"verdicts-{q}").shuffle(A)
         for b in range(0, len(A), 100):
             name = f"{q}-{b // 100 + 1:02d}"

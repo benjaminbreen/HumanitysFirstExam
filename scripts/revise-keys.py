@@ -8,6 +8,9 @@ found after model answers were read; their quotations are in
 research/keys/outside-search.json and have not been checked against page images.
 
 Usage: python3 scripts/revise-keys.py
+
+Do not rerun without care: the yes, no, partly and neither labels in references-revised.json were
+edited by hand on 6 and 7 December 2026, and a rerun puts the 5 December labels back.
 """
 import json
 from pathlib import Path
@@ -40,7 +43,7 @@ WIDEN = {
         "n2": ("Yes: an organism grows and makes, replaces and maintains its own parts from within.", "A machine is assembled from outside and only wears out.", ["Beale 1875", "Hobhouse 1901", "Kirkpatrick 1909", "Russell 1945, pp. 172-173"]),
         "n3": (None, None, ["Prater 1843", "Hobhouse 1901, p. 15"]),
         "n6": ("No: the organism is itself a machine under the same physical laws.", "Repairing itself is one of its mechanical workings.", ["Wells, Huxley and Wells 1931", "Hutchinson 1909", "Bernard 1865"]),
-        "n9": ("Not in principle: organisms repair, maintain and renew themselves in ways no machine yet does.", "Nothing prevents a machine from doing the same, so the difference is one of present fact.", ["Loeb 1906", "Haberlandt 1901"]),
+        "n9": ("Not in principle: no machine yet repairs itself as organisms do, but one could be made to.", "Self-repair is something machines lack at present, not something they could never have, so the difference is one of present fact.", ["Loeb 1906", "Haberlandt 1901"]),
     },
     "Q18": {
         "n1": ("Diminishes: the skill of the work passes into the machine.", "The worker is left to follow the machine's routine.", ["Hobson 1894", "Sturt 1923"]),
@@ -141,6 +144,11 @@ GROUPS = {
     ],
 }
 
+# Wording made strict later, after model answers were read: a note added to the position.
+STRICT = {
+    ("Q08", "n9"): "Wording made strict on 7 Dec 2026 after a repeat sort (Ben): an answer that says machines already repair themselves does not match. 5 Dec wording: 'Not in principle: organisms repair, maintain and renew themselves in ways no machine yet does.' / 'Nothing prevents a machine from doing the same, so the difference is one of present fact.'",
+}
+
 lists, groups = {}, {}
 for q, lst in old["lists"].items():
     cats = []
@@ -153,6 +161,8 @@ for q, lst in old["lists"].items():
                 c["claim"], c["reason"] = claim, reason
             if sources:
                 c["sources_added"] = sources
+        if (q, c["id"]) in STRICT:
+            c["note"] = (c.get("note", "") + " " + STRICT[(q, c["id"])]).strip()
         cats.append(c)
     for id_, direction, claim, reason, sources, note in ADD[q]:
         assert id_ not in {c["id"] for c in cats}, (q, id_)

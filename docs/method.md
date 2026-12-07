@@ -272,9 +272,17 @@ For each model and question, from the 50 own-view answers:
 | Outside the key | Share of answers that take no position in the key | 6 of 50 |
 | Unusable | Share of answers with no usable answer | 3 of 50 |
 
-Spread is computed over the usable answers that take a position in the key.
-In technical terms it is the exponential of the Shannon entropy of the
-model's answers across positions.
+Spread is computed over the answers that fit a broad group. An answer that
+fits a group but none of its positions counts as one further position of that
+group, a reason not in the sources. In technical terms spread is the
+exponential of the Shannon entropy of the model's answers across positions.
+
+Models differ in how many of their 50 answers fit a group (about 48 for the
+API models, about 26 for Talkie 1930 base), and spread grows with the number
+of answers. So spread is reported as the value expected from 10 such answers:
+the entropy averaged over every way of drawing 10 of them, then the
+exponential. The highest possible value is 10. A model with fewer than 10
+such answers to a question gets no spread for it (Ben, 7 December 2026).
 
 From the 50 survey answers:
 
@@ -289,6 +297,8 @@ reported as such.
 
 Each figure comes with a range showing how much it could move by chance. We
 compute it by resampling the model's 50 answers 1,000 times (a bootstrap).
+Resampled spreads run low, so the range for a spread is shifted to centre on
+the reported value.
 
 ## Step 6. Leaderboard and charts
 

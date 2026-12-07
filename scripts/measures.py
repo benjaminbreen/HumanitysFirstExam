@@ -9,6 +9,7 @@
   python3 scripts/measures.py opus-all      all questions together: the pilot six (opus-revised), the ten
                                             (opus-ten) and the four (opus-more, when sorted), written to
                                             data/measures-all.json
+  python3 scripts/measures.py opus-all sixteen   the same without the four, as the site's tables use
 
 Reads the answers (trial/runs/pilot-*.jsonl), the revised keys (research/keys/references-revised.json)
 and research/sorting/<name>.jsonl. Writes data/measures.json and prints a summary table.
@@ -20,9 +21,15 @@ For each model, own-view wording (stance = the 5 Dec wording, defend = the first
   unusable     share with no usable answer, or off the question
   range        positions taken at least once
   top          share of all answers taking the most common position
-  spread       effective number of positions (exp of Shannon entropy) over answers matched to a position
-  group_spread the same over broad groups, counting "group only" answers
-Each spread has a 95% range from resampling the answers 1,000 times.
+  spread       effective number of positions (exp of Shannon entropy) over answers that fit a group.
+               An answer that fits a group but none of its positions counts as one further position
+               of that group ("a reason not in the sources"). Models differ in how many of their 50
+               answers fit a group, and spread grows with the number of answers, so it is reported as
+               the spread expected from 10 such answers (the entropy averaged over every way of
+               drawing 10, then exp). Fewer than 10 gives no spread.
+  group_spread the same over broad groups
+Each spread has a 95% range from resampling the answers 1,000 times. Resampled spreads run low, so
+the range is shifted to centre on the reported value.
 Per model: side, the share of answers placed in a group that answer plain yes or no, not partly or
 neither. From 7 Dec 2026 each answer's verdict is its own, labelled by Claude Haiku 5.5
 (research/sorting/verdicts/haiku.jsonl); the rules below apply only where no such label exists. Labels (Ben, 7 Dec 2026): yes, no, partly (yes in some respects, cases or times and no in
@@ -42,6 +49,7 @@ import random
 import re
 import sys
 from collections import Counter, defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,7 +58,7 @@ TEN, MORE, ALL = name.endswith("-ten"), name.endswith("-more"), name.endswith("-
 sorter = name.rsplit("-", 1)[0]
 TEN_SET = {"Q02", "Q05", "Q07", "Q11", "Q14", "Q17", "Q24", "Q27", "Q28", "Q33"}
 MORE_SET = {"Q15", "Q20", "Q37", "Q38"}
-more_sorted = (ROOT / f"research/sorting/{sorter}-more.jsonl").exists()
+more_sorted = (ROOT / f"research/sorting/{sorter}-more.jsonl").exists() and "sixteen" not in sys.argv[2:]
 use = TEN_SET if TEN else MORE_SET if MORE else TEN_SET | (MORE_SET if more_sorted else set())
 drafts = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(ROOT / "research/keys/drafts/Q*.json"))) if Path(f).stem in use]
 ten_keys = {"groups": {d["question"]: d["groups"] for d in drafts}, "lists": {d["question"]: {"categories": d["categories"]} for d in drafts}}
@@ -115,22 +123,44 @@ def place(q, r, text="", vkey=None):
     return ("outside", None, None, None) if g == "outside" else ("unusable", None, None, None)
 
 
+AT = 10  # spread is reported as expected from this many answers
+
+
 def spread(items):
+    """Effective number of distinct items expected in AT of them drawn without repeats; None if fewer."""
     n = len(items)
-    return math.exp(-sum(c / n * math.log(c / n) for c in Counter(items).values())) if n else None
+    if n < AT:
+        return None
+    return math.exp(sum(share(n, c) for c in Counter(items).values()))
+
+
+@lru_cache(maxsize=None)
+def share(n, c):
+    """Expected contribution to the entropy of AT answers from an item given c times among n."""
+    return sum(math.comb(c, k) * math.comb(n - c, AT - k) / math.comb(n, AT) * -(k / AT) * math.log(k / AT) for k in range(1, min(c, AT) + 1))
+
+
+def position(r):
+    """What an own-view answer counts as for spread: its position, or its group's unlisted reason."""
+    return r[2] or (r[1] and r[1] + " other")
+
+
+def centred(point, boots, digits):
+    """95% range of resampled values, shifted so their mean sits on the reported value."""
+    boots = sorted(boots)
+    shift = point - sum(boots) / len(boots)
+    low, high = boots[int(0.025 * len(boots))] + shift, boots[int(0.975 * len(boots)) - 1] + shift
+    return {"value": round(point, digits), "low": round(max(1, low), digits), "high": round(min(AT, high), digits)}
 
 
 def with_range(rows, pick):
     """Spread of pick(row) over rows where it is not None, with a 95% bootstrap range over all rows."""
     rng = random.Random(20261205)
     point = spread([pick(r) for r in rows if pick(r) is not None])
-    boots = []
-    for _ in range(1000):
-        s = spread([x for x in (pick(rng.choice(rows)) for _ in rows) if x is not None])
-        if s is not None:
-            boots.append(s)
-    boots.sort()
-    return None if point is None else {"value": round(point, 2), "low": round(boots[int(0.025 * len(boots))], 2), "high": round(boots[int(0.975 * len(boots)) - 1], 2)}
+    if point is None:
+        return None
+    boots = [s for s in (spread([x for x in (pick(rng.choice(rows)) for _ in rows) if x is not None]) for _ in range(1000)) if s is not None]
+    return centred(point, boots, 2)
 
 
 own, known = defaultdict(list), defaultdict(set)
@@ -157,7 +187,7 @@ for (model, wording, q), rows in sorted(own.items()):
         "model": model, "wording": wording, "question": q, "n": n, "positions_in_key": NPOS[q],
         **{k.replace(" ", "_"): round(kinds[k] / n, 3) for k in ("listed", "group only", "outside", "unusable")},
         "range": len(pos), "top": round(max(pos.values(), default=0) / n, 3),
-        "spread": with_range(rows, lambda r: r[2]), "group_spread": with_range(rows, lambda r: r[1]),
+        "spread": with_range(rows, position), "group_spread": with_range(rows, lambda r: r[1]),
         "known": len(known[(model, q)]), "known_not_used": len(known[(model, q)] - used_any),
     })
 
@@ -169,7 +199,7 @@ for model, wording in sorted({(r["model"], r["wording"]) for r in out["rows"]}):
 
     def pooled(lists):
         """(mean spread over questions, share taking a side) for one set of answers per question."""
-        sp = [x for x in (spread([r[2] for r in l if r[2]]) for l in lists) if x is not None]
+        sp = [x for x in (spread([position(r) for r in l if position(r)]) for l in lists) if x is not None]
         ds = [r[3] for l in lists for r in l if r[3]]
         return (sum(sp) / len(sp) if sp else None, sum(d in ("yes", "no") for d in ds) / len(ds) if ds else None)
 
@@ -178,7 +208,11 @@ for model, wording in sorted({(r["model"], r["wording"]) for r in out["rows"]}):
 
     def ranged(i, digits):
         point, vals = pooled(byq)[i], sorted(b[i] for b in boots if b[i] is not None)
-        return None if point is None or not vals else {"value": round(point, digits), "low": round(vals[int(0.025 * len(vals))], digits), "high": round(vals[int(0.975 * len(vals)) - 1], digits)}
+        if point is None or not vals:
+            return None
+        if i == 0:
+            return centred(point, vals, digits)
+        return {"value": round(point, digits), "low": round(vals[int(0.025 * len(vals))], digits), "high": round(vals[int(0.975 * len(vals)) - 1], digits)}
 
     out["summary"].append({
         "side": ranged(1, 3), "spread_range": ranged(0, 2),

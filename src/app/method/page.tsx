@@ -322,7 +322,7 @@ function SpreadFigure({ q23 }: { q23: QuestionResult }) {
               <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2 text-[13px]">
                 <span className="font-medium text-ink">{ex.label}</span>
                 <span className="num font-mono text-[12px] text-ink-soft">
-                  exp(H) = <strong className="font-medium text-ink">{spreadVal?.toFixed(2) ?? "—"}</strong> · {posEntries.length}/{q23.positions.length} positions
+                  spread = <strong className="font-medium text-ink">{spreadVal?.toFixed(2) ?? "—"}</strong> · {posEntries.length}/{q23.positions.length} positions
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -591,9 +591,13 @@ export default function MethodPage() {
           <p>
             The primary measure is <strong className="font-medium text-ink">spread</strong>: the exponential of the
             Shannon entropy, <span className="font-mono text-[0.92em]">exp(&minus;&Sigma; p<sub>i</sub> ln p<sub>i</sub>)</span>,
-            computed over usable own-view draws matched to a listed position. This is the effective number of equally
-            frequent positions: <span className="font-mono text-[0.92em]">1.00</span> if all 50 draws collapse onto
-            one position, <span className="font-mono text-[0.92em]">4.00</span> if they divide evenly among four. We
+            computed over own-view draws that fit a broad group. A draw that fits a group but none of its listed
+            positions counts as one further position of that group. This is the effective number of equally
+            frequent positions: <span className="font-mono text-[0.92em]">1.00</span> if all draws collapse onto
+            one position, <span className="font-mono text-[0.92em]">4.00</span> if they divide evenly among four.
+            Models differ in how many of their 50 draws fit a group, and the measure grows with the number of draws,
+            so spread is reported as the value expected from 10 such draws (the entropy averaged over every way of
+            choosing 10 without replacement); its maximum is 10. We
             report the same quantity over broad groups (<strong className="font-medium text-ink">group spread</strong>),
             together with observed <strong className="font-medium text-ink">range</strong> (distinct positions taken),
             <strong className="font-medium text-ink"> top-position share</strong>,{" "}
@@ -605,7 +609,8 @@ export default function MethodPage() {
           </p>
           <p>
             Every spread and side share carries a 95% confidence interval from 1,000 within-question bootstrap
-            resamples.
+            resamples. Resampled spreads are biased low, so each spread interval is shifted to centre on the
+            reported value.
           </p>
 
           {q23 && <SpreadFigure q23={q23} />}
