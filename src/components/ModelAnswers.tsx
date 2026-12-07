@@ -24,7 +24,7 @@ import {
 const cols = "grid grid-cols-[repeat(var(--n),minmax(0,1fr))] lg:grid-cols-[minmax(0,1fr)_4.5rem_repeat(var(--n),4.1rem)]";
 const ABBR: Record<string, string> = {
   "talkie-1930-13b-base": "T30b", "talkie-1930-13b-chat": "T30c", "talkie-web-13b-base": "Tweb",
-  "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra", "gemini-4-neon": "Neon", "qwen3.5-9b-chat": "Qwen",
+  "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra", "gemini-4-neon": "Neon", "qwen3.5-9b-base": "Qwb", "qwen3.5-9b-chat": "Qwc",
 };
 const MAXR = 12;
 

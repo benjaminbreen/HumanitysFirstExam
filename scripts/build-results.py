@@ -45,6 +45,7 @@ MODELS = [  # id, full name, column head, second line, group, note
     ("talkie-1930-13b-base", "Talkie 1930 base", "1930", "base", "Talkie 13B", ""),
     ("talkie-1930-13b-chat", "Talkie 1930 chat", "1930", "chat", "Talkie 13B", ""),
     ("talkie-web-13b-base", "Talkie web base", "Web", "base †", "Talkie 13B", "Earlier run: 20 answers per prompt at temperature 0.7, in the first wording."),
+    ("qwen3.5-9b-base", "Qwen3.5 9B base", "Qwen", "base", "Qwen", "8-bit weights, run locally."),
     ("qwen3.5-9b-chat", "Qwen3.5 9B chat", "Qwen", "chat", "Qwen", "8-bit weights, run locally with thinking off."),
     ("claude-opus-5-5", "Claude Opus 5.5", "Opus 5.5", "Claude", "Frontier chat models", ""),
     ("claude-fable-5-2", "Claude Fable 5.2", "Fable 5.2", "Claude", "Frontier chat models", "On the ten further questions, 813 of its 1,000 answers were asked through Claude Code subagents and 187 through the API."),
@@ -65,9 +66,14 @@ for line in (ROOT / f"research/sorting/{sorter}-revised.jsonl").read_text().spli
     for r in b["results"]:
         sorted_[r["answer"]] = r
 
+_web50 = ROOT / "trial/runs/pilot-talkie-web-13b-base-n50-t1.jsonl"
+WEB50 = _web50.exists() and sum(1 for _ in open(_web50)) >= 600
 answers = defaultdict(list)  # (question, mode, model) -> answers with their sorting
 for f in sorted(glob.glob(str(ROOT / "trial/runs/pilot-*.jsonl")) + glob.glob(str(ROOT / "trial/runs/ten-*.jsonl"))):
     if not re.search(r"(-n50|-n50-t1|talkie-web-13b-base)\.jsonl$", f):
+        continue
+    # Talkie web: the run of 50 replaces the earlier run of 20 once it has all 600 answers.
+    if "talkie-web-13b-base" in f and "pilot-" in f and f.endswith("-n50-t1.jsonl") != WEB50:
         continue
     for line in open(f):
         r = json.loads(line)

@@ -681,3 +681,10 @@ base answered the ten further questions the same day (1,000 answers, about
 ten questions: spread 4.67 under Opus's sorting and 4.16 under Sol's; 56 and 48
 of the 120 positions taken; 34% and 20% of answers unusable. Talkie web base
 and Qwen3.5 9B base runs were queued behind it.
+
+Qwen3.5 9B base (8-bit MLX weights converted on Ben's machine) answered the
+six pilot questions on 6 December: 600 answers. Opus 5.5 sorted them; own
+view, spread 5.33, 45 of 84 positions taken, 10% unusable. Sol's sorting of
+these answers stopped because the OpenAI account ran out of credit, so Sol's
+tables do not include this model yet. The 50-answer Talkie web base run was
+under way and stays off the site until it has all 600 answers.

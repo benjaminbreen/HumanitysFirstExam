@@ -10,10 +10,10 @@ import { resultModels, resultsFor, split, type QuestionResult } from "@/lib/resu
 // answers; on narrow screens the pies sit in a strip under the question.
 const n = resultModels.length;
 const cols =
-  "grid grid-cols-[2.5rem_1fr_1rem] items-center gap-x-4 sm:grid-cols-[2.5rem_1fr_10rem_1rem] lg:grid-cols-[2.5rem_1fr_10.5rem_repeat(9,3.8rem)_1rem] lg:gap-x-0";
+  "grid grid-cols-[2.5rem_1fr_1rem] items-center gap-x-4 sm:grid-cols-[2.5rem_1fr_10rem_1rem] lg:grid-cols-[2.5rem_1fr_10.5rem_repeat(10,3.5rem)_1rem] lg:gap-x-0";
 const ABBR: Record<string, string> = {
   "talkie-1930-13b-base": "T30b", "talkie-1930-13b-chat": "T30c", "talkie-web-13b-base": "Tweb",
-  "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra", "gemini-4-neon": "Neon", "qwen3.5-9b-chat": "Qwen",
+  "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra", "gemini-4-neon": "Neon", "qwen3.5-9b-base": "Qwb", "qwen3.5-9b-chat": "Qwc",
 };
 
 function Sources({ id, r }: { id: string; r?: QuestionResult }) {
@@ -101,7 +101,7 @@ export function QuestionList({ themes }: { themes: Theme[] }) {
                     <span className="lg:pr-6">
                       <span className={`block text-[1.05rem] leading-snug font-medium tracking-[-0.01em] ${r ? "" : "lg:text-ink-soft"}`}>{q.question}</span>
                       {r && (
-                        <span className="mt-3 grid max-w-[25rem] grid-cols-9 gap-x-1 lg:hidden">
+                        <span className="mt-3 grid max-w-[25rem] grid-cols-10 gap-x-1 lg:hidden">
                           {resultModels.map((m) => <PieCell key={m.id} r={r} m={m} small />)}
                         </span>
                       )}

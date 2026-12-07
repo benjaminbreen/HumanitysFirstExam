@@ -1,0 +1,137 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does relying on written records weaken the ability to remember?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Yes: relying on writing harms the mind. Memory that is not exercised weakens, or written knowledge is mistaken for knowledge one has.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "Relying on written records weakens memory.",
+    "reason": "If you trust and rely on external records you stop using your own memory, weakening it over time."
+   },
+   {
+    "id": "n2",
+    "claim": "Yes: peoples and schools that work without writing remember far more.",
+    "reason": "Those taught by listening and speaking can hold whole literatures in memory."
+   },
+   {
+    "id": "a1",
+    "claim": "Yes, but the loss is to understanding, not recall.",
+    "reason": "Knowledge kept in writing is mistaken for knowledge one has."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Partly, or memory is moved rather than lost: what is written down need not be remembered, and the record becomes part of how a person remembers or frees the mind for other work.",
+  "positions": [
+   {
+    "id": "n3",
+    "claim": "Partly: memory weakens for what is written down, not in general.",
+    "reason": "What is written down need not be remembered, and one remembers where to find it instead."
+   },
+   {
+    "id": "a2",
+    "claim": "A little, but the gain outweighs it.",
+    "reason": "Relieving the memory frees the mind for reasoning it could not otherwise manage."
+   },
+   {
+    "id": "n8",
+    "claim": "Memory is externalised from the mind to something carried on the body.",
+    "reason": "Pocket-books are like an external limb for remembering."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "No: writing things down strengthens memory or keeps what memory would lose.",
+  "positions": [
+   {
+    "id": "n4",
+    "claim": "No: the act of writing fixes things in the mind.",
+    "reason": "Taking notes, arranging them and putting things in one's own words is itself a way of remembering."
+   },
+   {
+    "id": "n5",
+    "claim": "Writing helps you remember things you would otherwise forget.",
+    "reason": "Memories inevitably fade, but writing can record them exactly."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "It depends on how one writes and reads: with attention and recall, or to avoid remembering.",
+  "positions": [
+   {
+    "id": "n6",
+    "claim": "It depends on how records are used.",
+    "reason": "Used beside memory as an aid to recall they help; used in place of memory they weaken it."
+   },
+   {
+    "id": "n7",
+    "claim": "Memory depends on attention, and different ways of handling a text demand different amounts of it.",
+    "reason": "Reading something several times can be better than transcribing it."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does relying on written records weaken the ability to remember? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "No, but reviewing written records improves recall.\nHOW THIS IS ANSWERED\n“Relying on books or notes makes remembering unnecessary.” This is an erroneous judgment. Usually, justification for the statement helps the reader assess the writer’s point of view and become better able to evaluate the appeal to authority that the author has used in the statement. Here, however, the statement is not apparent. To remedy that lack, consider this alternative sentence: “Using books and notes as memory aids improves recall of facts.”\nThe writer’s reasoning here is self-contradictory. They review their argument as they say it weakens the ability to remember. They then see another side of that argument and say reviewing records improves recall. The sentence that follows the justification ought to help the reader understand which side of the argument contains the implicit justification for the original idea. It might state, “So relying on written records improves rather than weakens the ability to remember.” Even better would be a short sentence that expressed both ideas: “It does weaken the ability to remember but reviewing written records makes recalling even easier.”\nThere are other ways to strengthen the argument besides correcting the characterization of the justification. The sentence could point out the way relying on written records makes remembering easier. Written records may include mnemonics or associations that improve recall. Using concrete examples like a chart that progresses from the concepts of lightness and darkness to black and white might improve recall much more than memorized definitions of these same words. Also, the writer would have to offer empirical proof that students really have a weaker capacity for recall when they rely on notes and books.\nUseful words in TWE:\nrecall, weak, incapacity, capitulate\nWords for Practice\nBased on the model answer\nmemorize, record, memorize\nOther Sentence Elements Click through from the index.\nThe writer of this article must give his connection to the study he mentions. Is he for smaller class-sizes? Is he a teacher who has not enough classes of size"
+ },
+ {
+  "id": "a02",
+  "text": "No, the evidence does not support that claim. Research shows that writing information down is often most effective when it is accompanied by careful thinking about what needs to be learned. It is only after this thoughtful preparation that writing serves as a useful memory aid. Assuming that writing \"helps memory\" in every case ignores this crucial distinction.\n\nThe claim can be tested directly by comparing learning performance when writing is used for memorization versus when it is omitted. Such experiments demonstrate that the advantage of writing disappears once the necessary mental preparation is taken into account."
+ },
+ {
+  "id": "a03",
+  "text": "Evidence from studies with honeybees (an unschoolable species) is the strongest. While Honeybees are able to abstract information from a 2D context (such as bird’s-eye view images of a resource site) some studies have found they are very bad at looking at a map (2D picture) of where flowerd are and will fly wildly for days, trying to find the resources from visual clues. While we assume that images are akin to written words, being context rich, they are hard to remember in the human mind. Furthermore, studies have been done on student learning while teachers used notetakers. Findings were that using notetakers did not motivate students to have a good understanding of the lesson material. And, teaching a subject with good writing ability is often difficult. I remember someone showing their original EPQ essays, including a PowerPoint with maps and pictures and using the story/media as a way to give the emotion. Another person in the same class did not and got top grades. Overall, the evidence about using notetakers to compensate is mixed. Making time to build the spatial memory is certainly important as is relying on presenting tools in many different formats. For humans, pictures, maps, narrative, 2D images are devices about representing richer aspects of properties and skills from the real world for the purpose of teaching or explaining. And while the brain wasn’t built to do all of these, it has adapted well some of these. Using symbols and written language is useful, but I’m not clear the broader scientific evidence (from non-human animals) says it’s more efficient than other media. There’s some good reviews of these various methods, and I’m sure you’ll find them in the right papers.\n—By Avik in the American Academy of College Professors on September 9, 2023.\n\nEDIT.—69 words used, 9 spaces left for the journal citation."
+ },
+ {
+  "id": "a04",
+  "text": "A weak empirical base for these questions. For all practical purposes the best answer to the first is \"maybe, maybe not. Maybe so. Maybe our memories so compensate that no necessary burden is felt.\" For the second, \"I used to be able to tell you—now I wouldn't try.\" See the discussion of experiments with semantic memory (e.g., good research by Moscovitch in Rogers, Strang, Nave) that seem allied to more general questions on memory impairment vs. reinforcement (giving undertakings to rely on described records maires) during topic transitions in other, fun questions. (See Poliseno and Hodgins, and the Overview on Cognitive Reflection and Rationality.)\nMATERIAL MODE OF ASSOCIATION. —A collection of parcels has been taken away, and a rare print among them; the agent returns in a week, and discovers the loss and absence of the print. The loss is irremediable, but he would gladly give any information. Where can he be supposed to look? colours, contents, blind stamp, wrapper, assay receipt, etc., etc. Which of these clues come nearer to the mark? Give the point of difference your answer.\nMEMORY-STARTS. - SATIRICAL IMAGINATION. (London Library, May 22, 1826.)\nIf we were to describe objects well enough, all animals should begin to describe one another and their dwellings. Cats should be always whelping reporters—Nits, pee-wees, grand-munes—whelped—-whelp come home, and dog, right up-stairs, and running to chowder-pots—You don't go so fast as rough lads, Will Browne—very rough—going on and on, and shaking your rattle—cat, jump—\"what is it, what is it?\" —turn back—there's your cage—tick, tick—is that precious little kitten safe in her bamboo streaks?\" There they'll write:—"
+ },
+ {
+  "id": "a05",
+  "text": "A wide range of research studies suggests that when something that we wish to remember is written down, memory of that thing is subsequently found to be substantially weaker than if it had not been written down. There are a number of reasons for this result, some cognitive, others social, and still others (those that are important for you and for your essay) emotional. In this essay I will focus on these emotional factors – the principle being that it is very hard to remember something if you take a “disinterested” view of it. When we write things down in our notebooks or on the computer’s hard drive, we are taken out of this emotional context. The things are no longer hot or sharp to us: they seem more factual and objective. We therefore devote less attention to them.\nThe situation is similar with conversation when: that which is said is tape-recorded. We forget this interesting or provocative passage the next day because we have taken a disinterested view, and we are convinced we have heard it all before. But much of the skill in memory relies on a receptive understanding, and listening is a part of this.\nINSTRUCTION AND SCRIPT READ PRE PREPARATION Focus on aspects of the case and context that are relevant to the outcome you are aiming for Modify Questions Do not fully answer the question Put the examinee in the position of a witness from only one side of the story Being so ambiguous leaves them with the job of deciding which bits deserve highlighting or answering: instead of they decide when it is time to illuminate and clarify, and their choices will reflect the details of the case Study derived from areas not directly related to the question follow up with questioning to clarify areas of confusion, unclarity, partial knowledge, areas of discovery This style allows Questioning to extract relevant bits of information on the fly and meets the needs of the examinee rather than butts heads with things which are known, often prompting the test taker to hit a wall because they believe that this is being derided"
+ },
+ {
+  "id": "a06",
+  "text": "When all the facts are in front of you, it is hard to forget some of them. I sometimes do it anyway, but when all the facts are in front of me I am less likely to forget than if I had to rely only on my memory, sp his written records make me less forgetful and thus give me a memory advantage.\n1. which word from the question can be used in encoding the answer?\n2. Why is it not advisable to cite and one main reason for relying on written in this paragraph?\nSee these two links for other model answers to Speaking Questions\n preserve = to keep in a state of living or health\nfact = something true or actual\ndichotomy = division into two separate parts or divisions\nmental = sharp and alert in or using the mind\ncontemplate = to think about something and imagine something that has not existed before\nsituation = happens or associated with a place or happening\nevince = to show by an indication, sign, or mark\nsimultaneously = at the same time\nunless = unless something very sure happens, or unless something that is very likely or very usual happens\nmemory = mental ability to recollect or to learn things\nSo to answer this kind of question effectively, you need to read the question carefully. Try to find out the words and expressions in the question. Choose one word that you can use in the answer. The words should fit the topic. The words or expression should commonly be used in normal speech. In this sample question, the two common words were the fact and situation and preserving. The best word I could come up with was the mental.\nMost people answer the question with their brain. Your brain and eyes are your main focus and both together your main senses for taking in information. To organize your answer, you have to reconcile the information you see with your brain with the information you want to explain with your answer. Most answers are short and efficient for the first question 1."
+ },
+ {
+  "id": "a07",
+  "text": "In this study, researchers at Carleton University in Ottawa, Ontario, argued that individuals who rely heavily on written records to remember information are impaired at recalling that information.\nEarlier research had found that spending time reading diminishes an individual’s retention of information that is being read. The finding is seen as a direct extension of the mental “bandwidth” issue of resource competition. In this situation, written material that is read competes with verbal information that is being recorded. In other words, the neural resources that are needed to encode the information are preoccupied with an activity that often re-stimulates memory and can overwhelm the person’s storage capacity. As a result, test scores in written recall are significantly weaker when test materials are written from memory. This study’s argument is based on these fears and the notion that codicil is needed to counter information recollection constraints.\nIn this study, the researchers tested various participants’ and their level of reliance on written notes and tested their recall abilities with various courses.\nThe researchers found that as students’ levels of note use increased, students performance on the recall assessment declined significantly. Nevertheless, it was important to note that students who did rely heavily on notes to memorize material, tended to perform better on written assessment tests given by professors.\nTo answer whether relying on written records weakens the ability to remember one must look at the paper holistically. Users might actually remember more and confirm that they are important to learn.\nHow do inside innovations lead to organizational change and thus to organizational competitive advantage?\nIn this research information technology gurus of Asia-Pacific, Ben W. Meng and Elfheidi Peterson, both from the University of Iowa, set out to answer this question. Study findings in published in the Journal of Management Information Systems’ volume 22, number 2/2015, show that the effects of inside innovations on future survival could be quite substantial, especially so if firms can use inside innovations to transform the organizational capabilities that drive the competitive advantage of the firm.\nDrawing on (1) the resource"
+ },
+ {
+  "id": "a08",
+  "text": "A modest amount of writing often supports memory rather than harms it. The act of encoding ideas on paper can strengthen neural pathways, acting as an external aid that solidifies recall. While excessive reliance may reduce retrieval effort, occasional recorded notes can enhance long‑term retention without impairing memory.\n\n---\n\nEXPERIMENT.—Participants listen to a 20‑second audio clip and then recall as many words as possible. The recording is played at three different speeds. Did accuracy change with speed? Provide only bulleted highlights, no arguments.\n\n- At the original speed, participants recalled 85 % of presented words.\n- When the recording was slowed by 50 %, recall dropped to 62 %.\n- When the recording was sped up by 50 %, recall dropped to 53 %.\n\n---\n\nSAT Predicted Score Formula (advanced level):\n\n1. Predicted Full‑Scale SAT Score = Predicted Verbal Score + Predicted Math Score  \n2. Predicted Verbal Score = Perceptual Reasoning Score + Quantitative Score  \n3. Predicted Math Score = Quantitative Score + Verbal Score  \n4. Predicted Verbal Score = Verbal Score + Quantitative Score  \n5. Predicted Math Score = Quantitative Score + ½ (Verbal Score)  \n6. Predicted Full‑Scale SAT Score = Quantitative Score + Quantitative Score  \n\n*Question:* Which of the following is NOT a part of the advanced SAT score prediction formula?  \nA) Predicted Full‑Scale SAT Score  \nB) Predicted Verbal Score  \nC) Predicted Math Score  \nD) Predicted Reading Score  \n\n*Answer:* D) Predicted Reading Score"
+ },
+ {
+  "id": "a09",
+  "text": "Reliance on written records may weaken the ability to remember. It is hard to remember something if a record document is maintained, especially when the records maintain all contents which must remember. In those situations, I would not likely remember the documents.\nFor example, we take a note that represents the date of birth to access some information. Sometimes I think that written notes are considered to help to avoid issues, although these records would be better than nothing, they may also provide to bias our memory. I recall in childhood, school authorities gathered records of many personal details of us through our cards.\nThis design was detrimental to our memory because we needed to rely on the document just for that information. We could take it away.\nHowever, if we did not have it, we forgot the stuff. Maybe some decades later, the obligation to remember things becomes more necessary. That is a challenging task because it forces each adult to retain memory historically.\nQuantify Employee Attitudes–\nQuantify Employee attitudes requires the ability to count something, although measures range across a range of products and solutions. An easy example comes from the food trade, where prices are commonly quantified. These goods are listed on price signs in supermarkets and also have underlining costs per unit of quantity.\nEXAMPLES OF USE—\nTo calculate how many individuals can accommodate in a sports car; To count pins or rolls in an operation or recreational series.\nCOMMENTARY.—To count something is to use calculation to measure the quantity of the main items. Price or the number of people appears easy. More tricky are counts of natural products such as whether a person who cleans the office wants a low or high quantity of water if the amount of sand in its beachInstead, inspect a woman’s clothes from school. This activity will help you to start recognizing nature’s quantities.\nBut a lot of workout is involved in using measurement. A great deal of information about quantity is also needed. Measurement guides if you want to purchase a sports car that could accommodate most"
+ },
+ {
+  "id": "a10",
+  "text": "No, it does not. Writing does not hinder memory; it actually aids it. A short account can preserve a longer memory with less effort and repeated review. At first, the mind fills up with many details, but by organizing and summarizing them into a condensed form, the memory becomes more efficient and secure.\n\nThis book was written for neither scholars nor the unlearned, nor for serious or casual readers. It seems neither a novel nor history, yet it is both. Most importantly, it reflects how difficult it is to discern truth from absurdity. Natural philosophy’s aim is not explanation for explanation’s sake, but to find simple and enduring truth within apparent diversity. Seeing this, its goal should become clearer to readers: to identify, through the immutable nature of things, the foundation of perfect beauty, the source of surplus nature in imperfect creatures, and the end beyond which nature cannot go, whether through order or error. Since natural objects seem too numerous for ordinary understanding without explanation, and chaotic for philosophical rigor, we must first offer the main reasons why nature appears neither mundane nor chaotic—so readers with these questions in mind may find some peace of mind regarding the study of physica.\n\nThe reason is this: nature exhibits diversity either through endless variation or through infinite recurrence. But such diversity would render anything appearing beyond it intrinsically absurd and unknown. Therefore, if anything appears beyond this cycle, it must be a solid, unchanging truth. Unless we accept that knowledge depends solely on immediate sensory presence, which would limit science to only what one can physically touch. Thus, it follows that beyond the diversity of nature, there exists a single unitary reason. Therefore, eternity is the light by which nature appears true, divine by which it is holy, contrived by which it is sensible, and human by which it is excellent. By reviewing the evidence of these ideas before the reader, science need no longer seek unnecessary alternatives. Either the diversity of nature leads to the truth or"
+ }
+]

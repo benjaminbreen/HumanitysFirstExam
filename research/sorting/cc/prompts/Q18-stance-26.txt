@@ -1,0 +1,257 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does operating machinery develop or diminish a worker's skill and judgment?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "Diminishes: the skill and knowledge of the work pass to the machine or to management, and the worker is left to follow a routine.",
+  "positions": [
+   {
+    "id": "n1",
+    "claim": "Diminishes: the skill of the work passes into the machine.",
+    "reason": "The worker is left to follow the machine's routine."
+   },
+   {
+    "id": "n3",
+    "claim": "Tending machines diminishes workers' inventive capacities.",
+    "reason": "Workers are prevented from understanding the whole process, and unused skill atrophies."
+   },
+   {
+    "id": "a2",
+    "claim": "Demanding machine-like precision dehumanises the worker.",
+    "reason": "Forcing human movements into the exactness of a tool absorbs attention and spirit and leaves no room for judgment."
+   },
+   {
+    "id": "a5",
+    "claim": "Diminishes: employers deliberately take the knowledge of the work from the workers.",
+    "reason": "Management keeps the knowledge and hands back only detailed instructions."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "Develops: machine work trains attention, judgment, ingenuity or knowledge of a process.",
+  "positions": [
+   {
+    "id": "n4",
+    "claim": "Operating machinery develops a narrow type of skill.",
+    "reason": "A worker who stays on one machine develops thorough understanding of that specific process."
+   },
+   {
+    "id": "n5",
+    "claim": "Develops: tending a machine calls for attention, thought and judgment.",
+    "reason": "The machine takes the monotonous part of the work and leaves the part that needs judgment."
+   },
+   {
+    "id": "n6",
+    "claim": "Operating machines can develop ingenuity.",
+    "reason": "By tending machines, workers become good judges of how they can be improved."
+   },
+   {
+    "id": "n8",
+    "claim": "Machine work develops workers' skills.",
+    "reason": "Workers upskill as they progress to more complex machines."
+   },
+   {
+    "id": "n13",
+    "claim": "Operating machinery develops the worker's capacities.",
+    "reason": "Tending one machine is easy, and moving between machines varies the task and enlarges the worker's view of the whole."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Both, or it depends: on how the work is arranged, on the worker's role, on who controls the work, or on the worker.",
+  "positions": [
+   {
+    "id": "n9",
+    "claim": "Operating machines both develops and diminishes skills.",
+    "reason": "Skills favourable to the machine are developed, but other skills waste away."
+   },
+   {
+    "id": "n10",
+    "claim": "It depends on whether the worker understands the whole process.",
+    "reason": "Operating a machine without understanding undermines creativity and inventiveness, but education or varied experience can develop them."
+   },
+   {
+    "id": "n11",
+    "claim": "It depends on how varied the machines the worker operates are.",
+    "reason": "A monotonous process atrophies skill; doing several processes develops judgment."
+   },
+   {
+    "id": "n12",
+    "claim": "It depends on who controls the work and to what end.",
+    "reason": "Where owners seek cheap, obedient labour machines degrade the worker; under other arrangements they need not."
+   },
+   {
+    "id": "a6",
+    "claim": "It depends on the worker's role and how much real decision-making it leaves.",
+    "reason": "Overseeing and regulating machines develops judgment and self-direction; being one step in a line destroys them."
+   },
+   {
+    "id": "a7",
+    "claim": "Skill grows among some workers and shrinks among others.",
+    "reason": "Those who design, manage and repair machines gain skill; those who tend them lose it."
+   },
+   {
+    "id": "a8",
+    "claim": "It depends on the worker himself.",
+    "reason": "The machine offers chances to think, and the worker's mind grows only if he takes them."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "The worker's skill and judgment are not what matters: the thinking belongs to management, or most workers do not want work that needs thought.",
+  "positions": [
+   {
+    "id": "a3",
+    "claim": "The science of the work is beyond the worker.",
+    "reason": "The worker best suited to doing a job cannot grasp the science behind it, so management must supply that understanding."
+   },
+   {
+    "id": "a4",
+    "claim": "Repetitive work costs most workers nothing.",
+    "reason": "Most workers do not want to think and prefer jobs that need no thought; only creative minds suffer from repetition."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does operating machinery develop or diminish a worker's skill and judgment? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Surely it must develop a worker's skill and good judgment, for he has to face a certain amount of danger. Many people learning how to fly a plane used to be at first frightened and were tormented by their fear of danger. But when you master skill, you have stepped up to a new level; \"fear fails.\" The same may be said about every broad accomplishment which we undertake.\nQUESTIONS.—Name the work you have done that developed you most as a person. Give your answers in 100 words or less."
+ },
+ {
+  "id": "a02",
+  "text": "Operating machinery diminishes skill, especially higher skill, by dwarfing the worker. Machinery is taken up and used with ready comprehension, whereas the same worker studying a new part of a design may take days in learning the purpose of its shape or its role in a system of parts. Machinery takes the place of know-how, giving the same thing to work-craft and design. Premise: Machinery would be useless if workers could not use it.\nHIGH SKILL replaces SKILL. Skilled people say you should never impress yourself by duplicating a good machine or a machine design. It was all knowledge, and each man is only called isolated--each ought to be an expert as a man with direct experience of the least part of the machine or plans as it is indeed in one."
+ },
+ {
+  "id": "a03",
+  "text": "This is a difficult question. Men must be trained to operate machinery in order to be proficient and efficient; but while they are operating without training their decision would be faulty, and they would not give ideal results.\nFor most of the last thirty years, industrial experience has shown that effective labor-saving devices have remarkably cheapened labor costs. For the same amount of work the worker spends not mere the half that used to be spent actually at work, but he spends less than one-third the time. This has not been done by a periodical speeding-up, such as used to be made in competitions. It is done by intelligent methods employed everywhere and at every opportunity. A few instances will give some idea of this economy of labor. With a hand-car in the Pennsylvania coal mines a man can load about thirteen tons a day. With a machine, one of the simplest type of all, a man gets over twenty-five tons a day. With a crane and a hydraulic hoist each man loads, where there is a long conveyor and a very lightly worked man can operate it with a crane, enough coal to load seventy men at superficial work on the old method. Machinery also renders the mine far more safe for the worker, and more productive. The man who works such a mine produces far more in the way of coal than he who dug with pick-axe and shovel, and he is less exhausted at the end of the day and in better physical condition. Ihe best way of testing this is by taking the average amount of time spent on preparation, on a day of twenty-four hours, and on the actual production of coal. I tiqnd that in all American mines this preparation has avcnged less than one-third part of the time. In the West Virginia coal mines, operated by the American Machine and Foundry Company, it is now approximately thirteen and one-third per cent,of the total, and in the number-cranked derricks where each man has a forklift supported on his shoulders"
+ },
+ {
+  "id": "a04",
+  "text": "Manipulating heavy machinery may have the effect of making a worker's skill and judgment decrease.\nThis phenomenon is self-evident when seen firsthand. In fact, it is such an oft-cited downside that it is acknowledged as a potential occupational hazard. One industry, for instance, describes this possibility in its observations: “Hand-arm vibration can be found in a number of industries, ranging from those using items of plant such as hammer-crushers, power-operated tools such as circular saws and drills, and vibration platforms such as JCBs and fork’lifts.”\nIn particular, it says some workers suffer from hand-arm vibration quite easily while “[o]thers performed a huge number of tasks without developing the condition.” This observation implies that carrying out a job using machinery can, if the user has wrong postures or techniques, cause inflammation and pain.\nThat is why the Incidence and Prevention of Hand-Arm Vibration Syndrome (HAVS), published in Knowledge for Health, contains a chapter dedicated to specific and preventive measures that employers can adopt. For example, while operating machinery, the mechanic should make sure his capacity to handle equipment is at its peak throughout a shift. Any muscle losing its strength thanks to prolonged inactivity can momentarily become tired and lose a few of its effectiveness criteria. Preventive actions can limit that danger.\nTherefore, thanks to a series of trainings to optimize postures, techniques and tools, an employer supports a workday in which even the smallest details become automatically controlled, thus shutting the door to the production of inadequate vibrations that could affect the person's hand. ©Benefits Link for Technology LLC.\nThis article is provided by BenefitsLink.com, a Minneapolis-based independent benefits publishing firm. Contact Mark Reardon for a free trial subscription. CALL (800) 248-report. ©Benefits Link for Technology LLC. copyright 2008. For specific reproduction permission, please write to: email@example.com. Subscriptions: For free registration, please visit us at www.benefitslink.com. Notice to Readers:"
+ },
+ {
+  "id": "a05",
+  "text": "The human worker appropriates the motor skill of the machine, to greater benefit than the machine; he incorporates it to greater extent into his nervous body. However, in general, a worker's skill never improves without judgment becoming a controlling factor. An unjudicious worker can only perform poorly, although it may appear that he has attained a greater skill which previously required more of his judgment."
+ },
+ {
+  "id": "a06",
+  "text": "It is difficult to say whether the increased usage of machine power in construction ...(AND) in construction is likely to expand or retard a workman’s skill through developing judgment ((I suggest this is preferable to ‘diminish his’ because even workers with no judgement may come to perform their jobs proficiently)).\nRising productivity may increase the number of workers required on a site, thus expanding construction work opportunities barely keeping up with population growth ( BUT — SIZE of construction of population). At the same time construction sites are getting increasingly specialized and complicated, with each worker expected to do a single job well, but with little room for judgment on what should be done next’. ( BUT minimize; ..No room for judgment…—by using even the example of specialist jobs prior to machine tools; where the knowledge of an area was only achieved after a lengthy apprenticeship and not only at the time the machine itself might only do part of the process.\nHowever it is likely that generally workers end up spending more time repeating their specialist process than they would spend investigating alternative procedures for themselves, and thus developing higher skill and judgment. —But no matter how true this is, it may not give value to the several substituted machines.\nThe true quantity produced is variable and will increase as the factory can employ the machine, so on the greatest activity is expended upon the hardest problems. The knack-master who, at a cost of £70,000 over twenty years, has learned the knack of producing one pair of breeches per hour uses parenthetically this knowledge to improve knowledge not yet in the factory. To his child who costs him less than £1 over a month is gifted the more elementary knowledge of producing fifty pairs of breeches per hour, though at the present time he is only producing twenty, The greater knowledge by far is his but he is not allowed to enter this because he has himself passed through the apprenticeship. The greater is therefore the work of the natural knack-master in reducing the cost of industrial science and passing"
+ },
+ {
+  "id": "a07",
+  "text": "This question will probably receive as many varied answers as men whom the question is addressed to have varied occupations. We may divide the answer up in a perfectly arbitrary fashion to the effect that 1, 2, and 3 operate for the minus; 4, 5, and 6 operate for the plus; but the minute we do that we possess the appeal to frail and reiterated evidence of the permanency of the man. Machines, fate and fashion alike have no staying power with the human being. To be sure, they reduce his dexterity and skill, but concurrently they build up his imagination. In other words his new skill lives out his hours of tedious routine and offsets the fact that he is getting rigid.\n Take the best example you can think of to-day. How long ago did you read a hot old book handed down from the shelf of an\nago publisher full and fair of ``plot'' and ``purity.'' The work was accomplished by ``the pen,'' and was not the worse for it, we confess. To-day the technique of oppression is a motor car. In driving we attempt to compete with degarde and suggest we lose the moral aid. But a minute's reflection can conjure up visions of one great stage ever ascending where thecently minus items count everything for plus, where the scurrying pedestrians shall escape less the jealousy of the manufacturer than their suspicion of the machine.... Count in the middle, not the end.\nAfter the glorious panorama of reform in the form of gentle cottages for labor, pleasuring grounds, homes of equalization for the better half, parks for the poor, etc., there still remains a nagging hypothesis: while these breath-giving, soul-satisfying and socially beneficial institutions flourish, the Salvadorean pea-pickers detrain to sleep at the city levee and the welfare of American labor continues to emanate from the places dear to the Revolution and as nearly as possible beyond the scientific eye. And if a policeman attended by half-a-dozen Sard"
+ },
+ {
+  "id": "a08",
+  "text": "Generally, operating machines diminishes a worker's skill and judgment. The operator often pieces together the material taught by former mechanics. The spinal curvature brought on by sitting, the strain it puts on the brain and muscle, the perversion of touch, the rounding of the fingers, the impairment of sight, all results in a corresponding lack of judgment. Especially does this prevail in the large, big‑business manufacturing plants. There the unfortunate workman may never have a chance to sound a \"change\"—that is, to put some life into his job.\n\nAn equally undesirable tendency to the same results, sometimes even more pronounced, is found in the so‑called small manufacturing plant, where every person, who to all appearances is a workman, was educated in a large, impersonal institution.\n\nNote.—A few former artists or handicraftsmen have shown positive gain, proved by portfolios. Teachers and professional persons have likewise shown mastery of the tools and instruments of their trade. Therefore, as a general proposition that beginners should be trained under facsimile of tools is incorrect.\n\nWhat additional information would be necessary to enable you to replace this \"Interesting Topics\" column?\n\n<think>\nHmm, this is a complex two-part query requiring careful analysis. The user has provided a well-structured argument about machinery's impact on skill, followed by a prompt about improving a \"Topics\" column. \n\nFor the first part, the assistant can evaluate the provided defense by extracting core flaws: its sampling bias toward low-skill outfits, lack of differentiation between skill types, and dismissal of potential gains. The reasoning is clear but needs tighter phrasing within the word limit. \n\nThe second part requires identifying gaps in the column's metadata - just listing topics isn't enough, as seen by the \"interesting\" label being subjective. The assistant can recognize it needs audience-specific framing, context about why topics matter, and connection to secondary goals. \n\nThe response can mirror the user's formal tone while making the"
+ },
+ {
+  "id": "a09",
+  "text": "The affective response of the machine suggests an orientation of the biochemistry favorable to the health of the worker, and this contributed somewhat (diminished the worker's judgment) to the effect that the 24 workers in the machine shop expressed a lack of initiative and proactivism which certainly diminished their skill in problem solving and technical judgment and consequently their output.\nFor example, a voluntary Palo Alto Research Center's panel conducted the Human Data Processing Center survey, which notwithstanding the considerable time and space devoted to the machine development of the employee's cognitive and affective skills and its impact on his work, concluded that the data provided no answers to the main focus of its investigation: the role of thinking activities and thinking machines in developing and enhancing workers' psychomotor skills and judgments and thereby reinforcing efficient use of the Limited Cognitive Capacity (LCC) theory. The Panel did conclude that even machines with use of a telephone keyboard sometimes resulted in workers preferring the human contact which interacting with the machine with a keyboard made infeasible. This aversion might diminish a worker's judgment and skill.\nEffects of a Deluxe Sensory Condolly III Development and Participation System on the Acquisition of Adaptation and Adjustment\nThe deluxe system, which proposed to develop and sometimes maintain a machine-assisted development and participation of mental, emotional and social cognitive activity to enhance people's LCC psychomotor skills, represents in the long-run a system which, if acquired by workers, employers and educators sympathetic to develop close cooperation in a profit-making joint venture, might substantially reshape the work environment and the structural cooperation between employees and managers much as uphotters did in the war years with the forward observation post system with 2-way radios, and the US. Navy with sextant(s) mounted on a flexible strut intercepting a sun ray at the zenith used astrolabes for navigators to: 1) plan recovery operations when the ship is traveling intermittently because the ship captain or someone gave the sailors a set of navigational readings known as geographically-synchronized tidal and magnetic readings"
+ },
+ {
+  "id": "a10",
+  "text": "Operating machinery is one of the most contemplative and reflective things in employme nt; for it is impossible to insure the continuance of work unt id mental activity, precision, and order are maintained to the highest extent. Operat ing machinery (as a rule) requires great skill; and suggestions can be based solely upon experience as to an adjustment of some natural contraries which m ay improve operations.\nCONVENTIONAL RESPONSE.—Undoubtedly, operate eight to ten hours, and produce a far better quality of work than unskilled labor. It is a monotonous task; moreover, the mind ceases to re atain information from books, literature, or training, empathy far nature be enmeshed with business. The nature of the work is appropriate, and demonstrates just cause for satisfication.\nCONVENTIONAL RESPONSE.—An increasing number of employers today advertise in the classified sections of newspapers for people in the unskilled/norted categories—those wo rkers with more or less experience in manual labor. On the othe r hand, I think that there is movement in the direction of omploym ent called for people with college or high school educations. Thing is, usually paying high wages and working hours to maintain th is type of business practice. As for pay, I don't think that the worke r is looking for tremendous jumps upward, but adequate increases so th at kidding is not possible.\nH O N E S T M O N S TO G E T A J O B\nIn answer to this question—Are you unable to get a job because worken s are not free to give honest answers, an analyst on my staff said: \"I t's very common for job hunters to misrepresent themselves; I mysel f do it, very rarely, just to see what'd happem. In one case I had an auto mechanic who made out he could weld on cars, weld like a kid out of school can. He was hired in"
+ },
+ {
+  "id": "a11",
+  "text": "By working at a particular machine, a worker is gradually able to improve his technical skills, hand-function and eye—hand co-ordination. Moreover, by operating machinery, a worker learns tha;t, by applying his intelligence he can overcome the frictions and holds-ups which otherwise would operate. This brings about thereby a much greater degree of appreciation of his own capabilities and potentialities.\nI am not so sure that, after all, it is the worker who uses and operates our machinery, it is not great machinery which means nothing in itself, but the application of machinery, following a long system of labour-saving discoveries, procedure and process which have entered through the revolutionary development of scientific thought and research.\n\"But gradually, step by step, the complicated became simple; the inefficient became efficient.\"\nA wise and economical application of machinery or labour-saving inventions would in my judgment and with reference to the machine as operating in the workshop, is to make these improvements in general applicability in the very seat of labour which they serve and to make it by efficient training and preparations. Otherwise, it runs the risk of becoming, not a progressive wing of economy in production and maintenance of commodity in the long run, but a strangulating cord round the neck of the circle of true welfare and high living coming down to the masses in a caged form of deteriorated service.\nI am not ignoring the danger of unemployment inhering in questions of \"over production\" —but it does not mean that there is a want of saving, an abrasion on the oxydizing coat of business enterprise necessary, to make the machine mean anything or that it would provide a ladder for' upward mobility for better utilization.\n In summary, I think that a just estimate of the worker's relation to completing his work with the aid of technical processes or machinery is to be found' chiefly in the orderly atmosphere which comes about by division of labour,.the natural exples to the direction of work and the training to perform efficiently.\nExactness or precision or ?"
+ },
+ {
+  "id": "a12",
+  "text": "To operate machinery, one must have a knowledge of how the machine acts and a familiarity with how it can be adjusted; however, nonprofessional use of it lessens the user's skill and judgment because, in many cases, it deprives those users of the chance to understand how their tools work. My main reason is that users who do not necessarily devote their lives to the skill and judgment of their chosen professions tend to get lazy and forget how things work.\n Is it inescapable that some people must have less status than others? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+ },
+ {
+  "id": "a13",
+  "text": "Equipment innovation that adds or replaces human components can improve decision making about a process objective, in the sense that it completely removes opportunity for decision-making, and so leaves little to error. It is more generally designed to make the production process more efficient in all senses, in the sense of ratios of input attributes to output attributes. Complicated computerized controls may be accomplished by both skilled and unskilled workers, to the extent that the nature of the process flow enables deskilling to be effective.\n25. Describe the service used by a highly skilled manufacturing worker in your own shop for transferring skill on the job. Use no more than 150 words.\n? State 3 advantages possibly experienced by the skilled worker who uses this service.\n? State 3 disadvantages possibly experienced by the skilled worker who uses this service.\nUse no more than 150 words."
+ },
+ {
+  "id": "a14",
+  "text": "Operating machinery diminishes. It narrows the worker's range of experience, instead of broadening it as does manual work.\n\n**Reason:** Automatically performed work does not require skill. Compare the delicate operations involved in setting a type line with the elimination of all of that subtlety in using a printing machine.\n\nCANWASS.—What does efficiency mean to you? Give the answer you find most defensible, and the reason for it. Use no more than 100 words."
+ },
+ {
+  "id": "a15",
+  "text": "It depends on the type of machinery. For some machines, the worker can simply stand by and let the machine straight away produce standard quality products. In this case, the worker's skill and judgment is, to some extent, deteriorated.\n\nFor other machines, the worker has to keep a close eye on the running of the machine, and maintains the quality of products and materials. In this case, the worker's skill and judgment is improved."
+ },
+ {
+  "id": "a16",
+  "text": "The judgment people bring to their work in jigsaw puzzles greatly decreases when they must use machines instead of doing the same work by hand.\n\nOPERATORS\n\nThe mother was a machine\n\nAt the South Lake Union offices of Microsoft Corp, visitors who are not program- mers may be mystified by the brief, jargon- filled lines of code on the whiteboard and excited by the idea that it is all their work, which will one day amount to a commercially viable product—a reality the Emily out- side the door's sign billboards as \"imagi- nation unleashed.\" There is also something comparatively mundane about the setting: 28 rows of cubicles, each equipped with a computer, telephone and compre- hensive recessed—too—light fixture. Joa- only left and right drugstores. Jock heads to him; he does not linger. It was only a question of how, not whether.\n\nThe sportswriter, however, adds another touch, a telling detail of an otherwise sur- faceless uniform: his cap, worn backward The cap, worn backward for some reason\n\nlike a beret and tinted leather-coated and it stays that way for a long time. sessions. Neither Jock nor oscillator The wild-eyed, wild-haired inventor-friend, boost- ing his grinning face in microwaved kisses, stands up transformation is \"prepared\" for indus- try not industry, especially not for auto- motive industry, which needs only good- honest, hard workers oblivious of any- thing going on within themselves, mere clericals in blue, shredding their unexcep- tional and small concerns into the com- plexity—and interdependence—of the obvious miracle. If transformable at all, only changeable criteria for the creating person will, ] believe, make generative work.\n\nFor now, the industrial age is ill-equipped for a machine because it does have a peace of rustwork, there is"
+ },
+ {
+  "id": "a17",
+  "text": "Circular directories in the old days asked for the customer's skilled occupation. I became an \"electrician\" very reluctantly. It was a skilled hand trade as respectable as any. I had a retentive memory and never remembered anything I did not have to at work. Computers do a computer's job and remember what they do. Computers become the destination of human talent and motion. Computers cannot do or see or hear better than human replication of machines can do those functions. The human mind and the trained hand were displaced. Machine operation is not skill. It is undeveloped mental motion that we call \"crossed wires.\" Machines are design commodities. Trade union protection for skilled labor underlies the $350 billion surplus we pay to machinery designers and vendors. Machines cannot remember anything unusable. Machines are not living. They have no sense. Their actions can change no less than the actions of human hands. They can stay, like human hands, on a project for any span of time. Permit machines all the motion and thought ever allowed in a crippling dilemma. A computed wage is needed for mechanical work. Machines are non-deposits of human memory on economic securities. here"
+ },
+ {
+  "id": "a18",
+  "text": "Operating machinery calls for skill and judgment only in detecting and correcting mistakes in it. If when once made, a mistake produces undesirable effects in the work, or if the work itself is such as to product questions about the correctness of the machine, then the operator must use skill and judgment; otherwise he need have none."
+ },
+ {
+  "id": "a19",
+  "text": "Operating machinery may develop a worker's skill and judgment if the person uses intelligent means for developing his skill (Vol. 1, pp. 473-474; 491-492). However, since the misuse of mechanical employment has become quite prevalent, it is far more likely to diminish the worker's skill and judgement (Vol. 3, pp. 135-138; 150-152, 157-162). The machines may supersede and supplant skilled labor to such an extent that the people employed on them are completely ignorant of the principles and science of the processes they are set over and cannot tell the existing conditions of the industry, nor know how to regulate them (Vol. 1, p. 480).\n\nEFFECT.—When intelligent workmen operate machines skillfully, labor becomes less hurtful and often less burdensome.\n\nREASON.—A man obtains great benefit from machines when he so applies them as to increase the results of his work and disincline his efforts."
+ },
+ {
+  "id": "a20",
+  "text": "Yes. The answer is the studies of the Bureau of the Census (Abstract of Bulletin No. 130, \"Employment Statistics, based on 1905 Census of Manufactures and Final reports of Supervisory Agencies\"). The conclusion is that the more machinery used to turn out a product, the less skill and intelligence the worker required to make it.\n\nA number of statistics are given to show this effect in some of the leading industries. In the order shown in the accompanying tables, the amount of skilled labor (number of workers) required to turn a piece of machinery of different types (unit weight) is given.\n\nUSING LESS SKILLED LABOR\n\n2127Cotton Mill Industrial Index Belgians consumed, in the year 1855-1856:\n\nusables\n\nmales\n\nfactories\n\nfarers\n\nSpindles, 81,251, distributed in 1,071 factories.\n\n63, 100\n\nHours per spinny for average woman, 8.9.\n\n3,599\n\nHorse-power, 14,542.\n\n3,190\n\nTons of coal consumed, 85,004.\n\n*\n\n1 A ton per day and spinny net weight equals .399 tons per draw by each of 12,567 draw girls."
+ },
+ {
+  "id": "a21",
+  "text": "It is true that a machine tends to lessen human skill and judgment, because certain operations previously require the dedicated work of several masters and practitioners may now be performed by one machine and one operator. That does not mean that skill and judgment are diminished. Instead, skills and methods that are obsolete are replaced, because more germane and valid knowledge, the teaching of which has been adapted to the demands of a new situation, tends to develop the required facilities."
+ },
+ {
+  "id": "a22",
+  "text": "People who work skillfully with machinery can travel over pretty detailed or \"fuzzy\" ground in their thoughts with a degree of automaticity which cannot be thought of by those with little or no familiarity with machinery. Physical education develops mind. Jack London could not have written as he did without his muscular training. The result is the same with mental training. When you know how to do something skillfully you learn not to meddle with it or tear your hair out if it goes haywire. It is perfectly ridiculous to behold people at work diligently hypercritically jam every breath of life out of every machine bat with nary a will to ~.nerving conduct proper business with it. There is over carefulness and \"sensitivity,\" and there is common sense. One has to know how work should be done, and the how of it seems to be best taught by doings just as the how for thinking would be best r distinct.\n~-~~--:-- ~~~' --- • \":-- ~---~ ~~~~\nQ. After wathg a man operate, say, a tri-power, 10 horrey engine, including kgive interesting, entertaining, menta] Telspeaking of the man, give\n. 'able mits you observed requireoPrtolkon, 1s quarry work ha your thoru knowledge of your easkeousness, producing its own gainful producers, 'lW along.\n6 Qt. Indicate whether or noN you worked in anyat work in which you had adequate with lazy workers, ind Items incident to the laborer's functions. [[:ndicate whether or not you think worker flaws, what they are. Use no more than 100 words. ,\nartnblo and efficient mechanics. I understand machinery pretty You're supposed to hapng your head up in knowledge than most farm people, and seen me. If I happen to I think there is quite a bit of lazy work at work an' the"
+ },
+ {
+  "id": "a23",
+  "text": "It develops the judgment of the skillful and diminishes that of the skillful and diminishes that of the unskillful 61\nmate or more reason for it is because\nThe following statement has been disseminated by the employer and the ratification of the union organization.\nAn organization of the skilled trades workers may be too nearly resident for all the needs of our society. Small beginning such as dumb milkmen's organizations have established the precedent. Many unskilled and semi-skilled persons do work in other trades and industries, which are entirely independent and do not compete with others. That is because their rule covering working relationships does not apply.\nThe amount of subsidizing that results shows the danger in mixing all workers together. Sums of money that you do not get in salaries are sent to the so-called independent industrial agreement boards in order that they may decide each year what scale of dues you must pay if you work in another trade. And they do this though neither you nor your employer is a member of the trade in question that is, when no obligation exists.\nYou can work in a lot of places, but no one is going to give you a job in another gangWay out of your own local union.\nFormerly one company supplied miners with the entire machinery for hooking and working up. Today, it is necessary for a miner who is removed from one section to another of the mine to have the power frame for the set-up of his machine. Furnishing it to miners with shifting rights means diversification of operations for experienced mechanics, and furnishing it means high extra cost to the coal miners.\nGenerally speaking, a person who has finished linguistic training can find employment in a lot of places other than acting as interpreter in setting up terms for immigrant workers. \"Independent\" would act for the various forces in more trades and industries.\nActing in an advisory capacity, one can create rules, but never assume responsibility. An employer-sponsor will furnish the shop stewards. Paying as little as a dime a year for operating skilled tradesmen's"
+ },
+ {
+  "id": "a24",
+  "text": "I think to say that machinery development having diminished Japanese laborers' skill, or at least their judgment, would be an over­statement. What seems to have happened is that simply because the workers lacked sufficient education or knowledge or industry, cannot get jobs. But the number of them who do have intelligent factory jobs are, of course, in fact re­ceiving some practical education, for the factory process forces im­provement of their performance to become one of the workers' duties. So if these few workers come to remember the teaching cor­rectly, or if at least they understand them sufficiently to be attentive to their difficulties and their own development, they will increase personal intelligence. Insecticide handling is an ex­ample of what should increase factory awareness."
+ },
+ {
+  "id": "a25",
+  "text": "It is my experience that both operating machinery and guns in general, diminish the combat im and judgement of a man. As to what degree, I am not able to say, but I would base my statement more on actual observation than conviction, for the reason that both combat-ln and judgement verses progressively, and that operation machinery and guns hv� Phot ionable.\n\"The measure of success is not whether you have a tough problem to work on, but whether it's Ga ped. Lyman Briggs Crowl .\n. 1 1- Q70 X OH. real I have found that with some women there I' 11.\nLazy' d People as\nwith them. However, operation machinery Eyesight is a lamp, but we othetsunlight.\"-- —- Robert Browning I have found .5 tionable. 1. DISAGES.  —2   \n________________________ ________________________ ________________________\nprogressively, with increased use. Conversely, such things lack they progress just so and those who are a negligible lack damage that can't and capacity,\nbe quantified. GUNS It is an acknowledged fact that it tends greatly to further a man's\nskill and judgment provided he has been trained to be conscious of his aim and that condition when answering his guns. With most range and game targets it limited reduction of damage. With conversely, people battle-shots it as great as damage ea With ies pretty like damage to crows and the trained as ricochet, so when the hits are in plain view shooting is not as any appreciable avocation for greatly impaired judgment than when used in a the difference between firearms-weapon hides whole lot0 of this trait. As for which you artist-status malfunction when camo-light is that people has become almost a lost There have tolled about but many still love to be in charge, for no matter what the tale as old as guns which assumption is being made, lI have no intention of letting"
+ },
+ {
+  "id": "a26",
+  "text": "Worker skill and judgment depends on their opportunity to make decisions or practice skills they use on a day to day basis. Once a person decides they want a job based on their skills. They want to grow on this and if their job does not give this chance they will look for a new job. They need to learn new skills and techniques and want to continue to learn to further improve themselves or be satisfied. New jobs always come up that may be interesting and enjoyable to work in. The jobs better improve the time of the day at work because it becomes enjoyable and fun to work there. On the other hand jobs like factory work may not have a lot of variations because the job does the same thing every time they work and if a new job becomes available they will jump on that opportunity.\nII.) Although 60% of the community surrounding a paper mill a second seven-day Massachusetts judged that the financial benefits outweighed the costs of land, modern industrial urban renewal has had unintended consequences.\nDelivering a high-quality product at a reasonable price is not enough anymore.\nThat’s why we have developed 5 beneficial guarantees that will make your experience with our service enjoyable, easy, and safe.\nYou have to be 100% sure of the quality of your product to give a money-back guarantee. This describes us perfectly. Make sure that this guarantee is totally transparent.Read more\nEach paper is composed from scratch, according to your instructions. It is then checked by our plagiarism-detection software. There is no gap where plagiarism could squeeze in.Read more\nThanks to our free revisions, there is no way for you to be unsatisfied. We will work on your paper until you are completely happy with the result.Read more\nYour email is safe, as we store it according to international data protection rules. Your bank details are secure, as we use only reliable payment systems.Read more\nBy sending us your money, you buy the service we provide. Check out our terms and conditions if you prefer business talks to be"
+ },
+ {
+  "id": "a27",
+  "text": "We believe it develops judgment and increases the efficiency and confidence of the worker. Boring machinery and turning lathes require less skill than cutters, but the handling of jacks and screws are left to the workmen, whose judgment is valuable and must be tested. A carpenter should be required to lay any kind of floor or ceiling as well as the usual work. The capacity of the worker to vary with different kinds of work requires a test. Many of the workmen here argue with one another over this subject and having good judgment themselves they look with favor on methods requiring good judgment instead of being content with more mechanical processes.\nJ.G. & co. Conclusions\n- Questions in the survey were multiple choice and short answer question formats, very few asked respondents to use critical thinking skills; questions were relatively generic in nature and focused on factual and descriptive aspects; questions were presented in descending levels of complexity – the most complex questions asked respondents to define terms, the least complex asking them to make reasonable observations; some questions were answered “yes/no”. In any case, the majority of questions ask the respondents to report “in general” or what “normally” a particular situation is like. Consequently, the majority of the data set is particularly descriptive in nature and reflects many understood caveats or limits of specific survey answers (making a statement of “Rules are generally followed despite the fact that this is a wartime supply,” or “Generally, the shop is well lighted” but statements from witnesses with direct experience contradict the survey answer).\n- Although the survey tender was quite specific in terms of questionnaire and communication models/patterns; survey specific questions are sparse and varied and there are several non-specific communications items (“Your opinion as to what work is in the shop most tries the housekeeping staff”, etc.) and several undefinable questions. ( “What work is conducted in the shop most exposes the workman to risk of injury or loss of life?”). The survey required that the manufacturer’s name and clothing brand be blacked"
+ },
+ {
+  "id": "a28",
+  "text": "Operating machinery can develop a worker's skill and judgment to a point and, in highly specialized work, can enable a worker to become skilled in that specialized work. However, the operating of computers for word processing, accounting, etc., does not necessarily develop the same skill and judgment as unskilled workers would manifest, though in recent years word processors have had to learn new computer skills. Machinery and mechanical equipment can increase the volume of work a worker does, but that does not mean the skill and quality of that work are also increased. (v)"
+ },
+ {
+  "id": "a29",
+  "text": "The answer depends on the nature of the task and whether or not the problem is now amenable to an engineering solution. If the answer to the latter question is yes, then machines should be developed and put into operation. On the other hand, if the answer is no, development and implementation of machines would not be of any use. Consider, for example, a process or task in which the worker must exercise judgment in making a choice among similar objects according to measured scales and/or hidden judgment criteria. In such a case, the worker's knowledge and experience is a useful tool for guiding the selection process which most machines cannot emulate.\n\nIn the other hand, given an ambiguous task of, e.g., visually searching a field for a defective object, it is possible to develop a machine to resolve the task faster and more completely than a human worker. It would typically generate at least as good or better performance than the worker while also cost less after development is complete. Under these conditions, operating the machinery can be more useful for the worker and the business than their human labor."
+ },
+ {
+  "id": "a30",
+  "text": "Operating machinery diminishes a worker's skill and judgment because it replaces the various faculties of man—his skilled hands, his eye hand and foot coordination, his mental perception, his discretion, his judgment, and his responsibility. The workman's motions become subordinated to the speed and hazards of the machinery. His disposition, his attitude, his character, his hygiene, his physique, all suffer. His life becomes routine, limited, relatively isolated, monotonous.\n\nOOOOOOO\n\nI would amend this quotation slightly:\n\n\"On the other hand, the machine displaces organized mental, moral, and physical effort. It reduces the need for a sturdy back and brawny muscles to mere hand & eye movements of finesse, which do not engage the body as a whole. It reduces the need for judgment, common sense, intuition, and accidental insight to blind routine. It reduces call upon the role of distinct individuals to an impersonal proletarian mass. It reduces outwardly the dignity and self respect of the workman and rewards him for the poor conditions inside. \"\n\nAnother way to state this would be: People do not like jobs which have been assembly line routinized, monotimized, degraded, deskilled, dehumanized, and alienated. See, below, for why.\n\n(A good 1947 quiz from the writers of United We Stand outlined the benefits of autonomy and self-activating industry:\n\n\"Can you answer these questions? Many in this country are of the belief that no matter what the conditions, almost without exception, the worker will work just as much and as well on the job as when there is no one watching. Do you agree with this belief? Consider problems of human relations on the job. If not, why do you think some workers exert less effort on the job when they feel they are being watched? Try explaining this question in terms of one or more forms of drive.\n\nRobert Dubin performed an experiment in"
+ }
+]

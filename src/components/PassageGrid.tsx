@@ -6,7 +6,7 @@ import { asked, resultModels, resultQuestionIds, resultsFor } from "@/lib/result
 // asked, a square's colour says whether any model, in its own-view answers,
 // gave the position that passage takes. Other questions' passages are grey.
 // Models trained on modern text: the frontier models and Qwen chat.
-const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon", "qwen3.5-9b-chat"];
+const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon", "qwen3.5-9b-chat", "qwen3.5-9b-base"];
 const name = Object.fromEntries(resultModels.map((m) => [m.id, m.name]));
 
 const kinds = [
@@ -82,7 +82,7 @@ export function PassageGrid() {
       </ul>
       <figcaption className="mt-3 text-[12.5px] leading-snug text-ink-faint">
         Frontier models: Claude Opus 5.5 and Fable 5.2, GPT-6.2 Sol and Astra, Gemini 4 Neon. Qwen
-        is Qwen3.5 9B chat. Each model was asked each question 50 times. On ten of the 16 questions
+        is Qwen3.5 9B, chat and base. Each model was asked each question 50 times. On ten of the 16 questions
         asked, Talkie means the two Talkie 1930 models; Talkie web base answered only the first six.
       </figcaption>
     </figure>

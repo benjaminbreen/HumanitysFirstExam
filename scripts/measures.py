@@ -115,7 +115,7 @@ for a, r in sorts.items():
 out = {"sorter": name, "note": "One sorter. Pilot numbers: data, not conclusions.", "rows": [], "summary": []}
 for (model, wording, q), rows in sorted(own.items()):
     n = len(rows)
-    if q in TEN_QS and n < 50:  # a run still under way on this question is left out until all 50 answers are sorted
+    if (q in TEN_QS or wording == "stance") and n < 50:  # a run still under way on this question is left out until all 50 answers are sorted
         continue
     kinds = Counter(k for k, *_ in rows)
     pos = Counter(p for k, _, p, _ in rows if k == "listed")
