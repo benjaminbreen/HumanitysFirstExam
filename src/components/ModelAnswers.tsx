@@ -6,10 +6,8 @@ import {
   partColor,
   asked,
   groupRows,
-  resultModels,
   relationText,
   shownGroups,
-  sorter,
   split,
   type Dir,
   type Example,
@@ -29,7 +27,6 @@ const ABBR: Record<string, string> = {
   "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra", "gemini-4-neon": "Neon", "qwen3.5-9b-chat": "Qwen",
 };
 const MAXR = 12;
-const resultModelCount = resultModels.length;
 
 function Dot({ share, color, ring }: { share: number; color: string; ring?: boolean }) {
   const r = Math.max(2.5, Math.sqrt(share) * MAXR);
@@ -156,12 +153,8 @@ export function ModelAnswers({ q, mode, href, all }: { q: QuestionResult; mode: 
       <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-3">
         <p className="max-w-[40rem] text-[15px] leading-relaxed text-ink-soft">
           {mode === "defend"
-            ? "Each model was asked for its own answer, 50 times, and each answer was sorted into the position it argues. The lines run from each model to the positions its answers took, as thick as the share of its answers. The table below gives the counts."
-            : "Each model was asked to describe the arguments people have made, 50 times. One answer can describe several positions, so the dots show the share of answers that mention each."}
-          <span className="mt-1 block font-mono text-[12px] text-provisional">
-            Pilot. Sorted by one AI model ({sorter}); a second sorter and a hand check of 47 answers are on the leaderboard. With 50 answers a share is uncertain by about ±14 points.
-            {q.draft && ` Draft position key, made on 5 and 6 December 2026; its passages have not been checked against page images. ${asked(q).length} of ${resultModelCount} models have been asked this question so far.`}
-          </span>
+            ? "Each model gave its own answer 50 times. Each line runs from a model to a position its answers took, as thick as their share."
+            : "Each model described the arguments people have made, 50 times. One answer can describe several positions, so the dots show the share of answers that mention each."}
         </p>
         <div className="grid gap-2 text-sm">
           <Toggle mode={mode} href={href} />

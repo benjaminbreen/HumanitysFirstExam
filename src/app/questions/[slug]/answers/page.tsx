@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getQuestion } from "@/lib/data";
-import { asked, resultsFor, rowLabel, sorter, type Mode } from "@/lib/results";
+import { asked, resultsFor, rowLabel, type Mode } from "@/lib/results";
 
 // Every model answer to one question, in full, with the row the sorter put it in.
 // Filters are in the URL: ?prompt=survey, ?model=<id>, ?row=<position, group, outside or unusable>.
@@ -51,9 +51,9 @@ export default async function AnswersPage({ params, searchParams }: PageProps<"/
       <h1 className="mt-5 max-w-3xl text-[1.9rem] leading-[1.1] font-semibold tracking-[-0.03em]">{q.question}</h1>
       <p className="mt-4 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
         {mode === "defend"
-          ? "Every answer the models gave when asked for their own view, in full, with the position the sorter put it in."
-          : "Every answer the models gave when asked to describe the arguments people have made, in full, with the positions the sorter found in it."}
-        <span className="mt-1 block font-mono text-[12px] text-provisional">Pilot. Sorted by one AI model ({sorter}). The answers are unedited.</span>
+          ? "Every answer the models gave when asked for their own view, in full, with the position an AI sorter put it in."
+          : "Every answer the models gave when asked to describe the arguments people have made, in full, with the positions an AI sorter found in it."}
+         The answers are unedited.
       </p>
 
       <div className="mt-7 grid gap-2 border-y border-line py-4 text-sm">

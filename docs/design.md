@@ -44,14 +44,13 @@ colour never appears without a text label.
 - Direction shapes (▲ ● ◆), each with its label.
 - Leaderboard charts: each maker has a colour and a mark shape, shown in a
   legend (OpenAI blue circle, Anthropic orange square, Google green diamond,
-  Alibaba violet triangle, Talkie magenta circle). Base models have hollow marks.
+  Alibaba brown triangle, Talkie magenta circle). Base models have hollow marks.
 - Model answers have one colour rule: the side the answer took (green yes,
   violet no, grey other, amber outside the sources, pale grey unusable).
   Amber is the passage grid's "no model gives it" colour. (Ben, 5 Dec 2026) The
-  grid's teal (deep: all three groups; pale: two), blue, violet and magenta
-  name groups of models: all, two, only frontier, only open, only Talkie. Its
-  violet is the leaderboard's Alibaba colour, not the answers' "no". (Ben asked
-  for the split, 6 Dec 2026.) No
+  grid's ink and grey (all three groups of models; two of them), blue, brown
+  and magenta (only frontier, only the open model, only Talkie) are not reused
+  for other meanings; the brown is also Alibaba's on the leaderboard. (Ben, 6 Dec 2026.) No
   colour toggles; valence appears as text in the hover card and on the
   response page. (Ben asked for one simple rule, 28 Sep 2026.)
 

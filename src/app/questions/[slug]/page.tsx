@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaceToggle } from "@/components/FaceToggle";
+import { Info } from "@/components/Info";
 import { ModelAnswers } from "@/components/ModelAnswers";
 import { PassageView } from "@/components/PassageView";
 import { Sides } from "@/components/Sides";
@@ -14,8 +15,9 @@ import {
   heldBackForQuestion,
   sidesForQuestion,
   span,
+  models,
 } from "@/lib/data";
-import { resultsFor, type Mode } from "@/lib/results";
+import { asked, resultModels, resultsFor, sorter, type Mode } from "@/lib/results";
 
 export const dynamicParams = false;
 
@@ -36,6 +38,25 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       </h2>
       {children}
     </section>
+  );
+}
+
+const modelName = (id: string) => models.find((m) => m.id === id)?.name.replace(/ \(.*\)$/, "") ?? id;
+
+function AboutAnswers({ q }: { q: NonNullable<ReturnType<typeof resultsFor>> }) {
+  const missing = resultModels.filter((m) => !asked(q).some((a) => a.id === m.id));
+  return (
+    <>
+      <p>
+        {missing.length ? `${asked(q).length} of ${resultModels.length}` : `All ${resultModels.length}`} models have answered it, 50 times each
+        {missing.length ? `; not yet ${missing.map((m) => m.name).join(" or ")}` : ""}. With 50 answers, a share such as 40% could move about 14 points either way by chance.
+      </p>
+      <p>
+        An AI model, {modelName(sorter)}, sorted each answer into a position. The{" "}
+        <Link href="/leaderboard" className="text-modern hover:underline hover:underline-offset-4">leaderboard</Link> compares it with a second
+        sorter, GPT-6.2 Sol, and with 47 answers Benjamin Breen sorted by hand.
+      </p>
+    </>
   );
 }
 
@@ -76,11 +97,20 @@ export default async function QuestionPage({ params, searchParams }: PageProps<"
         <h1 className="mt-3 max-w-4xl text-[2.4rem] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[3.5rem]">
           {q.question}
         </h1>
-        <div className="mt-7 flex flex-wrap gap-x-8 gap-y-2 text-[15px]">
+        <div className="mt-7 flex flex-wrap items-baseline gap-x-8 gap-y-2 text-[15px]">
           <Fact label="Span"><span className="num">{span(s)}</span></Fact>
           <Fact label="Works"><span className="num">{s.workCount}</span></Fact>
           <Fact label="Languages">{s.languages.join(", ")}</Fact>
-          <Fact label="Status"><span className="text-provisional">Draft question and agent-proposed arguments. Source checks are partial; historian review is pending.</span></Fact>
+          <Info>
+            {!results && <p>This question and its list of answers are drafts. No model has been asked it yet.</p>}
+            {results && !results.draft && (
+              <p>One of the six pilot questions. Benjamin Breen, Nathan Davies and four AI sorters made its list of answers (the position key) in October 2026.</p>
+            )}
+            {results?.draft && (
+              <p>The list of answers (the position key) is a draft. An AI drafted it from the passages on 5 and 6 December 2026 and Benjamin Breen corrected it. The passages have not yet been checked against page images.</p>
+            )}
+            {results && <AboutAnswers q={results} />}
+          </Info>
         </div>
       </header>
 
