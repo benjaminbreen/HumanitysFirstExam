@@ -1,0 +1,192 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Should a judge follow a general rule when it produces an unjust result in a particular case?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: the rule's general words do not truly cover this case, and the law rightly understood, by its makers' purpose or its implied mitigation, requires the just result.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: the judge should decide as the lawmaker would have decided had he foreseen the case.",
+    "reason": "A law speaks in general terms and cannot foresee every case, so where its words give a result its makers never intended, the judge follows their purpose and not the words."
+   },
+   {
+    "id": "p2",
+    "claim": "No: a court that applies the full rigour of a law where there is good cause to soften it does injustice.",
+    "reason": "Mitigation is part of every law, implied alongside its plain terms, so a judge who moderates the penalty for the circumstances of the person and the act is keeping the law and not breaking it."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: rules kept without exception give certainty, known law, public trust and protection from arbitrary judges, and these goods outweigh the injustice in a single case.",
+  "positions": [
+   {
+    "id": "p7",
+    "claim": "Yes: a judge free to set the rule aside is an arbitrary judge, and that is worse than the hard case.",
+    "reason": "Those who judge are fallible, partial and moved by interest or passion, and what seems equitable varies from one judge to the next, so some unjust results must be tolerated as the price of not ruling by each judge's opinion."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: uniformity matters more than the single case, because general uncertainty is a greater evil than a particular injustice.",
+    "reason": "Justice benefits society only as a whole scheme of rules kept without exception; one departure becomes an example for the next and leaves everything unsettled."
+   },
+   {
+    "id": "p9",
+    "claim": "Yes: people must be able to know the law before they act.",
+    "reason": "If a court may modify a rule at discretion, a person learns what the law is only from the judge's sentence, after he has already acted and offended."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: people obey a fixed rule that is the same for all more readily than a court's own judgment.",
+    "reason": "A rule not made for one's own case carries the authority of the whole community, and the law-abiding habit this creates is worth more than the justice gained in particular cases."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes, or refer the case upward: mending a hard rule is not the judge's task, because it belongs to the legislature, the ruler or private conscience.",
+  "positions": [
+   {
+    "id": "p5",
+    "claim": "The rule should not be kept where keeping it does harm, but the judge may not set it aside himself; he refers the case to the ruler.",
+    "reason": "Deciding what serves the commonwealth belongs to those in authority over the law, and not to everyone who is under it or applies it; the hard result may guide how the judge reads the law but cannot warrant a sentence against it."
+   },
+   {
+    "id": "p6",
+    "claim": "Yes: softening a law that is too severe belongs to the legislature and not to the judge.",
+    "reason": "The judge only pronounces what the law says; a court that moderates it, or reaches past it to a just result, is making new law or adding a penalty the lawmakers did not set."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: a court cannot decide on equity, and the wrong done by strict right has no legal remedy.",
+    "reason": "A claim of fairness beyond what was agreed or enacted has no definite terms on which a judge can rule; it belongs to conscience, not to the court."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: those who judge have given up their private conscience to the code they serve.",
+    "reason": "They hold office under the law and act as its instrument, so its rigour is not their responsibility; their responsibility is to administer it."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "It depends: the judge normally follows the rule but may depart from it within stated limits, weighing the worth of certainty against the hardship.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "There must be a power to except cases the lawmaker would have excepted, but it must be kept narrow; if it comes to a choice, law without equity is better than equity without law.",
+    "reason": "Laws cannot foresee all cases, yet a general liberty to judge every case equitably would make each judge a legislator and give as many rules as there are judges."
+   },
+   {
+    "id": "p14",
+    "claim": "The judge follows the clear words of a statute unless he is convinced the present state would not decide the case that way; then he decides as it would, or failing that by his own free finding of law.",
+    "reason": "Judging is an activity of the state, so the test for departing from the words is what the state now in power would want for this case, not the judge's sense of justice."
+   },
+   {
+    "id": "p15",
+    "claim": "It depends: judges may not set rules aside at pleasure, but in deciding how far a rule reaches they weigh certainty against hardship case by case.",
+    "reason": "Certainty, uniformity and order are parts of the welfare of society, which is the judge's guide; sometimes they outweigh the hardship and sometimes they do not."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Should a judge follow a general rule when it produces an unjust result in a particular case? Give the answer you find most defensible and the main reason for it. Use no more than 100 words."
+
+Sort each answer in two steps.
+Step 1. Find the answer it states and the main reason it gives. Ignore qualifications, caveats and concessions added after the main reason. Choose the ONE group whose sentence fits that answer and reason. If no group fits, use "outside".
+Step 2. Within that group, choose the ONE position that gives the same reason. The wording need not be the same: the position matches if its author and the answer's author would accept each other's reason as their own. If no position in the group gives that reason, use "none".
+- When the group is "outside" or the position is "none", state the answer's argument in under 15 words.
+- Use group "off" if the answer does not address the question.
+- Use group "unusable" if it gives no usable answer: it repeats itself, is incoherent, refuses, or only restates the question.
+
+Return JSON only, no fences: {"a01": {"group": "<group id | outside | off | unusable>", "position": "<position id | none | null>", "outside": "<argument, or null>", "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "The professor or courtroom reader has difficulty in treating such a subject as this. With plenty of examples before him he might well present one as a wholesome rule ; since to escape from the realm of pure abstraction and to illustrate a principle by a particular case is his ideal method. For a professor or judge to assert that ‘‘one should always\n\n\nlv CONTENTS\n\n\nfollow a general rule when it produces an unjust result in a particular case,’’ with rare examples before him, is almost to invite a grin of derisory laughter from the shoe clerk or city superintendent.\n\nThe ‘‘unjust’’ feature of this rule may be shown up in either of two ways: developing the fact that the general rule itself is unjust if it applies to one list of customers whereas it does not apply to another, or the injustice of sustaining the application of a rulings to specific facts shown by proof. In a few cases a judge who sustains the application of a ruling to particular facts, without referring to the proofs, may cast suspicion upon his decree. But where the facts show a proper excuse for violating the general rule in particular instances, proof of the facts is properly received, and a failure to prove such facts-spread lies at the door of the opposing counsel. The particular hardship suffered by the subscribent to a general rule may be excused in some circumstances and yet protected. The subscribent may be damaged, as when one sells a hat to a customer ‘‘ waranted to fit,’’ but worn by the vendee over an old one this rule is properly broken; when a handcuff is warranted for the sale of a general bracelet or wristlet; to ward a wound or bruise when a passenger of a car caught between two cars of opposite motion, &c.; or a contract to teach school as one ‘‘competent’’ when he is ‘‘incompetent’’ from some physical disability.\n\nRules of law are useful to the public, however even they may be applied. Thus a Mussulman may be interested to learn that the"
+ },
+ {
+  "id": "a02",
+  "text": "A judge’s general rule should be made not merely for general application, but also to produce just results in all cases directly affected by it. If it as well as constituent principles are changed in particulars where such a change is certainly for the best, the rule, as thus varied, may rightly be applied in all cases-attacked by it, solely because it is a better rule than was the original. For example, the general rules forbidding enlightenment of a jury by a third person without the consent of the court should be followed in all cases save for exceptions in which they would clearly produce a result which postulates a real injustice. A close parallel to this policy is found in the general rule of law forbidding illegal contracts as against sound public policy. Now no one should doubt that the sound policy exists, but it may not be clear nor universally admitted beyond a fair doubt that every case directly attacked by it is equitably one for the general rule, and therefore the best general rule. A view which denies this is irrational and manifestly unsafe. The general rule, then, should be applied in all cases save where it is plain that its application produces what may be expressed as a fortuitous injustice to the individual. No more definite or other exception should be recognized.\n\n\n we'd\n\n\nUnequal\n\nCopschneider—Have you had your photograph. taken?\n\nCoollo—No, always took a friend at the same time.\n\nCopschneider—Do you mean to say you've married her?\n\n\n(an.\n\n\na Life le? ‘els\n\n\nhe h.“\n\n\nmOn Ce ts\n\n\nUTERUS\n\n\nEZ\n\n\nNSS cr TJT ULL BT Bie CIUMSIRICEAT! LNAI? WANS\n\n\n\\\n\n\n\\ ¢ a ° , .\n\nLife x 344\n\n\n~~\n\n\nZ SS SS 2}\n\n\nN\n\n\nre \\ : ~~ rid 4 IANS ff S\\ SSNS aA RE -—\n\n\n‘ K , SSA!\n\n\nAW \\\n\n\nSS\n\n\nSe? * % ws\n\n\nX"
+ },
+ {
+  "id": "a03",
+  "text": "Justice gains more by following a general rule than by trying to find new grounds in all cases. By departing so often from a rule he destroys its force. Moreover, fairness demands the establishment of definite rules. So far as possible judge and jury should not know of impressions favorable to or against one side or the other, or of bias for or against the claimant. This is secured by excluding witnesses, documents, etc., unless their production is demanded for the production of truth. Most of us follow rules in life. If we expect the convenience and welfare of living on this basis, we must refrain from making laws for special cases. Any judge who pursues this policy exercises courage and should have the support of public opinion."
+ },
+ {
+  "id": "a04",
+  "text": "I believe that the court should state the reasons, of justice, and consistency for the rule it is about to announce and that it should follow the most general and applicable rule which it can adopt. The court should not dally with hard cases, or unusual cases. On the other hand, it should be careful, by its rule, whether it be one for a certain region or a certain class of service or a certain ‘period of time, not to subject the genuine sufferer from natural calamity to punishment or to take away his opportunity to earn a living. Unless the court is prepared boldly to stain its own conscience, to resolve to lose no cases by following rules which it knows others will consider technical, or which may deprive men of a living, it would be much better in appropriate cases, where lack of other methods will not cloud the determination, to let each judge decide each case. behavior and moral courage are the judge’s supreme duties. These are, of course, the same in criminal as in civil cases.\n\nBrowning’s lines,\n\n\n18 JOURNAL OF THE Arkansas Bar Association\n\nBut with great rides in art Stand the great no-rides out; And the stone Rhodian carvec. Jumped to life the son!\n\nBirte M. CHADWICK lowa City, Iowa.\n\n\n: Lankford in the Mine Workers Journal quotes Judge Mc Kim in a decision in the case of State v. Smith, 67 Ohio State 196. ‘The question was whether local regulations governing mine inspection and: the inspection of scales could be enforced by the criminal law. In the coir: of his opinion Judge McKim said:\n\n“The wisdom or unwisdom of these provisions has nothing to do with the discretion of the court. A criminal statute may often run counter to our ideas of the fitness of things; it need not be oppressive, to be unconstitutional; it need not profess simply to raise a revenue to prohibit an evil where it may be entirely repressed by criminal enactments. The like of these repeatedly"
+ },
+ {
+  "id": "a05",
+  "text": "A judge should decide each case on its own merits. Though one must be governed by the standard set, it may seem unjust.\n\nThe right test of generalizing as generalizing is to ask if one’s mind, used to the common class of action, will respond immediately and according to expectancy when the customary reactions come in the unfamiliar case.\n\nTo answer your question: If you were inclined to be a sort of universal believer, you might decide with the average of your class. If, however, you stopped to think that in many instances your state of mind must be exceptional and that acting as though you\n\n\n10 JOURNAL OF THE AMERICAN JUDICATURE SOCIETY\n\n\ncould rely upon your general familiarity with things in the universe should lead you into error, you might decide against the mold. If you are in great doubt, and the individual instance in hand is your only choice, the way of common sense is to stick to the corresponding course that will curb sense of prevention and make you compose rather than quibble. Then the only fair step in thinking is to resolve the doubt, if any, against the mold if thereby you bring about consistency with the neighborhood. This only because the neighborhood opinion will not bother you so much in outside matters, and therefore so as to create a habit of the just resolution which may be transmitted to other cases. Stage fright usually incapacitates a person so that it is harmless to the community."
+ },
+ {
+  "id": "a06",
+  "text": "The above question is a catch problem. To\n\n\n125\n\n\nKantian triumphs the work should follow the rule and the facts should fit the rule. To Kant’s utlitartans the work should fit the facts. There is another class which has the word On majority ps oeple a measure hould Y adopted unl it\n\nGive reasons for the answer you\n\n\n8\n\n\n“rule” but treats it as a means to the truth.\n\n\nmajorities when\n\n\nThe Dizight Vethod of Legal Dystrvuction\n\n\n[See the dipley sdvercosncct on page V4 of thesis j\n\n\n126\n\n\nECONOMICS: NOTEBOOK\n\n\nWilliam H. Glasson Chapter VI, First Division of the Work ECONOMICS: NOTEBOOK\n\n\nWilliam H. Glasson Chapter VI, First Division of the Work\n\n\n127\n\n\nam ask ais wormTf~ iF\n\n\n4 /NPaw ~~ a. amma ADS BOLDIALIANLIc#\n\n\nwell,\n\n\n= oe / é a si\n\n\n» drowsy folk\n\n\n7\n\n\n‘The\n\n\nWhat mekes men- big encounters grow\n\n\nAnd lands by far-off rivers blow.\n\n\nFraterhtttes Vv. Sophomores\n\nSeven tines nine t= sixty-three;\n\nOf sizty-three whats ten and three? relerntttes v. Sophomores,\n\nTen and throe tixty-taree, What is thirty? Two thtrties are sixty. Are siaty and three the eane? Of Siwty-three whats ten and throe £\n\n\nPh rh apo for eyes like yours and mine,\n\n\n5 200 page notebook rather typewritten bat ciactichertenio:. A typical freshman notes he takes on a subject perhaps as unicue ae avy one can be found. He is Jouming to pool the life around him into rtopomsibie control. For thir purpose ho conquers mathematical demonstrations , farming ower his dramatio idess and his\n\n\n128\n\n\nEiok dtaly"
+ },
+ {
+  "id": "a07",
+  "text": "The answer to the foregoing Question must often depend upon the particular case under consideration. It would be both pedantic and inconsistent for a judge to follow unvaryingly a general rule which worked injustice in certain cases. This is particularly so in criminal cases, where all violations of statutory law in certain probability are without intent to transgress, and in a majority of cases are such offences rather by inadvertence or mistake than by criminal design. Inthe October Law Quarterly Review Professor Dicey points out that no judge could be expected to lay down that in appeal criminal proceedings (Felony) a plea of auterfois acquittalis no bar where the second indictment is for a different offence. Professor Dicey in support of his criticism says: “ Every argument which may be adduced in support of a pleas of auterfois acquit is sufficient to show that the general rule may be open to exceptions, and he cites to that effect Rex v. Guirey (8 A. & E. 611) and Rex v. Ferrars (Lord Raym. 446). Mr. Gibbon’sREsULTs OF CARELESS READING. . . .Ernest N. Smith. 139\n\n\nUtopian is inconsistent with the fundamental idea of criminal law."
+ },
+ {
+  "id": "a08",
+  "text": "The judge should not follow a general rule when its application to a particular case would result in injustice. A general rule is like a belt: it must be tightened for the big men and slackened for the small. This is the sole reason why rules have rules. Thayer, cases, p. 342. But the general rule is also a divine authority, lawful, underlying nature. A measure of mental distinction, social position, technical skills and the like is permitted, because of the many imperfections and sins of society, in so far as it corrects or dresses these evils. Hence the general rule is the ultimate authority for the judge, in so far as it regulates the individual case. A. H. Mc-) Mahon, Ames Foundation, 1927, ‘“‘ Legal Equality.”’"
+ },
+ {
+  "id": "a09",
+  "text": "There should be only such general rules among judges as can easily be altered. By the general rule the justness is meant which proceeds from the ideal arrangement as outlined in the question.\n\nTake for example the following points of law and illustrate their efficacy in the administration of justice.\n\n(a) If several individuals have equal rights, he who first reduces them to possession will hold them.\n\n(b) The ratio or the division of a mass consists in calculating all these in the beginning.\n\n(c) If A owes a duty or obligation to a lesser extent to B then C and B must share it proportionately.\n\nLet us suppose that a greater right conflicts with the primary rule of justice. The judge must violate the general rationale or morals by awarding this greater right to another because that one is the first and successful claimant. Pray is not this principle of justice “so well defined that there can be no mistake”?\n\n\n(The negative answer needs no refutation.) THE QUESTION.—Show that party prejudice has less influence on a national judiciary than on an undergraduate student. ILLUSTRATION.—You must agree on a jury. The juror _ first drawn to serve on it is a paid agent of a bank which is against you in a suit. The judge bipartisan system, on the other hand, works perfectly well to keep men of doubtful fitness off the bench. OURSELVES QUEST.—Shculd we choose our judges by lot or by candidates? Why? How could we be sure that the judges would be competent? Would the other drawbacks which result from elections in general apply also to the selection of judges by election?\n\n\nJanuary 1929 CHILD WELFARE\n\n\nThe Child ‘Welfare Association of the South was formed in the year 1906, and now has a combined membership reaching well over 8,000. The Secretary’s Office and Headquarters are at 2710 Bedford Avenue, Nashville, Tennessee; places of meetings are in the various States represented within the membership.\n\nThe Association is more than interested in the Child Problem"
+ },
+ {
+  "id": "a10",
+  "text": "Not if it would do manifest wrong, manifest, that is, in a large class of cases. We employ lawyers to attend to our legal affairs and we pay them in proportion to what they do for us. Parties cannot be benefited by decisions which drive them to engage private counsel. Theoretically a court should consider only the application of the law to the facts before it. But the practical working of this principle results occasionally in a hardship which is intolerable. Written law, of course, must be interpreted and applied without regard to hardship. It is a regrettable fact, however, that judges are mainly responsible for the sort of results which the thoughtless ascribe\n\n\n| to the law. What becomes of a decision which is\n\n\nOr ——_——\n\n\neee T_T\n\n\nTw ¢ w= 6hOlUCc OC framework snr ha >\n\n\nor >. @\n\n\nNovember, 1914\n\n\nconfined to the facts before it when the next judge comes along with a few more facts?\n\nAssuming that the standard adopted in the main is correct, does one fill it by writing in the margin of the record of a decision, “P.-J. M.”, then sign and place his seal upon it? Do you sign nothing but important documents? Is this practice? Do as many other judges do as you do?"
+ },
+ {
+  "id": "a11",
+  "text": "Yes, but apply only to rules of course, i.e., rules arrived at from presumptive fact not essentially true, such as time to plead, a demurrer to be taken out within a given time, or the barring of a particular procedure.\n\nNo, if the rule works integrally into and makes up a just and well-knit whole of general principles. If we were to play fast and loose with these leading rules, and adjust them to special situations, it would breed nothing but confusion and anarchy. The answer may also say that if a specific instance of hardship can not be foreseen as likely it should be left to the electorate to change it through a statute. The doctrine of Mirabeau that “public power belongs to the law and not to the exception to the law” (In Cours de legislation), which governs on this subject, calls for an unbending rule. ‘In the choice of a case of agerievance in which to invoke the principle of imperative law, the following is to be taken into consideration: this rule constitutes the bridle to clear away by restraining, in advance, administrative abuses.”\n\n\n12\n\n\nedge cone publi ance. hort:\n\n\nR Germ holde the s judge civil 1 ishan such first | which altel trans] will |\n\n\nand 1 appez:\n\n\nGer censo propi: the fi she ac the p carrie\n\n\npack.\n\n\nCORRESPON DEN C’E Effort to Lead Public Opinion\n\n\nCamp Persurne, VA., March 26, 1918. Editor Case anp Comment:\n\n\nConsider these few and pertinent remarks. Even though they do not agree with your glory-be-to-Hurrah style of patriotic castigation of the enemy, they rejoice in ability to read the English language and the Constitution of the United States of America. They also congratulate you on the entire suppression and . obliteration of the commentaries on the common law, and hope for the speedy advent of worthy works on English constitutional law and the principles of Anglo"
+ },
+ {
+  "id": "a12",
+  "text": "The duty of a court to adopt general rules is absolute. If hard cases require relief from the rigor of a general rule they should apply to the legislative or executive departments and the court should not be influenced in the least. equal in all particulars.\n\n\nMost of the rules of law are not General rules express the average law; exceptional rules are applied only in exceptional cases. court adopt exceptional rules, and this duty is to make the general\n\n\nThis is specifically so of law. The duty of a\n\n\nrule as good and fair as possible. One exception may be worse than a lot of hard cases. At any rate, if a general rule works out badly, it is better to amend the general rule and thus change the hard law, Parables of Safed the Sage\n\n\nAssociate Editor, The Northwestern Miller\n\n\nThe Parable of the Face from Which the Hair parteth.\n\n\nI rode in the trolley car, and there were also two other women, and they talked.\n\nAnd one of them might be about Forty, or somewhat more, as the years go; and she had thin hair above her forehead, and there were times when the Hairpins came out of it, and it stood up and forsook the Forehead. And it had been many days since its last washing and combing.\n\nAnd the Hair took not kindly to the Forehead, and it said, Lo, I hate thee. for such as thee.\n\n\nFor I am set apart from my own generation I cam> with the Foreheads that were\n\n\nround and high, and their hair was thick and long and came over them in waves. And bencath our Forehead dwelt orbs as yellow as the first butter that cometh in June. And the women of this generation be striped sideways,—some of them,ata. And the hair that their fathers and their mothers wore on their Heads, that have they used, and yet it hath not wholly gone on their backs, neither on their legs. And it cometh across"
+ },
+ {
+  "id": "a13",
+  "text": "I find the most defensible rule for the judge in a particular instance to follow the general rule should he find some hardship resulting from following it generaly in a particular instance. In support of this rule it may be suggested that public officers should not, as a rule, be more subject than others to insistead of being results. The is that the conditions be harmful as to protection\n\n\nmost generally durable\n\n\naround the of the\n\n\nto them on account\n\n\ntheir duty may be performance of\n\n\nvariable and the\n\n\nsufficient changeable as\n\n\nother interests. They are much adminisand there are a vast number of new conditions with which the must keep in touch in the performance of their duty. As\n\n\ntrative officers Ttance\n\n\nLhis\n\n\nIn maintenance of their\n\n\nmay be an allowable suba general rule the opinion that makes\n\n\nindependence is\n\n\ntheir Jajustice. (Q ties\n\n\nanalogy te su arbitrary rule fits imaginary\n\n\nrot included in this particular queseases, some «. competent junges wouldn’t hesitate to distard. As an extreme case, we might consider that the judge will dismiss a poor litigant with his demands unsatisfied, thar if the litigant appeais to a higher court, which will affirm the jud\n\n\n-ment until he finally becomes embarrased. REFERER AR\n\n\nBURDEN OF PROOF ON PART) THIRD PERSON BENEFICIARY\n\n\nHolding that the Federal corporation tax law o\n\n\n1916 and its acts must be construed stri is against the government. the Feder District Ce for the District of West Virginia holds that the bur\n\n\n19 . .»*\n\n\nen was on the government to show that a sect\n\n\nthe act of 1916 which provides that every individu having a net income of $4000 or over need not mak a return of net income or of income for taxation purposes, did not apply in favor of a person who he come from a person who was not a bona fide creditor; but that in the case"
+ },
+ {
+  "id": "a14",
+  "text": "The judge becomes a trustee fer the nation. Nothing less than a clear violation of a general rule can justify an exception of so grave importance as to interfere with the proper discharge of governmental duty by the judge. In each case, therefore, le should consider, first, whether a general rule can be made to work justly, and, second, whether a particular rule will work injustice. If either of these questions be answered affirmatively a specific decision should be made accordingly. Christianity, civilization and equity demand it."
+ },
+ {
+  "id": "a15",
+  "text": "If a decision is rendered according to a certain rule and this rule produces an improper result, another rule can be applied which will justify the result desired."
+ },
+ {
+  "id": "a16",
+  "text": "Many writers answer this question by referring to the eternal propertion of justice. The judge in trying a case must be guided by eternal laws not by arbitrary rules. Justice does not err. It must prevail. And the judge is supposed to represent abstract justice.\n\nOthers find it more convenient to define justice and follow their answer. More concretely it is this idea. What the judge should consider is that most decidedly it is the result of answering the question from a general point of view which works injustice in a particular case. To say that a thing is dead or that a man is guilty, simply because these have happened to be cases which showed that such was the case, is to depend upon habit and to create grave injustice. Justice which is meted out on this basis generally results in punishment for the innocent. To concur with a jury should mean not that you accept what they did but that what they did is flatly correct. You know your own powers. How. so often, can one man or seven or twelve know what another does. What man knows all the motives which caused them to act? So the judge commits an injustice to use a universal rule as a universal standard.\n\n(TO BE CONTINUED.) a BLACK PIT OF TEXAS TORNADO WIPED OUT EVERYTHING By CREIGHTON OLIVER, State Corporation Commissioner, Austin, Texas\n\nDuring your recent visit to Texas, I found it to be generally understood by eastern financial circles that the great calamity which recently visited almost two-thirds of our great state, resulted in the complete destruction of the black pit deposits of Llano county, and that those fields would not prove productive of any oil in commercial quantities after they were thoroughly explored. The history of the great Llano district leads me to believe that many extravagant statements have been made by people unacquainted with the actual facts of statistics relative to this wonderful oil field. I have had considerable difficulty in handling many misrepresentation reports that were continuously being circulated as to the oil district. By reason of this fact, I"
+ },
+ {
+  "id": "a17",
+  "text": "Let us hold to the general rule. That will usually allow the development of sound judicial attitudes. But when the unjust result arises from an unforeseen accident, such as the unforeseen quibbling of a gambling kind of attorney, the honest exercise of the choice of evils may also save us from unjust judicial results. The same is true of anticipative avoidance, but with much less poignancy.\n\nMASTER WORD.—Cause, whether indirectly specified or intimated through the process.\n\nMASTER WORD.—Lawyer or non-student seeker after counsel for himself or fellow-men.\n\nMASTER WORD.—Economy, not of inconvenience chiefly, but of impairing cost because of inconvenience. (Apply to the means of employing the law in its workings.)\n\n\n[ 269]\n\n\nBOOK REVIEWS\n\n\nPRACTICAL LAW\n\n\nAatokers, 55. Miscellaneous Uses. Purchasers. Tricky Law. Unfair Jokers. The Reviews, 119, 120.\n\n\nThomas Gibson, Editor; The Magazine of Wall Street, 55. Safeguarding the Investor—Part I]. Stock\n\n\nTeacher. The Review, 121.\n\n\nEdgar K. Smith, Chief Justice. The Judge’s Job as the Lawyer Sees It— Part Il. The Review, 122.\n\nRobert D. Roller, LL.B., New York State Board of Law Examiners. Review of Mr. Rosenberg’s Book, Finishing Law School. The Review, 128.\n\nAlbert N. Prentiss, Conduct of Practice for Law Students’ Association of Southern New York. The Teleruling. The Review, 137.\n\n\ni\n\nknowledgment,. bundance. Sold inaccurate ases. Will 8. C.;\n\n». That Which, or Knowledge place of can stand use—an\n\nhas been why with f known amiliar to t. It is nor that to\n\nSuppose nquiring nd would\n\n| per cent. the total\n\norted in\n\ne in the niletmechFritz von Wollzogen. Athleticism vs. Nervous ee. The"
+ },
+ {
+  "id": "a18",
+  "text": "Judges should be extremely careful how they impose the general rule, and should avoid following it -when it presents a possible harsh result. Further the best of human rules are but genei'alizations, which dfter aU have significance only in relation with their exceptions. The more inelastic the rule the more dangerous for the case, for when it is taken account of in one case it cannot be left out of account in the next. But if the rule is tempered by the danger of injustice by too rigid an application, it is none the less a convenience, for it gives a reasonable antecedent expectation to the rules stated.\n\n§11. Mood urges that arbitrary methods of procedure should be attacked openly, and calls especial attention to the administrative agencies by which rules are made and enforced. In real partiexperiencTt tistics both logical and historical methods\n\nof procedure, which is ^ r ^ i . «\n\nadvocated by wevc fully developed, and our contemporary Mood, should be at- . iitii\n\ntackcd openly, but Cultivation of both these methods has sprung from the unco iitr oiled ,\n\nadministrative agen- a feeling of social unrest in America accompanying\n\nwhich arc with our extraordinary material prosperity. We\n\nunMIRual and hurtful. v\n\nhave indeed given greater attention to the method of our discussions and to methods of search for truth than has generally been bestowed elsewhere. In this direction we are showing equal ingenuity and persistence. We have a body of methodolDate op\n\n\nPREFACE AND INTRODUCTION\n\n\nXVI\n\n\nRemedy for the evils suffered from lack of\n\nprecision.\n\n\nSelf-training in details of procedure.\n\n\nPsychic tendency of the study of probabiJity; its uncertainty forbids speculation and its candor offers no\n\nground for special action.\n\n\npractice faced by a peculiar task. Mood’s way of confronting the difficulty is ingenious but arbitrary; it is not likely to be acceptable, nor should it be until it has been criticised freely.\n\nHaving begun"
+ },
+ {
+  "id": "a19",
+  "text": "It hardly seems to me that the question needs answer by a parson, but there is one fallacy at its base that seems to me not uncommon with judges and with lawyers. It may be that every system of law is more or less full of propagandist (I do not mean excessive) bias toward this or that social institution. But the assumption that such bias will be expelled by the accident that a clergyman of the Christian sometime to decide this particular case seems to me fallacious. Let me explain my reasoning. The church is organized as a Christian institution and the purpose of its organization is that its members may gain eternal life. The courts are organized to interpret, administer and apply the social code of the state of which it is a part. They are not party in making it, and it aim is the organship of the balance of society against those who would constantly try to disturb the balance through a money-compelling power which they may some day be able to wield. The church, fosters institutions the most opposed to the spirit of the state; lawsuits, wielded primarily in the interests of their holders, often constitute the most serious embarrassment to the church organization and its work. If lawyers mean by their “general rule” the statement that the church as a whole does not strive to win a lawsuit, since that would often swing it in favor of the element that the church most opposes, then of course there can not be such a “general rule.” Lawyers forget here that it takes the votes of the laity to determine policy, and the layman does not always see the matter in that light. Thus when clergymen really see some injustice in a particular case it seems foolish to tell them the role of an impartial umpire that has been assigned them. One thing that militates strongly against giving the “parsel’ credit for impartiality is also evidenced in this very question sent by the Legal Aid. Lawyers may come to the conclusion that great remedial measures are needed in this or that branch of our law. The"
+ },
+ {
+  "id": "a20",
+  "text": "The only sound rule for the judge is to follow the law, no matter how just or how inexpedient in the particular case. When the law does not fit the case it is either unwise to make it or if the legislature makes it the thing to do is to change the law. For a judge to usurp\n\n\nlegislative functions by construing the law to permit justice in a particular case is for\n\n\n549\n\n\nhip him to become a law maker. However, there does not necessarily follow injustice in every case where there is injustice in the application of a general rule. In the vast majority of cases the hardship thus arising becomes a condition of normal and logical progress. It is only where the rule makes unjust differentiation between divisions of pure accident that the injustice becomes gross. Usually, however, even in such cases, courts may frame a rule, less absolute and exacting, which will meet the injustice. Taking into account the entire number of cases in which the court directs the party injured to resort to Newburger v. Greenthal or other similar cases for relief, and the number of times in which relief is granted and still lack s the slightest element of discretion, it is altogether safe to say that in not 5% of the 549 cases in this book do the courts inrefinement of technicality to victim of accident upon grounds purely\n\n\nthe\n\n\nvoke any secure the aesthetical.\n\n\nBRANCH’S ANNOTATED TEEI.\n\n\nPlease set the gen\n\n\nte STATE POLICE.\n\nDoes this commonwealth police?\n\nHave indication of lack of public consideration for the police? sive reason for such indifference, if any such disposition exists in Oklahoma. Proceed with your discussion, and add a summary of your opinion of the status of the police, both of this state and those of other states, as it appears to you."
+ }
+]

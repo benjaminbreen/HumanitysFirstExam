@@ -673,3 +673,11 @@ Both sorters sorted the new chat-model answers on 6 December: Astra, Talkie
 six pilot questions, and the Neon answers that had arrived. The site and
 leaderboard were rebuilt with them. A model whose run on a question is still
 under way is left out for that question until all 50 answers are sorted.
+
+Gemini 4 Neon finished the ten further questions on 6 December after the
+spending cap was raised, and both sorters sorted its answers. Talkie 1930 13B
+base answered the ten further questions the same day (1,000 answers, about
+3 hours 20 minutes on Ben's machine) and both sorters sorted them. Own view,
+ten questions: spread 4.67 under Opus's sorting and 4.16 under Sol's; 56 and 48
+of the 120 positions taken; 34% and 20% of answers unusable. Talkie web base
+and Qwen3.5 9B base runs were queued behind it.

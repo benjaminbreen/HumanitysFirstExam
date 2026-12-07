@@ -79,7 +79,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           Claude Opus 5.5; the table shows one sorter at a time. Benjamin Breen checked 47 of the
           sorted answers by hand. The keys used here include positions added on 5 December 2026, which
           are still a draft. The theme and question pages show the keys without them. Results for ten
-          further questions, asked of the chat models so far, are at the{" "}
+          further questions are at the{" "}
           <a href="#ten" className={link}>foot of the page</a>.
         </p>
       </PageTitle>
@@ -245,7 +245,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
 
       <h2 id="ten" className="mt-14 mb-2 scroll-mt-6 text-[1.25rem] font-medium tracking-[-0.01em]">Ten further questions</h2>
       <p className="mb-5 max-w-[44rem] text-[14px] leading-relaxed text-ink-soft">
-        Ten more of the 40 questions have draft keys, made on 5 and 6 December 2026 from 198 passages and corrected by Benjamin Breen. The chat models have been asked these questions so
+        Ten more of the 40 questions have draft keys, made on 5 and 6 December 2026 from 198 passages and corrected by Benjamin Breen. The frontier models, Qwen chat and the two Talkie 1930 models have been asked these questions so
         far, 50 times each in the current wording. The passages have not yet been checked against
         page images. The keys and answers are on the question pages. The columns are the same as
         in the table above.

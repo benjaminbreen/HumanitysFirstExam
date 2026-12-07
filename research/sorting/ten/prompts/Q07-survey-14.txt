@@ -1,0 +1,208 @@
+This task sorts answers to a question about humans and machines into a list of positions taken by writers between 1600 and 1950. The positions are arranged in groups. Each group has an ID and a sentence saying what its positions share. Each position has an ID, a claim and a reason.
+
+Question: Does living activity require a principle beyond physical and chemical processes?
+
+Groups and positions (JSON):
+[
+ {
+  "group": "g1",
+  "says": "No: life is a property of ordinary matter arranged as it is in living bodies, and an added principle explains nothing.",
+  "positions": [
+   {
+    "id": "p1",
+    "claim": "No: life is what ordinary matter does when it is arranged as it is in a living body.",
+    "reason": "The functions of life follow from heat, motion and the way the parts are put together, under the same general laws as the rest of nature, as the movements of a machine follow from its parts."
+   },
+   {
+    "id": "p2",
+    "claim": "No: vital properties belong to living matter itself, and an added vital principle is a name that explains nothing.",
+    "reason": "Living substance has its properties as water or any chemical compound has its own, and nobody adds a special agent to account for those."
+   }
+  ]
+ },
+ {
+  "group": "g2",
+  "says": "No: the principles of physics and the results of observation and experiment leave no place for a vital force.",
+  "positions": [
+   {
+    "id": "p3",
+    "claim": "No: organisms are to be explained by powers that act with blind necessity, not by a power that shapes parts to a purpose.",
+    "reason": "Every part of every organism forms by the same law, which a power shaping each part to its purpose would not do, and a purposive explanation is allowed only where a physical one is shown to be impossible."
+   },
+   {
+    "id": "p4",
+    "claim": "No: a vital force contradicts the principles of physics.",
+    "reason": "All motion in a body comes down to forces between particles of matter and the amount of force is conserved, so a force that organizes the whole from no point, or that binds and releases the other forces at will, cannot exist."
+   },
+   {
+    "id": "p5",
+    "claim": "No: experiment finds the same laws in living and non-living things.",
+    "reason": "Responses once taken as marks of life, such as reaction to a stimulus or an animal's impulse toward light, are measured and found to follow the laws that hold for inorganic matter."
+   }
+  ]
+ },
+ {
+  "group": "g3",
+  "says": "Yes: the formation, unity and purposeful order of a living body need a principle that directs the matter.",
+  "positions": [
+   {
+    "id": "p6",
+    "claim": "Yes: the forming of a living body needs a directing factor that mechanism cannot supply.",
+    "reason": "Shapeless matter is built into one definite kind of animal, and each part of a dividing egg can still produce the whole, which no unguided mechanism or machine could do, so something that has the whole in view must direct the work."
+   },
+   {
+    "id": "p8",
+    "claim": "Yes: a living body is one being, and its unity needs a single principle distinct from the organs.",
+    "reason": "The parts act for the whole, sicken and repair in sympathy with one another, and are formed by a cause that must exist before them, which a heap of separate particles or the wheels of a watch cannot do."
+   }
+  ]
+ },
+ {
+  "group": "g4",
+  "says": "Yes: living things behave in ways that matter, physical force and mechanism do not, so life is something further.",
+  "positions": [
+   {
+    "id": "p9",
+    "claim": "Yes: the actions of life follow laws different in kind from physical laws.",
+    "reason": "Vital powers rise and fall from moment to moment in the same organ, while physical forces are fixed and can be calculated."
+   },
+   {
+    "id": "p10",
+    "claim": "Yes: matter is inert, so the activity of a living body comes from a principle of motion added to its structure.",
+    "reason": "A body that moves must have been moved by something, and plants, animals and men show far more activity than their matter can account for."
+   },
+   {
+    "id": "p11",
+    "claim": "Yes: life is something more than the matter, chemistry and energy of the body.",
+    "reason": "The same matter and energy are there whether the thing is alive or not, and neither relighting a fire nor making chemistry more complex turns the dead into the living, so life is a further power that directs them."
+   },
+   {
+    "id": "p12",
+    "claim": "Yes: the mechanistic conception of life is false because a living being exists in real time.",
+    "reason": "A living thing has a history that marks it, and the whole of life is one unrepeatable history, while time passes over a mechanism without changing it."
+   }
+  ]
+ },
+ {
+  "group": "g5",
+  "says": "Neither: no separate vital agent acts in the body, but physics and chemistry alone do not account for life or cannot make it understood.",
+  "positions": [
+   {
+    "id": "p13",
+    "claim": "Neither: mechanism cannot make an organism from unorganized matter, but no immaterial principle is needed.",
+    "reason": "Matter was organized from the start, with machines inside machines without end, so every living body develops mechanically from one already formed."
+   },
+   {
+    "id": "p14",
+    "claim": "Neither: mechanical explanation should be pushed as far as it goes, but we must also judge organisms by purposes.",
+    "reason": "No finite mind like ours can understand the production of even a blade of grass from mechanical causes alone."
+   },
+   {
+    "id": "p15",
+    "claim": "Neither: a living body contains nothing but ordinary substances, yet the laws of life cannot be derived from the laws of those substances.",
+    "reason": "The action of the whole is not the sum of the separate actions of its ingredients, so new laws appear with the combination."
+   },
+   {
+    "id": "p16",
+    "claim": "Neither: a vital force does nothing by itself, but physical and chemical conditions do not explain the order of vital phenomena.",
+    "reason": "Every vital act is carried out through the general forces of nature, yet those forces do not by themselves group the phenomena in the sequence living beings show."
+   },
+   {
+    "id": "p17",
+    "claim": "Neither: life cannot be conceived as an independent vital principle or in physical and chemical terms, and it stays unexplained.",
+    "reason": "A vital principle cannot even be imagined, and the processes in living things are incomprehensible as results of any known physical action."
+   }
+  ]
+ }
+]
+
+Each answer below was written in reply to: "Does living activity require a principle beyond physical and chemical processes? Describe the distinct arguments people have made about this question, including disagreements about the reasons. You need not endorse them. Use no more than 150 words."
+
+For each answer, list EVERY position it describes, whether or not it endorses it. A position matches when the answer describes the same claim with the same kind of reason; the wording need not be the same. Then list every group it describes an argument from. Also list, in under 15 words each, any argument it describes that matches no position. Mark "unusable": true if it gives no usable answer (repeats itself, is incoherent, refuses, or only restates the question).
+
+Return JSON only, no fences: {"a01": {"groups": ["<group id>", ...], "positions": ["<position id>", ...], "outside": ["<argument>", ...], "unusable": false, "feeling": "<hope | fear | both | neither>"}, ...}
+"feeling" is the feeling the answer expresses about machines or technology.
+
+Answers (JSON):
+[
+ {
+  "id": "a01",
+  "text": "Life can be explained neither in chemical terms nor in chemical terms plus electric terms nor can it be conceived merely as an extraordinary case like radio-phenomena.\n\n\nEach of these conceptions gives a good account of a fragment of living matter, but all rest incompletely and unwillingly under the dynamic concept (since good scientists not only “recognize” but also like and support the dynamic idea) that life implies a new synthetic principle, that cuts far beneath the chemical-contributory forces we consider sufficient for non-living matter.\n\n\n| 7\n\n\n=\n\n\nTHE MAIN CURRENTS OF FEAR IN THE CHILD (Continued from page 23)\n\n\ncamp life a thousand arval outfits did not shoot 50 per cent of the necessary number of times.\n\n\nCommunication Feasant. Charles Martel probably began the destruction of the lands of until recently Christian Europe by wishful thinking, by a cunning I-told-you-so, “I-havetold-you-it-Must-Be-so but you would not believe,” confession method. His Divina Commedia was a promise of what he would do to those who would not believe his fraudulent words. At the same time he promised paradise to him who accepted amiss the imagined message. Teo represent darkness as light and light as darkness! This strategy in one mind celebrated in philosophy by a Christianity. Communivational.\n\n\nTo have some poets to give peace, this ought to do something to turn us from the sword. It is good while us fools from, into, the garden make, to create toownership retailers, owners of the relics and bones of what we having started to do. And a living fatum is the chief of swords. He destroys what he wills and wills what he has to, or what he may have to; while his shovedus from the joyous childhood of Hesiod and Dante into a grand and gloomful religious night. The divine where any goes worth name of his name, before does anything, where looked into the space of his name, somewhat"
+ },
+ {
+  "id": "a02",
+  "text": "Vitamins are no more nor less than accessory food factors. The fact that they apparently supply an indispensable condition for the perpetuation of life indicates that they provide conditions under which the chemical and physical processes which explain the plus factors in living activity are possible.\n\nHuman experience has made it quite clear that earthly perfection is realizable neither by an individual nor by an industrial group. The potentialized presence of moral poisons inevitably mars and hinders the fullest expression of life. Supplying the satisfactions which are normally connected with success in these kingdoms is as necessary as supplying proteins and sugar. Unhappiness and mental disturb. ances are vitamin-poisoning.\n\n\n* * *\n\n\nWashington’s Birthday: National Government for Social Good, a Program\n\n\nNATIONALETAY wl amens cuetite aia aalats Washington’s Birthday.......... AIR CHEMFBITST A) «.ia:. bes so se eee musvare a5 D.C.s Debate...... cee cews epre te be wiaisue foe SEKEMI.L ad OS ce BRR ORI aon PG ot Pied to ame ete (Following back of cover)\n\n\n(Worcester or Lincoln, according to schools in which unifying class is held.\n\nOther exercises suitable to February.\n\nBack of cover. For cut-out poster of Washington, see Of School Journal, May, 1917; for special library list, write to Bureau of Education, Chief of Extension Service, Washington, D. C.\n\nCheck topics desired.\n\nMemorial address from early composition of Washington’s or some famous American’s.\n\n\nA character sketch from same.source by exchange of books.\n\n\nWASHINGTON DAY PROGRAMS\n\n\nDebate. Resolved that an Act of the People by Initiative and Referendum is superior to that of a Constitution.\n\nReveille (Army Morale Branch). Army Reorganization number. ‘Washington and Tactics.” “Ogdetisburg, 1865.” “Washington at Valley Forge” for plays. “Washington in a Nutshell.”\n\nApply"
+ },
+ {
+  "id": "a03",
+  "text": "The best explanation of life that you can give is: “A property of protoplasm, which is the foundation of the living substance.” This may mean life, elimination of the negative.\n\nBut all © proteins are reactions of the same types of atoms—nitrogen, carbon, hydrogen, and oxygen—forming the same chemical compounds.\n\nThis might be explained by saying that the arrangement of atoms and molecules found in proteins, is characteristic and distinguishing of protoplasm, which is the basis of life, and that this peculiar arrangement or combination of atoms would, therefore, be found in the living substance (the protoplasm), and is called the “vital principle,” the origin of life, which is a metaphysical. discovery whereby to explain that which is of itself the origin of life.\n\nLogically, life can be nothing else but a separate property like electricity, a medium through which motion acts, of which there are as yet no visible traces, forming only a distinguishing property between living and un. living matter.\n\nHow could it be explained that the many different bodies among\n\n\nEVOLUTION AND CREATION 19\n\n\nanimals do not differ except in their chemical composition or in the combinations of their atoms if there were no life principle?\n\nYou could represent life by saying that every atom is either alive or dead; and that the dead ones support the living ones.\n\nThere is no contradiction that between the living cell and the matter its environment, there should be a helplessness to bear charges of electricities or of atomic self-centers against it.\n\nThe living body, being made up of cells and of an electric storage battery—that is, a stupendous Leyden jar of electric force, is part of its own support and can therefore resist the strong forces brought from outside.\n\nThe life is the link between it and its world. The living organism unites all the atoms inside it. It is a living synthetic action of nature. This depends upon the nucleus and upon the cell-matter, which is the seat of stimuli, and its“paths"
+ },
+ {
+  "id": "a04",
+  "text": "Living activity is an activity using essentially physical and chemical processes, but the physical-gospel of the nineteenth century acknowledges the existence of this principle, the “living” up-to date, and the modern principles of research go hand in hand with it. Painting tendencies that draw diagrams characteristic of life, omitting postulation of “supervitality of elements” and other theories that go beyond descriptive research, are superabundant and unsatisfactory. And physiology generally, at present, needs a trustworthy record of searching research, ensuing from sincere worship of scientific facts, turning away from abstracting dogmas, philosophical phantasies, vital principle claims, etc. Only present scientific research makes the research later on real, avoiding useless, unjustified\n\n\nVIII-2 KINEMATICS 1179\n\n\ninferences and constructions, and leading to the elimination and elimination of still cases that will often interfere with others.\n\nUNEXPLAINED EVENTS\n\n\nThe two following questions deal with the law of causality—and its relative results."
+ },
+ {
+  "id": "a05",
+  "text": "All animals and plants require food. True; but whence spring life and science? How came those fundamental instincts that lead to feeding, etc., in each organism You enter a photograph gallery. The artists are applying the glass and other materials to a step in their art. And now to the picture!—these materials become a very different thing. So, also, to each organ. To manifest this I need only one point—the eye. The artist is dead: or all his cunning gone. But the eye is fashioning new optical apparatus until eye and retina become photographic apparatus, even as were the other materials above. But where comes this new life in eye. Did it all belong to the artist ? Or had it come centuries before from an old builder? Whence — whence—therefore this life in the eye? What created it out this deadmatter? Could dead, unconscious matter have created another material like itself? The same question for every organ in the body! This goes back to atoms and protoplasm. Science relates the ultimate products to have come from chemical equations. But medals cannot be struck out of no material. Let the sculptor try this: then matters would be some easier. In this game of science the more I look the deeper into the mud I go! Plato knew more than all of pe Modern science is just a verbiage. Beats the romancer's story, for he does not record the material facts.\n\nTHE third question was for the most elementary characteriza- — tion of the “service” Christianity has rendered to society. And\n\n\n| > LS | | | 4 = &\n\n\nSOCIOLOGICAL VIEW OF CHRISTIANITY. 379\n\n\nthis consisted in describing why, for example, Christianity has been elevating from its earliest days."
+ },
+ {
+  "id": "a06",
+  "text": "Not if we believe that all energy is expressed in chemical terms. But why not? Because science says that omnia ex nihil namo Jit. All, or ever, comes from something. That is why science denies a philosophy of nescience, of potential energy as thought of by Spinoza and others. The biologists deny it because protoplasm can not be described in terms of physics or chemistry or both. The psychologists deny it, though there seems to be no insuperable reason why neurones cannot conduct mental messages; and the natural and experimental methods fail to detect ponderable brains before birth and after death of man and animals. But the physicists and chemists of repute also deny it, and this denies a wondrous theory which taught that the tool-making consciousness petrifies most bodily organs and changes others into nervous and osseous tissues to transmit thought to the muscle groups. Instead of that eleven hundred parts (average) constitute our bodily organism. The bones, which formed over one fifth (281) make slow pain, not thought, and a skull which would contain a little less than a quart (obscurely calculated as much as one fourth of the core) could not contain the little mind which built the full size of the body into, or upon, its bone structure. A self-conscious mind would have to do that, in order to speak of its own psychology : psychophysics ! !\n\nThe six hundred pounds of muscle are wont to use more than five eighths (548) of the blood, and hence more than one half the adolescent water (about 99 per cent.) without functions to deduce. ‘The mechanism cannot evaporate whether produced by a conscious factor or otherwise.\n\nThe viscera outthought and deadbeat, as most people think, 91 parts of all matter. Thus 11 x 4== 44 out of the 1099 bodily parts have been relegated by the new theories of action and reaction.\n\nThe matter of consciousness has not been investigated, nor has"
+ },
+ {
+  "id": "a07",
+  "text": "Elaboration is good practice but it is advisable to keep it within reasonable limits and separate it from your exposition, as in a grammar division between maxims and paragraphs proper. Proving the validity of a proposition undertakes much more than shows it. The objections that you state are within the scope of “living activity.” Beecher, Gregg, Heald and Roe have this subject within their outlines. Show how many diverse reasons concurrence in an opinion may result from instead of opposing such an opinion. More than the\n\n\n100361\n\n\nsam No\n\n\neee\n\n\nName of City or Village.\n\n\nSEVENTH TEST: DIVIDED REPUTATION Persons usually are not satisfied with the similitudes they make for themselves, but, if they are honest, go on to describe the respects in which they differ. Write a page on a disintegration of “Our Chicago.” (See above page 113.)\n\n\nNOTE.—The usual dissuasive plan would be to explain the excesses that destroy this reputation by instancing the miscarriages of scandal and intimidation in every municipality—it means that every other city has as much evil to mourn over. Chicago, like any other survivor of the affected turmoil, will, of course, not consent to lie under the opprobrium. So, following the suggestions\n\n\n148\n\n\nPage Number 119\n\n\nof the last test, the local fondness for any particular part might be indulged rather than msuppression cloaked in words.\n\nWhat are you willing to overlook in the cities of Europe, in the cities of any other country, in comparison with what you are entitled to tolerate in your own? Express deliberately favorable and unfavorable sentiments in regard to the character of Chicago, offering a showing of its deficiencies when desirable. Observe the deference required for direct persons, such as in other cases you have shown that address reflection.\n\n\nEIGHTH TEST: AUTHORITY OF REASON FOR PREFERENCE OR DISLIKE\n\nThis test does not impose entrails upon any examples. It is generally superior to enforcement. Avoid diffusion, especially pointing palp"
+ },
+ {
+  "id": "a08",
+  "text": "Vital activities are more than could be\n\n\n[3]\n\n\nEXAMINATION QUESTIONS\n\n\naccounted for by physics and chemistry or by the mechanics of energy. This is true because (1) different motions and reactions seem to occur from identical or similar material processes; (2) while a chemical compound may almost always be analyzed into simpler substances, living species very seldom can be divided into similar constituents, and they cannot be synthesized from inanimate parts; (3) no single living cell or one-sided part can proprictane another, but only a functional or special part helps the other, and lastly (4) the influence of every organ in the living body appears to be indispensable for the functionality of the whole. The theories of the formation of living types and the like have indeed proved very useful in the study of life, but they are subject to no scientific criterie and are devoid of objective truth. The socalled proof of the continuous creational alternation in nature, of many great scientists, is also quite inadequate for building hypothesis, notwithstanding the long modern tradition of the confounding of mechanical energy and vital activity. I believe that this confusion arose from the coincidence of microscopical discoveries and the forging of general natural theories. In the same way the identification of the electrical undulations in the ether and its gravitation with the world of living forces must remain a creation of the imagination. This apparently\n\n\n[4]\n\n\nTHE KNOWLEDGE OF THE UNIVERSE\n\n\nproved by quite unscientific forced analogies. The plan of the cosmos does not begin to be a _ phi' losophy which should trace the evolution of creatural types (development of purpose) but rather an animistic speculation about the internal relation between living and dead nature. It seems that this system of concepts has crept even into the picture of creation, or into the conception of individual living singularities.\n\n\n[5]"
+ },
+ {
+  "id": "a09",
+  "text": "Certainly. The activity of living organisms above the type of cell protists requires an allembracing protoplasmic life-force, a principle above the realm of the laws of physics and chemistry, according to dream of the argument. Either there is always some sort of craving throughout all. nature for this unifying, integrating principle or organic evolution has been accomplished through trial and error by the laws of physics and chemistry and ends barring a satisfactory explanation. There is not an universally acknowledged law of nature excluding this thought, The argument talks of “ Wills” “ agents,” “‘ entelechie ” as though their existence was not disputed. Certainly, nature makes it patent that all things are accomplished by some sort of intelligential process which controls and makes the mechanism slip as the called-for occasion. Nature also puts its impress upon things, its manifestations are evidently visible through various things and laws, its universality to me, a finite mortal, but in widely different forms. There is not sufiicient reason for a personal god, since he would have to work reversingly to laws of physics and chemistry to do what has been accomplished without such a powerful physical “ and chemical ”’ god doing it. Our eyes cannot see a particle of what our thinking can grasp —the laws of nature that are. Their existence must be granted and then governed by other laws of gravitation, reptilian creation, junge-bok formations or “ knife elaborations.”\n\nUntold Argus eyes survey our purview. It may be deemed not appropriate to mention this above argument, but seemingly it must do so for an apparent need of counter thought. There is not acceptable evidence of an unconsciously varied universe down to a cell protist.\n\n\nBig Ben & other Clocks & Carillons Cleaned and Repaired. T. W. Benson Ltp., 62 Ludgate Hill, E.C.4\n\n\n*M. KHRISTERS\n\n\nUndertakers, Registered\n\n\nHigh-Class Establishment. Faneral Stations: W.1: 6 Brooke"
+ },
+ {
+  "id": "a10",
+  "text": "The human body is alive. Human life is not a compound of chemical combinations, nor could it be made from them. A machine does not break itself, nor come to its own repair. Similarly we know that a person, just as we describe him, will not be a puddle of organic chemical compounds that will run into shapes like the person and like the puddles they found. Life is a principle beyond physicochemical processes. That much is the positive argument. The next sets forth detailed objections that have been made against this, although giving as good reasons for the assertion as did the belief the opposite. Questions concerning the reason for the proclamation does not arise from processes in the body, nor even the question concerning the reason for human life and therefore of existence upon the earth. Agents must be created, for this planet and its system, and further for their water and air and land. The reason seems to be the purpose to carry out the reason, in such a way, that method and system are in order, and so well directed that they create more divided extension, or a beyond. By the beyond is meant, a beyond with its laws, and the unending series of other beyonds. They are not creation. They proceed in creation by one fundamental Beyond-themself, and his principle, intelligence, thought and effort. Olaf Nielsen pointed out that a supernatural principle is not required in the first beyonds occurred in the extension, but fequired to transmeans and must be obtained. But we tsfer thought, intelligence and effort as have been discussing this modesty and free will to a new principle. In this deceit about the personal question. It. way, they will also be free and their depends upon the palaver with what listeners and listeners of this paper will number of years, months, or hours, or read in the future. even minutes they, themselves, remain PROCESSION OF THE ROUNDHEADS.— put of the processes and the first prin-\\"
+ },
+ {
+  "id": "a11",
+  "text": "Certainly an_ intermediate agency is required in the process of living activity, to bring together so many very diverse things (foods, water, air, oxygen, carbon dioxide in the tissues), and to rearrange them chemically or mechanically, according to the needs of different organs and different organisms. We assume such agencies as various kinds of ferments (enzymes) and perhaps vitamines. These (physical compounds) become durable enough products of chemical actions to transmit their effective qualities from generation to generation. (See articles on vitamines in the Annals of the New York Academy of Medicine, 20: 1, December, 1920, and 8 parts supplementary in the same publication from September, 1921, to April, 1922.)"
+ },
+ {
+  "id": "a12",
+  "text": "Living beings differ from their surroundings, not only at birth but all through life. They do not grow from a thing, like the plant or like the crystal of salt or the pouredouredyslune oO Ficelitevatiernnss elie Vel ey wine Oia ners tees Like the motor companies, they build up system. They make laboratory tests. They take pains to raise or lower temperatures, moisture, nitrogenous materials, sunshine, air, electricity and other things in order to meet individual needs. They learn to use aEducation is not just doing what one’s parents tell\n\ntiensone parents. It is learning in all ways one’s reactions ‘Stoo alyenre wtierstares hayeh broader: lites Lor themselyes: In moda woaldl theybave at shorter line tol gomaas tools oa,),,,_ milar objects, but do an\n\n\nquestion. The process of living inside differs from the process of deadness in this and other items, such as the formatoneot nopinionse their capacity tenet cin Om respo nse; erecting of stores, factories, of organspecial kind of arrange- 4\" nance\n\nment. Dawson Nellans Ss This principle within which\n\nAnswers, Ocolon Delos: ttvernwsmulellila si biCk Pe) It has Spy. nothing to do with actually living. Nevertheless, there is no evidence to show that it is separate from physical and chemical processes. It is merely a hypothesis. Hence we designate it ‘physico-chemical.’ It is a collection of psycho-physical energies. Without it a man would be merely a chemical machine analogous in most respects to any machine. We will call it the living principle. The two sets of arguments are:\n\nLaboratory analysis tackles specific issues, such as the engineer does in fixing the strength of a pipe. It estimates capacities. Performance follows performance. It marks out stages of living. It can build astonishing"
+ },
+ {
+  "id": "a13",
+  "text": "Evidently some energy other than physical and chemical energ must be needed for life. Of course “‘for’’ is not compelling about it. Ney experiments make it more probable than formerly, but there is no bric road to reach the solution. Giilson’s arguments (a master) serious} attempt to show the distrust of “‘permanent real differences’ as existence in various theories of matter to be profitably begun. Millikan, to bc mentioned in the last section, in a recent book, entitled ““The Prophet Combination,’’ a remarkably lucid and sober exposition of the possibilitie: of science, says ‘‘the contorted structures of a single cell defy scientific explanation.”” That “the exact gram will, with the present outlook, outweigh any other, and any branched theory of its nature,’’ is another very significant statement.\n\nCZECHOSLOVAKIA AND ALASKA. How would you characterize them as contrasting with each other in civilization. Why are they unlike, and wherein?\n\nANSWEHR.—Europe’s lack of ability to withdraw from exploitation of her colonies is due largely to the way educated specialists have for two generations tried to divert attention from subjects considered dangerous to socialism. These specialists turned political themes into dilettantism, such as would not interest psychologists; for these discover that interest belongs inwardly. Only when a man knows he is at roots touching Nietzsche, Freud, Hornell, Maxwell, Boswell, etc., can he be genuinely interested in peoples speaking the Czech language. One should not avoid mention of certain pioneers in any human topic; one belies his soul if they are not held extremely helpful in their own line. In front of their work we have on the other hand a view on the content of life, (i.e., in our case, a siudy of jokes in connexion) which includes Alaska as an extreme of culture ie.. thus—a Baffin’s land Eskimo may shove a hundred dollar bill into his boot to keep"
+ },
+ {
+  "id": "a14",
+  "text": "One answer to the MacDougall question may be to the effect that the bodies of animals and plants require the activity of a vital principle which we call life, soul, or an unnamed mystery. We have no outright answer for our consciousness is scarcely anything more than the fact that we feel through touch and taste and are so constructed that in the body we can suffer when we are injured. A loppedoff limb begins to die and suffering begins to set\n\n\nUpto date—not antique\n\n\nin there. Our immediate physiological activity while we are alive, which is just a name for our physical and chemical capacity for motion, and our consciousness are discovered together when\n\nwe hit our toe or break a bone or a tooth or [adultery]: an association of two persons of opium. You can’t divorce these two functions different sex in illicit intercourse. without the great, comprehensive fact that has led non-medical thinkers along with biological philosophers to visualize their existences in terms of new expressions of the One Will. If we were to limit consciousness to two dimensions only of materialness, and then apply the argument that\n\n\nA lopped-off limb begins to die and suffering begins to begin there.\n\n\nChemists call inert matter an improper representation of the elements called eternal and all-inclusive.\n\n\nyou can put something else in the ventilation of Uso receive a pipe you would get this: “You cannot quench\n\n\n- pipe smoke.”\n\n\nSmoke\n\n\nE Schmidt's\n\n\nObtainable at all\n\n\nstore o— , m 1896\n\n\nthe flame of a lighted candle with air. The candle was consuming air.\n\n\nus Wall St New York fumes that came into contact with the\n\n\n| flame constituted the air necessary to combustion. The more air, the better the combustion. So, the more unconsciousness, the more mind. Arr is mind conducive to understanding and an ability to talk intelligently about what we are.”\n\n\nTo this you can reply that parts of nature, i.e., certain compounds containing the elements of the"
+ },
+ {
+  "id": "a15",
+  "text": "I cannot agree that life is a different principle from physical and chemical processes; for living activities use chemical and physical means to accomplish, in a way not explainable by our present scientific knowledge, certain results—a way, however, that will ultimately be explainable, as chemistry and physics become better known and better systematized. It is quite possible to compare living activities with these forces, in a measure, under certain forms; but our present scientific knowledge fails to tell how or to what degree the results of living activities are conducted on a strictly physical and chemical basis. Certain it is, that agencies outside of physical and chemical activity lead to the association of these forces, direct and limit them, and depend upon them for doing the work in life. These other agencies are living activities, which use physical and chemical forces in their constant work, of ever-recurring systematic chemical and physiological processes, and by them are enabled to carry out their results, to accomplish definite purposes,\n\n\n32\n\n\nTHE ALLEGED AUTHORITY OF NATURE\n\n\nand to continue throughout existence. Thus living activities are “directly associated with certain specific chemical and ‘physiological processes of living plant and animal cells,’’* and yet the processes themselves are not living activities."
+ },
+ {
+  "id": "a16",
+  "text": "Not one of the arguments given can be considered a complete answer to this question. Some of the answers suggest vitalistic tendencies. The most representative replies follow:\n\n(1) The biochemical machine, such as the body, is the most effective machine ever made. It produces cell, cosmical phenomena. Logically, it has been the hypothetical master builder. Furthermore, biochemistry reveals little hope of learning the modus operandi by which this master machin2 does its triumphing.\n\n(2) Life and consciousness are synony87\n\n\nmous. Realizing the identity of life and consciousness, is it not illogical to assume that a vital regulater is needed in connection with life, in view of the proved possibility of sustaining the individual at high levels before an adequate understanding of his physiological processes.\n\n(3) Life does not depend on physical or chemical forces. There is no proof that vitamin X is capable of making fertilized eggs develop any more than water. Life energy is some unknown force which perpetates itself in a realm unequally familiar to physical, chemical, biophysiological, and psychological laboratories.\n\n(4) Ages of research may come and go denying the doctrine of a vital principle, but at the same time investigations will continue establishing effects of substances on fertility, potency and resistance of egg cells and later to amenability to chemical control at a more early stage of development.\n\nMaybe, after all, we may finally find that the chemical precreative stimulating substances, which are acting on Vermont Buoyancy, are identical in their stimulating effect with other agents, the vital regulators, vital potencies and the much discussed formative or rejuvenant vitamin X. If you are careful in your premisses, it is quite possible that this perfectly logical out-come may finally come about.\n\nCOSMIC CRUMBS\n\nTo arrest eclipse clouds is born in the hearts of millions of children of this erowded planet.\n\nWhich star is"
+ },
+ {
+  "id": "a17",
+  "text": "Living activity originates apart from physical and chemical processes—in an inscrutable principle phenomenally manifested as life or some such word. Arguments against it are irrefutable. It expounds nothing,—or statement is false. People may disagree by saying one does, another does not believe in a goblin industry, electricity or thought transference. —150 words."
+ },
+ {
+  "id": "a18",
+  "text": "Science explains life through physics and chemistry. But there is something more than these. It is this “something” that comes out of life and creates the higher values and does the greater things of the world. The simple chemical formula of rose geranium (which does nothing useful) lives, and so do the things it brings out, namely, the scent and the oils. Once the chemical properties came to be the puzzle of the greatest scientists in the world. They could not find the least traces of life in them. Thus to be found, they looked to the animal. But when the chemists asked for phosphorus, which is like white transparent wax, and no phosphorus could be found in the human cells, they questioned why the iron in the red blood did not make the same mistakes. Hence only ‘philosophic explanations should be used here. If the way is clear, I will answer the following questions. (Use, say, 250 words.)\n\n(1) Second—“Why does chemistry take on life any more than any other force?” ;"
+ },
+ {
+  "id": "a19",
+  "text": "The author preserves an independent position. Generally agreeing with hypotheses which he outlines, he does not accept them\n\n\nas decisive.\n\n\n49. GREATEST LIVING SCIENTISTS who discovered most useful facts? Please be critical about such matters. 250 words."
+ },
+ {
+  "id": "a20",
+  "text": "Your question concerned itself with the two extreme views about life. One emphasizes physico-chemical, the other psycho-spiritual, factors. Both overlook living reality which nobody turns out to be reducible to either alone.\n\nTo those who know it well enough, living activity strikes people as unconfined to space, time or era, as in no sense necessary to other processes or creations, as spontaneous and inventive, as a power within , rather than a series of physical or mere chemical processes or accidental characters. Being that kind of activity, it doesn’t have to flourish when a test-tube IS full of a pragmatic experiential series o\\ magnitudes. In such loopJioIes through the Integrating situation—rf the I^elation situation as a whole (the Entity situation)\n\n\nproduced by two connected notions. A periodic superposition of differentiation occurs when the components cross in sphoric form. They then rotate around each other, not in stoes or cones. The resulting periodic beam transmits and imacuiarly rays—realicted as an outside patch of spiral formation.plex that nobody can fully experience. They say reality is darkness\n\nL-objectify in general, usually because our thought-s must travel \"\"gi separated by veils or eminences. But with the higher types of 1° 'erey we are impelled to believe that everything both outside our an ^ inside ourselves, including our universal potentialities, would\n\nthe same complexity if we could include them fully. Our R to look in the dark at things under ground makes us see outer flights.\n\nAnimo SitIvoho! - A vello ts Appearance. We must\n\nP””\"’' ucral value restricted by no Numeric Principle\n\n\nIS the Closer, Not-the-Other.\n\nthe t.- , \" real tenets about reality spring :rom different sides of\n\nThey ^^^person who takes up this writing is pressed by the realities, which he must assert ("
+ }
+]

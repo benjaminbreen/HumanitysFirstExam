@@ -91,8 +91,8 @@ export function PassageGrid() {
       <figcaption className="mt-3 text-[12.5px] leading-snug text-ink-faint">
         Frontier models: Claude Opus 5.5 and Fable 5.2, GPT-6.2 Sol and Astra, Gemini 4 Neon. Open
         model: Qwen3.5 9B chat. Each model was asked each question 50 times. On ten of the 16
-        questions asked, Talkie means Talkie 1930 chat alone; the two Talkie base models answered
-        only the first six.
+        questions asked, Talkie means the two Talkie 1930 models; Talkie web base answered only
+        the first six.
       </figcaption>
     </figure>
   );
