@@ -3,12 +3,15 @@ import { FaceToggle } from "@/components/FaceToggle";
 export function PageTitle({
   title,
   children,
+  tight = false,
 }: {
   title: string;
   children?: React.ReactNode;
+  /** Less space below, for pages whose controls follow straight on. */
+  tight?: boolean;
 }) {
   return (
-    <header className="mb-6 max-w-3xl sm:mb-10">
+    <header className={`max-w-3xl ${tight ? "mb-5 sm:mb-6" : "mb-6 sm:mb-10"}`}>
       <h1 className="font-pixel text-[30px] leading-none sm:text-[56px]">
         <FaceToggle>{title}</FaceToggle>
       </h1>

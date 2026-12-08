@@ -383,7 +383,7 @@ export default async function SourcePage({
                     <li key={s.id}>
                       <a
                         href={`#${s.question.toLowerCase()}`}
-                        className="grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-baseline gap-x-2 border-t border-line py-1.5 first:border-t-0 hover:bg-surface"
+                        className="grid grid-cols-[2.75rem_auto_minmax(0,1fr)] items-baseline gap-x-3 border-t border-line py-1.5 first:border-t-0 hover:bg-surface"
                       >
                         <span className="num font-mono text-[12px] text-ink-faint">
                           {s.question}
@@ -392,7 +392,7 @@ export default async function SourcePage({
                           {theme?.name.charAt(0)}
                           {theme?.name.slice(1).toLowerCase()}
                         </span>
-                        <span className="text-[13px] text-ink-soft">
+                        <span className="text-right text-[13px] leading-snug text-ink-soft">
                           {s.sideLabel}
                         </span>
                       </a>
@@ -440,7 +440,7 @@ export default async function SourcePage({
                             </span>{" "}
                             {s.sideGloss && (
                               <span className="text-ink-soft italic">
-                                {s.sideGloss}.{" "}
+                                {s.sideGloss.charAt(0).toUpperCase() + s.sideGloss.slice(1)}.{" "}
                               </span>
                             )}
                             {s.argument}
