@@ -103,7 +103,10 @@ export function Answer({ questions, authors, first = 0 }: { questions: WhereQues
   const height = useStageHeight(stageRef, [qi, !!error]);
 
   const go = (i: number) => {
-    setQi((i + questions.length) % questions.length);
+    const next = (i + questions.length) % questions.length;
+    setQi(next);
+    // Keep the address on the question shown, so a reload or a shared link opens the same one.
+    window.history.replaceState(null, "", `?q=${questions[next].slug}`);
     setReply(null); setError(null); setAnswered(""); setEvent(null);
   };
 

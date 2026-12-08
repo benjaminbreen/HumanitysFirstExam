@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Info } from "@/components/Info";
 import { FaceToggle } from "@/components/FaceToggle";
 import { QuestionList } from "@/components/QuestionList";
@@ -47,6 +48,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               Cosmos Institute grant
             </a>{" "}
             and by compute from Anthropic’s AI for Science program.
+          </p>
+          <p className="mt-6 text-[15px]">
+            <Link href="/experiments/answer" className="text-modern hover:underline hover:underline-offset-4">
+              Answer a question yourself<span className="hidden sm:inline"> and see who agrees with you</span> →
+            </Link>
           </p>
         </div>
         <div className="mb-10 sm:mb-16 lg:mb-0">

@@ -11,11 +11,14 @@ const pick = (n: number) => Math.floor(Math.random() * n);
 
 export const metadata: Metadata = { title: "Answer it yourself" };
 
-export default async function AnswerPage() {
+export default async function AnswerPage({ searchParams }: PageProps<"/experiments/answer">) {
   // Each visit starts on a random question, chosen per request so the page never flashes question 1 first.
   await connection();
   const { questions, authors } = whereData();
-  const first = pick(questions.length);
+  // ?q= (a question's slug or id, as linked from its question page) opens that question; otherwise pick one.
+  const q = (await searchParams).q;
+  const asked = questions.findIndex((x) => x.slug === q || x.id === q);
+  const first = asked >= 0 ? asked : pick(questions.length);
   return (
     <>
       <ForceDark />
@@ -28,7 +31,7 @@ export default async function AnswerPage() {
         </h1>
         <p className="mt-2 text-[14px] leading-snug text-ink-soft">
           <Link href="/" className="text-modern hover:underline">Humanity’s First Exam</Link> asks AI models
-          20 questions about human autonomy and the human-machine relationship, then compares their answers with human
+          {questions.length} questions about human autonomy and the human-machine relationship, then compares their answers with human
           thinkers between 1600 and 1950. Now you can answer yourself. Type your answer to the question below. A sorting
           model (<a href="https://docs.typesafe.ai/introduction" className="text-modern hover:underline">Jev</a>) will
           match it to the closest human and AI-authored positions in our corpus.{" "}

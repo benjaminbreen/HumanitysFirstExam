@@ -113,6 +113,13 @@ export default async function QuestionPage({ params, searchParams }: PageProps<"
             ]} />
           </Fact>
         </dl>
+        {results && (
+          <p className="mt-6 text-[15px]">
+            <Link href={`/experiments/answer?q=${q.slug}`} className="text-modern hover:underline hover:underline-offset-4">
+              Answer this question yourself →
+            </Link>
+          </p>
+        )}
       </header>
 
       {results && (
