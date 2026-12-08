@@ -101,8 +101,12 @@ export function Answer({ questions, authors, first = 0 }: { questions: WhereQues
   // Bodies: every writer who states a position on this question, with the models asked it mixed in among them.
   const bodies = useMemo<StageBody[]>(() => {
     const ids = [...new Set(q.positions.flatMap((p) => p.authors))];
-    const notes = (id: string) => q.positions.filter((p) => p.authors.includes(id)).map((p) => `“${p.short}”`);
-    const as: StageBody[] = ids.map((id) => ({ id: `a:${id}`, kind: "author", author: authors[id], note: list(notes(id)) }));
+    // The short names are our summaries of each position, not the writer's words, so no quotation marks.
+    const notes = (id: string) => q.positions.filter((p) => p.authors.includes(id)).map((p) => {
+      const w = p.works[id];
+      return `${p.short}${w ? ` (in ${w.title}, ${w.year})` : ""}`;
+    });
+    const as: StageBody[] = ids.map((id) => ({ id: `a:${id}`, kind: "author", author: authors[id], note: ((n) => `${n.length > 1 ? "Positions" : "Position"}: ${n.join("; ")}`)(notes(id)) }));
     const ms: StageBody[] = q.models.map((m) => ({ id: `m:${m.id}`, kind: "model", model: m.id, name: m.name, note: `${m.n} answers to this question` }));
     const out: StageBody[] = [];
     const every = Math.max(1, Math.round(as.length / ms.length));
@@ -368,7 +372,7 @@ function Result({ q, v, reply, answered, authors, onEdit, onNext }: {
                 <span className="font-semibold text-[var(--grid-none)]">No model takes this position.</span> Each model answered this question {n} times, and none of those answers gave this position as its own view. You agree with {p.authors.length === 1 ? "a writer" : "writers"} the models never side with.
               </p>
             )}
-            <ModelBars v={v} of={`“${p.short}”`} />
+            <ModelBars v={v} of="this position" />
           </section>
           {v.matched[1] && (
             <p style={delay(3)} className="text-[15px] leading-relaxed text-ink-soft">

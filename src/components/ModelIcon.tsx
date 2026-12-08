@@ -46,6 +46,8 @@ function Motif({ maker }: { maker: Maker }) {
 
 function Mark({ maker, fill }: { maker: Maker; fill: string }) {
   const cx = 50, cy = 25.5;
+  if (maker === "talkie") // the favicon from talkie-lm.com, a pixel-art telephone
+    return <image href="/icons/labs/talkie.png" x={cx - 11} y={cy - 11} width={22} height={22} style={{ imageRendering: "pixelated" }} />;
   const d = LAB_PATHS[maker];
   if (d) return <path d={d} fill={fill} fillRule="evenodd" transform={`translate(${cx - 8.4} ${cy - 8.4}) scale(0.7)`} />;
   if (maker === "anthropic") return <rect x={cx - 4.5} y={cy - 4.5} width={9} height={9} fill={fill} />;
