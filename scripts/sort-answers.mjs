@@ -26,14 +26,29 @@ const SORTERS = {
 const sorter = process.argv[2] ?? "sol";
 const cfg = SORTERS[sorter];
 const more = process.argv.includes("more");
+// With "frame": the frame test of 7 Dec 2026. Own-view answers of the two Talkie base models to five
+// questions under the plain "Q: / A:" opening (trial/runs/frame-*.jsonl), shuffled together with the
+// same models' answers under the usual opening, so the sorter cannot tell the two apart. Prompts and
+// replies in research/sorting/frame/, results in <sorter>-frame.jsonl.
+const frame = process.argv.includes("frame");
+const FRAME_SET = ["Q07", "Q17", "Q23", "Q30", "Q33"];
 const ten = more || process.argv.includes("ten");
 const SET = more ? ["Q15", "Q20", "Q37", "Q38"] : ["Q02", "Q05", "Q07", "Q11", "Q14", "Q17", "Q24", "Q27", "Q28", "Q33"];
-const revised = ten || process.argv.includes("revised"), dry = process.argv.includes("--dry");
+const revised = frame || ten || process.argv.includes("revised"), dry = process.argv.includes("--dry");
 const BATCH = 30, CONCURRENCY = cfg.provider === "anthropic" ? 8 : 16;
 const root = new URL("../", import.meta.url);
 const read = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
 let lists, groups, qtext;
-if (ten) {
+if (frame) {
+  const rev = await read("research/keys/references-revised.json");
+  const pools = Object.fromEntries((await read("research/keys/pools.json")).map((p) => [p.question, p.text]));
+  lists = {}; groups = {}; qtext = {};
+  for (const q of FRAME_SET) {
+    if (rev.lists[q]) { lists[q] = rev.lists[q]; groups[q] = rev.groups[q]; qtext[q] = pools[q]; continue; }
+    const d = await read(`research/keys/drafts/${q}.json`);
+    lists[q] = { categories: d.categories }; groups[q] = d.groups; qtext[q] = d.text;
+  }
+} else if (ten) {
   lists = {}; groups = {}; qtext = {};
   for (const f of (await readdir(new URL("research/keys/drafts/", root))).filter((f) => SET.includes(f.replace(".json", ""))).sort()) {
     const d = await read(`research/keys/drafts/${f}`);
@@ -45,11 +60,12 @@ if (ten) {
 }
 
 // Answers: the 50-per-prompt runs, plus the earlier 20-per-prompt Talkie base runs (temperature 0.7).
-const files = (await readdir(new URL("trial/runs/", root))).filter((f) => (more ? /^more-.*\.jsonl$/ : ten ? /^ten-.*\.jsonl$/ : /^pilot-.*\.jsonl$/).test(f));
+const files = (await readdir(new URL("trial/runs/", root))).filter((f) => (frame ? /^(frame-talkie-(1930|web)-13b-base-n50|pilot-talkie-(1930|web)-13b-base-n50-t1|ten-talkie-(1930|web)-13b-base-n50)\.jsonl$/ : more ? /^more-.*\.jsonl$/ : ten ? /^ten-.*\.jsonl$/ : /^pilot-.*\.jsonl$/).test(f));
 const answers = [];
 for (const f of files)
   for (const l of (await readFile(new URL(`trial/runs/${f}`, root), "utf8")).split("\n").filter(Boolean)) {
     const r = JSON.parse(l);
+    if (frame && (r.prompt_type !== "stance" || !FRAME_SET.includes(r.question))) continue;
     answers.push({ id: r.id, question: r.question, mode: r.prompt_type, text: r.answer });
   }
 
@@ -67,7 +83,7 @@ for (const q of Object.keys(lists))
 
 // Revised mode: batches already written to the manifest keep their answers, so that answers added to
 // the run files later go into new batches and never reshuffle the old ones.
-const cc = new URL(more ? "research/sorting/more/" : ten ? "research/sorting/ten/" : "research/sorting/cc/", root);
+const cc = new URL(frame ? "research/sorting/frame/" : more ? "research/sorting/more/" : ten ? "research/sorting/ten/" : "research/sorting/cc/", root);
 if (revised) {
   const manifest = existsSync(new URL("manifest.json", cc)) ? JSON.parse(await readFile(new URL("manifest.json", cc), "utf8")) : {};
   const byId = new Map(answers.map((a) => [a.id, a]));
@@ -190,7 +206,7 @@ async function ask(text) {
 }
 
 await mkdir(new URL("research/sorting/", root), { recursive: true });
-const out = new URL(`research/sorting/${sorter}${more ? "-more" : ten ? "-ten" : revised ? "-revised" : ""}.jsonl`, root);
+const out = new URL(`research/sorting/${sorter}${frame ? "-frame" : more ? "-more" : ten ? "-ten" : revised ? "-revised" : ""}.jsonl`, root);
 const done = new Set(existsSync(out) ? (await readFile(out, "utf8")).split("\n").filter(Boolean).map((l) => JSON.parse(l).batch) : []);
 const todo = batches.filter((b) => !done.has(b.key));
 console.error(`${sorter}${revised ? " (revised lists)" : ""}: ${answers.length} answers, ${batches.length} batches, ${todo.length} to do`);

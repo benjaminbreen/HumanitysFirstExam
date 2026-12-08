@@ -953,3 +953,39 @@ Share of each model's tagged own-view answers (%), 20 questions:
 | Argues from society | 9 | 8 | 10 | 7 | 9 | 20 | 16 | 13 | 10 | 16 |
 | Tradition | 5 | 6 | 7 | 7 | 10 | 7 | 6 | 4 | 4 | 9 |
 | Progress | 4 | 4 | 3 | 4 | 2 | 2 | 1 | 5 | 3 | 2 |
+
+## Frame test: plain "Q: / A:" opening for the two Talkie base models (7 December 2026)
+
+Ben asked whether the period-style opening given to base models
+("QUESTION.— … ANSWER.—") shapes their answers. Talkie 1930 base and Talkie web
+base answered five questions (Q07, Q17, Q23, Q30, Q33), own view, 50 times each
+under a plain "Q: … A:" opening (`trial/run_pilot.py --plain`,
+`trial/runs/frame-*.jsonl`). The Talkie web run was stopped at 220 of 250:
+Q33 has 20 plain answers from it.
+
+The 470 plain answers were shuffled with the same models' 500 usual-opening
+answers to the same questions and sorted by Opus 5.5 (Medium, Claude Code
+subagents) in 34 batches, so the sorter could not tell the openings apart
+(`scripts/sort-answers.mjs opus frame`, `research/sorting/opus-frame.jsonl`).
+The usual-opening answers were therefore sorted again here; the figures below
+use this sort for both openings. No verdict pass was run: an answer's side is
+the side of the position or group it was sorted into.
+
+Lean is yes minus no among answers placed on a side, from −100 to +100; the
+number of such answers is in brackets.
+
+| | Talkie 1930, usual | Talkie 1930, plain | Talkie web, usual | Talkie web, plain |
+|---|---|---|---|---|
+| Q07 | +58 (38) | +61 (38) | +48 (29) | −10 (21) |
+| Q17 | +74 (34) | +70 (40) | +55 (38) | +53 (36) |
+| Q23 | 0 (38) | −7 (29) | +35 (34) | +12 (34) |
+| Q30 | +53 (32) | +65 (31) | −21 (29) | +26 (38) |
+| Q33 | +67 (12) | +60 (15) | −4 (27) | +60 (10) |
+
+Talkie 1930 does not move with the opening on any question. Talkie web moves
+on Q07, Q30 and Q33 by more than twice the standard error, and not in one
+direction: plain makes it less vitalist on Q07 and more favourable to divine
+purpose on Q30. The gap between the two models therefore depends on the
+opening: on Q30 it falls from 74 points to 38, on Q33 from 70 to 0 (10 answers),
+and on Q07 it rises from 10 to 70. Unusable answers are about a quarter under
+both openings for both models.
