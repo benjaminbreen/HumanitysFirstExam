@@ -251,7 +251,7 @@ export default async function SourcePage({
         />
       </div>
 
-      <header className="mt-5">
+      <header className="mt-3 sm:mt-5">
         <p className="text-[1.2rem] text-ink-soft">
           <span>
             {person?.url ? (
@@ -269,7 +269,7 @@ export default async function SourcePage({
             </span>
           </span>
         </p>
-        <h1 className="mt-2 max-w-4xl font-serif text-[2.6rem] leading-[1.05] tracking-[-0.02em] italic sm:text-[3.6rem]">
+        <h1 className="mt-2 max-w-4xl font-serif text-[2rem] leading-[1.05] tracking-[-0.02em] italic sm:text-[3.6rem]">
           {w.title}
         </h1>
         <ul className="mt-5 flex flex-wrap gap-2">
@@ -475,7 +475,7 @@ export default async function SourcePage({
         </div>
       </div>
 
-      <nav className="mt-20 grid grid-cols-2 gap-10 border-t border-rule pt-4">
+      <nav className="mt-12 grid grid-cols-2 gap-6 border-t sm:mt-20 sm:gap-10 border-rule pt-4">
         <Link href={`/sources/${prev.id}`} className="group">
           <span className="label">← Earlier</span>
           <span className="mt-3 block text-[15px] leading-snug">

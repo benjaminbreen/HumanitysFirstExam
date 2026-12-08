@@ -27,7 +27,7 @@ export function SiteHeader() {
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-12 px-4 sm:px-8">
         <Link
           href="/"
-          className="py-4 font-pixel text-[16px] leading-none text-ink sm:text-[20px]"
+          className="pt-3.5 pb-1 font-pixel text-[16px] leading-none text-ink sm:py-4 sm:text-[20px]"
         >
           <Wordmark />
         </Link>
@@ -39,7 +39,7 @@ export function SiteHeader() {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`border-b-2 py-4 ${
+                className={`border-b-2 py-2.5 sm:py-4 ${
                   active
                     ? "border-rule text-ink"
                     : "border-transparent text-ink-soft hover:text-ink"

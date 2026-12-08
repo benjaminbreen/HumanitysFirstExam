@@ -82,7 +82,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-dvh flex-col">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-10 pb-24 sm:px-8 sm:pt-14">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-5 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
           {children}
         </main>
         <SiteFooter />

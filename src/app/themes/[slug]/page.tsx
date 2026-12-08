@@ -26,7 +26,7 @@ export async function generateMetadata({
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section data-nav-item className="mt-16">
+    <section data-nav-item className="mt-10 sm:mt-16">
       <h2 className="mb-6 font-pixel text-[24px] leading-none">
         <FaceToggle>{title}</FaceToggle>
       </h2>
@@ -65,11 +65,11 @@ export default async function ThemePage({ params }: PageProps<"/themes/[slug]">)
           next={{ href: `/themes/${next.slug}`, title: next.question }} />
       </div>
 
-      <header className="mt-5 border-b border-line pb-10">
-        <h1 className="max-w-4xl text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.035em] sm:text-[3.9rem]">
+      <header className="mt-3 border-b border-line pb-6 sm:mt-5 sm:pb-10">
+        <h1 className="max-w-4xl text-[1.9rem] leading-[1.02] font-semibold tracking-[-0.035em] sm:text-[3.9rem]">
           {theme.question}
         </h1>
-        <p className="mt-6 max-w-3xl text-[1.2rem] leading-relaxed text-ink-soft">
+        <p className="mt-4 max-w-3xl text-[1.05rem] sm:mt-6 sm:text-[1.2rem] leading-relaxed text-ink-soft">
           {theme.summary}
         </p>
         <div className="mt-7 flex flex-wrap gap-x-8 gap-y-2 text-[15px]">
@@ -82,7 +82,7 @@ export default async function ThemePage({ params }: PageProps<"/themes/[slug]">)
       </header>
 
       <Section title="Questions">
-        <ol className="space-y-14">
+        <ol className="space-y-10 sm:space-y-14">
           {questionsForTheme(theme.slug).map((q) => (
             <li key={q.id} data-nav-item className="scroll-mt-4">
               <Link href={`/questions/${q.slug}`} className="group block">
@@ -118,7 +118,7 @@ export default async function ThemePage({ params }: PageProps<"/themes/[slug]">)
         </p>
       )}
 
-      <nav className="mt-20 grid grid-cols-2 gap-10 border-t border-rule pt-4">
+      <nav className="mt-12 grid grid-cols-2 gap-6 border-t sm:mt-20 sm:gap-10 border-rule pt-4">
         <Link href={`/themes/${prev.slug}`} className="group">
           <span className="label">← Previous</span>
           <span className="theme-name mt-3 block text-[16px]">{prev.name}</span>

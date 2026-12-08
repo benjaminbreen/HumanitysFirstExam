@@ -67,7 +67,7 @@ export default async function ResultsPage({ params, searchParams }: PageProps<"/
       </nav>
 
       <header className="mt-5 max-w-4xl">
-        <h1 className="text-[2.3rem] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-[3.2rem]">
+        <h1 className="text-[1.8rem] leading-[1.05] font-semibold tracking-[-0.035em] sm:text-[3.2rem]">
           {theme.question}
         </h1>
         <p className="mt-4 text-[1.15rem] leading-relaxed text-ink-soft">

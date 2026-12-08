@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: PageProps<"/questions/[slug]"
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section data-nav-item className="mt-20 border-t border-rule pt-5">
-      <h2 className="mb-8 font-pixel text-[24px] leading-none">
+    <section data-nav-item className="mt-12 border-t border-rule pt-4 sm:mt-20 sm:pt-5">
+      <h2 className="mb-5 font-pixel text-[20px] sm:mb-8 sm:text-[24px] leading-none">
         <FaceToggle>{title}</FaceToggle>
       </h2>
       {children}
@@ -91,17 +91,17 @@ export default async function QuestionPage({ params, searchParams }: PageProps<"
           next={{ href: `/questions/${next.slug}`, title: `${next.id}: ${next.question}` }} />
       </div>
 
-      <header className="mt-5">
+      <header className="mt-3 sm:mt-5">
         {theme && (
           <Link href={`/themes/${theme.slug}`} className="theme-name text-[16px] hover:underline hover:underline-offset-4">
             {theme.name}
           </Link>
         )}
-        <h1 className="mt-3 max-w-5xl text-[2.4rem] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[3.5rem]">
+        <h1 className="mt-2 max-w-5xl text-[1.85rem] leading-[1.06] sm:mt-3 font-semibold tracking-[-0.035em] sm:text-[3.5rem]">
           {q.question}
         </h1>
-        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-rule pt-3 sm:grid-cols-4 lg:grid-cols-12">
-          <Fact label="Question" className="lg:col-span-2"><span className="num font-mono">{q.id}</span></Fact>
+        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t sm:mt-10 sm:gap-x-8 sm:gap-y-5 border-rule pt-3 sm:grid-cols-4 lg:grid-cols-12">
+          <Fact label="Question" className="hidden sm:block lg:col-span-2"><span className="num font-mono">{q.id}</span></Fact>
           <Fact label="Span" className="lg:col-span-2"><span className="num">{span(s)}</span></Fact>
           <Fact label="Works" className="lg:col-span-2"><span className="num">{s.workCount}</span></Fact>
           <Fact label="Languages" className="lg:col-span-6">
@@ -140,7 +140,7 @@ export default async function QuestionPage({ params, searchParams }: PageProps<"
         </Link>
       </p>
 
-      <nav className="mt-20 grid grid-cols-2 gap-10 border-t border-rule pt-4">
+      <nav className="mt-12 grid grid-cols-2 gap-6 border-t sm:mt-20 sm:gap-10 border-rule pt-4">
         <Link href={`/questions/${prev.slug}`} className="group">
           <span className="label">← {prev.id}</span>
           <span className="mt-3 block text-[1.05rem] leading-snug font-medium group-hover:underline group-hover:underline-offset-4">{prev.question}</span>

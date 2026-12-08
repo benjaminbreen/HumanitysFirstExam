@@ -85,7 +85,7 @@ export default async function ResponsePage({ params }: PageProps<"/themes/[slug]
           <p className="text-sm text-ink-soft">
             {setLabel(trial, r.set)} · answer {i + 1} of {siblings.length} · option order {r.order}
           </p>
-          <h1 className="mt-2 flex items-center gap-3 text-[2rem] leading-tight font-semibold tracking-[-0.03em] sm:text-[2.5rem]">
+          <h1 className="mt-2 flex items-center gap-3 text-[1.6rem] leading-tight font-semibold tracking-[-0.03em] sm:text-[2.5rem]">
             <Swatch color={familyColor[fam]} />
             {codeLabel(trial, r.code)}
           </h1>

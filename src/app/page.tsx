@@ -19,11 +19,11 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   return (
     <div className="flex flex-col">
       <div className="contents lg:mb-16 lg:grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_27rem] lg:items-start">
-        <div className="mb-12 max-w-[38rem] lg:mb-0">
-          <h1 className="mb-6 text-balance text-[28px] leading-[1.12] font-medium tracking-[-0.02em] sm:text-[34px]">
+        <div className="mb-10 max-w-[38rem] sm:mb-12 lg:mb-0">
+          <h1 className="mb-4 text-balance text-[24px] sm:mb-6 leading-[1.12] font-medium tracking-[-0.02em] sm:text-[34px]">
             How can we measure the epistemological range of AI against humanity&rsquo;s past?
           </h1>
-          <p className="text-[1.05rem] leading-relaxed sm:text-[1.15rem]">
+          <p className="text-[0.98rem] leading-[1.6] sm:text-[1.15rem] sm:leading-relaxed">
             When you ask an AI model questions about human autonomy, how many of
             the positions that <em>actual</em>{" "}humans have historically taken do
             its answers cover? In part because of the incentivization of the
@@ -49,13 +49,13 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             </Link>
           </p>
         </div>
-        <div className="mb-16 lg:mb-0">
+        <div className="mb-10 sm:mb-16 lg:mb-0">
           <PassageGrid order={grid} view={view} />
         </div>
       </div>
 
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <h2 className="font-pixel text-[32px] leading-none sm:text-[40px]">
+        <h2 className="font-pixel text-[26px] leading-none sm:text-[40px]">
           <FaceToggle>Themes</FaceToggle>
         </h2>
         <ThemeControls view={view} />
@@ -74,7 +74,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             the number of works found so far and which way each answers.
           </p>
 
-          <h2 className="mt-20 mb-4 font-pixel text-[26px] leading-none sm:text-[32px]">Kinds of reasons</h2>
+          <h2 className="mt-12 mb-4 font-pixel text-[22px] sm:mt-20 leading-none sm:text-[32px]">Kinds of reasons</h2>
           <p className="mb-6 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
             Each square is one position from the sources, placed by the kind of reason it gives. A filled
             square was taken by at least one of the four current assistants. The chart beside each set
