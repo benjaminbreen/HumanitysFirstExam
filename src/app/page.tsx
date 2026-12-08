@@ -1,19 +1,20 @@
 import Link from "next/link";
+import { Info } from "@/components/Info";
 import { FaceToggle } from "@/components/FaceToggle";
 import { QuestionList } from "@/components/QuestionList";
 import { PassageGrid, isGridOrder } from "@/components/PassageGrid";
-import { ThemeCards, ThemeControls, type View } from "@/components/ThemeIndex";
-import { isThemeSort, questions, themeSorts, themes } from "@/lib/data";
+import { TalkieCompare } from "@/components/Compare";
+import { ThemeControls, type View } from "@/components/ThemeIndex";
+import { questions, themes } from "@/lib/data";
 import { resultQuestionIds } from "@/lib/results";
 
 const link = "underline underline-offset-4 hover:text-ink";
 
 export default async function Home({ searchParams }: PageProps<"/">) {
   const params = await searchParams;
-  const view: View = params.view === "cards" ? "cards" : "list";
-  const sort = view === "cards" && isThemeSort(params.sort) ? params.sort : "order";
+  const view: View = params.view === "talkie" ? "talkie" : "list";
   const grid = isGridOrder(params.grid) ? params.grid : "coverage";
-  const sorted = [...themes].sort(themeSorts[sort].compare);
+  const sorted = [...themes].sort((a, b) => a.order - b.order);
 
   return (
     <div className="flex flex-col">
@@ -50,7 +51,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </p>
         </div>
         <div className="mb-16 lg:mb-0">
-          <PassageGrid order={grid} view={view} sort={sort} />
+          <PassageGrid order={grid} view={view} />
         </div>
       </div>
 
@@ -58,7 +59,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         <h2 className="font-pixel text-[32px] leading-none sm:text-[40px]">
           <FaceToggle>Themes</FaceToggle>
         </h2>
-        <ThemeControls view={view} sort={sort} />
+        <ThemeControls view={view} />
       </div>
 
       {view === "list" ? (
@@ -78,7 +79,20 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </p>
         </>
       ) : (
-        <ThemeCards themes={sorted} />
+        <>
+          <p className="mb-8 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
+            Talkie 1930 and Talkie web are the same model trained on different text: one on writing
+            published before 1931, the other on the modern web. Each pie shows how a model&rsquo;s 50
+            answers to a question divide. The arrow runs from where Talkie 1930 stands between no and
+            yes to where Talkie web stands.{" "}
+            <Info lines={[
+              <>A model&rsquo;s place on the line is its share of yes answers minus its share of no answers, counting only the answers that say yes, partly or no.</>,
+              <>An arrow is coloured when the shift is larger than chance would explain with 50 answers from each model. Otherwise it is grey.</>,
+              <>Both are base models: they continue a text and were not tuned to chat.</>,
+            ]} />
+          </p>
+          <TalkieCompare themes={sorted} />
+        </>
       )}
     </div>
   );

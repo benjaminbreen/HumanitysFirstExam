@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { countBy, Facets, type Facet } from "@/components/Facets";
+import { Info } from "@/components/Info";
 import { PageTitle } from "@/components/PageTitle";
+import { SourceViewControls, ThemeCards } from "@/components/ThemeIndex";
 import { HeldBack } from "@/components/HeldBack";
 import { Chevron, summaryClass, TextFlag } from "@/components/Row";
 import {
   centuryOf,
   formatYear,
   getQuestion,
+  isThemeSort,
   isWorkSort,
   kindLabel,
   isHeldBack,
   stancesForWork,
   textLabel,
+  themeSorts,
+  themes,
   translationLabel,
   workSorts,
   works,
@@ -42,6 +47,8 @@ export default async function SourcesPage({
   const active = Object.fromEntries(
     (Object.keys(filters) as FilterKey[]).map((k) => [k, str(p[k])]),
   ) as Record<FilterKey, string | undefined>;
+  const view = str(p.view) === "themes" ? "themes" : "works";
+  const themeSort = view === "themes" && isThemeSort(str(p.sort)) ? (str(p.sort) as keyof typeof themeSorts) : "order";
   const sort: WorkSort = isWorkSort(str(p.sort))
     ? (str(p.sort) as WorkSort)
     : "year";
@@ -105,19 +112,34 @@ export default async function SourcesPage({
     <>
       <PageTitle title="Sources">
         <p>
-          {works.length} works for the{" "}
-          {new Set(works.flatMap((w) => w.questions)).size} candidate questions.
-          Ben Breen approved{" "}
-          {works.filter((w) => w.selectedOn === "2026-09-29").length} on 29
-          September and{" "}
-          {works.filter((w) => w.selectedOn === "2026-11-20").length} on 20
-          November 2026; the other{" "}
-          {works.filter((w) => !["2026-09-29", "2026-11-20"].includes(w.selectedOn ?? "")).length}{" "}
-          are pilot and review sources. Arguments are unverified. Most
-          quotations were chosen by machine and are unchecked.
+          {works.length} works published between 1600 and 1950, or read in that period, that answer
+          one of the {new Set(works.flatMap((w) => w.questions)).size} questions. They include
+          treatises, sermons, textbooks, pamphlets and magazine pieces. Open a work to see which
+          questions it answers and how.{" "}
+          <Info lines={[
+            <>Most quotations were found by an AI model and have not yet been checked against scans of the original pages.</>,
+            <>The summary of each work&rsquo;s argument is a working note, not a verified reading.</>,
+          ]} />
         </p>
       </PageTitle>
 
+      <div className="mb-8">
+        <SourceViewControls view={view} sort={themeSort} />
+      </div>
+      {view === "themes" ? (
+        <ThemeCards themes={[...themes].sort(themeSorts[themeSort].compare)} />
+      ) : (
+        <WorksList facets={facets} params={params} shown={shown} sort={sort} sortHref={sortHref} />
+      )}
+    </>
+  );
+}
+
+function WorksList({ facets, params, shown, sort, sortHref }: {
+  facets: Facet[]; params: Record<string, string | undefined>; shown: Work[]; sort: WorkSort; sortHref: (key: WorkSort) => string;
+}) {
+  return (
+    <>
       <div className="mb-8">
         <Facets facets={facets} params={params} base="/sources" />
       </div>

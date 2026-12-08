@@ -9,15 +9,8 @@ import {
   type ThemeSort,
 } from "@/lib/data";
 
-export type View = "list" | "cards";
-
-function href(view: View, sort: ThemeSort) {
-  const params = new URLSearchParams();
-  if (view !== "list") params.set("view", view);
-  if (sort !== "order") params.set("sort", sort);
-  const q = params.toString();
-  return q ? `/?${q}` : "/";
-}
+/** The main page lists every model, or sets Talkie 1930 base beside Talkie web base. */
+export type View = "list" | "talkie";
 
 function TextToggle({
   label,
@@ -50,28 +43,40 @@ function TextToggle({
   );
 }
 
-export function ThemeControls({ view, sort }: { view: View; sort: ThemeSort }) {
+export function ThemeControls({ view }: { view: View }) {
   return (
     <div className="flex flex-wrap items-baseline gap-x-10 gap-y-2 text-sm">
       <TextToggle
         label="View"
         current={view}
-        options={(["list", "cards"] as const).map((v) => ({
-          value: v,
-          label: v === "list" ? "List" : "Cards",
-          href: href(v, sort),
-        }))}
+        options={[
+          { value: "list", label: "All models", href: "/" },
+          { value: "talkie", label: "Talkie 1930 vs web", href: "/?view=talkie" },
+        ]}
       />
-      {view === "cards" && (
+    </div>
+  );
+}
+
+/** On the sources page: the list of works, or one card per theme. */
+export function SourceViewControls({ view, sort }: { view: "works" | "themes"; sort: ThemeSort }) {
+  const href = (s: ThemeSort) => (s === "order" ? "/sources?view=themes" : `/sources?view=themes&sort=${s}`);
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-10 gap-y-2 text-sm">
+      <TextToggle
+        label="View"
+        current={view}
+        options={[
+          { value: "works", label: "Works", href: "/sources" },
+          { value: "themes", label: "By theme", href: "/sources?view=themes" },
+        ]}
+      />
+      {view === "themes" && (
         <>
           <TextToggle
             label="Sort"
             current={sort}
-            options={Object.entries(themeSorts).map(([value, s]) => ({
-              value,
-              label: s.label,
-              href: href(view, value as ThemeSort),
-            }))}
+            options={Object.entries(themeSorts).map(([value, s]) => ({ value, label: s.label, href: href(value as ThemeSort) }))}
           />
           <ul className="flex flex-wrap gap-x-4 text-ink-soft">
             {(Object.keys(directionLabel) as (keyof typeof directionLabel)[]).map((d) => (
