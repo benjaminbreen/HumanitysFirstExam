@@ -25,10 +25,11 @@ export default async function AnswerPage() {
           <FaceToggle>Answer it yourself</FaceToggle>
         </h1>
         <p className="mt-2 text-[14px] leading-snug text-ink-soft">
-          Answer a question the models were asked.{" "}
-          <a href="https://docs.typesafe.ai/introduction" className="text-modern hover:underline">Jev</a>, an inexpensive decision
-          model, sorts it into the positions found in writing from 1600 to 1950. The writers who took your position
-          rise to meet you, followed by the model that takes it most often.{" "}
+          <Link href="/" className="text-modern hover:underline">Humanity’s First Exam</Link> asks AI models
+          20 questions about human autonomy and the human-machine relationship, then compares their answers with human
+          thinkers between 1600 and 1950. Now you can answer yourself. Type your answer to the question below. A sorting
+          model (<a href="https://docs.typesafe.ai/introduction" className="text-modern hover:underline">Jev</a>) will
+          match it to the closest human and AI-authored positions in our corpus.{" "}
           <Info align="right" lines={[
             <>Jev is made by TypeSafe and reached through OpenRouter. For each position it judges whether your answer gives the same answer for the same main reason, and returns a probability. A position counts as yours at 50% or more. It also judges which positions are nearest in spirit, and whether your answer gives a reason, is a joke, or is abusive.</>,
             <>The models’ own answers were sorted by Claude Opus 5.5, so your answer and theirs were sorted by different programs. Each model answered each question 50 times.</>,
