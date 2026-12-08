@@ -16,6 +16,21 @@ const pages = [
     title: "Which writer does each model answer like?",
     text: "Each position a model takes was stated by writers between 1600 and 1950. Counting those writers ranks the ones each model agrees with most, and lists the ones it never agrees with.",
   },
+  {
+    href: "/experiments/strange",
+    title: "The strangest sentences",
+    text: "The oddest single sentences in 18,000 answers, picked and ranked by Claude Fable 5.2 reading without model names. Five hundred asphyxiated cats come first.",
+  },
+  {
+    href: "/experiments/guess",
+    title: "Person or machine?",
+    text: "A guessing game. Read an excerpt and say who wrote it: a person between 1600 and 1950, a model trained only on text from before 1931, or a present-day chat model.",
+  },
+  {
+    href: "/experiments/words",
+    title: "Old words, new words",
+    text: "Two clouds of words: the ones period writers used and present-day models do not, and the ones the models use and the writers did not. Then each model’s own favourite words.",
+  },
 ];
 
 export default function ExperimentsPage() {
@@ -24,7 +39,7 @@ export default function ExperimentsPage() {
       <PageTitle title="Experiments">
         <p>
           Playful ways of reading the same answers the rest of the site reports: 50 answers from each of nine
-          models to each of {experimentQuestions} questions, in which the model gives its own view. They are
+          models to each of {experimentQuestions} questions. They are
           not tests of personality, and nothing on these pages is a finding.
         </p>
       </PageTitle>
