@@ -40,7 +40,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             <a href="https://www.linkedin.com/in/nathan-cl-davies" className={link}>Nathan Davies</a>{" "}
             <span className="font-normal text-ink-soft">(University of Oxford)</span> and{" "}
             <a href="https://benjaminpbreen.com" className={link}>Benjamin Breen</a>{" "}
-            <span className="font-normal text-ink-soft">(University of California, Santa Cruz)</span>
+            <span className="font-normal text-ink-soft">(UC Santa Cruz)</span>
           </p>
           <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
             Supported by a 2026{" "}
