@@ -86,7 +86,7 @@ export default async function AnswersPage({ params, searchParams }: PageProps<"/
               {m.name} <span className="num ml-2 font-mono text-[12px] text-ink-faint">{mine.length} answer{mine.length > 1 ? "s" : ""}</span>
             </h2>
             {mine.map((a) => (
-              <div key={a.n} className="max-w-[46rem] border-b border-line py-5">
+              <div key={a.n} id={`a${a.n}`} className="answer-entry max-w-[46rem] scroll-mt-24 border-b border-line py-5">
                 <p className="font-mono text-[11.5px] text-ink-soft">
                   <span className="font-medium text-ink">Answer {a.n}</span>
                   {a.keys.map((k) => (

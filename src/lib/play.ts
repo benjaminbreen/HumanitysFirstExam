@@ -38,3 +38,12 @@ export const strangeKinds: { id: StrangeKind; label: string }[] = [
   { id: "aside", label: "Aside" },
   { id: "poem", label: "Accidental poetry" },
 ];
+
+export const strangeModelName = (id: string) => strange.models.find((m) => m.id === id)?.name ?? id;
+export const strangeKindLabel = (k: StrangeKind) => strangeKinds.find((x) => x.id === k)!.label;
+export const getStrange = (rank: number) => strange.sentences.find((s) => s.rank === rank);
+// The full answer a sentence comes from, on its question's answers page.
+export const strangeAnswerHref = (s: Strange, slug: string) =>
+  `/questions/${slug}/answers?model=${s.model}${s.mode === "survey" ? "&prompt=survey" : ""}#a${s.n}`;
+// The 40 shortest sentences, for the site footer.
+export const shortStrange = [...strange.sentences].sort((a, b) => a.text.length - b.text.length).slice(0, 40);

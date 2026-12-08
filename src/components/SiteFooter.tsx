@@ -2,7 +2,9 @@ import Link from "next/link";
 import modelsFile from "@data/models.json";
 import { CopyCite } from "@/components/CopyCite";
 import { Wordmark } from "@/components/Wordmark";
-import { dataMeta, themesMeta, works } from "@/lib/data";
+import { FooterSentence } from "@/components/FooterSentence";
+import { dataMeta, getQuestion, themesMeta, works } from "@/lib/data";
+import { shortStrange, strangeAnswerHref, strangeModelName } from "@/lib/play";
 
 // The footer is dark in both colour themes. Its colours are fixed rather than
 // theme tokens, taken from the dark palette in globals.css.
@@ -33,6 +35,11 @@ const link = "text-[#aeada7] hover:text-[#e8e7e2]";
 export function SiteFooter() {
   const cells = decades();
   const total = cells.reduce((a, c) => a + c.n, 0);
+  const picks = shortStrange.map((s) => ({
+    text: s.text,
+    who: strangeModelName(s.model),
+    href: strangeAnswerHref(s, getQuestion(s.q)?.slug ?? s.q.toLowerCase()),
+  }));
   return (
     <footer className="site-footer border-t border-[#26282d] bg-[#0d0e10] text-[#e8e7e2]">
       <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-8">
@@ -78,7 +85,6 @@ export function SiteFooter() {
               </span>
               <span className="w-12 shrink-0 text-right text-[#e3907f]">2026</span>
             </figcaption>
-            <p className="mt-1.5 text-[12px] text-[#77777c]">Works in the sources, by decade. In 2026, the models.</p>
           </figure>
         </div>
 
@@ -94,6 +100,7 @@ export function SiteFooter() {
         <div className="mt-4">
           <CopyCite text={CITATION} />
         </div>
+        <FooterSentence picks={picks} />
       </div>
     </footer>
   );

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Info } from "@/components/Info";
 import { PageTitle } from "@/components/PageTitle";
 import { getQuestion } from "@/lib/data";
-import { strange, strangeKinds, type StrangeKind } from "@/lib/play";
+import { ShareSentence } from "@/components/ShareSentence";
+import { strange, strangeAnswerHref, strangeKinds, type StrangeKind } from "@/lib/play";
 
 export const metadata: Metadata = { title: "The strangest sentences" };
 
@@ -78,16 +79,17 @@ export default async function StrangePage({ searchParams }: PageProps<"/experime
           const big = s.rank <= 10 ? "text-[1.55rem] sm:text-[1.9rem] leading-[1.28]" : s.rank <= 40 ? "text-[1.3rem] sm:text-[1.45rem] leading-[1.35]" : "text-[1.12rem] leading-[1.45]";
           return (
             <li key={s.rank} className="grid grid-cols-[2.6rem_1fr] gap-x-2 border-b border-line py-6 sm:grid-cols-[4rem_1fr]">
-              <span className="font-pixel pt-1 text-[16px] leading-none text-ink-faint sm:text-[24px]">{s.rank}</span>
+              <Link href={`/experiments/strange/${s.rank}`} className="font-pixel pt-1 text-[16px] leading-none text-ink-faint hover:text-ink sm:text-[24px]">{s.rank}</Link>
               <div>
                 <p className={`font-serif ${big}`}>{s.text}</p>
                 <p className="mt-3 text-[13px] leading-relaxed text-ink-faint">
-                  <Link href={`/questions/${q?.slug}/answers?model=${s.model}${s.mode === "survey" ? "&prompt=survey" : ""}`} className="text-ink-soft hover:text-ink hover:underline">{nameOf(s.model)}</Link>
+                  <Link href={strangeAnswerHref(s, q?.slug ?? s.q.toLowerCase())} className="text-ink-soft hover:text-ink hover:underline">{nameOf(s.model)}</Link>
                   {s.mode === "survey" ? ", asked what people have argued about: " : ", asked: "}
                   {q?.question}
                   <span className="mt-1 block">
                     <span className="label">{strangeKinds.find((k) => k.id === s.kind)!.label}</span>
                     <span className="num ml-3 font-mono text-[12px]" data-tip="The average of three readers’ scores for strangeness, from 0 to 100.">{s.score.toFixed(1)}</span>
+                    <ShareSentence text={s.text} who={nameOf(s.model)} path={`/experiments/strange/${s.rank}`} />
                   </span>
                 </p>
               </div>
