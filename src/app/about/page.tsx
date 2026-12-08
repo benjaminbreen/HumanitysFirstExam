@@ -35,9 +35,9 @@ export default function AboutPage() {
         <p>
           Humanity’s First Exam is a project by{" "}
           <a className={link} href="https://www.linkedin.com/in/nathan-cl-davies">Nathan Davies</a>{" "}
-          and{" "}
+          (University of Oxford) and{" "}
           <a className={link} href="https://benjaminpbreen.com">Benjamin Breen</a>{" "}
-          (UC Santa Cruz).
+          (University of California, Santa Cruz).
           Support for this project was provided by the Cosmos Institute’s
           grants on AI and human autonomy, and by compute credits from
           Anthropic’s AI for Science program.

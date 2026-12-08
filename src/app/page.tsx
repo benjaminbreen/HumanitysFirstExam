@@ -35,11 +35,14 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             questions relating to humans and machines, then uses them to test
             contemporary AI models.
           </p>
-          <p className="mt-5 text-[13px] leading-relaxed text-ink-soft">
+          <p className="mt-6 text-[15px] leading-snug font-medium text-ink">
             By{" "}
-            <a href="https://www.linkedin.com/in/nathan-cl-davies" className={link}>Nathan Davies</a> and{" "}
-            <a href="https://benjaminpbreen.com" className={link}>Benjamin Breen</a>.
-            <br />
+            <a href="https://www.linkedin.com/in/nathan-cl-davies" className={link}>Nathan Davies</a>{" "}
+            <span className="font-normal text-ink-soft">(University of Oxford)</span> and{" "}
+            <a href="https://benjaminpbreen.com" className={link}>Benjamin Breen</a>{" "}
+            <span className="font-normal text-ink-soft">(University of California, Santa Cruz)</span>
+          </p>
+          <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
             Supported by a 2026{" "}
             <a href="https://blog.cosmos-institute.org/p/announcing-80-new-cosmos-grantees" className={link}>
               Cosmos Institute grant
