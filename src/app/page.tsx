@@ -69,7 +69,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             Each pie shows how one model&rsquo;s answers divide when it is asked for its own view: yes,
             partly, no or neither. The number under it is how many of the positions in the sources the
             model took. {`${resultQuestionIds.length} of the ${questions.length} questions have been asked so far. `} An AI model matched each answer to a position and
-            read whether it says yes, partly, no or neither; Ben Breen checked 47 of the matches and 42 of
+            read whether it says yes, partly, no or neither; Ben Breen checked 77 of the matches and 42 of
             the readings by hand.
           </p>
           <QuestionList themes={sorted} />

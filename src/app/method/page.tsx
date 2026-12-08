@@ -168,7 +168,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mt-14 lg:grid lg:grid-cols-[minmax(0,42rem)_18rem] lg:items-start lg:gap-x-12">
+    <section id={title.toLowerCase().replace(/[^a-z]+/g, "-")} className="mt-14 scroll-mt-6 lg:grid lg:grid-cols-[minmax(0,42rem)_18rem] lg:items-start lg:gap-x-12">
       <div>
         <h2 className="mb-4 font-pixel text-[24px] leading-none">
           <FaceToggle>{title}</FaceToggle>
@@ -495,6 +495,22 @@ export default function MethodPage() {
       </PageTitle>
 
       <div>
+        <ol className="max-w-[42rem] space-y-2 border-y border-line py-5 text-[0.98rem] leading-[1.6]">
+          {[
+            ["position-keys", "Collect passages.", "For each question we gather passages from works published between 1600 and 1950 that answer it and give a reason."],
+            ["position-keys", "List the positions.", "The distinct answers, each with its reason, make up the question’s position key."],
+            ["prompting-and-sampling", "Ask the models.", "Each model answers each question 50 times in its own voice, and 50 times as a survey of the arguments people have made."],
+            ["classification-and-outside-key-audit", "Match the answers.", "Claude Opus 5.5 places each answer in the position that gives the same answer for the same reason, or marks it as outside the key."],
+            ["measures", "Measure.", "For each model we count how many positions its answers reach and how evenly they spread across them."],
+            ["checks-on-the-sorting", "Check.", "A second sorter, a repeat sort and blind hand checks test whether the matches can be trusted."],
+          ].map(([id, head, text], i) => (
+            <li key={head} className="grid grid-cols-[1.5rem_1fr] gap-x-2">
+              <span className="num font-mono text-[12px] leading-[1.9] text-ink-faint">{i + 1}</span>
+              <span><a href={`#${id}`} className="font-medium hover:underline hover:underline-offset-4">{head}</a> {text}</span>
+            </li>
+          ))}
+        </ol>
+
         <Section title="Premise" notes={[1, 2, 3]}>
           <p>
             Language models now mediate how millions of people frame questions about technology, agency, and human
@@ -523,8 +539,30 @@ export default function MethodPage() {
             at least one quoted passage. Two writers who both answer &ldquo;Yes&rdquo; for different reasons count as
             separate positions. Each key contains up to roughly 15 positions organized under four or five{" "}
             <strong className="font-medium text-ink">broad groups</strong>, allowing results to be reported at both
-            fine and coarse granularity. Keys are fixed from primary sources before reading model answers to that
-            question.
+            fine and coarse granularity.
+          </p>
+          <p>
+            The passages come from a source list of 291 works: sermons, textbooks, pamphlets, and magazine and
+            newspaper pieces as well as canonical treatises. A work qualifies if it was published between 1600 and
+            1950, or earlier with evidence that it was read then, and contains a passage that answers one of the
+            questions and gives a reason. Passages were located by searching the full texts of these works, and a wider
+            full-text index of period books, for statements bearing on each question.
+          </p>
+          <p>
+            For six questions (listed under <a href="#limitations-and-current-coverage" className={link}>Limitations</a>)
+            the two authors read 16 to 21 passages per question, drew up lists of positions separately, and merged
+            them. Four language models sorted the same passages independently as a check. A position entered the key if
+            either author had drawn it, or if at least two models had and the passages supported it; two positions were
+            merged only when they gave the same answer for the same reason. The authors&rsquo; separate lists agreed on
+            74% of passages, and the four models agreed with one author&rsquo;s unedited lists on 78% to 85%. For the
+            remaining questions Claude Opus 5.5 drafts the key from the passages under the same rules.
+          </p>
+          <p>
+            A key is meant to be fixed before anyone reads model answers to its question. The six hand-built keys are
+            an exception. The first sort placed many answers outside them, so they were widened from further period
+            sources, from 69 positions to 85, and their positions were arranged under broad groups. An argument first
+            noticed in a model&rsquo;s answer enters a key only when a period source is found that states it, and it is
+            marked as a later addition.
           </p>
 
           {q23 && <PassageToKeyFigure q23={q23} />}
@@ -620,7 +658,8 @@ export default function MethodPage() {
           <p>
             Answers are shuffled across models into anonymous 30-item batches and classified by{" "}
             <strong className="font-medium text-ink">Claude Opus 5.5</strong> (Medium effort), which is not told which
-            model wrote an answer. A blind sample of placements is audited by hand.
+            model wrote an answer. How far the placements can be trusted is taken up under{" "}
+            <a href="#checks-on-the-sorting" className={link}>Checks on the sorting</a>.
           </p>
           <p>
             Classification runs in two steps. First, the sorter assigns the broad group whose summary fits the
@@ -640,14 +679,75 @@ export default function MethodPage() {
           {q23 && <SorterExampleFigure q23={q23} />}
         </Section>
 
+        <Section title="Checks on the sorting">
+          <p>
+            Three checks bear on whether the placements can be trusted.
+          </p>
+          <p>
+            <strong className="font-medium text-ink">Two sorters compared.</strong>{" "}
+            On the first 16 questions GPT-6.2 Sol sorted the same batches as
+            Claude Opus 5.5. Against the first version of the keys the two gave the same result for 79% of own-view
+            answers, and where both placed an answer in the key they chose the same position 96% of the time. On ten
+            later questions they chose the same broad group for 94% of own-view answers. Neither favoured its own
+            maker&rsquo;s models: both placed GPT-6.2 Sol&rsquo;s answers inside the key most often and the Claude
+            models&rsquo; least. Sol was then dropped as a sorter because its placements did worse in the hand checks,
+            and Opus 5.5 now sorts alone.
+          </p>
+          <p>
+            <strong className="font-medium text-ink">One sorter repeated.</strong>{" "}
+            Opus 5.5 sorted 200 answers a second time, in batches composed
+            differently from the first. It gave the same placement for 148. Where both passes put an answer in a broad
+            group, the group was the same for 140 of 151; within the same group, the position was the same for 121 of
+            140. Most changes are between a listed position and &ldquo;fits the group, reason not listed&rdquo;.
+            Results at the level of broad groups are therefore steadier than results at the level of single positions.
+          </p>
+          <p>
+            <strong className="font-medium text-ink">Hand checks.</strong>{" "}
+            Benjamin Breen checked 77 placements blind, in five sets. In the first,
+            of 20 answers, there were 13 where one sorter had placed the answer in the key and the other had not; he
+            chose the placement in the key every time, which led to the widened keys and the two-step procedure. Sets
+            of 15 and 12 led to two positions being reworded. In a set of ten answers on which the sorters disagreed
+            he sided with each five times. In a set of 20 answers whose placement changed when two keys were reworded,
+            his choice fell in the same broad group as the current placement for 15 of the 19 he could decide. He also
+            labelled 42 answers as yes, partly, no or neither; the Claude Haiku 5.5 labels used on the site match 32 of
+            them.
+          </p>
+        </Section>
+
+        <Section title="Kinds of reasons">
+          <p>
+            The main page and the leaderboard also group reasons by kind. Claude Haiku 5.5 tagged 3,014 reasons: the
+            265 positions in the keys, and the 2,749 one-line reasons the sorter wrote for answers that fit a broad
+            group but no listed position, or fell outside the key. An answer placed in a position takes that
+            position&rsquo;s tags. The tagger saw the question, the answer and the reason, and never the name of the
+            model.
+          </p>
+          <ul className="list-disc space-y-1.5 pl-5">
+            <li><strong className="font-medium text-ink">Religion:</strong> the reason rests on God, providence, the soul, sin, scripture or a sacred order.</li>
+            <li><strong className="font-medium text-ink">Life and mind:</strong> mechanism (living things and minds are physical processes) or more than physics (a soul, a vital principle or a non-physical mind).</li>
+            <li><strong className="font-medium text-ink">Attitude to machines:</strong> wary (machines degrade, displace, endanger or control) or favourable (they help, free, enrich or improve).</li>
+            <li><strong className="font-medium text-ink">Picture of the machine:</strong> a tool in someone&rsquo;s hands, a servant that labours for people, a rival that takes work or control from them, a monster, or a living being.</li>
+          </ul>
+          <p>
+            Most reasons carry none of these tags. When 280 items were tagged a second time, the two passes agreed, on
+            items where either gave a tag, for 27 of 32 on religion, 29 of 36 on life and mind, 68 of 96 on attitude to
+            machines and 83 of 115 on the picture of the machine. Two further axes, individual against society and
+            tradition against progress, agreed too rarely and are not reported. A difference of a few percentage points
+            between models on these tags is within the noise of the tagging.
+          </p>
+        </Section>
+
         <Section title="Limitations and current coverage">
           <p>
-            Four constraints bound interpretation. First, keys depend on what our corpus search retrieved; another search
+            Six constraints bound interpretation. First, keys depend on what our corpus search retrieved; another search
             would surface additional positions. Second, base models loop or drift more often than chat models, so their
             spread must always be read beside their unusable rate. Third, spread depends on temperature and prompt
             wording (hence the retained <span className="font-mono text-[0.9em]">defend</span> comparison). Fourth,
             model contrasts point to plausible mechanisms—corpus era, assistant tuning—without establishing strict
-            causality.
+            causality. Fifth, one model sorts every answer and is itself one of the models measured, as is its sibling
+            Claude Fable 5.2; the comparison with a second sorter found no favouritism, but it covers 16 of the
+            questions. Sixth, the keys are unevenly checked: six were built by hand and then revised after model
+            answers had been read, and the rest were drafted by a model.
           </p>
           <p>
             The site currently reports{" "}
