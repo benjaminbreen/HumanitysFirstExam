@@ -37,8 +37,9 @@ export default function AboutPage() {
           <a className={link} href="https://benjaminpbreen.com">Benjamin Breen</a>{" "}
           (UC Santa Cruz) and{" "}
           <a className={link} href="https://www.linkedin.com/in/nathan-cl-davies">Nathan Davies</a>.
-          It is funded by the Cosmos Institute’s grants on AI and human
-          autonomy.
+          Support for this project was provided by the Cosmos Institute’s
+          grants on AI and human autonomy, and by compute credits from
+          Anthropic’s AI for Science program.
         </p>
         <p>
           The corpus and results will be released as an open dataset. Code and

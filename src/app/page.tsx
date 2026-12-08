@@ -36,14 +36,15 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             contemporary AI models.
           </p>
           <p className="mt-5 text-[13px] leading-relaxed text-ink-soft">
-            This is a prototype created by{" "}
-            <a href="https://benjaminpbreen.com" className={link}>Benjamin Breen</a> and{" "}
-            <a href="https://www.linkedin.com/in/nathan-cl-davies" className={link}>Nathan Davies</a>.
-            It was funded by a 2026{" "}
+            By{" "}
+            <a href="https://www.linkedin.com/in/nathan-cl-davies" className={link}>Nathan Davies</a> and{" "}
+            <a href="https://benjaminpbreen.com" className={link}>Benjamin Breen</a>.
+            <br />
+            Supported by a 2026{" "}
             <a href="https://blog.cosmos-institute.org/p/announcing-80-new-cosmos-grantees" className={link}>
               Cosmos Institute grant
             </a>{" "}
-            for AI research.{" "}
+            and by compute credits from Anthropic’s AI for Science program.{" "}
             <Link href="/about" className="text-modern hover:underline hover:underline-offset-4">
               Why this project →
             </Link>
