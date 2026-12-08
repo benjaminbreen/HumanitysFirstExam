@@ -50,6 +50,32 @@ LOOKUP = {
     "W. Morrant Baker": "William Morrant Baker",
     "S. J. Meltzer": "Samuel James Meltzer",
     "Roger North": "Roger North (biographer)",
+    # Authors of key passages (results.json).
+    "Joseph Rickaby, S.J.": "Joseph Rickaby",
+    "Eugène Rambert, quoted by Ferdinand Buisson": "Eugène Rambert",
+    "Ferdinand Buisson, quoting H. Sonnet": "Ferdinand Buisson",
+    "John Norris": "John Norris (philosopher)",
+    "William Perkins": "William Perkins (theologian)",
+    "Thomas Dick": "Thomas Dick (scientist)",
+    "John W. Salmond": "John Salmond",
+    "Robert Earl (judge, New York Court of Appeals)": "Robert Earl (judge)",
+    "Arthur H. Smith": "Arthur Henderson Smith",
+    'Samuel Butler (signed "Cellarius")': "Samuel Butler (novelist)",
+    "Timothy Walker (unsigned)": "Timothy Walker (judge)",
+    "Joshua G. Fitch": "Joshua Girling Fitch",
+    "C. Judson Herrick": "Charles Judson Herrick",
+    "Bernard Shaw": "George Bernard Shaw",
+    "George C. M. Birdwood": "George Birdwood",
+    "A. N. Whitehead": "Alfred North Whitehead",
+    "J. C. L. Simonde de Sismondi": "Jean Charles Léonard de Sismondi",
+    "Alfred T. Mahan": "Alfred Thayer Mahan",
+    "Sir James Steuart": "James Steuart (economist)",
+    "Joseph Le Conte": "Joseph LeConte",
+    "E. S. Russell": "Edward Stuart Russell",
+    "Alexander Svyatogor (pseudonym of Alexander Agienko)": "Alexander Svyatogor",
+    "Thomas Browne": "Thomas Browne",
+    "John Ray": "John Ray",
+    "Charlotte M. Mason": "Charlotte Mason",
     "Adam Müller": "Adam Müller",
     "Timothy Walker": "Timothy Walker (judge)",
     "Gustav Wolff": "Gustav Wolff (biologist)",
@@ -68,7 +94,7 @@ LOOKUP = {
 }
 
 # Works first printed long after the author's death; skip the date check.
-POSTHUMOUS = {"Roger North"}
+POSTHUMOUS = {"Roger North", "Plato (tr. Benjamin Jowett)"}
 
 # Strings that name a group or no single person: no lookup.
 GROUPS = {
@@ -77,6 +103,16 @@ GROUPS = {
     "Henry Head and Gordon Holmes",
     "Arturo Rosenblueth, Norbert Wiener and Julian Bigelow",
     "W. Phillips (letter in Auberon Herbert's collection)",
+    "Lenient, quoted and endorsed by Ferdinand Buisson",
+    "Schröter",
+    "unsigned news report quoting Judge De Bolt",
+    "Burroughs Adding Machine Company",
+    "Amos A. Fries and Clarence J. West",
+    "Anonymous (The Congregationalist)",
+    "International Molders' Journal (editorial, quoted by Robert F. Hoxie)",
+    "Cloth merchants of Leeds (Appleby & Sawyer, Bernard Bischoff & Sons, and 59 others)",
+    "Leeds woollen workers (signed Joseph Hepworth, Thomas Lobley, Robert Wood, Thos. Blackburn)",
+    "James Franck and six others (Committee on Political and Social Problems, Metallurgical Laboratory, Chicago)",
     "American trade unions (statement of objections compiled by Robert F. Hoxie for the U.S. Commission on Industrial Relations)",
 }
 
@@ -196,6 +232,15 @@ def main():
     by_author = {}
     for w in works:
         by_author.setdefault(w["author"], []).append(w)
+    # Authors of passages in the position keys (used by the experiments pages)
+    # who have no work in works.json.
+    results = json.loads((DATA / "results.json").read_text())
+    for q in results["questions"].values():
+        for pos in q["positions"]:
+            for psg in pos["passages"]:
+                a = psg["author"]
+                if a not in by_author or by_author[a][0].get("passage"):
+                    by_author.setdefault(a, []).append({"year": psg.get("year"), "passage": True})
 
     titles = {LOOKUP.get(a, re.sub(r"\(.*?\)", "", a).strip()) for a in by_author if a not in GROUPS}
     pages = summaries(sorted(titles))
@@ -223,7 +268,8 @@ def main():
                 rejected.append((a, title, b, d, years))
         elif p:
             rejected.append((a, title, "not a human on Wikidata"))
-        key = q if ok else "x-" + slug(a)
+        bare = re.sub(r",\s*S\.J\.$", "", a)  # "Michael Maher, S.J." and "Michael Maher" are one person
+        key = q if ok else "x-" + slug(bare)
         of_author[a] = key
         if key in people:
             continue
@@ -244,7 +290,7 @@ def main():
         else:
             people[key] = {
                 "id": key,
-                "name": a,
+                "name": bare,
                 "wikidata": None,
                 "description": None,
                 "url": None,
