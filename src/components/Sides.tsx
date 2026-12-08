@@ -29,13 +29,21 @@ export function Sides({ sides, compact = false }: { sides: Side[]; compact?: boo
   );
 }
 
+// The side's colour, as in the model answers: teal yes, light blue partly,
+// violet no, grey for any other side.
+const sideColour = (key: string) =>
+  key === "yes" ? "var(--ans-yes)" : key === "no" ? "var(--ans-no)" : key === "partly" ? "var(--ans-partly)" : "var(--ans-other)";
+
 // Each work: the year hangs in a gutter so names and text align; the
 // summary of its answer comes first, then the quotation that supports it.
 function SideColumn({ side, compact }: { side: Side; compact: boolean }) {
   return (
     <section>
-      <h3 className="flex items-baseline justify-between gap-4 border-b border-rule pb-1.5">
-        <span className="text-[15px] font-semibold">{side.label}</span>
+      <h3 className="flex items-baseline justify-between gap-4 border-b-2 pb-1.5" style={{ borderColor: sideColour(side.key) }}>
+        <span className="flex items-baseline gap-2 text-[15px] font-semibold">
+          <span aria-hidden className="inline-block size-[9px] shrink-0" style={{ background: sideColour(side.key) }} />
+          {side.label}
+        </span>
         <span className="num font-mono text-[12px] text-ink-faint">{side.stances.length}</span>
       </h3>
       <ul>

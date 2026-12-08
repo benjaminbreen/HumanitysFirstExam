@@ -47,6 +47,8 @@ colour never appears without a text label.
   Alibaba brown triangle, Talkie magenta circle). Base models have hollow marks.
 - Model answers have one colour rule: the side the answer took (green yes,
   violet no, grey other, amber outside the sources, pale grey unusable).
+  The side headers in "Answers in the sources" use the same colours: a small
+  square before the label and a coloured rule under it. (Ben, 7 Dec 2026)
   Amber is the passage grid's "no model gives it" colour. (Ben, 5 Dec 2026) The
   grid's blue (a frontier model or Qwen gave it) and magenta (only Talkie)
   name groups of models and are not reused. (Ben kept these four bright
