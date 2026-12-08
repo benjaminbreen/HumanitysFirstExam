@@ -299,3 +299,85 @@ body {
   background: color-mix(in oklab, var(--modern) 8%, transparent);
   box-shadow: -12px 0 0 color-mix(in oklab, var(--modern) 8%, transparent);
 }
+
+/* "Answer it yourself": the physics stage. Discs rest on a floor rule; raised ones cast a shadow and show their name. */
+.stage {
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  --glow: color-mix(in oklab, var(--ink) 5%, transparent);
+}
+.stage[data-mood="waiting"], .stage[data-mood="match"] { --glow: color-mix(in oklab, var(--ink) 8%, transparent); }
+.stage[data-mood="outside"] { --glow: color-mix(in oklab, var(--grid-none) 16%, transparent); }
+.stage[data-mood="offensive"] { --glow: color-mix(in oklab, var(--weakens) 14%, transparent); }
+.stage-glow {
+  background: radial-gradient(ellipse 46% 52% at 50% 47%, var(--glow), transparent 72%);
+  transition: background 0.8s ease;
+}
+.stage[data-mood="waiting"] .stage-glow { animation: breathe 1.6s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: 0.55; } }
+
+.stage .body { will-change: transform; transform-origin: center; }
+.stage .body[data-grab] { cursor: grabbing; }
+.stage .disc {
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.5s ease;
+}
+.stage .body[data-up="1"] .disc {
+  box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 2.5px color-mix(in oklab, var(--ink) 55%, transparent), 0 12px 24px -8px rgba(0, 0, 0, 0.4);
+}
+.stage .body[data-grab] .disc { box-shadow: 0 0 0 1.5px var(--bg), 0 0 0 2.5px var(--ink), 0 22px 34px -10px rgba(0, 0, 0, 0.5); }
+.stage .name {
+  opacity: 0;
+  color: var(--ink);
+  background: color-mix(in oklab, var(--bg) 85%, transparent);
+  transition: opacity 0.5s ease 0.2s;
+}
+.stage .body[data-label="1"] .name { opacity: 1; }
+.stage .body:hover { z-index: 10 !important; }
+
+/* The visitor's own disc. */
+.stage .you-disc {
+  background: radial-gradient(circle at 36% 28%, color-mix(in oklab, var(--ink) 75%, var(--bg)), var(--ink) 70%);
+  color: var(--bg);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink), 0 14px 28px -8px rgba(0, 0, 0, 0.45);
+  transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+.stage[data-mood="outside"] .you-disc { background: radial-gradient(circle at 36% 28%, #f5cf6e, var(--grid-none) 70%); color: #1a1408; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--grid-none), 0 0 40px 4px color-mix(in oklab, var(--grid-none) 45%, transparent); }
+.stage[data-mood="soft"] .you-disc { background: radial-gradient(circle at 36% 28%, color-mix(in oklab, var(--ink-soft) 70%, var(--bg)), var(--ink-soft) 70%); }
+.stage[data-mood="offensive"] .you-disc { background: var(--weakens); color: #fff; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--weakens); animation: shake 0.5s ease; }
+.stage[data-mood="gibberish"] .you-disc { background: var(--ink-faint); animation: shake 0.6s ease; }
+.stage[data-mood="off"] .you-disc { background: var(--ink-faint); }
+@keyframes shake {
+  20% { transform: translateX(-5px) rotate(-6deg); }
+  40% { transform: translateX(5px) rotate(5deg); }
+  60% { transform: translateX(-3px) rotate(-3deg); }
+  80% { transform: translateX(2px) rotate(1deg); }
+}
+.stage .you .halo {
+  position: absolute; inset: 0; border-radius: 9999px; pointer-events: none;
+  border: 1.5px solid var(--ink); opacity: 0;
+}
+.stage[data-mood="waiting"] .you .halo { animation: ping 1.3s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+.stage[data-mood="match"] .you .halo { animation: ping 1.1s cubic-bezier(0.2, 0.6, 0.3, 1) 0.2s 1; }
+.stage[data-mood="outside"] .you .halo { border-color: var(--grid-none); animation: ping 1.4s cubic-bezier(0.2, 0.6, 0.3, 1) 0.2s 2; }
+@keyframes ping { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.1); opacity: 0; } }
+
+.caption { animation: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.fade-up { animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.reveal > * { animation: fade-up 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } }
+.dots i { font-style: normal; animation: dot 1.2s infinite; }
+.dots i:nth-child(2) { animation-delay: 0.2s; }
+.dots i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot { 0%, 60%, 100% { opacity: 0.15; } 30% { opacity: 1; } }
+.bar { transform-origin: left; animation: grow 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes grow { from { transform: scaleX(0); } }
+.spinner {
+  width: 14px; height: 14px; border-radius: 9999px;
+  border: 2px solid color-mix(in oklab, var(--bg) 35%, transparent); border-top-color: var(--bg);
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .stage .you .halo, .stage-glow, .caption, .fade-up, .reveal > *, .bar, .stage .you-disc { animation: none !important; }
+}

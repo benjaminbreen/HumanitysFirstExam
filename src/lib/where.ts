@@ -1,0 +1,65 @@
+import authorsFile from "@data/authors.json";
+import { authors as allAuthors, getQuestion, type Person } from "@/lib/data";
+import { authorInfo } from "@/lib/experiments";
+import { asked, resultModels, resultQuestionIds, resultsFor, type Dir } from "@/lib/results";
+
+// Data for "Answer it yourself": each question's positions, the writers who state them, and where each
+// model's own-view answers fell. The visitor's answer is sorted by Jev in /api/where.
+
+export type WhereAuthor = { id: string; name: string; image: string | null; years: string | null; born: number | null };
+export type WherePosition = {
+  id: string; dir: Dir; short: string; claim: string; reason: string; authors: string[];
+  /** The first work quoted for each writer in this position. */
+  works: Record<string, { title: string; year: number | string }>;
+};
+export type WhereModel = { id: string; name: string; head: string; sub: string; group: string; n: number; counts: Record<string, number> };
+export type WhereQuestion = { id: string; slug: string; text: string; positions: WherePosition[]; models: WhereModel[] };
+
+const bare = (s: string) => s.replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim();
+const people = new Map((authorsFile.people as Person[]).map((p) => [p.id, p]));
+const personOf = authorsFile.byAuthor as Record<string, string>;
+const byName = new Map(allAuthors.flatMap((a) => [[a.name, a], [bare(a.name), a], [a.short, a]] as const));
+
+function resolve(name: string): WhereAuthor {
+  const person = people.get(personOf[name] ?? personOf[bare(name)] ?? "");
+  const shown = person ? bare(person.name) : bare(name);
+  const info = authorInfo(name) ?? authorInfo(shown);
+  const a = person ?? byName.get(name) ?? byName.get(shown);
+  const born = info?.born ?? a?.born ?? null, died = info?.died ?? a?.died ?? null;
+  const y = (v: number) => (v <= 0 ? `${-v} BC` : `${v}`);
+  return {
+    id: shown,
+    name: shown,
+    image: info?.image ?? a?.image ?? null,
+    born,
+    years: born !== null || died !== null ? `${born === null ? "" : y(born)}–${died === null ? "" : y(died)}` : null,
+  };
+}
+
+export function whereData() {
+  const authors: Record<string, WhereAuthor> = {};
+  const questions: WhereQuestion[] = resultQuestionIds.flatMap((id) => {
+    const r = resultsFor(id)!, q = getQuestion(id);
+    if (!q) return [];
+    const positions = r.positions.map((p) => {
+      const works: WherePosition["works"] = {};
+      const ids = [...new Set(p.passages.map((x) => {
+        const a = resolve(x.author);
+        authors[a.id] ??= a;
+        works[a.id] ??= { title: x.title, year: x.year };
+        return a.id;
+      }))];
+      return { id: p.id, dir: p.dir, short: p.short, claim: p.claim, reason: p.reason, authors: ids, works };
+    });
+    const models = asked(r).map((m) => ({ id: m.id, name: m.name, head: m.head, sub: m.sub, group: m.group, n: r.modes.defend[m.id]?.n ?? 0, counts: r.modes.defend[m.id]?.counts ?? {} }));
+    return [{ id, slug: q.slug, text: q.question, positions, models }];
+  });
+  return { questions, authors, models: resultModels.map((m) => m.id) };
+}
+
+/** What the server sends Jev for one question: claims and reasons only. */
+export function positionsFor(id: string) {
+  const r = resultsFor(id), q = getQuestion(id);
+  if (!r || !q) return null;
+  return { text: q.question, positions: r.positions.map((p) => ({ id: p.id, claim: p.claim, reason: p.reason })) };
+}

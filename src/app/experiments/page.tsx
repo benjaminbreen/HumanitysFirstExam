@@ -7,6 +7,11 @@ export const metadata: Metadata = { title: "Experiments" };
 
 const pages = [
   {
+    href: "/experiments/answer",
+    title: "Answer it yourself",
+    text: "Write your own answer to one of the questions. It is sorted into the positions in the sources; the writers who held yours rise to meet you, followed by the model that takes it most often.",
+  },
+  {
     href: "/experiments/traits",
     title: "Personality profiles",
     text: "Five measures of how each model answers, each given the name of one of the Big Five personality traits: openness, conscientiousness, extraversion, agreeableness and neuroticism.",
