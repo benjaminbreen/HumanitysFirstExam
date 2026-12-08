@@ -3,6 +3,7 @@ import { Pie, PieLegend, pieSummary } from "@/components/Pie";
 import { Chevron, summaryClass } from "@/components/Row";
 import { Sides } from "@/components/Sides";
 import { questionStats, questionsForTheme, sidesForQuestion, type Theme } from "@/lib/data";
+import takeaways from "@data/takeaways.json";
 import { resultModels, resultsFor, split, type QuestionResult } from "@/lib/results";
 
 // One row per question, grouped under a heading row for each theme. On wide
@@ -62,6 +63,7 @@ type Question = ReturnType<typeof questionsForTheme>[number];
 function QuestionRow({ q }: { q: Question }) {
   const s = questionStats(q);
   const r = resultsFor(q.id);
+  const takeaway = (takeaways as Record<string, string>)[q.id];
   return (
     <li className="border-b border-line last:border-b-0">
       <details className="group">
@@ -88,13 +90,22 @@ function QuestionRow({ q }: { q: Question }) {
           <Chevron />
         </summary>
         <div className="pt-2 pb-8 sm:ml-[calc(2.5rem+1rem)] lg:ml-10">
-          <p className="mb-5 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm">
-            <span className={r ? "sm:hidden" : ""}><Sources id={q.id} r={r} /></span>
-            <span className="text-ink-soft">{s.languages.join(", ")}</span>
-            <Link href={`/questions/${q.slug}`} className="text-modern hover:underline hover:underline-offset-4">
-              {r ? "Open question and model answers →" : "Open question →"}
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+            <div className="max-w-2xl">
+              <span className={r ? "sm:hidden" : ""}><Sources id={q.id} r={r} /></span>
+              {takeaway ? (
+                <p className="text-[1.05rem] leading-snug text-ink">{takeaway}</p>
+              ) : (
+                <p className="text-sm text-ink-soft">{s.languages.join(", ")}</p>
+              )}
+            </div>
+            <Link
+              href={`/questions/${q.slug}`}
+              className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-[3px] border border-modern px-3.5 py-2 text-sm font-medium text-modern hover:bg-modern hover:text-bg"
+            >
+              {r ? "See every model answer" : "Open the question"} <span aria-hidden>→</span>
             </Link>
-          </p>
+          </div>
           <Sides sides={sidesForQuestion(q.id)} compact />
         </div>
       </details>
