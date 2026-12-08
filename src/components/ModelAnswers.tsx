@@ -86,7 +86,7 @@ function Row({
           </span>
           <span className="leading-snug">
             {label}
-            {tag && <span className="ml-2 font-mono text-[10.5px] whitespace-nowrap text-ink-faint">{tag}</span>}
+            {tag && <span className="ml-2 font-mono text-[10.5px] text-ink-faint">{tag}</span>}
           </span>
         </span>
         <span className="num hidden items-center justify-end pr-4 font-mono text-[11.5px] text-ink-faint lg:flex">{passages ?? ""}</span>

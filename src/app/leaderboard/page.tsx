@@ -52,7 +52,7 @@ function Toggle({ label, tip, current, options }: { label: string; tip?: string;
 // A position is one distinct answer to a question, with its reason, that someone gave in the
 // historical sources. Each card below says this again, so it can be read on its own.
 const columns: [string, string][] = [
-  ["Spread", "How many different positions a model’s answers are spread across, on average for each question. A position is one of the distinct answers, with its reason, found in writing from 1600 to 1950. 1 means the model gives the same position every time; 4 means its answers are split evenly across four. It is the variety expected in ten of the model’s answers, so a model with fewer usable answers is compared fairly. An answer whose reason is not in the sources counts as one more position."],
+  ["Spread", "How many different positions a model’s answers range across, on average for each question. 1 means the model gives the same position every time; 4 means its answers are split evenly across four. It is worked out for ten answers at a time, so a model with fewer usable answers is compared fairly. An answer whose reason is not in the sources counts as one more position."],
   ["Group spread", "The same measure, counting broad families of positions instead of single ones. Each question’s positions fall into four or five families."],
   ["Positions taken", "How many of the positions found in writing from 1600 to 1950 the model gave at least once, out of all of them."],
   ["Top position", "The share of a model’s answers that gave its single most common position, on average for each question. Higher means it repeats itself more."],
@@ -97,7 +97,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           <Info lines={[
             <>These are early results: {set === "all" ? asked : 6} of the 40 planned questions.</>,
             <>An AI model, Claude Opus 5.5, read each answer and matched it to the closest position. A sample was also checked by hand.</>,
-            set === "all" && <>For {asked - 6} of the {asked} questions, the list of positions found in the sources is a draft.</>,
+            set === "all" && <>For six of the {asked} questions the authors checked the list of positions by hand. For the rest, an AI model drew up the list from the sources.</>,
             <>Each figure comes from 50 answers per question, so a percentage can move about 14 points either way by chance.</>,
           ]} />
         </p>
@@ -222,7 +222,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
       <h2 className="mt-16 mb-4 text-[1.25rem] font-medium tracking-[-0.01em]">
         Spread by question{" "}
         <Info lines={[
-            <>The small figures under each spread are its 95% range: where it could fall by chance, found by resampling the model&rsquo;s answers 1,000 times and centred on the spread.</>,
+            <>The small figures under each spread are its 95% range: where it could fall by chance, if the model were asked again.</>,
             <>A dash means fewer than ten of the model&rsquo;s answers to that question fit any group of positions found in the sources.</>,
           ]} />
       </h2>

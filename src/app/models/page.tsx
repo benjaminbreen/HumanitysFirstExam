@@ -13,18 +13,18 @@ export default function ModelsPage() {
     <>
       <PageTitle title="Models">
         <p>
-          These models answer the questions. A base model continues a text, so it is given the opening
-          of one that the answer would follow (a completion frame). A chat model is given the question
-          as a plain user message. Each prompt is asked 50 times, each from a fresh start, at
-          temperature 1.0 or the provider&rsquo;s default. The last column says what has been run so
-          far in the six-question pilot. Results are on the{" "}
+          These models answer the questions. A base model only continues a text, so it is given the
+          opening of a text that the answer would follow. A chat model is given the question as an
+          ordinary message. Each question is asked 50 times, each time from a fresh start. The last
+          column gives the settings. Results are on the{" "}
           <Link href="/leaderboard" className="text-modern hover:underline hover:underline-offset-4">leaderboard</Link>.
         </p>
         <p className="mt-3">
           The grid beside each model shows which positions it took when asked for its own view. Each
-          {` row is one of the ${resultQuestionIds.length} questions asked so far, and each square is one position in that `}
-          question&rsquo;s key, in the same order for every model. The first six rows are the pilot
-          questions. Hover over a square to see the position and how often the model took it.
+          {` row is one of the ${resultQuestionIds.length} questions asked so far, and each square is one position found in the `}
+          sources for that question, in the same order for every model. Hover over a square to see the
+          position and how often the model took it. Older models were asked only the first six
+          questions and have no grid.
         </p>
       </PageTitle>
       <ModelPositionsLegend />
@@ -36,7 +36,7 @@ export default function ModelsPage() {
             <th scope="col" className="label pr-6 pb-3 font-normal">Kind</th>
             <th scope="col" className="label hidden pr-6 pb-3 font-normal sm:table-cell">Trained on</th>
             <th scope="col" className="label hidden pr-6 pb-3 font-normal md:table-cell">Asked with</th>
-            <th scope="col" className="label pb-3 font-normal">Pilot run</th>
+            <th scope="col" className="label pb-3 font-normal">Settings</th>
           </tr>
         </thead>
         <tbody>

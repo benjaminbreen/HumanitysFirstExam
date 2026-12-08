@@ -27,9 +27,10 @@ export default function AboutPage() {
           older text, so the benchmark also compares models by when their training text was written.
         </p>
         <p>
-          The project is at the pilot stage. No passage has yet been verified by a historian; the{" "}
-          <Link className={link} href="/">index</Link> shows the current state, and the{" "}
-          <Link className={link} href="/method">method</Link> page describes the plan.
+          These are early results. Twenty of the 40 planned questions have been asked so far. The{" "}
+          <Link className={link} href="/">main page</Link> shows the answers, and the{" "}
+          <Link className={link} href="/method">method</Link> page explains how they were collected and
+          measured.
         </p>
         <p>
           Humanity’s First Exam is a project by{" "}

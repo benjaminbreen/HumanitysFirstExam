@@ -9,10 +9,10 @@ import { resultModels, resultsFor, split, type QuestionResult } from "@/lib/resu
 // screens each model with answers gets a column holding a pie of its own-view
 // answers; on narrow screens the pies sit in a strip under the question.
 const cols =
-  "grid grid-cols-[2.5rem_1fr_1rem] items-center gap-x-4 sm:grid-cols-[2.5rem_1fr_10rem_1rem] lg:grid-cols-[2.5rem_1fr_10.5rem_repeat(10,3.5rem)_1rem] lg:gap-x-0";
+  "grid grid-cols-[2.5rem_1fr_1rem] items-center gap-x-4 sm:grid-cols-[2.5rem_1fr_10rem_1rem] lg:grid-cols-[2.5rem_1fr_10.5rem_repeat(9,3.5rem)_1rem] lg:gap-x-0";
 const ABBR: Record<string, string> = {
-  "talkie-1930-13b-base": "T30b", "talkie-1930-13b-chat": "T30c", "talkie-web-13b-base": "Tweb",
-  "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra", "gemini-4-neon": "Neon", "qwen3.5-9b-base": "Qwb", "qwen3.5-9b-chat": "Qwc",
+  "talkie-1930-13b-base": "1930", "talkie-1930-13b-chat": "chat", "talkie-web-13b-base": "Web",
+  "claude-opus-5-5": "Opus", "claude-fable-5-2": "Fable", "gpt-6.2-sol": "Sol", "gpt-6.2-astra": "Astra", "gemini-4-neon": "Neon", "qwen3.5-9b-base": "Qwen", "qwen3.5-9b-chat": "chat",
 };
 
 function Sources({ id, r }: { id: string; r?: QuestionResult }) {
@@ -48,7 +48,7 @@ function PieCell({ r, m, small = false }: { r: QuestionResult; m: (typeof result
   return (
     <span className="flex flex-col items-center gap-1">
       <Pie parts={s.parts} n={s.n} r={small ? 9 : 15} name={m.name} summary={pieSummary(s)} />
-      <span className="num font-mono text-[10.5px] whitespace-nowrap text-ink-faint">
+      <span className={`num font-mono whitespace-nowrap text-ink-faint ${small ? "text-[9.5px]" : "text-[10.5px]"}`}>
         {small ? ABBR[m.id] : <><b className="font-medium text-ink">{s.used}</b> of {s.of}</>}
       </span>
     </span>
@@ -70,7 +70,7 @@ function QuestionRow({ q }: { q: Question }) {
           {r ? (
             <span className="lg:pr-6">
               <span className="block text-[1.05rem] leading-snug font-medium tracking-[-0.01em]">{q.question}</span>
-              <span className="mt-3 grid max-w-[25rem] grid-cols-10 gap-x-1 lg:hidden">
+              <span className="mt-3 grid max-w-[25rem] grid-cols-9 gap-x-1 lg:hidden">
                 {resultModels.map((m) => <PieCell key={m.id} r={r} m={m} small />)}
               </span>
             </span>

@@ -640,7 +640,7 @@ export default function MethodPage() {
           {q23 && <SorterExampleFigure q23={q23} />}
         </Section>
 
-        <Section title="Limitations and current pilot">
+        <Section title="Limitations and current coverage">
           <p>
             Four constraints bound interpretation. First, keys depend on what our corpus search retrieved; another search
             would surface additional positions. Second, base models loop or drift more often than chat models, so their
@@ -650,10 +650,10 @@ export default function MethodPage() {
             causality.
           </p>
           <p>
-            The live site reports a pilot covering{" "}
-            <strong className="font-medium text-ink">{resultQuestionIds.length} of {questions.length} questions</strong>:
-            six pilot questions with reviewed position keys (below) and {resultQuestionIds.length - 6} further questions currently using draft
-            keys.
+            The site currently reports{" "}
+            <strong className="font-medium text-ink">{resultQuestionIds.length} of {questions.length} questions</strong>.
+            The position keys for the six questions below were checked by hand by the authors; the others were
+            drafted from the sources by Claude Opus 5.5.
           </p>
           <ul className="border-t border-line">
             {PILOT.map((id) => {

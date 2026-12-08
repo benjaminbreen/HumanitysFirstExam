@@ -32,7 +32,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
     <>
       <PageTitle title="Search">
         <p>
-          Search the collections of period texts assembled for the pilots. A quoted name, or a known author’s full
+          Search the collections of period texts gathered for this project. A quoted name, or a known author’s full
           name, must match a passage or its author. The remaining words rank those matches by meaning.
         </p>
       </PageTitle>

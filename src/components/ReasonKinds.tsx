@@ -101,7 +101,7 @@ export function ReasonKinds({ models }: { models: { id: string; name: string }[]
         <tbody>
           {rows.map((m) => {
             const r = reasons[m.id];
-            const of = `of ${m.name}’s ${r.n} answers that could be sorted`;
+            const of = `of ${m.name}’s ${r.n} usable answers`;
             const rel = pct(r, "religion", "religious"), bey = pct(r, "life_mind", "beyond"), mec = pct(r, "life_mind", "mechanism");
             const war = pct(r, "machines", "wary"), fav = pct(r, "machines", "favourable");
             return (

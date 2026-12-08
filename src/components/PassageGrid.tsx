@@ -317,7 +317,7 @@ export function PassageGrid({
               <li
                 key={k.key}
                 data-legend={k.key}
-                className="flex cursor-default items-center gap-2.5 whitespace-nowrap transition-colors hover:text-ink"
+                className="flex cursor-default items-baseline gap-2.5 transition-colors hover:text-ink sm:whitespace-nowrap"
               >
                 <span aria-hidden className="inline-block size-2.5 rounded-[1px]" style={{ background: `var(--grid-${k.key})` }} />
                 <b className="num min-w-[2.2em] font-medium text-ink">{count}</b>
