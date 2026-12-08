@@ -57,14 +57,15 @@ function PieCell({ r, m, small = false }: { r: QuestionResult; m: (typeof result
 type Question = ReturnType<typeof questionsForTheme>[number];
 
 // A question that models have answered gets a full row with its pies. One not yet asked gets a
-// compact grey line, listed after the answered ones in its theme. Both open in place.
+// compact grey line, listed after the answered ones in its theme, with "Not yet asked" in the
+// answer columns. Both open in place.
 function QuestionRow({ q }: { q: Question }) {
   const s = questionStats(q);
   const r = resultsFor(q.id);
   return (
-    <li className={r ? "border-b border-line last:border-b-0" : ""}>
+    <li className="border-b border-line last:border-b-0">
       <details className="group">
-        <summary className={`${cols} ${summaryClass} ${r ? "py-3.5" : "!py-1"}`}>
+        <summary className={`${cols} ${summaryClass} ${r ? "py-3.5" : "!py-2"}`}>
           <span className={`num self-start font-mono text-ink-faint ${r ? "pt-0.5 text-xs" : "pt-px text-[11px]"}`}>{q.id}</span>
           {r ? (
             <span className="lg:pr-6">
@@ -74,8 +75,12 @@ function QuestionRow({ q }: { q: Question }) {
               </span>
             </span>
           ) : (
-            <span className="text-[13.5px] leading-snug text-ink-soft sm:col-span-2 lg:col-[2/-2] lg:pr-6">{q.question}</span>
+            <span className="text-[13.5px] leading-snug text-ink-soft lg:col-span-2 lg:pr-6">
+              {q.question}
+              <span className="mt-0.5 block font-mono text-[10.5px] text-ink-faint sm:hidden">Not yet asked</span>
+            </span>
           )}
+          {!r && <span className="hidden font-mono text-[10.5px] text-ink-faint sm:block lg:col-span-9 lg:text-center">Not yet asked</span>}
           {r && <span className="hidden self-start sm:block"><Sources id={q.id} r={r} /></span>}
           {r && resultModels.map((m) => (
             <span key={m.id} className="hidden justify-center lg:flex"><PieCell r={r} m={m} /></span>
@@ -132,17 +137,7 @@ export function QuestionList({ themes }: { themes: Theme[] }) {
             <span className="text-[14px] text-ink-soft">{theme.question}</span>
           </li>
           {questionsForTheme(theme.slug).filter((q) => resultsFor(q.id)).map((q) => <QuestionRow key={q.id} q={q} />)}
-          {questionsForTheme(theme.slug).some((q) => !resultsFor(q.id)) && (
-            <li className="border-b border-line last:border-b-0">
-              <span className={`${cols} pt-3 pb-1`}>
-                <span />
-                <span className="label text-[10.5px] text-ink-faint">Not yet asked</span>
-              </span>
-              <ol className="pb-2.5">
-                {questionsForTheme(theme.slug).filter((q) => !resultsFor(q.id)).map((q) => <QuestionRow key={q.id} q={q} />)}
-              </ol>
-            </li>
-          )}
+          {questionsForTheme(theme.slug).filter((q) => !resultsFor(q.id)).map((q) => <QuestionRow key={q.id} q={q} />)}
         </ol>
       ))}
     </div>
