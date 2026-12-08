@@ -125,6 +125,15 @@ export function Stage({ bodies, targets, height, mood, event }: {
     });
     ro.observe(el);
 
+    // The middle of the cluster: halfway between the caption and the top of the resting pile, so a short
+    // stage still has room. Wide stages get a wide, flat cluster; narrow ones a rounder one.
+    const centreY = () => {
+      const d = 2 * radius() * 1.05;
+      const rows = Math.ceil(sims.current.length / Math.max(1, Math.floor(W / d)));
+      return Math.max(H * 0.36, (86 + H - rows * d * 0.9) / 2 + 4);
+    };
+    const wide = () => W >= 640;
+
     const scaleFor = (i: number, mode: string | undefined) => {
       const k = kindOf(i);
       if (k === "you") return mode === "center" ? 1.5 : 1.15;
@@ -138,7 +147,8 @@ export function Stage({ bodies, targets, height, mood, event }: {
     // and then holds still.
     const slots = (input: number[]) => {
       let ids = input;
-      const cx = W / 2, cy = H * 0.47;
+      const cx = W / 2, cy = centreY();
+      const sx = wide() ? 1.45 : 1.05, sy = wide() ? 0.74 : 0.92;
       const out = new Map<number, { x: number; y: number }>();
       if (!ids.length) return out;
       const rad = (i: number) => sims.current[i].r * scaleFor(i, "center");
@@ -153,10 +163,10 @@ export function Stage({ bodies, targets, height, mood, event }: {
         const rr = Math.max(...rest.map(rad));
         const cap = Math.max(3, Math.floor((2 * Math.PI * R) / (2 * rr + 34)));
         const here = rest.slice(0, cap);
-        const start = kindOf(here[0]) === "model" ? Math.PI / 2 : -Math.PI / 2 + (ring % 2 ? Math.PI / here.length : 0);
+        const start = kindOf(here[0]) === "model" ? (wide() ? 0 : Math.PI / 2) : -Math.PI / 2 + (ring % 2 ? Math.PI / here.length : 0);
         here.forEach((id, k) => {
           const a = start + (2 * Math.PI * k) / here.length;
-          out.set(id, { x: cx + Math.cos(a) * R * 1.08, y: cy + Math.sin(a) * R * 0.9 });
+          out.set(id, { x: cx + Math.cos(a) * R * sx, y: cy + Math.sin(a) * R * sy });
         });
         rest = rest.slice(cap); R += 2 * rr + LABEL_ROOM + 12; ring++;
       }
@@ -169,7 +179,7 @@ export function Stage({ bodies, targets, height, mood, event }: {
           const here = left.slice(0, cap);
           here.forEach((id, k) => {
             const a = -Math.PI / 2 + Math.PI / here.length + (2 * Math.PI * k) / here.length;
-            out.set(id, { x: cx + Math.cos(a) * Rf * 1.25, y: Math.min(H - rr - LABEL_ROOM - 4, cy + Math.sin(a) * Rf * 0.82) });
+            out.set(id, { x: cx + Math.cos(a) * Rf * (sx + 0.25), y: Math.min(H - rr - LABEL_ROOM - 4, cy + Math.sin(a) * Rf * (sy - 0.06)) });
           });
           left = left.slice(cap); Rf += 2 * rr + LABEL_ROOM + 14;
         }
@@ -181,7 +191,7 @@ export function Stage({ bodies, targets, height, mood, event }: {
     const step = () => {
       const t = (clock.current += STEP);
       const S = sims.current, T = targetsRef.current;
-      const floor = H, cx = W / 2, cy = H * 0.47;
+      const floor = H, cx = W / 2, cy = centreY();
       const d = drag.current;
       const live = (i: number) => (t >= S[i].active ? T[all[i]] : undefined);
       const order = (i: number) => (kindOf(i) === "you" ? 0 : kindOf(i) === "model" ? 1 : 2);

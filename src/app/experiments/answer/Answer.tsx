@@ -59,14 +59,24 @@ function judge(q: WhereQuestion, r: Reply): Verdict {
   return { kind, matched, nearest, models, best, profane: t.profane > 0.7 };
 }
 
-function useHeight() {
-  const [h, setH] = useState(580);
+/** The stage runs from where it starts down to the bottom of the screen, so the discs rest on the screen's lower edge. */
+function useStageHeight(ref: React.RefObject<HTMLDivElement | null>, deps: unknown[]) {
+  const [h, setH] = useState(520);
   useEffect(() => {
-    const f = () => setH(window.innerWidth < 640 ? 500 : Math.min(660, Math.max(560, window.innerHeight * 0.7)));
+    const f = () => {
+      const el = ref.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const min = window.innerWidth < 640 ? 460 : 440;
+      setH(Math.round(Math.min(860, Math.max(min, window.innerHeight - top - 2))));
+    };
     f();
+    const raf = requestAnimationFrame(f);
+    document.fonts?.ready.then(f);
     window.addEventListener("resize", f);
-    return () => window.removeEventListener("resize", f);
-  }, []);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", f); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
   return h;
 }
 
@@ -78,10 +88,10 @@ export function Answer({ questions, authors, first = 0 }: { questions: WhereQues
   const [reply, setReply] = useState<Reply | null>(null);
   const [answered, setAnswered] = useState("");
   const [event, setEvent] = useState<StageEvent>(null);
-  const height = useHeight();
   const area = useRef<HTMLTextAreaElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const q = questions[qi];
+  const height = useStageHeight(stageRef, [qi, !!error]);
 
   const go = (i: number) => {
     setQi((i + questions.length) % questions.length);
@@ -167,77 +177,75 @@ export function Answer({ questions, authors, first = 0 }: { questions: WhereQues
 
   return (
     <div>
-      <div className="max-w-3xl">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-ink-soft">
+      <div className="mx-auto max-w-3xl text-center">
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[12px] text-ink-soft">
           <span className="inline-flex items-center rounded-[3px] border border-line">
-            <button type="button" onClick={() => go(qi - 1)} aria-label="Previous question" className="px-2 py-1 hover:bg-surface hover:text-ink">←</button>
-            <span className="num border-x border-line px-2.5 py-1 font-mono text-[12px]">{qi + 1} / {questions.length}</span>
-            <button type="button" onClick={() => go(qi + 1)} aria-label="Next question" className="px-2 py-1 hover:bg-surface hover:text-ink">→</button>
+            <button type="button" onClick={() => go(qi - 1)} aria-label="Previous question" className="px-2 py-0.5 hover:bg-surface hover:text-ink">←</button>
+            <span className="num border-x border-line px-2 py-0.5 font-mono text-[11px]">{qi + 1} / {questions.length}</span>
+            <button type="button" onClick={() => go(qi + 1)} aria-label="Next question" className="px-2 py-0.5 hover:bg-surface hover:text-ink">→</button>
           </span>
-          <button type="button" onClick={() => go((qi + 1 + Math.floor(Math.random() * (questions.length - 1))) % questions.length)} className="rounded-[3px] px-2 py-1 hover:bg-surface hover:text-ink">
-            Random question
+          <button type="button" onClick={() => go((qi + 1 + Math.floor(Math.random() * (questions.length - 1))) % questions.length)} className="rounded-[3px] px-2 py-0.5 hover:bg-surface hover:text-ink">
+            Random
           </button>
           <label className="relative">
             <span className="sr-only">Choose a question</span>
-            <select value={qi} onChange={(e) => go(Number(e.target.value))} className="max-w-[14rem] cursor-pointer appearance-none rounded-[3px] bg-transparent py-1 pr-5 pl-2 hover:bg-surface hover:text-ink">
+            <select value={qi} onChange={(e) => go(Number(e.target.value))} className="w-[5.5rem] cursor-pointer appearance-none rounded-[3px] bg-transparent py-0.5 pr-4 pl-2 hover:bg-surface hover:text-ink">
+              <option value={qi} disabled hidden>All 20</option>
               {questions.map((x, i) => <option key={x.id} value={i}>{i + 1}. {x.text}</option>)}
             </select>
-            <span className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2 text-[10px]">▾</span>
+            <span className="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2 text-[9px]">▾</span>
           </label>
         </div>
 
-        <h2 key={q.id} className="fade-up mt-4 font-serif text-[1.7rem] leading-[1.22] tracking-[-0.01em] sm:text-[2.1rem]">{q.text}</h2>
-        <p className="mt-2 text-[15px] text-ink-soft">{ASK}</p>
+        <h2 key={q.id} className="fade-up mx-auto mt-3 max-w-2xl font-serif text-[1.35rem] leading-[1.25] tracking-[-0.01em] text-balance sm:text-[1.6rem]">{q.text}</h2>
+        <p className="mt-1 text-[13px] text-ink-faint">{ASK}</p>
 
-        <form onSubmit={submit} className="mt-5">
-          <div className="answer-box relative rounded-[3px] border border-line bg-bg focus-within:border-ink">
+        <form onSubmit={submit} className="mt-3 text-left">
+          <div className="answer-box rounded-[3px] border border-line bg-bg focus-within:border-ink">
             <textarea
               ref={area}
               value={text}
               onChange={(e) => setText(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) submit(); }}
-              rows={4}
+              rows={2}
               maxLength={1500}
               aria-label="Your answer"
               placeholder="Your answer and your reason"
-              className="block w-full resize-y bg-transparent px-4 pt-3.5 pb-10 font-serif text-[1.2rem] leading-[1.5] placeholder:text-ink-faint focus:outline-none"
+              className="block w-full resize-y bg-transparent px-3.5 pt-2.5 pb-1 font-serif text-[1.1rem] leading-[1.45] placeholder:text-ink-faint focus:outline-none"
             />
-            {!text && (
-              <div className="absolute bottom-2.5 left-3 flex flex-wrap gap-1.5">
-                {STARTS.map((s) => (
-                  <button key={s} type="button" onClick={() => start(s)} className="rounded-full border border-line px-2.5 py-0.5 font-serif text-[14px] text-ink-soft hover:border-ink-faint hover:text-ink">
+            <div className="flex items-center gap-2 px-2.5 pb-2">
+              <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
+                {!text && STARTS.map((s) => (
+                  <button key={s} type="button" onClick={() => start(s)} className="rounded-full border border-line px-2.5 py-0.5 font-serif text-[13px] text-ink-soft hover:border-ink-faint hover:text-ink">
                     {s.trim()}…
                   </button>
                 ))}
               </div>
-            )}
-            <span className="pointer-events-none absolute right-3 bottom-3 flex items-center gap-2">
-              <span className="h-[3px] w-14 overflow-hidden rounded-full bg-[var(--grid-empty)]">
-                <span className="block h-full rounded-full transition-[width] duration-300" style={{ width: `${Math.min(100, n)}%`, background: n > 110 ? "var(--weakens)" : "var(--ink-faint)" }} />
+              <span className="hidden items-center gap-2 sm:flex" aria-hidden>
+                <span className="h-[3px] w-12 overflow-hidden rounded-full bg-[var(--grid-empty)]">
+                  <span className="block h-full rounded-full transition-[width] duration-300" style={{ width: `${Math.min(100, n)}%`, background: n > 110 ? "var(--weakens)" : "var(--ink-faint)" }} />
+                </span>
+                <span className={`num w-6 font-mono text-[11px] ${n > 110 ? "text-[var(--weakens)]" : "text-ink-faint"}`}>{n}</span>
               </span>
-              <span className={`num font-mono text-[11px] ${n > 110 ? "text-[var(--weakens)]" : "text-ink-faint"}`}>{n}</span>
-            </span>
+              <button type="submit" title="⌘ Enter" disabled={busy || !text.trim() || same} className="inline-flex shrink-0 items-center gap-2 rounded-[3px] border border-ink bg-ink px-3.5 py-1.5 text-[14px] font-medium text-bg transition-opacity hover:opacity-85 disabled:opacity-35">
+                {busy && <span className="spinner" aria-hidden />}
+                {busy ? "Reading" : same ? "Placed" : answered ? "Place again" : "Place answer"}
+              </button>
+            </div>
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <button type="submit" disabled={busy || !text.trim() || same} className="inline-flex items-center gap-2.5 rounded-[3px] border border-ink bg-ink px-5 py-2.5 font-medium text-bg transition-opacity hover:opacity-85 disabled:opacity-40">
-              {busy && <span className="spinner" aria-hidden />}
-              {busy ? "Jev is reading" : same ? "Placed" : answered ? "Place it again" : "Place my answer"}
-            </button>
-            <span className="font-mono text-[11px] text-ink-faint">⌘ Enter</span>
-            {error && <span className="text-[14px] text-[var(--weakens)]">{error}</span>}
-          </div>
+          {error && <p className="mt-1.5 text-center text-[13px] text-[var(--weakens)]">{error}</p>}
         </form>
       </div>
 
-      <div ref={stageRef} className="relative mt-10">
+      <div ref={stageRef} className="relative mt-2">
         <Caption busy={busy} verdict={verdict} reply={reply} q={q} authors={authors} />
         <Stage key={q.id} bodies={bodies} targets={targets} height={height} mood={mood} event={event} />
-        <p className="mt-2 text-[12px] text-ink-faint">
+        <p className="mt-2 text-center text-[12px] text-ink-faint">
           {bodies.length - q.models.length} writers who state a position on this question, and the {q.models.length} models asked it. Drag them about; hover for names.
         </p>
       </div>
 
-      <div className="mt-10 max-w-3xl" aria-live="polite">
+      <div className="mx-auto mt-10 max-w-3xl" aria-live="polite">
         {verdict && !busy && (
           <Result key={answered + q.id} q={q} v={verdict} reply={reply!} answered={answered} authors={authors}
             onEdit={() => { area.current?.focus(); area.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }}

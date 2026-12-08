@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Info } from "@/components/Info";
-import { PageTitle } from "@/components/PageTitle";
+import { FaceToggle } from "@/components/FaceToggle";
 import { whereData } from "@/lib/where";
 import { Answer } from "./Answer";
 
@@ -17,25 +17,28 @@ export default async function AnswerPage() {
   const first = pick(questions.length);
   return (
     <>
-      <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-[15px] text-ink-soft">
-        <Link href="/experiments" className="hover:text-ink">Experiments</Link>
-        <span className="text-ink-faint">/</span>
-        <span>Answer it yourself</span>
-      </nav>
-      <PageTitle title="Answer it yourself">
-        <p>
-          Answer one of the questions the models were asked, in the words they were given.{" "}
+      <header className="mx-auto max-w-2xl text-center sm:-mt-8">
+        <nav aria-label="Breadcrumb" className="text-[12px] text-ink-faint">
+          <Link href="/experiments" className="hover:text-ink">Experiments</Link>
+        </nav>
+        <h1 className="mt-1 font-pixel text-[24px] leading-none sm:text-[32px]">
+          <FaceToggle>Answer it yourself</FaceToggle>
+        </h1>
+        <p className="mt-2 text-[14px] leading-snug text-ink-soft">
+          Answer a question the models were asked.{" "}
           <a href="https://docs.typesafe.ai/introduction" className="text-modern hover:underline">Jev</a>, an inexpensive decision
-          model, sorts your answer into the positions found in writing from 1600 to 1950. The writers who took your
-          position rise to meet you, followed by the model that takes it most often.{" "}
-          <Info lines={[
+          model, sorts it into the positions found in writing from 1600 to 1950. The writers who took your position
+          rise to meet you, followed by the model that takes it most often.{" "}
+          <Info align="right" lines={[
             <>Jev is made by TypeSafe and reached through OpenRouter. For each position it judges whether your answer gives the same answer for the same main reason, and returns a probability. A position counts as yours at 50% or more. It also judges which positions are nearest in spirit, and whether your answer gives a reason, is a joke, or is abusive.</>,
             <>The models’ own answers were sorted by Claude Opus 5.5, so your answer and theirs were sorted by different programs. Each model answered each question 50 times.</>,
             <>Your text is sent to OpenRouter and TypeSafe to be sorted. This site does not store it.</>,
           ]} />
         </p>
-      </PageTitle>
-      <Answer questions={questions} authors={authors} first={first} />
+      </header>
+      <div className="mt-5">
+        <Answer questions={questions} authors={authors} first={first} />
+      </div>
     </>
   );
 }
