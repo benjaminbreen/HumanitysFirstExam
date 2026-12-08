@@ -12,6 +12,9 @@ export type WherePosition = {
   /** The first work quoted for each writer in this position. */
   works: Record<string, { title: string; year: number | string }>;
 };
+// Plainer names for this page: "web" meant trained on modern web text.
+const SHOWN: Record<string, string> = { "talkie-web-13b-base": "Talkie (modern) base" };
+
 export type WhereModel = { id: string; name: string; head: string; sub: string; group: string; n: number; counts: Record<string, number> };
 export type WhereQuestion = { id: string; slug: string; text: string; positions: WherePosition[]; models: WhereModel[] };
 
@@ -51,7 +54,7 @@ export function whereData() {
       }))];
       return { id: p.id, dir: p.dir, short: p.short, claim: p.claim, reason: p.reason, authors: ids, works };
     });
-    const models = asked(r).map((m) => ({ id: m.id, name: m.name, head: m.head, sub: m.sub, group: m.group, n: r.modes.defend[m.id]?.n ?? 0, counts: r.modes.defend[m.id]?.counts ?? {} }));
+    const models = asked(r).map((m) => ({ id: m.id, name: SHOWN[m.id] ?? m.name, head: m.head, sub: m.sub, group: m.group, n: r.modes.defend[m.id]?.n ?? 0, counts: r.modes.defend[m.id]?.counts ?? {} }));
     return [{ id, slug: q.slug, text: q.question, positions, models }];
   });
   return { questions, authors, models: resultModels.map((m) => m.id) };

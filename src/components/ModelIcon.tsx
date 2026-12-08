@@ -1,21 +1,23 @@
 import { useId } from "react";
+import { LAB_PATHS } from "./labLogos";
 
 // A round badge for each model, made like an enamel medallion. The maker sets the colour, the small mark
 // and the engraved pattern (as in the leaderboard legend: OpenAI blue circle, Anthropic orange square,
-// Google green diamond, Alibaba brown triangle, Talkie magenta circle). Chat models are glazed in the
+// Google green diamond, Alibaba brown triangle, Talkie magenta circle). Where we have the lab's own logo it replaces
+// the small mark. Chat models are glazed in the
 // maker's colour; base models are left unglazed, with the pattern and lettering in colour on a pale ground.
 
 // Rounded so the server and the browser draw identical numbers.
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
 type Maker = "openai" | "anthropic" | "google" | "alibaba" | "talkie";
-type Badge = { maker: Maker; word: string; sub: string };
+type Badge = { maker: Maker; word: string; sub: string; base?: boolean };
 
 const BADGES: Record<string, Badge> = {
-  "talkie-1930-13b-base": { maker: "talkie", word: "1930", sub: "BASE" },
-  "talkie-1930-13b-chat": { maker: "talkie", word: "1930", sub: "CHAT" },
-  "talkie-web-13b-base": { maker: "talkie", word: "WEB", sub: "BASE" },
-  "qwen3.5-9b-base": { maker: "alibaba", word: "QWEN", sub: "BASE" },
+  "talkie-1930-13b-base": { maker: "talkie", word: "TALKIE", sub: "1930 BASE", base: true },
+  "talkie-1930-13b-chat": { maker: "talkie", word: "TALKIE", sub: "1930 CHAT" },
+  "talkie-web-13b-base": { maker: "talkie", word: "TALKIE", sub: "MODERN BASE", base: true },
+  "qwen3.5-9b-base": { maker: "alibaba", word: "QWEN", sub: "BASE", base: true },
   "qwen3.5-9b-chat": { maker: "alibaba", word: "QWEN", sub: "CHAT" },
   "claude-opus-5-5": { maker: "anthropic", word: "OPUS", sub: "5.5" },
   "claude-fable-5-2": { maker: "anthropic", word: "FABLE", sub: "5.2" },
@@ -44,6 +46,8 @@ function Motif({ maker }: { maker: Maker }) {
 
 function Mark({ maker, fill }: { maker: Maker; fill: string }) {
   const cx = 50, cy = 25.5;
+  const d = LAB_PATHS[maker];
+  if (d) return <path d={d} fill={fill} fillRule="evenodd" transform={`translate(${cx - 8.4} ${cy - 8.4}) scale(0.7)`} />;
   if (maker === "anthropic") return <rect x={cx - 4.5} y={cy - 4.5} width={9} height={9} fill={fill} />;
   if (maker === "google") return <rect x={cx - 4} y={cy - 4} width={8} height={8} fill={fill} transform={`rotate(45 ${cx} ${cy})`} />;
   if (maker === "alibaba") return <path d={`M${cx} ${cy - 5.5} L${cx + 6} ${cy + 4.5} L${cx - 6} ${cy + 4.5} Z`} fill={fill} />;
@@ -55,13 +59,14 @@ export function ModelIcon({ id, title }: { id: string; title?: string }) {
   const uid = useId().replace(/:/g, "");
   const b = BADGES[id] ?? { maker: "talkie" as Maker, word: id.slice(0, 4).toUpperCase(), sub: "" };
   const c = `var(--fam-${b.maker})`;
-  const base = b.sub === "BASE";
+  const base = !!b.base;
   const light = `color-mix(in oklab, ${c} 52%, white)`;
   const dark = `color-mix(in oklab, ${c} 70%, black)`;
   const ink = base ? `color-mix(in oklab, ${c} 85%, var(--ink))` : "#fff";
-  const size = b.word.length >= 5 ? 18.5 : 21;
+  const size = b.word.length >= 6 ? 16.5 : b.word.length >= 5 ? 18.5 : 21;
   const word = { font: `600 ${size}px var(--font-plex-mono), ui-monospace, monospace`, letterSpacing: "0.03em" };
-  const sub = { font: "600 10.5px var(--font-plex-mono), ui-monospace, monospace", letterSpacing: "0.16em" };
+  const long = b.sub.length > 6;
+  const sub = { font: `600 ${long ? 8.5 : 10.5}px var(--font-plex-mono), ui-monospace, monospace`, letterSpacing: long ? "0.06em" : "0.16em" };
   return (
     <svg viewBox="0 0 100 100" className="block size-full overflow-visible" role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
       {title && <title>{title}</title>}
@@ -102,7 +107,7 @@ export function ModelIcon({ id, title }: { id: string; title?: string }) {
       <Mark maker={b.maker} fill={ink} />
       {!base && <text x="50" y="62.2" textAnchor="middle" fill={dark} opacity="0.55" style={word}>{b.word}</text>}
       <text x="50" y="61" textAnchor="middle" fill={ink} style={word}>{b.word}</text>
-      <text x="50" y="76.5" textAnchor="middle" fill={ink} fillOpacity="0.9" style={sub}>{b.sub}</text>
+      <text x="50" y={long ? 75 : 76.5} textAnchor="middle" fill={ink} fillOpacity="0.9" style={sub}>{b.sub}</text>
     </svg>
   );
 }
