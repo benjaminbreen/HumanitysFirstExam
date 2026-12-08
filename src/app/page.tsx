@@ -3,7 +3,7 @@ import { Info } from "@/components/Info";
 import { FaceToggle } from "@/components/FaceToggle";
 import { QuestionList } from "@/components/QuestionList";
 import { PassageGrid, isGridOrder } from "@/components/PassageGrid";
-import { KindsGrid } from "@/components/KindsGrid";
+import { KindsGrid, Untaken, untakenCount } from "@/components/KindsGrid";
 import { TalkieCompare } from "@/components/Compare";
 import { ThemeControls, type View } from "@/components/ThemeIndex";
 import { questions, themes } from "@/lib/data";
@@ -92,6 +92,13 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             ]} />
           </p>
           <KindsGrid />
+
+          <h2 className="mt-10 mb-4 font-pixel text-[26px] leading-none sm:text-[32px]">Positions no model took</h2>
+          <p className="mb-6 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
+            {`${untakenCount()} positions from the sources were not taken by any model as its own view. `}
+            Hover over one to read it and a passage that states it.
+          </p>
+          <Untaken />
         </>
       ) : (
         <>

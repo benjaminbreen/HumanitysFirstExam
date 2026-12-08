@@ -91,11 +91,11 @@ function Slope({ kinds }: { kinds: Kind[] }) {
         const c = KIND_COLOUR[r.k.id];
         const each = CURRENT.map((m) => `${nameOf[m]} ${pc(share([m], r.k.id))}`).join(", ");
         return (
-          <g key={r.k.id} data-kind={r.k.id} tabIndex={0} className="cursor-default outline-none transition-opacity" data-tip-title={r.k.label} data-tip={`${r.k.says} Talkie 1930 base gave a reason of this kind in ${pc(r.a)} of its answers. The four current assistants did in ${pc(r.b)} of theirs (${each}).`}>
+          <g key={r.k.id} data-kind={r.k.id} tabIndex={0} className="cursor-default outline-none transition-opacity duration-300" data-tip-title={r.k.label} data-tip={`${r.k.says} Talkie 1930 base gave a reason of this kind in ${pc(r.a)} of its answers. The four current assistants did in ${pc(r.b)} of theirs (${each}).`}>
             <line x1={x1} y1={y(r.a)} x2={x2} y2={y(r.b)} stroke="transparent" strokeWidth={14} />
-            <line x1={x1} y1={y(r.a)} x2={x2} y2={y(r.b)} stroke={c} strokeWidth={2.5} strokeLinecap="round" />
-            <circle cx={x1} cy={y(r.a)} r={4.5} fill={c} />
-            <circle cx={x2} cy={y(r.b)} r={4.5} fill={c} />
+            <line x1={x1} y1={y(r.a)} x2={x2} y2={y(r.b)} stroke={c} strokeWidth={2} strokeLinecap="round" />
+            <circle cx={x1} cy={y(r.a)} r={3.5} fill={c} />
+            <circle cx={x2} cy={y(r.b)} r={3.5} fill={c} />
             <text x={x1 - 11} y={la[i] + 4} textAnchor="end" className="fill-ink text-[12px]">
               {r.k.label} <tspan className="num fill-ink-soft font-mono text-[11px]">{pc(r.a)}</tspan>
             </text>
@@ -110,10 +110,10 @@ function Slope({ kinds }: { kinds: Kind[] }) {
 const box = "block size-[11px] sm:size-3";
 function Key() {
   return (
-    <p className="mb-5 flex flex-wrap gap-x-6 gap-y-2 text-[12.5px] text-ink-soft">
-      <span className="flex items-center gap-2"><span className={`${box} bg-ink-soft`} />Taken by a current assistant</span>
-      <span className="flex items-center gap-2"><span className={`${box} bg-ink-soft opacity-35`} />Taken only by a Talkie or Qwen model</span>
-      <span className="flex items-center gap-2"><span className={`${box} border border-ink-soft`} />Taken by no model</span>
+    <p className="mb-5 flex flex-wrap gap-x-6 gap-y-2 text-[12px] text-ink-faint">
+      <span className="flex items-center gap-2"><span className={`${box} bg-ink-faint`} />Taken by a current assistant</span>
+      <span className="flex items-center gap-2"><span className={`${box} bg-ink-faint opacity-35`} />Taken only by a Talkie or Qwen model</span>
+      <span className="flex items-center gap-2"><span className={`${box} border border-ink-faint`} />Taken by no model</span>
     </p>
   );
 }
@@ -121,30 +121,30 @@ function Key() {
 export function KindsGrid() {
   const ids = SETS.flatMap((s) => s.kinds.map((k) => k.id));
   // Hovering a row or its line in the chart dims the other kinds.
-  const css = ids.map((k) => `.kinds:has([data-kind="${k}"]:hover) [data-kind]:not([data-kind="${k}"])`).join(",") + "{opacity:.28}";
+  const css = ids.map((k) => `.kinds:has([data-kind="${k}"]:hover) [data-kind]:not([data-kind="${k}"])`).join(",") + "{opacity:.55}";
   return (
     <div className="kinds">
       <style>{css}</style>
       <Key />
       {SETS.map((set) => (
-        <div key={set.title} className="grid gap-x-14 gap-y-6 border-t border-rule pt-4 pb-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start">
+        <div key={set.title} className="grid gap-x-14 gap-y-6 border-t border-line pt-4 pb-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start">
           <div>
             <h3 className="label mb-2 text-ink-soft">{set.title}</h3>
             {set.kinds.map((k) => {
               const sq = squares(k.id), now = sq.filter((s) => s.state === 2).length, any = sq.filter((s) => s.state > 0).length;
               return (
-                <div key={k.id} data-kind={k.id} className="grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-1.5 border-b border-line py-2.5 transition-opacity sm:grid-cols-[12.5rem_minmax(0,1fr)_auto]">
+                <div key={k.id} data-kind={k.id} className="grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-1.5 border-b border-line py-2.5 transition-opacity duration-300 sm:grid-cols-[12.5rem_minmax(0,1fr)_auto]">
                   <span tabIndex={0} className="flex cursor-default items-center gap-2 text-[14.5px] font-medium" data-tip-title={k.label} data-tip={`${k.says} The sources give ${sq.length} positions of this kind. Some model took ${any} of them, and a current assistant took ${now}.`}>
                     <PixelIcon name={k.id} /> {k.label}
                   </span>
                   <span className="order-3 col-span-2 flex flex-wrap gap-[3px] pt-[3px] sm:order-none sm:col-span-1">
                     {sq.map((s) => (
                       <Link key={s.key} href={s.href} aria-label={s.title} data-tip-title={s.title} data-tip={s.tip}
-                        className={`${box} transition-transform hover:z-10 hover:scale-[1.6] focus-visible:scale-[1.6] ${s.state === 1 ? "opacity-35 hover:opacity-100" : ""}`}
+                        className={`${box} transition-transform duration-150 hover:z-10 hover:scale-125 focus-visible:scale-125 ${s.state === 1 ? "opacity-35 hover:opacity-100" : ""}`}
                         style={s.state ? { background: KIND_COLOUR[k.id] } : { boxShadow: `inset 0 0 0 1px ${KIND_COLOUR[k.id]}` }} />
                     ))}
                   </span>
-                  <span className="num font-mono text-[11.5px] whitespace-nowrap text-ink-soft"><span className="text-ink">{now}</span> of {sq.length}</span>
+                  <span className="num font-mono text-[11.5px] whitespace-nowrap text-ink-soft">{now} of {sq.length}</span>
                 </div>
               );
             })}
@@ -155,3 +155,39 @@ export function KindsGrid() {
     </div>
   );
 }
+
+/** The positions from the sources that no model took as its own view, by question. */
+export function Untaken() {
+  const rows = questions.flatMap((q) => {
+    const res = resultsFor(q.id);
+    if (!res) return [];
+    const none = res.positions.filter((p) => !resultModels.some((m) => res.modes.defend[m.id]?.counts[p.id]));
+    return none.length ? [{ q, none }] : [];
+  });
+  const clip = (t: string) => (t.length > 220 ? `${t.slice(0, 220).replace(/\s+\S*$/, "")}…` : t);
+  return (
+    <ul className="border-t border-line">
+      {rows.map(({ q, none }) => (
+        <li key={q.id} className="grid gap-x-10 gap-y-1 border-b border-line py-2.5 sm:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+          <Link href={`/questions/${q.slug}`} className="text-[13.5px] leading-snug text-ink-soft hover:text-ink hover:underline hover:underline-offset-4">{q.question}</Link>
+          <span className="text-[14px] leading-relaxed">
+            {none.map((p, i) => {
+              const src = p.passages[0];
+              return (
+                <span key={p.id}>
+                  {i > 0 && <span className="mx-2 text-ink-faint">·</span>}
+                  <span tabIndex={0} className="cursor-default decoration-ink-faint decoration-dotted underline-offset-4 hover:underline" data-tip-title={p.short} data-tip={`${p.claim}${src ? ` ${src.author}, ${src.year}: “${clip(src.text)}”` : ""}`}>{p.short}</span>
+                </span>
+              );
+            })}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export const untakenCount = () => questions.reduce((s, q) => {
+  const res = resultsFor(q.id);
+  return s + (res ? res.positions.filter((p) => !resultModels.some((m) => res.modes.defend[m.id]?.counts[p.id])).length : 0);
+}, 0);
