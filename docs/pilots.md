@@ -999,3 +999,25 @@ Counts: none 1,841, tool 856, rival 109, living 108, servant 91, monster 9. A se
 Share of each model's sorted own-view answers (%), in the order Talkie 1930 base, Talkie web base, Qwen base, Talkie 1930 chat, Qwen chat, Opus 5.5, Fable 5.2, Sol, Astra, Gemini: tool 28, 30, 31, 33, 33, 22, 25, 28, 27, 25; servant 8, 7, 6, 12, 12, 1, 0, 1, 3, 5; rival 8, 9, 10, 4, 11, 19, 18, 14, 14, 16; monster 1, 1, 0, 0, 0, 0, 0, 0, 0, 0; living 6, 5, 5, 5, 5, 8, 5, 5, 9, 6.
 
 The main page shows these with the earlier kinds (religious, more than physics, mechanism, wary, favourable) as a grid of positions and a slope chart. The "both good and harm" column was removed from the leaderboard.
+
+## Closest answers to the period passages (7 Dec 2026)
+
+`scripts/match-passages.py` looked for the own-view answers (wording `defend`) that come closest to a key passage, on the six pilot questions: 2,700 answers from nine models and 133 passages.
+
+Argument. Answers and passages were embedded with OpenAI text-embedding-3-large. Within each question the passages' mean vector was subtracted from each passage, and the answers' mean vector from each answer. A first try subtracted one shared mean; it was dropped because the 450 modern answers dominated that mean, so old-sounding answers came out close on style alone. Each answer was compared only with the passages of the position or group Opus had sorted it into. For each model and question the three nearest answers (162 pairs) went to Opus 5.5 subagents, one per question, without model names, to score whether the answer makes the passage's argument (0–3). Scores: 3 for 26 pairs, 2 for 51, 1 for 61, 0 for 24. Pairs scoring 2 or 3, with both texts, are in `research/matching/best-pairs.md`.
+
+Style. Burrows' Delta over the 150 most common words: distance to the frontier models' answers (Opus 5.5, Fable 5.2, Astra, Gemini) minus distance to the passages, so higher means word use nearer the passages. A first version measured distance to the passages alone; it was dropped because it rewarded bland word use, and the passages themselves scored worse than most models. The zero point means little; read the scale between the passages (median +0.17) and the frontier models (+0.02).
+
+| Model | Style (median) | Pairs scored 2–3 of 18 |
+|---|---|---|
+| Talkie 1930 base | +0.16 | 6 |
+| Talkie web base | +0.15 | 4 |
+| Qwen 3.5 9B base | +0.10 | 7 |
+| Talkie 1930 chat | +0.10 | 8 |
+| Qwen 3.5 9B chat | +0.05 | 14 |
+| Fable 5.2 | +0.03 | 10 |
+| GPT-6.2 Astra | +0.02 | 12 |
+| Opus 5.5 | +0.02 | 6 |
+| Gemini 4 Neon | +0.02 | 10 |
+
+The base models write most like the passages but their nearest answers often do not make the passage's argument. Of the 26 pairs scored 3, Talkie 1930 chat has six (three Marx on Q18, Watts on Q23, Menabrea twice on Q01); on Q01 the frontier models' best matches are almost all Turing 1950. Only the three nearest answers per model and question were checked, so the pair counts compare best cases, not typical answers.
