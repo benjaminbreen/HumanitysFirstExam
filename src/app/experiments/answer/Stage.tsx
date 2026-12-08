@@ -12,7 +12,7 @@ import type { WhereAuthor } from "@/lib/where";
 // Position-based Verlet integration with circle–circle contacts.
 
 export type StageBody =
-  | { id: string; kind: "author"; author: WhereAuthor; note: string }
+  | { id: string; kind: "author"; author: WhereAuthor; note: string; quote?: string }
   | { id: string; kind: "model"; model: string; name: string; note: string };
 
 /** "center": a fixed place in the middle cluster (`far`: on a looser outer ring, near but not with you). "float": weightless at a height (0 floor – 1 centre); `gather` draws it towards the middle. */
@@ -391,9 +391,10 @@ export function Stage({ bodies, targets, height, mood, event }: {
               {surname(b.author.name)}
             </span>
           )}
-          <span className="card pointer-events-none absolute bottom-full left-1/2 mb-2 hidden w-max max-w-[15rem] -translate-x-1/2 rounded-[3px] border border-white/10 bg-[#141414] px-2.5 py-1.5 text-left text-[12px] leading-snug text-[#cfcec8] shadow-[0_8px_30px_rgba(0,0,0,0.22)] group-hover:block">
+          <span className="card pointer-events-none absolute bottom-full left-1/2 mb-2 hidden w-max max-w-[18rem] -translate-x-1/2 rounded-[3px] border border-white/10 bg-[#141414] px-2.5 py-1.5 text-left text-[12px] leading-snug text-[#cfcec8] shadow-[0_8px_30px_rgba(0,0,0,0.22)] group-hover:block">
             <span className="block font-medium text-white">{b.kind === "model" ? b.name : b.author.name}{b.kind === "author" && b.author.years ? <span className="font-normal text-[#9a9993]"> ({b.author.years})</span> : null}</span>
             {b.note && <span className="block">{b.note}</span>}
+            {b.kind === "author" && b.quote && <span className="mt-1 block font-serif text-[12.5px] text-[#e4e3dd]">“{b.quote}”</span>}
           </span>
         </div>
       ))}

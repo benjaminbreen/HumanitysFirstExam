@@ -106,7 +106,8 @@ export function Answer({ questions, authors, first = 0 }: { questions: WhereQues
       const w = p.works[id];
       return `${p.short}${w ? ` (in ${w.title}, ${w.year})` : ""}`;
     });
-    const as: StageBody[] = ids.map((id) => ({ id: `a:${id}`, kind: "author", author: authors[id], note: ((n) => `${n.length > 1 ? "Positions" : "Position"}: ${n.join("; ")}`)(notes(id)) }));
+    const quote = (id: string) => q.positions.find((p) => p.quotes[id])?.quotes[id];
+    const as: StageBody[] = ids.map((id) => ({ id: `a:${id}`, kind: "author", author: authors[id], note: ((n) => `${n.length > 1 ? "Positions" : "Position"}: ${n.join("; ")}`)(notes(id)), quote: quote(id) }));
     const ms: StageBody[] = q.models.map((m) => ({ id: `m:${m.id}`, kind: "model", model: m.id, name: m.name, note: `${m.n} answers to this question` }));
     const out: StageBody[] = [];
     const every = Math.max(1, Math.round(as.length / ms.length));
@@ -302,9 +303,9 @@ function Writers({ p, authors }: { p: Pos; authors: Record<string, WhereAuthor> 
   return (
     <ul className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2">
       {p.authors.map((id) => {
-        const a = authors[id], w = p.works[id];
+        const a = authors[id], w = p.works[id], quote = p.quotes[id];
         return (
-          <li key={id} className="flex items-center gap-3">
+          <li key={id} className="flex items-start gap-3">
             {a.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={a.image} alt="" className="size-9 shrink-0 rounded-full bg-surface object-cover object-top ring-1 ring-line" />
@@ -314,6 +315,7 @@ function Writers({ p, authors }: { p: Pos; authors: Record<string, WhereAuthor> 
             <span className="min-w-0 text-[14px] leading-snug">
               <span className="block font-medium">{a.name}{a.years && <span className="font-normal text-ink-faint"> ({a.years})</span>}</span>
               {w && <span className="block truncate font-serif text-[14px] text-ink-soft"><em>{w.title}</em>, {w.year}</span>}
+              {quote && <span className="mt-1 block font-serif text-[14px] leading-snug text-ink-soft">“{quote}”</span>}
             </span>
           </li>
         );
