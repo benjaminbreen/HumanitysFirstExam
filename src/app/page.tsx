@@ -84,7 +84,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             Talkie 1930 and Talkie web are the same model trained on different text: one on writing
             published before 1931, the other on the modern web. Each pie shows how a model&rsquo;s 50
             answers to a question divide. The arrow runs from where Talkie 1930 stands between no and
-            yes to where Talkie web stands.{" "}
+            yes to where Talkie web stands. The largest differences come first.{" "}
             <Info lines={[
               <>A model&rsquo;s place on the line is its share of yes answers minus its share of no answers, counting only the answers that say yes, partly or no.</>,
               <>An arrow is coloured when the gap is too large to be likely by chance, and paler when it is probable but less certain. A grey arrow is too close to call: only some of each model&rsquo;s 50 answers take a side, so small gaps arise by chance.</>,

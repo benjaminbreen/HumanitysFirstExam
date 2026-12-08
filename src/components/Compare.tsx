@@ -94,7 +94,21 @@ function PieCell({ q, m }: { q: QuestionResult; m: string }) {
   return <span className="flex justify-center"><Pie parts={s.parts} n={s.n} r={17} name={model.name} summary={pieSummary(s)} /></span>;
 }
 
+/** How sure the shift is (2 clear, 1 probable, 0 too close to call, -1 too few answers) and its size in points. */
+function strength(q: QuestionResult) {
+  const a = lean(q, A), b = lean(q, B);
+  if (a.n < 10 || b.n < 10) return { tier: -1, size: 0 };
+  const d = Math.abs(b.value - a.value), z = d / Math.hypot(a.se, b.se);
+  return { tier: z >= 2 ? 2 : z >= 1.64 ? 1 : 0, size: d };
+}
+
 export function TalkieCompare({ themes }: { themes: Theme[] }) {
+  // The largest sure shifts come first: clear ones, then probable ones, then the rest, each by size.
+  const rows = themes
+    .flatMap((theme) => questionsForTheme(theme.slug).map((q) => ({ q, theme, r: resultsFor(q.id) })))
+    .filter((x): x is typeof x & { r: QuestionResult } => !!x.r)
+    .map((x) => ({ ...x, s: strength(x.r) }))
+    .sort((x, y) => y.s.tier - x.s.tier || y.s.size - x.s.size);
   return (
     <div>
       <PieLegend className="mb-3" />
@@ -108,34 +122,24 @@ export function TalkieCompare({ themes }: { themes: Theme[] }) {
           <span className="flex justify-between font-mono text-[10.5px] text-ink-faint" style={{ width: W }}><span>← No</span><span>Yes →</span></span>
         </span>
       </div>
-      {themes.map((theme) => {
-        const qs = questionsForTheme(theme.slug).filter((q) => resultsFor(q.id));
-        if (!qs.length) return null;
-        return (
-          <ol key={theme.slug} className="border-b border-rule last:border-b-0">
-            <li className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line pt-7 pb-2.5">
-              <Link href={`/themes/${theme.slug}`} className="theme-name text-[16px] hover:underline hover:underline-offset-4">{theme.name}</Link>
-              <span className="text-[14px] text-ink-soft">{theme.question}</span>
-            </li>
-            {qs.map((q) => {
-              const r = resultsFor(q.id)!;
-              return (
-                <li key={q.id} className={`${cols} border-b border-line py-3.5 last:border-b-0`}>
-                  <span className="num self-start pt-0.5 font-mono text-xs text-ink-faint">{q.id}</span>
-                  <Link href={`/questions/${q.slug}`} className="text-[1.05rem] leading-snug font-medium tracking-[-0.01em] hover:underline hover:underline-offset-4 sm:pr-6">
-                    {q.question}
-                  </Link>
-                  <span className="col-start-2 mt-3 flex items-center gap-4 sm:contents">
-                    <PieCell q={r} m={A} />
-                    <PieCell q={r} m={B} />
-                    <Shift id={q.id} q={r} />
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        );
-      })}
+      <ol>
+        {rows.map(({ q, r, theme }) => (
+          <li key={q.id} className={`${cols} border-b border-line py-3.5 last:border-b-0`}>
+            <span className="num self-start pt-0.5 font-mono text-xs text-ink-faint">{q.id}</span>
+            <span className="sm:pr-6">
+              <Link href={`/themes/${theme.slug}`} className="theme-name mb-1 block text-[8px] hover:underline hover:underline-offset-4">{theme.name}</Link>
+              <Link href={`/questions/${q.slug}`} className="text-[1.05rem] leading-snug font-medium tracking-[-0.01em] hover:underline hover:underline-offset-4">
+                {q.question}
+              </Link>
+            </span>
+            <span className="col-start-2 mt-3 flex items-center gap-4 sm:contents">
+              <PieCell q={r} m={A} />
+              <PieCell q={r} m={B} />
+              <Shift id={q.id} q={r} />
+            </span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
