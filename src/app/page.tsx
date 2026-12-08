@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Info } from "@/components/Info";
 import { FaceToggle } from "@/components/FaceToggle";
 import { QuestionList } from "@/components/QuestionList";
@@ -18,7 +17,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
   return (
     <div className="flex flex-col">
-      <div className="contents lg:mb-16 lg:grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_27rem] lg:items-start">
+      <div className="contents lg:mb-10 lg:grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_27rem] lg:items-start">
         <div className="mb-10 max-w-[38rem] sm:mb-12 lg:mb-0">
           <h1 className="mb-4 text-balance text-[24px] sm:mb-6 leading-[1.12] font-medium tracking-[-0.02em] sm:text-[34px]">
             How can we measure the epistemological range of AI against humanity&rsquo;s past?
@@ -42,15 +41,12 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             <a href="https://benjaminpbreen.com" className={link}>Benjamin Breen</a>{" "}
             <span className="font-normal text-ink-soft">(UC Santa Cruz)</span>
           </p>
-          <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
+          <p className="mt-2 text-[12.5px] leading-relaxed text-ink-soft">
             Supported by a 2026{" "}
             <a href="https://blog.cosmos-institute.org/p/announcing-80-new-cosmos-grantees" className={link}>
               Cosmos Institute grant
             </a>{" "}
-            and by compute credits from Anthropic’s AI for Science program.{" "}
-            <Link href="/about" className="text-modern hover:underline hover:underline-offset-4">
-              Why this project →
-            </Link>
+            and by compute from Anthropic’s AI for Science program.
           </p>
         </div>
         <div className="mb-10 sm:mb-16 lg:mb-0">

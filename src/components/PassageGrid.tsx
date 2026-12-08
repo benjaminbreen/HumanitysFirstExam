@@ -193,7 +193,7 @@ export function PassageGrid({
   const askedQIds = [...new Set(items.map((x) => x.q))].sort((a, b) => a.localeCompare(b));
 
   return (
-    <figure className="passage-grid m-0 w-full max-w-[27rem]">
+    <figure className="passage-grid m-0 flex w-full max-w-[27rem] flex-col">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-2 font-mono text-[11.5px] text-ink-faint">
         <span className="num">
           {items.length} passages · {resultQuestionIds.length} asked questions
@@ -217,6 +217,8 @@ export function PassageGrid({
         </div>
       </div>
 
+      {/* On phones the caption and key come before the grid, so the colours are explained first. */}
+      <div className="order-3 sm:order-2">
       <PassageTip>
         {order === "coverage" && (
           <div className="grid grid-cols-[repeat(auto-fill,12px)] gap-[4px] sm:grid-cols-[repeat(25,12px)]">
@@ -279,8 +281,9 @@ export function PassageGrid({
         )}
 
       </PassageTip>
+      </div>
 
-      <figcaption className="mt-4">
+      <figcaption className="order-2 mb-5 sm:order-3 sm:mt-4 sm:mb-0">
         <p className="text-[13.5px] leading-snug text-ink">
           Each square is a passage from the {resultQuestionIds.length} questions asked so far. Who gave the same answer?{" "}
           <Info

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Wordmark } from "@/components/Wordmark";
 
@@ -22,6 +23,21 @@ function isActive(pathname: string, href: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  // On phones the nav row scrolls sideways; fade its right edge while more links lie past it.
+  const navRef = useRef<HTMLElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    const check = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    check();
+    el.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      el.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
   return (
     <header className="border-b border-line">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-12 px-4 sm:px-8">
@@ -31,7 +47,7 @@ export function SiteHeader() {
         >
           <Wordmark />
         </Link>
-        <nav className="-mb-px flex min-w-0 flex-1 basis-full gap-x-2 overflow-x-auto whitespace-nowrap text-[13px] [scrollbar-width:none] min-[400px]:gap-x-4 min-[400px]:text-[14px] sm:basis-auto sm:justify-end sm:gap-x-7 sm:text-[15px]">
+        <nav ref={navRef} className={`-mb-px flex min-w-0 flex-1 basis-full gap-x-2 overflow-x-auto whitespace-nowrap text-[13px] [scrollbar-width:none] min-[400px]:gap-x-4 min-[400px]:text-[14px] sm:basis-auto sm:justify-end sm:gap-x-7 sm:text-[15px] ${more ? "[mask-image:linear-gradient(to_right,black_80%,transparent)]" : ""}`}>
           {nav.map(({ href, label }) => {
             const active = isActive(pathname, href);
             return (
