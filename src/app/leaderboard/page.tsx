@@ -222,7 +222,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
       <h2 className="mt-16 mb-4 text-[1.25rem] font-medium tracking-[-0.01em]">
         Spread by question{" "}
         <Info lines={[
-            <>The small figures under each spread are its 95% range: where it could fall by chance, if the model were asked again.</>,
+            <>The small figures under each spread are its 95% range: where it could fall by chance if the model were asked again, found by resampling its answers 1,000 times (a bootstrap).</>,
             <>A dash means fewer than ten of the model&rsquo;s answers to that question fit any group of positions found in the sources.</>,
           ]} />
       </h2>

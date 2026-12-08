@@ -13,18 +13,23 @@ export default function ModelsPage() {
     <>
       <PageTitle title="Models">
         <p>
-          These models answer the questions. A base model only continues a text, so it is given the
-          opening of a text that the answer would follow. A chat model is given the question as an
-          ordinary message. Each question is asked 50 times, each time from a fresh start. The last
-          column gives the settings. Results are on the{" "}
+          The models below were chosen by the{" "}
+          <Link href="/about" className="text-modern hover:underline hover:underline-offset-4">authors</Link> to answer{" "}
+          <Link href="/" className="text-modern hover:underline hover:underline-offset-4">{`${resultQuestionIds.length} questions`}</Link>{" "}
+          about humans and machines. A base model continues a text, so it is given the opening of one
+          that the answer would follow (a completion frame). A chat model is given the question as a
+          plain user message. Each prompt is asked 50 times, each from a fresh start, at temperature
+          1.0 or the provider&rsquo;s default. The last column gives each model&rsquo;s settings.
+          Results are on the{" "}
           <Link href="/leaderboard" className="text-modern hover:underline hover:underline-offset-4">leaderboard</Link>.
         </p>
         <p className="mt-3">
           The grid beside each model shows which positions it took when asked for its own view. Each
-          {` row is one of the ${resultQuestionIds.length} questions asked so far, and each square is one position found in the `}
-          sources for that question, in the same order for every model. Hover over a square to see the
-          position and how often the model took it. Older models were asked only the first six
-          questions and have no grid.
+          {` row is one of the ${resultQuestionIds.length} questions, and each square is one position in that question’s `}
+          position key (the list of distinct answers, each with its reason, found in sources from 1600
+          to 1950), in the same order for every model. Hover over a square to see the position and how
+          often the model took it. Older models, from GPT-4o to GPT-6.2 Sol, are compared on the first
+          six questions only and have no grid.
         </p>
       </PageTitle>
       <ModelPositionsLegend />
