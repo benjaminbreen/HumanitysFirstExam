@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Info } from "@/components/Info";
 import { FaceToggle } from "@/components/FaceToggle";
+import { ForceDark } from "@/components/ForceDark";
 import { whereData } from "@/lib/where";
 import { Answer } from "./Answer";
 
@@ -17,6 +18,7 @@ export default async function AnswerPage() {
   const first = pick(questions.length);
   return (
     <>
+      <ForceDark />
       <header className="mx-auto max-w-2xl text-center sm:-mt-8">
         <nav aria-label="Breadcrumb" className="text-[12px] text-ink-faint">
           <Link href="/experiments" className="hover:text-ink">Experiments</Link>

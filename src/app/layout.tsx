@@ -12,6 +12,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Tips } from "@/components/Tips";
 import "./globals.css";
 
+// Pages shown dark whatever the saved setting; each also renders <ForceDark />.
+const DARK_PATHS = ["/experiments/answer"];
+
 const instrument = Instrument_Sans({
   variable: "--font-instrument",
   subsets: ["latin", "latin-ext"],
@@ -73,10 +76,10 @@ export default function RootLayout({
       className={`${instrument.variable} ${newsreader.variable} ${silkscreen.variable} ${fraktur.variable} ${plexMono.variable} antialiased`}
     >
       <head>
-        {/* Apply the saved heading face and colour theme before paint. */}
+        {/* Apply the saved heading face and colour theme before paint. Some pages are always dark (ForceDark). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var d=document.documentElement;if(localStorage.getItem("face")==="fraktur")d.dataset.face="fraktur";var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(localStorage.getItem("face")==="fraktur")d.dataset.face="fraktur";var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t;var p=location.pathname;if(p.length>1&&p.slice(-1)==="/")p=p.slice(0,-1);if(${JSON.stringify(DARK_PATHS)}.indexOf(p)>=0)d.dataset.theme="dark"}catch(e){}`,
           }}
         />
       </head>
