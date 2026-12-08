@@ -17,6 +17,7 @@ broad group, outside the key, or unusable are not credited to anyone.
 
 import glob
 import json
+import math
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -36,11 +37,16 @@ questions = sorted(results["questions"])
 
 answers = defaultdict(list)  # (question, model) -> list of key ids (one per answer)
 words = defaultdict(list)
+texts = defaultdict(list)  # model -> own-view answer texts
+survey = defaultdict(Counter)  # (question, model) -> positions named across its survey answers
 for f in sorted(glob.glob(str(D / "answers" / "*.json"))):
     q = Path(f).stem
     for a in json.loads(Path(f).read_text()):
+        if a["mode"] == "survey":
+            survey[(q, a["m"])].update(set(a["keys"]))
         if a["mode"] != "defend":
             continue
+        texts[a["m"]].append(a["text"])
         answers[(q, a["m"])].append(a["keys"][0] if a["keys"] else "unusable")
         words[a["m"]].append((len(a["text"].split()), a["keys"][:1] == ["unusable"]))
 
@@ -70,6 +76,79 @@ for q in questions:
         c = Counter(k for o in models if o != m for k in answers[(q, o)] if k not in ("outside", "unusable"))
         consensus[(q, m)] = c.most_common(1)[0][0] if c else None
 
+# ---------- voice and distinctive positions, for the cards ----------
+
+STOP = set("""the a an of to and in is it that be as for on not by this or but its can are with which more than if their they
+when what from has have at so we our one may would no yes do does into there these those such how about only who all any
+been was were will even itself them his he her she i my me you your because also whether rather other some both each
+it's i'm don't""".split())
+tokens = lambda t: [w for w in re.findall(r"[a-z][a-z'\-]+", t.lower()) if w not in STOP and len(w) > 2]
+wc = {m: Counter(w for t in texts[m] for w in tokens(t)) for m in models}
+all_wc = sum(wc.values(), Counter())
+N = sum(all_wc.values())
+
+
+def signature_words(m, k=5, prior=1000):
+    """Words this model uses more than the others, by log-odds with an informative Dirichlet prior (Monroe et al. 2008)."""
+    c, n = wc[m], sum(wc[m].values())
+    scored = []
+    for w, x in c.items():
+        if x < 15:
+            continue
+        rest, a = all_wc[w] - x, prior * all_wc[w] / N
+        d = math.log((x + a) / (n + prior - x - a)) - math.log((rest + a) / (N - n + prior - rest - a))
+        scored.append((d / math.sqrt(1 / (x + a) + 1 / (rest + a)), w, x))
+    return [{"word": w, "n": x} for _, w, x in sorted(scored, reverse=True)[:k]]
+
+
+def opening(m):
+    """The commonest first two words of its answers, ignoring case and markup."""
+    # Openings whose second word is an article ("Yes the") say little, so they are not counted.
+    firsts = (re.findall(r"[A-Za-z']+", t)[:2] for t in texts[m])
+    c = Counter(" ".join(w).capitalize() for w in firsts if len(w) == 2 and w[1].lower() not in ("a", "an", "the"))
+    phrase, n = c.most_common(1)[0]
+    return {"phrase": phrase, "n": n, "bold": sum(t.lstrip().startswith("**") for t in texts[m])}
+
+
+def lone_stand(m):
+    """The position this model takes most often beyond the most any other model takes it."""
+    best = None
+    for q in questions:
+        for p in results["questions"][q]["positions"]:
+            mine = sum(k == p["id"] for k in answers[(q, m)])
+            most = max(sum(k == p["id"] for k in answers[(q, o)]) for o in models if o != m)
+            if mine and (best is None or mine - most > best["gap"]):
+                best = {"question": q, "label": p["short"], "n": mine, "others_max": most, "gap": mine - most}
+    return best
+
+
+def unspoken(m):
+    """A position it names when surveying the arguments but never holds, preferring one the other models do hold."""
+    best = None
+    for q in questions:
+        mine = Counter(answers[(q, m)])
+        for p in results["questions"][q]["positions"]:
+            named = survey[(q, m)][p["id"]]
+            if named < 10 or mine[p["id"]]:
+                continue
+            held = sum(k == p["id"] for o in models if o != m for k in answers[(q, o)])
+            key = (held, named)
+            if best is None or key > best[0]:
+                best = (key, {"question": q, "label": p["short"], "named": named, "others_held": held})
+    return best and best[1]
+
+
+def overlap(m, o):
+    """Average over questions of the share of answers two models have in common (1 minus total variation distance)."""
+    s = []
+    for q in questions:
+        a, b = Counter(answers[(q, m)]), Counter(answers[(q, o)])
+        na, nb = sum(a.values()), sum(b.values())
+        if na and nb:
+            s.append(sum(min(a[k] / na, b[k] / nb) for k in set(a) | set(b) if k != "unusable"))
+    return sum(s) / len(s)
+
+
 traits = []
 for m in models:
     s = summary[m]
@@ -93,7 +172,20 @@ for m in models:
     divided = min(((q, c.most_common(1)[0][1] / sum(c.values())) for q, c in usable_q if sum(c.values()) >= 10),
                   key=lambda t: t[1], default=None)
     kinds = json.loads((D / "kinds.json").read_text())["models"][m]
+    twins = sorted(((round(overlap(m, o), 3), o) for o in models if o != m), reverse=True)
+    lens = sorted(w for w, _ in words[m])
     traits.append({
+        "unanimous": sum(1 for q in questions if answers[(q, m)] and len(set(answers[(q, m)])) == 1 and answers[(q, m)][0] not in ("outside", "unusable")),
+        "range": s["range"],
+        "known": s["known"],
+        "outside": round(s["outside"], 3),
+        "words": signature_words(m),
+        "opening": opening(m),
+        "median_words": lens[len(lens) // 2],
+        "lone": lone_stand(m),
+        "unspoken": unspoken(m),
+        "twin": {"model": twins[0][1], "overlap": twins[0][0]},
+        "opposite": {"model": twins[-1][1], "overlap": twins[-1][0]},
         "strongest": strongest,
         "divided": {"question": divided[0], "share": round(divided[1], 3)} if divided else None,
         "pictures": {k: round(kinds.get(k, 0) / kinds["n"], 3) for k in ("tool", "servant", "rival", "monster", "living")},

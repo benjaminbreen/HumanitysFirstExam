@@ -4,7 +4,7 @@ import { Info } from "@/components/Info";
 import { PageTitle } from "@/components/PageTitle";
 import { Mark, styleOf } from "@/components/TrendChart";
 import { getQuestion, models } from "@/lib/data";
-import { authorInfo, band, experimentModels, experimentQuestions, letters, profile, traitRows, traits, type TraitId } from "@/lib/experiments";
+import { authorInfo, band, experimentModels, experimentQuestions, letters, profile, topicOf, traitRows, traits, type TraitId } from "@/lib/experiments";
 import { Quadrant } from "./Quadrant";
 
 export const metadata: Metadata = { title: "Personality profiles" };
@@ -26,18 +26,33 @@ function standsOut(r: (typeof traitRows)[number]) {
 
 const isTrait = (v: unknown): v is TraitId => traits.some((t) => t.id === v);
 
-function Q({ id }: { id: string }) {
-  const q = getQuestion(id);
-  return q ? <Link href={`/questions/${q.slug}`} className="hover:underline hover:underline-offset-4">“{q.question}”</Link> : <>{id}</>;
+
+/** Renders a profile paragraph: {Q30} becomes a link to the question, *word* is set in italics. */
+function Prose({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\{Q\d+\}|\*[^*]+\*)/).map((part, i) => {
+        const q = part.match(/^\{(Q\d+)\}$/)?.[1];
+        if (q) {
+          const question = getQuestion(q);
+          return question
+            ? <Link key={i} href={`/questions/${question.slug}`} data-tip={question.question} className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink-soft">{topicOf(q)}</Link>
+            : <span key={i}>{topicOf(q)}</span>;
+        }
+        if (part.startsWith("*") && part.endsWith("*") && part.length > 2) return <em key={i} className="text-ink">{part.slice(1, -1)}</em>;
+        return <span key={i}>{part}</span>;
+      })}
+    </>
+  );
 }
 
 function Card({ r }: { r: (typeof traitRows)[number] }) {
   const name = experimentModels.find((m) => m.id === r.model)?.name ?? r.model;
   const m = models.find((m) => m.id === r.model);
-  const p = profile(r, name);
+  const p = profile(r, name, (id) => experimentModels.find((m) => m.id === id)?.name ?? id);
   const kin = p.kin && authorInfo(p.kin.author);
   return (
-    <article className="flex flex-col rounded-[3px] border border-line p-5">
+    <article id={r.model} className="flex scroll-mt-6 flex-col rounded-[3px] border border-line p-5 target:border-ink">
       <header className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <svg width={18} height={18} viewBox="0 0 18 18" aria-hidden>
@@ -67,11 +82,8 @@ function Card({ r }: { r: (typeof traitRows)[number] }) {
           );
         })}
       </div>
-      <div className="mt-4 space-y-2.5 text-[14.5px] leading-relaxed text-ink-soft">
-        <p>{p.temperament}</p>
-        {p.strongest && <p>{p.strongest.lead} <Q id={p.strongest.question} />: {p.strongest.text}.</p>}
-        {p.divided && <p>It is most torn on <Q id={p.divided.question} />, where {p.divided.text}.</p>}
-        <p>{p.picture}</p>
+      <div className="mt-4 space-y-3 text-[14.5px] leading-relaxed text-ink-soft">
+        {p.paragraphs.map((t, i) => <p key={i}><Prose text={t} /></p>)}
       </div>
       {(kin || p.foe) && (
         <footer className="mt-auto flex items-center gap-3 border-t border-line pt-4 text-[13.5px]">
@@ -80,8 +92,8 @@ function Card({ r }: { r: (typeof traitRows)[number] }) {
             <img src={kin.image} alt="" loading="lazy" className="size-9 shrink-0 rounded-full bg-surface object-cover object-top ring-1 ring-line" />
           )}
           <span className="text-ink-soft">
-            {kin && <>Kindred writer: <span className="text-ink">{kin.name}</span> ({p.kin!.n} answers). </>}
-            {p.foe && <>Never once agrees with {authorInfo(p.foe.author).name}.</>}
+            {kin && <>Among the writers of 1600 to 1950, it sides most often with <span className="text-ink">{kin.name}</span> ({p.kin!.n} answers)</>}
+            {p.foe && <>{kin ? ", and never once with " : "It never once sides with "}{authorInfo(p.foe.author).name}</>}.
           </span>
         </footer>
       )}
@@ -182,9 +194,16 @@ export default async function TraitsPage({ searchParams }: PageProps<"/experimen
       <section className="mt-14">
         <h2 className="text-[1.5rem] font-semibold tracking-[-0.02em]">Profiles</h2>
         <p className="mt-2 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
-          Written by a template, not by hand. Each phrase is picked by where the model falls between the lowest and highest of the{" "}
-          {traitRows.length} models on that measure, and the numbers are filled in from its answers, so the
-          profiles change as questions and models are added.
+          Written by a template, not by hand, and filled in from each model’s answers, so they change as
+          questions and models are added.{" "}
+          <Info lines={[
+            <>“Ask it the same question fifty times” is the spread on the leaderboard. Wanderer, loose and settled mark the top, middle and bottom third of the range from the lowest model to the highest.</>,
+            <>The opening is the commonest first two words of its own-view answers, not counting ones like “Yes the”. Its words are those it uses more than the other models, ranked by log-odds against their answers pooled together.</>,
+            <>“Stands nearly alone” is the position it takes most often beyond the most any other model takes it, shown when the gap is five answers or more.</>,
+            <>A view it brings up but never takes is one it names when asked to set out the arguments people have made, but never gives as its own view.</>,
+            <>Nearest kin share the most answers: for each question, the share of their answers in the same positions, averaged over the {experimentQuestions} questions.</>,
+            <>The writers are those quoted for the positions it takes, as on the writers page.</>,
+          ]} />
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {traitRows.map((r) => <Card key={r.model} r={r} />)}

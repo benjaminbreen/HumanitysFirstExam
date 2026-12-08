@@ -4,9 +4,13 @@ import { ModelPositions, ModelPositionsLegend, positionCounts } from "@/componen
 import { PageTitle } from "@/components/PageTitle";
 import { styleOf } from "@/components/TrendChart";
 import { models } from "@/lib/data";
+import { traitRows } from "@/lib/experiments";
 import { resultQuestionIds } from "@/lib/results";
 
 export const metadata: Metadata = { title: "Models" };
+
+/** Models with a card on the personality profiles page. */
+const profiled = new Set(traitRows.map((r) => r.model));
 
 export default function ModelsPage() {
   return (
@@ -61,6 +65,11 @@ export default function ModelsPage() {
                 <div className="text-[1.05rem] font-medium">{m.name}</div>
                 <div className="text-[0.95rem] text-ink-soft">{m.maker}</div>
                 {m.note && <div className="mt-1 max-w-md text-[13.5px] leading-snug text-ink-faint">{m.note}</div>}
+                {profiled.has(m.id) && (
+                  <Link href={`/experiments/traits#${m.id}`} className="mt-1.5 inline-block text-[13.5px] text-modern hover:underline hover:underline-offset-4">
+                    Personality profile
+                  </Link>
+                )}
                 {grid && <div className="mt-3 sm:hidden">{grid}</div>}
               </td>
               <td className="hidden min-w-[15.5rem] py-3.5 pr-6 sm:table-cell">{grid ?? <span className="text-ink-faint">—</span>}</td>
