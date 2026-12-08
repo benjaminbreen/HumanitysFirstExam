@@ -92,8 +92,8 @@ function Card({ r }: { r: (typeof traitRows)[number] }) {
             <img src={kin.image} alt="" loading="lazy" className="size-9 shrink-0 rounded-full bg-surface object-cover object-top ring-1 ring-line" />
           )}
           <span className="text-ink-soft">
-            {kin && <>Among the writers of 1600 to 1950, it sides most often with <span className="text-ink">{kin.name}</span> ({p.kin!.n} answers)</>}
-            {p.foe && <>{kin ? ", and never once with " : "It never once sides with "}{authorInfo(p.foe.author).name}</>}.
+            {kin && <>Among the writers of 1600 to 1950, it sides most often with <Link href={`/experiments/writers?model=${r.model}#closest`} className="text-ink underline decoration-line underline-offset-2 hover:decoration-ink">{kin.name}</Link> ({p.kin!.n} answers)</>}
+            {p.foe && <>{kin ? ", and never once with " : "It never once sides with "}<Link href={`/experiments/writers?model=${r.model}#never`} className="underline decoration-line underline-offset-2 hover:text-ink hover:decoration-ink">{authorInfo(p.foe.author).name}</Link></>}.
           </span>
         </footer>
       )}

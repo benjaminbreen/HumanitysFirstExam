@@ -86,7 +86,7 @@ export default async function WritersPage({ searchParams }: PageProps<"/experime
         })}
       </div>
 
-      <section className="mt-12 max-w-4xl">
+      <section id="closest" className="mt-12 max-w-4xl scroll-mt-6">
         <h2 className="text-[1.5rem] font-semibold tracking-[-0.02em]">{model.name}</h2>
         <p className="mt-2 text-[15px] text-ink-soft">
           Of its {mine.answers.toLocaleString("en")} answers, {mine.usable.toLocaleString("en")} took a position or a
@@ -118,7 +118,7 @@ export default async function WritersPage({ searchParams }: PageProps<"/experime
           })}
         </ol>
 
-        <h3 className="mt-10 font-semibold">Never agreed with</h3>
+        <h3 id="never" className="mt-10 scroll-mt-6 font-semibold">Never agreed with</h3>
         <p className="mt-1 text-[15px] text-ink-soft">
           {mine.never.length} writers stated positions that {model.name} never took in any of its answers. Those
           with the most positions:
