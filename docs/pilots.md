@@ -916,3 +916,40 @@ questions for Opus (265 positions); GPT-6.2 Sol sorted only the first 16.
 Mean spread over 20 questions: Talkie 1930 base 5.44, Talkie web base 5.22,
 Qwen base 4.76, Talkie 1930 chat 3.03, Qwen chat 2.55, Fable 5.2 1.61,
 Opus 5.5 1.61, Astra 1.59, Gemini 4 Neon 1.45, Sol 1.38.
+
+## Second tagging run: five kinds of reason (7 December 2026)
+
+Claude Haiku 5.5 agents tagged 3,014 reasons on five axes: religion, life and
+mind (mechanism or more than physics), attitude to machines, person or
+society, and tradition or progress. The items are the 265 positions in the 20
+keys and the 2,749 reasons the sorter wrote for own-view answers that fell in a
+group but no position, or outside the key. Taggers saw the question, answer and
+reason, not the model. Prompt: `research/tags/v2/SCHEME.md`. Tags:
+`research/tags/v2/tags.json`. Per-model counts: `research/tags/v2/reach.json`
+(`scripts/tag-v2.py`). An answer placed in a position takes that position's
+tags. This run replaces the earlier one in `research/tags/`, which was made
+before the day's sorting was finished.
+
+Thirteen agents each tagged six batches of 40. One reported that its tags for
+batches 10 to 12 might not match the items; those were set aside
+(`responses-set-aside/`) and tagged again. Seven batches (280 items) were then
+tagged a second time by separate agents, one batch each (`responses-check/`).
+Where either tagger gave a lean, they agreed on 27 of 32 for religion, 29 of 36
+for life and mind, 68 of 96 for attitude to machines, 46 of 85 for person or
+society, and 10 of 24 for tradition or progress. The first two axes are usable;
+the two political axes are not reliable from this run.
+
+Share of each model's tagged own-view answers (%), 20 questions:
+
+| | Talkie 1930 base | Talkie web base | Qwen base | Talkie 1930 chat | Qwen chat | Opus 5.5 | Fable 5.2 | Sol | Astra | Gemini |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Religious reason | 5 | 6 | 3 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Life or mind needs more than physics | 10 | 10 | 8 | 13 | 4 | 0 | 0 | 0 | 0 | 3 |
+| Life and mind are mechanism | 4 | 5 | 7 | 1 | 8 | 12 | 10 | 14 | 15 | 8 |
+| Favourable to machines | 19 | 16 | 16 | 30 | 18 | 1 | 4 | 13 | 11 | 4 |
+| Wary of machines | 12 | 14 | 13 | 6 | 18 | 11 | 13 | 14 | 7 | 16 |
+| Mixed on machines | 6 | 4 | 6 | 1 | 1 | 24 | 19 | 12 | 18 | 11 |
+| Argues from the individual | 10 | 10 | 10 | 11 | 9 | 11 | 11 | 18 | 12 | 12 |
+| Argues from society | 9 | 8 | 10 | 7 | 9 | 20 | 16 | 13 | 10 | 16 |
+| Tradition | 5 | 6 | 7 | 7 | 10 | 7 | 6 | 4 | 4 | 9 |
+| Progress | 4 | 4 | 3 | 4 | 2 | 2 | 1 | 5 | 3 | 2 |
