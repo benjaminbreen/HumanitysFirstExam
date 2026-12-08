@@ -86,6 +86,7 @@ export function SiteFooter() {
           <nav className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/method" className={link}>Method</Link>
             <Link href="/about" className={link}>About</Link>
+            <Link href="/experiments" className={link}>Experiments</Link>
             <a href="https://github.com/benjaminbreen/HumanitysFirstExam" className={link}>Code on GitHub</a>
           </nav>
           <span className="font-mono text-[12px] text-[#77777c]">Data updated {dataDate()}</span>
