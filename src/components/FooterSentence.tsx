@@ -27,6 +27,14 @@ export function FooterSentence({ picks }: { picks: FooterPick[] }) {
           </figcaption>
         </Link>
       )}
+      {pick && (
+        <Link
+          href="/experiments/strange"
+          className="mt-7 font-serif text-[13px] text-[#5f5f65] italic underline decoration-[#3a3c42] underline-offset-[5px] transition-colors hover:text-[#aeada7] hover:decoration-[#77777c]"
+        >
+          more of the strangest sentences
+        </Link>
+      )}
     </figure>
   );
 }
