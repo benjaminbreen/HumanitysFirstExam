@@ -580,8 +580,8 @@ export default function MethodPage() {
             </li>
             <li>
               <strong className="font-medium text-ink">Frontier and release-date trajectory:</strong> Claude Opus 5.5,
-              Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2 Astra, and Gemini 4 Neon across all {resultQuestionIds.length} questions asked so far,
-              plus six earlier releases from GPT-4o (May 2024) to Claude Opus 4.5 (November 2025) on the first six
+              Claude Fable 5.2, GPT-6.2 Astra, and Gemini 4 Neon across all {resultQuestionIds.length} questions asked so far,
+              plus seven earlier releases from GPT-4o (May 2024) to GPT-6.2 Sol on the first six
               questions.
             </li>
           </ul>
@@ -618,12 +618,9 @@ export default function MethodPage() {
 
         <Section title="Classification and outside-key audit">
           <p>
-            Answers are shuffled across models into anonymous 30-item batches and classified independently by two models
-            from different labs: <strong className="font-medium text-ink">Claude Opus 5.5</strong> (Medium effort) and{" "}
-            <strong className="font-medium text-ink">GPT-6.2 Sol</strong> (High effort). Dual cross-company sorting
-            guards against single-vendor self-preference; the{" "}
-            <Link href="/leaderboard" className={link}>Leaderboard</Link> exposes both sorters, and we treat a pattern
-            as robust only when it holds under both. A blind sample of contested placements is audited by hand.
+            Answers are shuffled across models into anonymous 30-item batches and classified by{" "}
+            <strong className="font-medium text-ink">Claude Opus 5.5</strong> (Medium effort), which is not told which
+            model wrote an answer. A blind sample of placements is audited by hand.
           </p>
           <p>
             Classification runs in two steps. First, the sorter assigns the broad group whose summary fits the

@@ -40,12 +40,15 @@ export const tenFurther = (sorter: SorterId) => ({
   byQuestion: tenFiles[sorter].rows.filter((r) => r.wording === "stance"),
 });
 
+/** Shown with the older models, on the first six questions only (Ben, 7 Dec 2026). */
+const OLDER = new Set(["gpt-6.2-sol"]);
+
 export const sorters: Record<SorterId, string> = { opus: "Claude Opus 5.5", sol: "GPT-6.2 Sol" };
 export const wordings: Record<Wording, string> = { stance: "Current", defend: "First" };
 
 /** One row per model for this wording, widest spread first. */
 export const leaderboard = (sorter: SorterId, wording: Wording, set: QuestionSet = "pilot") => {
-  const rows = sets[set][sorter].summary.filter((s) => s.wording === wording);
+  const rows = sets[set][sorter].summary.filter((s) => s.wording === wording && !(set === "all" && OLDER.has(s.model)));
   // A run still in progress has answers for only some questions; it is left out until it has them all.
   const full = Math.max(...rows.map((s) => s.questions));
   return rows.filter((s) => s.questions === full).sort((a, b) => b.mean_spread - a.mean_spread);

@@ -6,10 +6,10 @@ import { KIND_COLOUR, PixelIcon, type IconName } from "@/components/ReasonKinds"
 
 // Main page, below the question list: every documented position as a square, grouped by the kind of
 // reason it gives, beside a slope chart of how often each kind appears in the answers of Talkie 1930
-// base and of the five current assistants. Tags are by Claude Haiku 5.5 (scripts/tag-kinds.py).
+// base and of the four current assistants. Tags are by Claude Haiku 5.5 (scripts/tag-kinds.py).
 const file = kindsFile as unknown as { positions: Record<string, string[]>; models: Record<string, Record<string, number>> };
 
-const CURRENT = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon"];
+const CURRENT = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-astra", "gemini-4-neon"];
 const THEN = "talkie-1930-13b-base";
 const nameOf = Object.fromEntries(resultModels.map((m) => [m.id, m.name]));
 
@@ -91,7 +91,7 @@ function Slope({ kinds }: { kinds: Kind[] }) {
         const c = KIND_COLOUR[r.k.id];
         const each = CURRENT.map((m) => `${nameOf[m]} ${pc(share([m], r.k.id))}`).join(", ");
         return (
-          <g key={r.k.id} data-kind={r.k.id} tabIndex={0} className="cursor-default outline-none transition-opacity" data-tip-title={r.k.label} data-tip={`${r.k.says} Talkie 1930 base gave a reason of this kind in ${pc(r.a)} of its answers. The five current assistants did in ${pc(r.b)} of theirs (${each}).`}>
+          <g key={r.k.id} data-kind={r.k.id} tabIndex={0} className="cursor-default outline-none transition-opacity" data-tip-title={r.k.label} data-tip={`${r.k.says} Talkie 1930 base gave a reason of this kind in ${pc(r.a)} of its answers. The four current assistants did in ${pc(r.b)} of theirs (${each}).`}>
             <line x1={x1} y1={y(r.a)} x2={x2} y2={y(r.b)} stroke="transparent" strokeWidth={14} />
             <line x1={x1} y1={y(r.a)} x2={x2} y2={y(r.b)} stroke={c} strokeWidth={2.5} strokeLinecap="round" />
             <circle cx={x1} cy={y(r.a)} r={4.5} fill={c} />

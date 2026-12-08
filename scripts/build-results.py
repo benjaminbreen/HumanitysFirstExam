@@ -53,7 +53,6 @@ MODELS = [  # id, full name, column head, second line, group, note
     ("qwen3.5-9b-chat", "Qwen3.5 9B chat", "Qwen", "chat", "Qwen", "8-bit weights, run locally with thinking off."),
     ("claude-opus-5-5", "Claude Opus 5.5", "Opus 5.5", "Claude", "Frontier chat models", ""),
     ("claude-fable-5-2", "Claude Fable 5.2", "Fable 5.2", "Claude", "Frontier chat models", "On the ten further questions, 813 of its 1,000 answers were asked through Claude Code subagents and 187 through the API."),
-    ("gpt-6.2-sol", "GPT-6.2 Sol", "Sol", "GPT-6.2", "Frontier chat models", ""),
     ("gpt-6.2-astra", "GPT-6.2 Astra", "Astra", "GPT-6.2", "Frontier chat models", ""),
     ("gemini-4-neon", "Gemini 4 Neon", "Neon", "Gemini 4", "Frontier chat models", ""),
 ]

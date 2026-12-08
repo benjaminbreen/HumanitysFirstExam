@@ -82,10 +82,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           <h2 className="mt-20 mb-4 font-pixel text-[26px] leading-none sm:text-[32px]">Kinds of reasons</h2>
           <p className="mb-6 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
             Each square is one position from the sources, placed by the kind of reason it gives. A filled
-            square was taken by at least one of the five current assistants. The chart beside each set
+            square was taken by at least one of the four current assistants. The chart beside each set
             shows how often Talkie 1930 base and the current assistants give a reason of each kind.{" "}
             <Info lines={[
-              <>The five current assistants are Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol, GPT-6.2 Astra and Gemini 4 Neon. A model took a position if at least one of its 50 own-view answers to that question was sorted into it.</>,
+              <>The four current assistants are Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Neon. A model took a position if at least one of its 50 own-view answers to that question was sorted into it.</>,
               <>Claude Haiku 5.5 read each position and each answer&rsquo;s reason and tagged its kind. A position can have more than one kind, and many have none of these, so the rows do not add up to all the positions.</>,
               <>In the chart, the share is of all a model&rsquo;s answers that could be sorted, across the questions asked so far. Talkie 1930 base was trained on text from before 1931 and continues a text; the current assistants are tuned to chat. The two differ in both ways.</>,
               <>When the tagging was repeated on 280 reasons, the two passes agreed on about seven or eight in ten of the reasons that either gave a kind.</>,

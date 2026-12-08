@@ -6,7 +6,7 @@ import { PageTitle } from "@/components/PageTitle";
 import { ReleaseChart, ReleaseLegend } from "@/components/ReleaseChart";
 import { TrendChart, TrendLegend, chartMeasures, type ChartMeasure } from "@/components/TrendChart";
 import { models } from "@/lib/data";
-import { byQuestion, keySizes, leaderboard, sorters, wordings, type QuestionSet, type SorterId, type Wording } from "@/lib/measures";
+import { byQuestion, keySizes, leaderboard, wordings, type QuestionSet, type SorterId, type Wording } from "@/lib/measures";
 
 export const metadata: Metadata = { title: "Leaderboard" };
 
@@ -73,7 +73,7 @@ function Head({ children, tip, className = th }: { children: string; tip: string
 export default async function LeaderboardPage({ searchParams }: PageProps<"/leaderboard">) {
   const params = await searchParams;
   const wording: Wording = params.wording === "defend" ? "defend" : "stance";
-  const sorter: SorterId = params.sorter === "sol" ? "sol" : "opus";
+  const sorter: SorterId = "opus";
   const chart: ChartMeasure = params.chart === "taken" || params.chart === "side" ? params.chart : "spread";
   // The first wording was used only on the six pilot questions.
   const set: QuestionSet = params.questions === "pilot" || wording === "defend" ? "pilot" : "all";
@@ -96,7 +96,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           how widely their answers range across those positions.{" "}
           <Info lines={[
             <>These are early results: {set === "all" ? asked : 6} of the 40 planned questions.</>,
-            <>An AI model read each answer and matched it to the closest position. Two AI models did this separately; switch between them under &ldquo;Sorted by&rdquo; to compare. A sample was also checked by hand.</>,
+            <>An AI model, Claude Opus 5.5, read each answer and matched it to the closest position. A sample was also checked by hand.</>,
             set === "all" && <>For {asked - 6} of the {asked} questions, the list of positions found in the sources is a draft.</>,
             <>Each figure comes from 50 answers per question, so a percentage can move about 14 points either way by chance.</>,
           ]} />
@@ -106,7 +106,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
       <div className="mb-6 flex flex-wrap items-baseline gap-x-10 gap-y-2 text-sm">
         <Toggle
           label="Questions"
-          tip="Older models, from GPT-4o to Opus 4.5, were asked only the first six questions."
+          tip="Older models, from GPT-4o to GPT-6.2 Sol, are shown on the first six questions only."
           current={set}
           options={(["all", "pilot"] as QuestionSet[]).map((s) => ({ value: s, label: sets(asked)[s], href: href(sorter, s === "all" ? "stance" : wording, chart, s) }))}
         />
@@ -115,12 +115,6 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           tip="Current: asks for one answer and its main reason in 100 words. First: asked for the most defensible answer and any qualifications, on the first six questions only."
           current={wording}
           options={(Object.keys(wordings) as Wording[]).map((w) => ({ value: w, label: wordings[w], href: href(sorter, w, chart, w === "defend" ? "pilot" : set) }))}
-        />
-        <Toggle
-          label="Sorted by"
-          tip="An AI model read each answer and matched it to the closest position found in the historical sources. Two different AI models did this separately; switch between them to compare."
-          current={sorter}
-          options={(Object.keys(sorters) as SorterId[]).map((s) => ({ value: s, label: sorters[s], href: href(s, wording, chart, set) }))}
         />
       </div>
 
@@ -169,7 +163,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
       </div>
       {set === "all" && (
         <p className="mt-4 text-[14px] text-ink-soft">
-          Older models answered only the first six questions.{" "}
+          Older models, from GPT-4o to GPT-6.2 Sol, are compared on the first six questions.{" "}
           <Link href={href(sorter, wording, chart, "pilot")} scroll={false} className={link}>Show them</Link>
         </p>
       )}

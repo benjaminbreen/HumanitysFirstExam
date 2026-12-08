@@ -8,7 +8,7 @@ import { asked, resultModels, resultQuestionIds, resultsFor } from "@/lib/result
 // asked, a square's colour gives the narrowest modern tier whose own-view
 // answers include that position: frontier chat models, Qwen3.5 9B (no
 // frontier), only Talkie (pre-1931 text), or no model.
-const FRONTIER = new Set(["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon"]);
+const FRONTIER = new Set(["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-astra", "gemini-4-neon"]);
 const OPEN = new Set(resultModels.filter((m) => m.id.startsWith("qwen")).map((m) => m.id));
 const SHORT: Record<string, string> = {
   "talkie-1930-13b-base": "T30b",
@@ -304,7 +304,7 @@ export function PassageGrid({
           <Info
             align="right"
             lines={[
-              "Frontier chat models: Claude Opus 5.5 and Fable 5.2, GPT-6.2 Sol and Astra, Gemini 4 Neon. Qwen is Qwen3.5 9B (base and chat).",
+              "Frontier chat models: Claude Opus 5.5 and Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon. Qwen is Qwen3.5 9B (base and chat).",
               "Each model was asked each question 50 times.",
             ]}
           />
