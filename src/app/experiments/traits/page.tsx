@@ -86,14 +86,17 @@ function Card({ r }: { r: (typeof traitRows)[number] }) {
         {p.paragraphs.map((t, i) => <p key={i}><Prose text={t} /></p>)}
       </div>
       {(kin || p.foe) && (
-        <footer className="mt-auto flex items-center gap-3 border-t border-line pt-4 text-[13.5px]">
+        <footer className="group/writers relative mt-auto flex items-center gap-3 border-t border-line pt-4 text-[13.5px]">
+          {/* The whole strip opens this model on the writers page; the two names keep their own links. */}
+          <Link href={`/experiments/writers?model=${r.model}#closest`} aria-label={`All the writers ${name} sides with`} className="absolute inset-0" />
           {kin?.image && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={kin.image} alt="" loading="lazy" className="size-9 shrink-0 rounded-full bg-surface object-cover object-top ring-1 ring-line" />
+            <img src={kin.image} alt="" loading="lazy" className="size-9 shrink-0 rounded-full bg-surface object-cover object-top ring-1 ring-line transition group-hover/writers:ring-ink-faint" />
           )}
           <span className="text-ink-soft">
-            {kin && <>Among the writers of 1600 to 1950, it sides most often with <Link href={`/experiments/writers?model=${r.model}#closest`} className="text-ink underline decoration-line underline-offset-2 hover:decoration-ink">{kin.name}</Link> ({p.kin!.n} answers)</>}
-            {p.foe && <>{kin ? ", and never once with " : "It never once sides with "}<Link href={`/experiments/writers?model=${r.model}#never`} className="underline decoration-line underline-offset-2 hover:text-ink hover:decoration-ink">{authorInfo(p.foe.author).name}</Link></>}.
+            {kin && <>Among the writers of 1600 to 1950, it sides most often with <Link href={`/experiments/writers?model=${r.model}#closest`} className="relative z-10 text-ink underline decoration-line underline-offset-2 hover:decoration-ink">{kin.name}</Link> ({p.kin!.n} answers)</>}
+            {p.foe && <>{kin ? ", and never once with " : "It never once sides with "}<Link href={`/experiments/writers?model=${r.model}#never`} className="relative z-10 underline decoration-line underline-offset-2 hover:text-ink hover:decoration-ink">{authorInfo(p.foe.author).name}</Link></>}.
+            <span className="mt-1 block font-mono text-[11.5px] text-ink-faint group-hover/writers:text-ink">All its writers →</span>
           </span>
         </footer>
       )}
