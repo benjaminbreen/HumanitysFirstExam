@@ -45,5 +45,7 @@ export const getStrange = (rank: number) => strange.sentences.find((s) => s.rank
 // The full answer a sentence comes from, on its question's answers page.
 export const strangeAnswerHref = (s: Strange, slug: string) =>
   `/questions/${slug}/answers?model=${s.model}${s.mode === "survey" ? "&prompt=survey" : ""}#a${s.n}`;
-// The 40 shortest sentences, for the site footer.
-export const shortStrange = [...strange.sentences].sort((a, b) => a.text.length - b.text.length).slice(0, 40);
+// The sentences the site footer picks from, by rank: the 40 shortest, less six Ben cut,
+// plus 20 longer ones he chose (8 Dec 2026).
+const FOOTER_RANKS = [63,  45,  20,  37,  132,  85,  86,  145,  88,  133,  17,  73,  212,  161,  13,  38,  177,  186,  199,  76,  120,  154,  98,  52,  136,  46,  147,  77,  42,  179,  207,  83,  103,  72,  19,  25,  4,  6,  7,  8,  9,  10,  11,  16,  24,  26,  27,  28,  32,  41,  61,  82,  93,  158];
+export const shortStrange = FOOTER_RANKS.map((r) => getStrange(r)!).filter(Boolean);
