@@ -87,7 +87,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             yes to where Talkie web stands.{" "}
             <Info lines={[
               <>A model&rsquo;s place on the line is its share of yes answers minus its share of no answers, counting only the answers that say yes, partly or no.</>,
-              <>An arrow is coloured when the shift is larger than chance would explain with 50 answers from each model. Otherwise it is grey.</>,
+              <>An arrow is coloured when the gap is too large to be likely by chance, and paler when it is probable but less certain. A grey arrow is too close to call: only some of each model&rsquo;s 50 answers take a side, so small gaps arise by chance.</>,
               <>Both are base models: they continue a text and were not tuned to chat.</>,
             ]} />
           </p>
