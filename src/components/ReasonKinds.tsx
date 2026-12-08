@@ -2,7 +2,7 @@ import reasonsFile from "@data/reasons.json";
 
 // Kinds of reasons, by model: what share of a model's own-view answers give a religious reason, treat
 // life and mind as mechanism or as needing more than physics, and speak of machines warily,
-// favourably or both. Each reason was tagged by Claude Haiku 5.5 (scripts/tag-v2.py,
+// or favourably. Each reason was tagged by Claude Haiku 5.5 (scripts/tag-v2.py,
 // research/tags/v2). Each kind has a colour and a pixel icon, used only here.
 type Counts = Record<string, number>;
 type Reach = { n: number; religion: Counts; life_mind: Counts; machines: Counts };
@@ -15,11 +15,17 @@ const ICONS = {
   wary: ["....#....", "...#.#...", "...#.#...", "..#.#.#..", "..#.#.#..", ".#..#..#.", ".#.....#.", "#...#...#", "#########"],
   favourable: [".........", "........#", ".......##", "......##.", "#....##..", "##..##...", ".####....", "..##.....", "........."],
   mixed: ["#########", "#####...#", "#####...#", "#####...#", "#####...#", "#####...#", "#####...#", "#####...#", "#########"],
+  tool: [".#####...", ".######..", ".#####...", "...##....", "...##....", "...##....", "...##....", "...##....", "...##...."],
+  servant: ["...###...", "...###...", "....#....", "..#####..", ".#.###.#.", ".#.###.#.", "...#.#...", "...#.#...", "..##.##.."],
+  rival: [".........", "#...#...#", "##.###.##", "#########", "#########", ".#######.", ".#######.", ".........", "........."],
+  monster: ["..#####..", ".#######.", "##.###.##", "##.###.##", "#########", ".###.###.", "..#####..", "..#.#.#..", "........."],
+  living: [".........", ".##...##.", "####.####", "#########", "#########", ".#######.", "..#####..", "...###...", "....#...."],
 } as const;
-type IconName = keyof typeof ICONS;
+export type IconName = keyof typeof ICONS;
 export const KIND_COLOUR: Record<IconName, string> = {
   religious: "#C28A1E", beyond: "#D9622B", mechanism: "#3B73B9", wary: "#C2414F", favourable: "#2C9A76",
   mixed: "linear-gradient(90deg, #C2414F 0 50%, #2C9A76 50% 100%)",
+  tool: "#6F7F92", servant: "#2A8FA3", rival: "#B0487F", monster: "#7A4FB5", living: "#7BA23F",
 };
 
 /** A 9 by 9 pixel icon, two screen pixels to each square. */
@@ -90,7 +96,6 @@ export function ReasonKinds({ models }: { models: { id: string; name: string }[]
                 <Head>Favourable <PixelIcon name="favourable" /></Head>
               </span>
             </th>
-            <th scope="col" className={th}><Head><PixelIcon name="mixed" /> Both good and harm</Head></th>
           </tr>
         </thead>
         <tbody>
@@ -98,14 +103,13 @@ export function ReasonKinds({ models }: { models: { id: string; name: string }[]
             const r = reasons[m.id];
             const of = `of ${m.name}’s ${r.n} answers that could be sorted`;
             const rel = pct(r, "religion", "religious"), bey = pct(r, "life_mind", "beyond"), mec = pct(r, "life_mind", "mechanism");
-            const war = pct(r, "machines", "wary"), fav = pct(r, "machines", "favourable"), mix = pct(r, "machines", "mixed");
+            const war = pct(r, "machines", "wary"), fav = pct(r, "machines", "favourable");
             return (
               <tr key={m.id} className="border-b border-line">
                 <th scope="row" className="py-2.5 pr-8 text-[0.95rem] font-medium whitespace-nowrap">{m.name}</th>
                 <td className={td}><Bar value={rel} max={8} kind="religious" title="Religious reason" tip={`${fmt(rel)} ${of} rest on God, providence, the soul or a sacred order.`} /></td>
                 <td className={td}><Pair left={bey} right={mec} max={16} kinds={["beyond", "mechanism"]} title="What life and mind are" tip={`${fmt(bey)} ${of} say life or mind needs something beyond physics and chemistry. ${fmt(mec)} say living things and minds are physical processes or machines. The rest do not say.`} /></td>
                 <td className={td}><Pair left={war} right={fav} max={32} kinds={["wary", "favourable"]} title="Attitude to machines" tip={`${fmt(war)} ${of} name a harm or danger from machines. ${fmt(fav)} name a benefit. The rest name both or neither.`} /></td>
-                <td className={td}><Bar value={mix} max={32} kind="mixed" title="Both good and harm" tip={`${fmt(mix)} ${of} name both a benefit and a harm from machines, or say it depends on use.`} /></td>
               </tr>
             );
           })}

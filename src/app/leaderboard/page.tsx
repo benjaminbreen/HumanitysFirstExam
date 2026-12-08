@@ -208,7 +208,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
         <Info lines={[
             <>Each bar is a share of a model&rsquo;s own-view answers across the 20 questions. Answers with no usable content are left out.</>,
             <>An AI model, Claude Haiku 5.5, read the reason given in each answer and tagged it. It did not know which model had written the answer.</>,
-            <>When the tagging was repeated on a sample, the religious and life-and-mind tags came out the same about nine times in ten. The line between &ldquo;wary&rdquo; and &ldquo;both good and harm&rdquo; is less steady.</>,
+            <>When the tagging was repeated on a sample, the religious and life-and-mind tags came out the same about eight times in ten, and the attitude to machines tag about seven times in ten.</>,
           ]} />
       </h2>
       <ReasonKinds models={rows.map((r) => ({ id: r.model, name: name[r.model] ?? r.model }))} />

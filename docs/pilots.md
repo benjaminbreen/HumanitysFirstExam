@@ -989,3 +989,13 @@ purpose on Q30. The gap between the two models therefore depends on the
 opening: on Q30 it falls from 74 points to 38, on Q33 from 70 to 0 (10 answers),
 and on Q07 it rises from 10 to 70. Unusable answers are about a quarter under
 both openings for both models.
+
+## Machine-picture tagging run (7 Dec 2026)
+
+Claude Haiku 5.5 agents gave each of the 3,014 items from the second tagging run (265 positions and 2,749 sorter-written reasons) one more tag: what the reason pictures the machine as. The choices were tool, servant, rival, monster, living being, or none. The prompt is `research/tags/v4/SCHEME.md`; responses are in `research/tags/v4/responses/`; `scripts/tag-kinds.py` collects them and writes `data/kinds.json`.
+
+Counts: none 1,841, tool 856, rival 109, living 108, servant 91, monster 9. A second Haiku pass on 280 items agreed on 248. On the 115 items where either pass gave a picture, the two agreed on 83. The most common disagreement was between tool and none (10), then tool and rival (6), living and none (6), and tool and servant (5).
+
+Share of each model's sorted own-view answers (%), in the order Talkie 1930 base, Talkie web base, Qwen base, Talkie 1930 chat, Qwen chat, Opus 5.5, Fable 5.2, Sol, Astra, Gemini: tool 28, 30, 31, 33, 33, 22, 25, 28, 27, 25; servant 8, 7, 6, 12, 12, 1, 0, 1, 3, 5; rival 8, 9, 10, 4, 11, 19, 18, 14, 14, 16; monster 1, 1, 0, 0, 0, 0, 0, 0, 0, 0; living 6, 5, 5, 5, 5, 8, 5, 5, 9, 6.
+
+The main page shows these with the earlier kinds (religious, more than physics, mechanism, wary, favourable) as a grid of positions and a slope chart. The "both good and harm" column was removed from the leaderboard.
