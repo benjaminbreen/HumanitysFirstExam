@@ -9,6 +9,9 @@ Several author strings can name one person ("Alan Turing", "Alan M. Turing");
 LOOKUP maps them to the same Wikipedia title. Strings that name more than one
 person, or no findable person, get a record with no Wikipedia data.
 
+data/author-portraits.json adds public-domain portraits found by hand for
+people whose Wikipedia page has none; it is applied after the lookup.
+
 Usage: python3 scripts/fetch-authors.py
 """
 
@@ -42,7 +45,11 @@ LOOKUP = {
     "Robert Willis": "Robert Willis (engineer)",
     "William Lawrence": "Sir William Lawrence, 1st Baronet",
     "Charles Knight": "Charles Knight (publisher)",
-    "Thomas Rennell": "Thomas Rennell",
+    # The son (1787–1824) wrote Remarks on Scepticism, not his father the Dean.
+    "Thomas Rennell": "Thomas Rennell (scholar)",
+    "W. Morrant Baker": "William Morrant Baker",
+    "S. J. Meltzer": "Samuel James Meltzer",
+    "Roger North": "Roger North (biographer)",
     "Adam Müller": "Adam Müller",
     "Timothy Walker": "Timothy Walker (judge)",
     "Gustav Wolff": "Gustav Wolff (biologist)",
@@ -59,6 +66,9 @@ LOOKUP = {
     "Douglas R. Hartree": "Douglas Hartree",
     "Alexander Bain": "Alexander Bain (philosopher)",
 }
+
+# Works first printed long after the author's death; skip the date check.
+POSTHUMOUS = {"Roger North"}
 
 # Strings that name a group or no single person: no lookup.
 GROUPS = {
@@ -205,6 +215,8 @@ def main():
             years = [w["year"] for w in ws if w["year"] is not None and not w.get("earlier")]
             b, d = facts.get("born"), facts.get("died")
             y = min(years) if years else None
+            if a in POSTHUMOUS:
+                y = None
             if y is not None and ((b is not None and y < b + 12) or (d is not None and y > d + 80)):
                 ok = False
             if not ok:
@@ -241,9 +253,16 @@ def main():
                 "died": None,
             }
 
+    extra = json.loads((DATA / "author-portraits.json").read_text())["portraits"]
+    for key, rec in extra.items():
+        # An entry with "image": null removes a Wikipedia page image that is not a portrait.
+        if key in people and (rec["image"] is None or not people[key]["image"]):
+            people[key]["image"] = rec["image"]
+
     out = {
         "note": "Built by scripts/fetch-authors.py from English Wikipedia summaries and Wikidata. "
-        "Portraits are Wikimedia Commons thumbnails.",
+        "Portraits are Wikimedia Commons thumbnails; a few found by hand are listed "
+        "in data/author-portraits.json.",
         "people": sorted(people.values(), key=lambda r: r["name"]),
         "byAuthor": of_author,
     }
