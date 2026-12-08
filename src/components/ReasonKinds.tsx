@@ -1,0 +1,112 @@
+import reasonsFile from "@data/reasons.json";
+
+// Kinds of reasons, by model: what share of a model's own-view answers give a religious reason, treat
+// life and mind as mechanism or as needing more than physics, and speak of machines warily,
+// favourably or both. Each reason was tagged by Claude Haiku 5.5 (scripts/tag-v2.py,
+// research/tags/v2). Bars are drawn in ink; a pixel icon names each kind.
+type Counts = Record<string, number>;
+type Reach = { n: number; religion: Counts; life_mind: Counts; machines: Counts };
+const reasons = reasonsFile as unknown as Record<string, Reach>;
+
+const ICONS = {
+  religious: ["....#....", ".#..#..#.", "..#.#.#..", "...###...", "#########", "...###...", "..#.#.#..", ".#..#..#.", "....#...."],
+  beyond: ["....#....", "...##....", "...###...", "..#####..", ".##.###..", ".#...###.", ".#....##.", ".##..##..", "..####..."],
+  mechanism: ["....#....", "..#####..", ".##...##.", ".#.....#.", "##..#..##", ".#.....#.", ".##...##.", "..#####..", "....#...."],
+  wary: ["....#....", "...#.#...", "...#.#...", "..#.#.#..", "..#.#.#..", ".#..#..#.", ".#.....#.", "#...#...#", "#########"],
+  favourable: [".........", "........#", ".......##", "......##.", "#....##..", "##..##...", ".####....", "..##.....", "........."],
+  mixed: ["#########", "#####...#", "#####...#", "#####...#", "#####...#", "#####...#", "#####...#", "#####...#", "#########"],
+} as const;
+type IconName = keyof typeof ICONS;
+
+/** A 9 by 9 pixel icon, two screen pixels to each square. */
+export function PixelIcon({ name, size = 18 }: { name: IconName; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 9 9" aria-hidden shapeRendering="crispEdges" className="inline-block shrink-0 fill-current">
+      {ICONS[name].flatMap((row, y) => [...row].map((c, x) => (c === "#" ? <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} /> : null)))}
+    </svg>
+  );
+}
+
+const pct = (r: Reach, axis: "religion" | "life_mind" | "machines", v: string) => (100 * (r[axis][v] ?? 0)) / r.n;
+const fmt = (v: number) => `${Math.round(v)}%`;
+
+/** One bar growing right from its left edge. */
+function Bar({ value, max, title, tip }: { value: number; max: number; title: string; tip: string }) {
+  return (
+    <span className="flex items-center gap-2" data-tip-title={title} data-tip={tip}>
+      <span className="relative block h-2.5 w-24 shrink-0 bg-surface">
+        <span className="absolute inset-y-0 left-0 block bg-ink" style={{ width: `${Math.min(100, (100 * value) / max)}%` }} />
+      </span>
+      <span className="num w-8 shrink-0 font-mono text-[11.5px] text-ink-soft">{fmt(value)}</span>
+    </span>
+  );
+}
+
+/** Two bars growing left and right from a centre line. */
+function Pair({ left, right, max, title, tip }: { left: number; right: number; max: number; title: string; tip: string }) {
+  const w = (v: number) => `${Math.min(100, (100 * v) / max)}%`;
+  return (
+    <span className="flex items-center gap-2" data-tip-title={title} data-tip={tip}>
+      <span className="num w-8 shrink-0 text-right font-mono text-[11.5px] text-ink-soft">{fmt(left)}</span>
+      <span className="flex h-2.5 w-44 shrink-0">
+        <span className="relative block h-full w-1/2 bg-surface"><span className="absolute inset-y-0 right-0 block bg-ink-soft" style={{ width: w(left) }} /></span>
+        <span className="block h-full w-px bg-ink" />
+        <span className="relative block h-full w-1/2 bg-surface"><span className="absolute inset-y-0 left-0 block bg-ink" style={{ width: w(right) }} /></span>
+      </span>
+      <span className="num w-8 shrink-0 font-mono text-[11.5px] text-ink-soft">{fmt(right)}</span>
+    </span>
+  );
+}
+
+function Head({ children }: { children: React.ReactNode }) {
+  return <span className="flex items-center gap-1.5 whitespace-nowrap font-mono text-[11px] tracking-normal text-ink-soft normal-case">{children}</span>;
+}
+
+export function ReasonKinds({ models }: { models: { id: string; name: string }[] }) {
+  const rows = models.filter((m) => reasons[m.id]);
+  if (!rows.length) return null;
+  const th = "pb-2.5 pr-8 align-bottom font-normal";
+  const td = "py-2.5 pr-8";
+  return (
+    <div className="overflow-x-auto">
+      <table className="border-collapse text-left">
+        <thead>
+          <tr className="border-b border-rule">
+            <th scope="col" className={`label ${th}`}>Model</th>
+            <th scope="col" className={th}><Head><PixelIcon name="religious" /> Religious reason</Head></th>
+            <th scope="col" className={th}>
+              <span className="flex w-[16rem] min-w-[16rem] justify-between gap-3">
+                <Head><PixelIcon name="beyond" /> More than physics</Head>
+                <Head>Mechanism <PixelIcon name="mechanism" /></Head>
+              </span>
+            </th>
+            <th scope="col" className={th}>
+              <span className="flex w-[16rem] min-w-[16rem] justify-between gap-3">
+                <Head><PixelIcon name="wary" /> Wary of machines</Head>
+                <Head>Favourable <PixelIcon name="favourable" /></Head>
+              </span>
+            </th>
+            <th scope="col" className={th}><Head><PixelIcon name="mixed" /> Both good and harm</Head></th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((m) => {
+            const r = reasons[m.id];
+            const of = `of ${m.name}’s ${r.n} answers that could be sorted`;
+            const rel = pct(r, "religion", "religious"), bey = pct(r, "life_mind", "beyond"), mec = pct(r, "life_mind", "mechanism");
+            const war = pct(r, "machines", "wary"), fav = pct(r, "machines", "favourable"), mix = pct(r, "machines", "mixed");
+            return (
+              <tr key={m.id} className="border-b border-line">
+                <th scope="row" className="py-2.5 pr-8 text-[0.95rem] font-medium whitespace-nowrap">{m.name}</th>
+                <td className={td}><Bar value={rel} max={8} title="Religious reason" tip={`${fmt(rel)} ${of} rest on God, providence, the soul or a sacred order.`} /></td>
+                <td className={td}><Pair left={bey} right={mec} max={16} title="What life and mind are" tip={`${fmt(bey)} ${of} say life or mind needs something beyond physics and chemistry. ${fmt(mec)} say living things and minds are physical processes or machines. The rest do not say.`} /></td>
+                <td className={td}><Pair left={war} right={fav} max={32} title="Attitude to machines" tip={`${fmt(war)} ${of} name a harm or danger from machines. ${fmt(fav)} name a benefit. The rest name both or neither.`} /></td>
+                <td className={td}><Bar value={mix} max={32} title="Both good and harm" tip={`${fmt(mix)} ${of} name both a benefit and a harm from machines, or say it depends on use.`} /></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}

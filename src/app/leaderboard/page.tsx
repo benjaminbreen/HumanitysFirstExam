@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Info } from "@/components/Info";
+import { ReasonKinds } from "@/components/ReasonKinds";
 import { PageTitle } from "@/components/PageTitle";
 import { ReleaseChart, ReleaseLegend } from "@/components/ReleaseChart";
 import { TrendChart, TrendLegend, chartMeasures, type ChartMeasure } from "@/components/TrendChart";
@@ -201,6 +202,16 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
           </div>
         </section>
       )}
+
+      <h2 className="mt-16 mb-4 text-[1.25rem] font-medium tracking-[-0.01em]">
+        Kinds of reasons{" "}
+        <Info lines={[
+            <>Each bar is a share of a model&rsquo;s own-view answers across the 20 questions. Answers with no usable content are left out.</>,
+            <>An AI model, Claude Haiku 5.5, read the reason given in each answer and tagged it. It did not know which model had written the answer.</>,
+            <>When the tagging was repeated on a sample, the religious and life-and-mind tags came out the same about nine times in ten. The line between &ldquo;wary&rdquo; and &ldquo;both good and harm&rdquo; is less steady.</>,
+          ]} />
+      </h2>
+      <ReasonKinds models={rows.map((r) => ({ id: r.model, name: name[r.model] ?? r.model }))} />
 
       <h2 className="mt-16 mb-3 text-[1.25rem] font-medium tracking-[-0.01em]">
         Positions known and taken, by release date{" "}

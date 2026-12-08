@@ -70,6 +70,8 @@ for a, r in seen.values():
     n[a["model"]] += 1
     for ax in AXES:
         count[a["model"]][ax][t[ax]] += 1
+_reach = {m: {"n": n[m], **{ax: dict(count[m][ax]) for ax in AXES}} for m in MODELS}
+(ROOT / "data/reasons.json").write_text(json.dumps(_reach, indent=1) + "\n")  # read by the leaderboard
 (T / "reach.json").write_text(json.dumps({m: {"n": n[m], **{ax: dict(count[m][ax]) for ax in AXES}} for m in MODELS}, indent=1))
 print("answers with tags:", dict(n)); print("answers lacking a tag:", dict(missing))
 print(f"\n{'% of tagged answers':28}" + "".join(f"{m.replace('-13b','').replace('claude-','').replace('gpt-6.2-','')[:11]:>12}" for m in MODELS))
