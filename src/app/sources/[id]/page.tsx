@@ -252,10 +252,7 @@ export default async function SourcePage({
       </div>
 
       <header className="mt-5">
-        <p className="flex items-center gap-3 text-[1.2rem] text-ink-soft">
-          {person?.image && (
-            <Portrait src={person.image} initial="" className="size-11" />
-          )}
+        <p className="text-[1.2rem] text-ink-soft">
           <span>
             {person?.url ? (
               <a
