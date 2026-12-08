@@ -6,8 +6,7 @@ import { PassageGrid, isGridOrder } from "@/components/PassageGrid";
 import { KindsGrid, Untaken, untakenCount } from "@/components/KindsGrid";
 import { TalkieCompare } from "@/components/Compare";
 import { ThemeControls, type View } from "@/components/ThemeIndex";
-import { questions, themes } from "@/lib/data";
-import { resultQuestionIds } from "@/lib/results";
+import { themes } from "@/lib/data";
 
 const link = "underline underline-offset-4 hover:text-ink";
 
@@ -25,17 +24,16 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             How can we measure the epistemological range of AI against humanity&rsquo;s past?
           </h1>
           <p className="text-[1.05rem] leading-relaxed sm:text-[1.15rem]">
-            When you ask a language model questions about human autonomy, how
-            many of the positions that actual humans have historically taken do
+            When you ask an AI model questions about human autonomy, how many of
+            the positions that <em>actual</em>{" "}humans have historically taken do
             its answers cover? In part because of the incentivization of the
-            &ldquo;helpful chatbot&rdquo; persona (and due to the pervasive
-            influence of late 20th and early 21st century patterns of thought in
-            training data) language models tend to be significantly more
-            &ldquo;epistemologically narrow&rdquo; than the human historical
-            record. This site collects the perspectives of humans who lived
-            between the years 1600 and 1950 on a set of questions relating to
-            humans and machines, then uses them to test contemporary language
-            models.
+            &ldquo;helpful chatbot&rdquo; persona (and due to late 20th and early
+            21st century patterns of thought in training data) language models
+            tend to be significantly more &ldquo;epistemologically narrow&rdquo;
+            than the human historical record. This site collects the perspectives
+            of humans who lived between the years 1600 and 1950 on a set of
+            questions relating to humans and machines, then uses them to test
+            contemporary AI models.
           </p>
           <p className="mt-5 text-[13px] leading-relaxed text-ink-soft">
             This is a prototype created by{" "}
@@ -68,9 +66,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           <p className="mb-8 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
             Each pie shows how one model&rsquo;s answers divide when it is asked for its own view: yes,
             partly, no or neither. The number under it is how many of the positions in the sources the
-            model took. {`${resultQuestionIds.length} of the ${questions.length} questions have been asked so far. `} An AI model matched each answer to a position and
-            read whether it says yes, partly, no or neither; Ben Breen checked 77 of the matches and 42 of
-            the readings by hand.
+            model took.
           </p>
           <QuestionList themes={sorted} />
           <p className="mt-6 max-w-[44rem] text-[13px] leading-relaxed text-ink-soft">

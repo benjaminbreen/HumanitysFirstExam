@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Info } from "@/components/Info";
 import { PassageTip } from "@/components/PassageTip";
-import { getWork, questionById_, questions, stances, themes } from "@/lib/data";
+import { getWork, questionById_, stances, themes } from "@/lib/data";
 import { asked, resultModels, resultQuestionIds, resultsFor } from "@/lib/results";
 
 // One square per passage from the sources. For questions the models have been
@@ -190,8 +190,6 @@ export function PassageGrid({
   sort?: string;
 }) {
   const items = askedItems();
-  const pending = unaskedItems();
-  const unaskedQuestionCount = questions.length - resultQuestionIds.length;
   const askedQIds = [...new Set(items.map((x) => x.q))].sort((a, b) => a.localeCompare(b));
 
   return (
@@ -280,22 +278,6 @@ export function PassageGrid({
           </div>
         )}
 
-        {pending.length > 0 && (
-          <details className="group mt-3.5 border-t border-line pt-3">
-            <summary className="flex cursor-pointer list-none items-center justify-between font-mono text-[11.5px] text-ink-faint select-none [&::-webkit-details-marker]:hidden">
-              <span className="num">
-                + {pending.length} works on {unaskedQuestionCount} questions not asked yet
-              </span>
-              <span className="text-ink-soft underline underline-offset-4 hover:text-ink group-open:hidden">Show</span>
-              <span className="hidden text-ink-soft underline underline-offset-4 hover:text-ink group-open:inline">Hide</span>
-            </summary>
-            <div className="mt-2.5 grid grid-cols-[repeat(auto-fill,8px)] gap-[3px] opacity-80">
-              {pending.map((it, i) => (
-                <Square key={i} it={it} size="size-[8px]" />
-              ))}
-            </div>
-          </details>
-        )}
       </PassageTip>
 
       <figcaption className="mt-4">
