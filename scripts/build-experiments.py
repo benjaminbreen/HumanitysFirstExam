@@ -77,7 +77,26 @@ for m in models:
     agree = sum(k == consensus[(q, m)] for q in questions for k in answers[(q, m)])
     careful = sum(w <= 110 and not bad for w, bad in words[m])
     r = reasons[m]
+    # For the cards: the question where the model most often repeats one position, and where it is most divided.
+    tops = []
+    for q in questions:
+        a = answers[(q, m)]
+        pos = Counter(k for k in a if k not in ("outside", "unusable") and not k.startswith("g"))
+        if a and pos:
+            k, c = pos.most_common(1)[0]
+            label = next(p["short"] for p in results["questions"][q]["positions"] if p["id"] == k)
+            tops.append({"question": q, "position": k, "label": label, "share": round(c / len(a), 3)})
+    # Ties (often several at 100%) go to the position the other models take least.
+    others = lambda t: sum(k == t["position"] for o in models if o != m for k in answers[(t["question"], o)])
+    strongest = max(tops, key=lambda t: (t["share"], -others(t))) if tops else None
+    usable_q = [(q, Counter(k for k in answers[(q, m)] if k not in ("outside", "unusable"))) for q in questions]
+    divided = min(((q, c.most_common(1)[0][1] / sum(c.values())) for q, c in usable_q if sum(c.values()) >= 10),
+                  key=lambda t: t[1], default=None)
+    kinds = json.loads((D / "kinds.json").read_text())["models"][m]
     traits.append({
+        "strongest": strongest,
+        "divided": {"question": divided[0], "share": round(divided[1], 3)} if divided else None,
+        "pictures": {k: round(kinds.get(k, 0) / kinds["n"], 3) for k in ("tool", "servant", "rival", "monster", "living")},
         "model": m,
         "n": total,
         "open": round(s["mean_spread"], 2),

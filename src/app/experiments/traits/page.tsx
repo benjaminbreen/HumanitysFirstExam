@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Info } from "@/components/Info";
 import { PageTitle } from "@/components/PageTitle";
-import { experimentModels, experimentQuestions, traitRows, traits, type TraitId } from "@/lib/experiments";
+import { Mark, styleOf } from "@/components/TrendChart";
+import { getQuestion, models } from "@/lib/data";
+import { authorInfo, band, experimentModels, experimentQuestions, letters, profile, traitRows, traits, type TraitId } from "@/lib/experiments";
+import { Quadrant } from "./Quadrant";
 
 export const metadata: Metadata = { title: "Personality profiles" };
 
@@ -21,7 +24,91 @@ function standsOut(r: (typeof traitRows)[number]) {
   return out.length ? out.join(", ").replace(/^./, (c) => c.toUpperCase()) : "—";
 }
 
-export default function TraitsPage() {
+const isTrait = (v: unknown): v is TraitId => traits.some((t) => t.id === v);
+
+function Q({ id }: { id: string }) {
+  const q = getQuestion(id);
+  return q ? <Link href={`/questions/${q.slug}`} className="hover:underline hover:underline-offset-4">“{q.question}”</Link> : <>{id}</>;
+}
+
+function Card({ r }: { r: (typeof traitRows)[number] }) {
+  const name = experimentModels.find((m) => m.id === r.model)?.name ?? r.model;
+  const m = models.find((m) => m.id === r.model);
+  const p = profile(r, name);
+  const kin = p.kin && authorInfo(p.kin.author);
+  return (
+    <article className="flex flex-col rounded-[3px] border border-line p-5">
+      <header className="flex items-start justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <svg width={18} height={18} viewBox="0 0 18 18" aria-hidden>
+            {m && <Mark shape={styleOf(m).shape} color={styleOf(m).color} hollow={m.kind === "Base"} x={9} y={9} />}
+          </svg>
+          <h3 className="text-[1.1rem] font-semibold tracking-[-0.01em]">{name}</h3>
+        </div>
+        <span
+          className="cursor-help font-mono text-[15px] tracking-[0.12em]"
+          data-tip-title="Its letters"
+          data-tip="O C E A N: openness, conscientiousness, extraversion, agreeableness, neuroticism. A capital means at or above the median of the models shown; a small letter, below it."
+          tabIndex={0}
+        >
+          {letters(r)}
+        </span>
+      </header>
+      <div className="mt-3 flex gap-1.5">
+        {traits.map((t) => {
+          const b = band(t.id, r.model);
+          return (
+            <span key={t.id} className="flex-1" data-tip-title={`${t.name}: ${t.format(r[t.id])}`} data-tip={`${t.id === "careful" ? (b === "high" ? "90% or more. " : b === "low" ? "Under half. " : "Half or more. ") : `${b === "high" ? "Top" : b === "low" ? "Bottom" : "Middle"} third of the range from the lowest model to the highest. `}${t.tip}`}>
+              <span className="block h-1 rounded-full bg-surface">
+                <span className="block h-1 rounded-full bg-ink-soft" style={{ width: b === "high" ? "100%" : b === "mid" ? "60%" : "25%" }} />
+              </span>
+              <span className="mt-1 block text-center font-mono text-[10.5px] text-ink-faint">{t.name[0]}</span>
+            </span>
+          );
+        })}
+      </div>
+      <div className="mt-4 space-y-2.5 text-[14.5px] leading-relaxed text-ink-soft">
+        <p>{p.temperament}</p>
+        {p.strongest && <p>{p.strongest.lead} <Q id={p.strongest.question} />: {p.strongest.text}.</p>}
+        {p.divided && <p>It is most torn on <Q id={p.divided.question} />, where {p.divided.text}.</p>}
+        <p>{p.picture}</p>
+      </div>
+      {(kin || p.foe) && (
+        <footer className="mt-auto flex items-center gap-3 border-t border-line pt-4 text-[13.5px]">
+          {kin?.image && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={kin.image} alt="" loading="lazy" className="size-9 shrink-0 rounded-full bg-surface object-cover object-top ring-1 ring-line" />
+          )}
+          <span className="text-ink-soft">
+            {kin && <>Kindred writer: <span className="text-ink">{kin.name}</span> ({p.kin!.n} answers). </>}
+            {p.foe && <>Never once agrees with {authorInfo(p.foe.author).name}.</>}
+          </span>
+        </footer>
+      )}
+    </article>
+  );
+}
+
+export default async function TraitsPage({ searchParams }: PageProps<"/experiments/traits">) {
+  const sp = await searchParams;
+  const x: TraitId = isTrait(sp.x) ? sp.x : "open";
+  const y: TraitId = isTrait(sp.y) && sp.y !== x ? sp.y : x === "agreeable" ? "open" : "agreeable";
+  const axis = (which: "x" | "y", current: TraitId, other: TraitId) => (
+    <div role="group" aria-label={which === "x" ? "Across" : "Up"} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <span className="label w-14">{which === "x" ? "Across" : "Up"}</span>
+      {traits.filter((t) => t.id !== other).map((t) => (
+        <Link
+          key={t.id}
+          href={`/experiments/traits?x=${which === "x" ? t.id : x}&y=${which === "y" ? t.id : y}#quadrant`}
+          scroll={false}
+          aria-current={t.id === current ? "true" : undefined}
+          className={t.id === current ? "text-ink underline decoration-1 underline-offset-4" : "text-ink-faint hover:text-ink"}
+        >
+          {t.name}
+        </Link>
+      ))}
+    </div>
+  );
   return (
     <>
       <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-[15px] text-ink-soft">
@@ -80,7 +167,32 @@ export default function TraitsPage() {
         </table>
       </div>
 
-      <dl className="mt-10 grid max-w-4xl gap-x-10 gap-y-5 text-[15px] leading-relaxed sm:grid-cols-2">
+      <section id="quadrant" className="mt-14 scroll-mt-6">
+        <h2 className="text-[1.5rem] font-semibold tracking-[-0.02em]">Four quarters</h2>
+        <p className="mt-2 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
+          Any two of the five measures, one across and one up. Point at a mark for its numbers.
+        </p>
+        <div className="mt-4 mb-5 grid gap-2 text-sm">
+          {axis("x", x, y)}
+          {axis("y", y, x)}
+        </div>
+        <Quadrant x={x} y={y} />
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-[1.5rem] font-semibold tracking-[-0.02em]">Profiles</h2>
+        <p className="mt-2 max-w-[44rem] text-[15px] leading-relaxed text-ink-soft">
+          Written by a template, not by hand. Each phrase is picked by where the model falls between the lowest and highest of the{" "}
+          {traitRows.length} models on that measure, and the numbers are filled in from its answers, so the
+          profiles change as questions and models are added.
+        </p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {traitRows.map((r) => <Card key={r.model} r={r} />)}
+        </div>
+      </section>
+
+      <h2 className="mt-14 text-[1.5rem] font-semibold tracking-[-0.02em]">What each measure counts</h2>
+      <dl className="mt-5 grid max-w-4xl gap-x-10 gap-y-5 text-[15px] leading-relaxed sm:grid-cols-2">
         {traits.map((t) => (
           <div key={t.id}>
             <dt className="font-semibold">{t.name}: {t.measure.toLowerCase()}</dt>
