@@ -1,3 +1,4 @@
+import { questionById_ } from "@/lib/data";
 import { resultQuestionIds, resultsFor } from "@/lib/results";
 
 // One model's own-view answers against the position keys: one row per question, one square per
@@ -39,12 +40,12 @@ export function ModelPositions({ model, name, color }: { model: string; name: st
         return r.positions.map((p, j) => {
           const c = res?.counts[p.id] ?? 0;
           const fill = !res?.n ? "none" : c === 0 ? "var(--grid-empty)" : c / res.n >= OFTEN ? color : `color-mix(in oklab, ${color} 50%, var(--bg))`;
-          const what = !res?.n ? "not asked yet" : c === 0 ? "never" : `${c} of ${res.n} answers`;
+          const what = !res?.n ? "Not asked this question yet." : c === 0 ? "Never took this position." : `Took this position in ${c} of ${res.n} answers.`;
+          const tip = `${q}: ${questionById_(q)?.question ?? ""} ${what}`;
           return (
             <rect key={`${q}-${p.id}`} x={j * (S + G)} y={y(i)} width={S} height={S} rx={1} fill={fill}
-              stroke={!res?.n ? "var(--line)" : undefined} strokeDasharray={!res?.n ? "2 2" : undefined}>
-              <title>{`${q} · “${p.short}” · ${what}`}</title>
-            </rect>
+              stroke={!res?.n ? "var(--line)" : undefined} strokeDasharray={!res?.n ? "2 2" : undefined}
+              data-tip={tip} data-tip-title={p.short} aria-label={`${p.short}. ${tip}`} className="cursor-default" />
           );
         });
       })}
