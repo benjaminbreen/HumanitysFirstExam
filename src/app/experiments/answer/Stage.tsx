@@ -40,8 +40,11 @@ const ZETA = 0.92; // springs a little under critical damping: one soft arrival,
 const springDamp = (k: number) => Math.exp(-2 * ZETA * Math.sqrt(k) * STEP);
 const LABEL_ROOM = 12;
 
-export function Stage({ bodies, targets, height, mood, event }: {
-  bodies: StageBody[]; targets: Record<string, Target>; height: number; mood: Mood | null; event: StageEvent;
+/** A sentence from a model's own answers, shown in its hover card. */
+export type Voice = { label: string; text: string };
+
+export function Stage({ bodies, voices = {}, targets, height, mood, event }: {
+  bodies: StageBody[]; voices?: Record<string, Voice>; targets: Record<string, Target>; height: number; mood: Mood | null; event: StageEvent;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const els = useRef<(HTMLDivElement | null)[]>([]);
@@ -393,7 +396,13 @@ export function Stage({ bodies, targets, height, mood, event }: {
           )}
           <span className="card pointer-events-none absolute bottom-full left-1/2 mb-2 hidden w-max max-w-[18rem] -translate-x-1/2 rounded-[3px] border border-white/10 bg-[#141414] px-2.5 py-1.5 text-left text-[12px] leading-snug text-[#cfcec8] shadow-[0_8px_30px_rgba(0,0,0,0.22)] group-hover:block">
             <span className="block font-medium text-white">{b.kind === "model" ? b.name : b.author.name}{b.kind === "author" && b.author.years ? <span className="font-normal text-[#9a9993]"> ({b.author.years})</span> : null}</span>
-            {b.note && <span className="block">{b.note}</span>}
+            {b.note && !(b.kind === "model" && voices[b.id]) && <span className="block">{b.note}</span>}
+            {b.kind === "model" && voices[b.id] && (
+              <>
+                <span className="mt-1 block text-[#9a9993]">{voices[b.id].label}</span>
+                <span className="mt-0.5 block font-serif text-[12.5px] text-[#e4e3dd]">“{voices[b.id].text}”</span>
+              </>
+            )}
             {b.kind === "author" && b.quote && <span className="mt-1 block font-serif text-[12.5px] text-[#e4e3dd]">“{b.quote}”</span>}
           </span>
         </div>

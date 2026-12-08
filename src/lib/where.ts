@@ -1,5 +1,6 @@
 import authorsFile from "@data/authors.json";
 import excerpts from "@data/excerpts.json";
+import snippets from "@data/model-snippets.json";
 import { authors as allAuthors, getQuestion, type Person } from "@/lib/data";
 import { authorInfo } from "@/lib/experiments";
 import { asked, resultModels, resultQuestionIds, resultsFor, type Dir } from "@/lib/results";
@@ -10,16 +11,24 @@ import { asked, resultModels, resultQuestionIds, resultsFor, type Dir } from "@/
 export type WhereAuthor = { id: string; name: string; image: string | null; years: string | null; born: number | null };
 export type WherePosition = {
   id: string; dir: Dir; short: string; claim: string; reason: string; authors: string[];
+  /** The broad group the position belongs to. */
+  group: string | null;
   /** The first work quoted for each writer in this position. */
   works: Record<string, { title: string; year: number | string }>;
   /** A sentence or two from that writer's passage, verbatim (chosen by Opus 5.5 subagents, checked by script). */
   quotes: Record<string, string>;
 };
 const EXCERPTS = excerpts as Record<string, Record<string, string[]>>;
+/** One sentence per model per position, group or "outside" (scripts/build-model-snippets.py). */
+const SNIPPETS = snippets as Record<string, Record<string, Record<string, string>>>;
 // Plainer names for this page: "web" meant trained on modern web text.
 const SHOWN: Record<string, string> = { "talkie-web-13b-base": "Talkie (modern) base" };
 
-export type WhereModel = { id: string; name: string; head: string; sub: string; group: string; n: number; counts: Record<string, number> };
+export type WhereModel = {
+  id: string; name: string; head: string; sub: string; group: string; n: number; counts: Record<string, number>;
+  /** A sentence from its own-view answers, by position id, group id or "outside". */
+  snippets: Record<string, string>;
+};
 export type WhereQuestion = { id: string; slug: string; text: string; positions: WherePosition[]; models: WhereModel[] };
 
 const bare = (s: string) => s.replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim();
@@ -59,9 +68,9 @@ export function whereData() {
         if (ex) quotes[a.id] ??= ex;
         return a.id;
       }))];
-      return { id: p.id, dir: p.dir, short: p.short, claim: p.claim, reason: p.reason, authors: ids, works, quotes };
+      return { id: p.id, dir: p.dir, short: p.short, claim: p.claim, reason: p.reason, authors: ids, works, quotes, group: r.groups.find((g) => g.label === p.group)?.id ?? null };
     });
-    const models = asked(r).map((m) => ({ id: m.id, name: SHOWN[m.id] ?? m.name, head: m.head, sub: m.sub, group: m.group, n: r.modes.defend[m.id]?.n ?? 0, counts: r.modes.defend[m.id]?.counts ?? {} }));
+    const models = asked(r).map((m) => ({ id: m.id, name: SHOWN[m.id] ?? m.name, head: m.head, sub: m.sub, group: m.group, n: r.modes.defend[m.id]?.n ?? 0, counts: r.modes.defend[m.id]?.counts ?? {}, snippets: SNIPPETS[id]?.[m.id] ?? {} }));
     return [{ id, slug: q.slug, text: q.question, positions, models }];
   });
   return { questions, authors, models: resultModels.map((m) => m.id) };

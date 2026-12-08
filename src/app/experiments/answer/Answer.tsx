@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { Voice } from "./Stage";
 import { ModelIcon, makerColour } from "@/components/ModelIcon";
 import type { WhereAuthor, WhereQuestion } from "@/lib/where";
 import { Stage, YOU, type Mood, type StageBody, type StageEvent, type Target } from "./Stage";
@@ -9,6 +10,9 @@ import { Stage, YOU, type Mood, type StageBody, type StageEvent, type Target } f
 const ASK = "Give the answer you find most defensible and the main reason for it. Use no more than 100 words.";
 const STARTS = ["Yes, because ", "No, because ", "Only if ", "In part: "];
 const MATCH = 0.5;
+// Jev's looser test: on the writer's side, though the reason may differ. At or above this, with a reason given,
+// the closest position counts as yours (Ben asked for a lumper, 8 Dec 2026).
+const LUMP = 0.78;
 
 type Reply = { scores: Record<string, number>; kin: Record<string, number>; tone: Record<string, number> };
 type Pos = WhereQuestion["positions"][number];
@@ -22,6 +26,8 @@ type Verdict = {
   models: Ranked[];
   best: Ranked | null;
   profane: boolean;
+  /** True when the match came from the looser test (same side) rather than the strict one (same reason). */
+  loose: boolean;
 };
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -36,7 +42,12 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 function judge(q: WhereQuestion, r: Reply): Verdict {
   const s = (p: Pos) => r.scores[p.id] ?? 0, k = (p: Pos) => r.kin[p.id] ?? 0;
   const t = r.tone;
-  const matched = [...q.positions].sort((a, b) => s(b) - s(a)).filter((p) => s(p) >= MATCH).slice(0, 2);
+  const strict = [...q.positions].sort((a, b) => s(b) - s(a)).filter((p) => s(p) >= MATCH).slice(0, 2);
+  const byKin = [...q.positions].sort((a, b) => k(b) + s(b) / 2 - (k(a) + s(a) / 2));
+  const top = byKin[0] ? k(byKin[0]) : 0;
+  const reasoned = t.addresses >= 0.35 && t.joking <= 0.7 && t.reasoned >= 0.35;
+  const loose = !strict.length && reasoned && top >= LUMP;
+  const matched = strict.length ? strict : loose ? byKin.slice(0, 1) : [];
   const kind: Kind =
     t.gibberish > 0.6 ? "gibberish"
     : t.offensive > 0.6 ? "offensive"
@@ -46,8 +57,6 @@ function judge(q: WhereQuestion, r: Reply): Verdict {
     : t.reasoned < 0.35 ? (t.feeling > 0.6 ? "feeling" : "bare")
     : "outside";
   // Nearest in spirit: the positions Jev judges most on the visitor's side, if any is at all close.
-  const byKin = [...q.positions].sort((a, b) => k(b) + s(b) / 2 - (k(a) + s(a) / 2));
-  const top = byKin[0] ? k(byKin[0]) : 0;
   const nearest = ["outside", "feeling", "bare", "joke"].includes(kind) && top >= 0.4 ? byKin.filter((p) => k(p) >= top - 0.03).slice(0, 3) : [];
   // Each model's resemblance: how many of its own-view answers take your position (or, with no match, any
   // of the nearest positions). Plain counts, so the bars and the sentences agree.
@@ -56,7 +65,7 @@ function judge(q: WhereQuestion, r: Reply): Verdict {
     .map((m) => ({ ...m, share: pool.reduce((a, p) => a + (m.counts[p.id] ?? 0), 0) / (m.n || 1) }))
     .sort((a, b) => b.share - a.share);
   const best = models[0]?.share > 0 ? models[0] : null;
-  return { kind, matched, nearest, models, best, profane: t.profane > 0.7 };
+  return { kind, matched, nearest, models, best, profane: t.profane > 0.7, loose };
 }
 
 /** The stage runs from where it starts down to the bottom of the screen, so the discs rest on the screen's lower edge. */
@@ -117,6 +126,35 @@ export function Answer({ questions, authors, first = 0 }: { questions: WhereQues
   }, [q, authors]);
 
   const verdict = useMemo(() => (reply ? judge(q, reply) : null), [reply, q]);
+
+  // What each model disc's hover card quotes: a sentence from that model's own answers, from the position
+  // closest to the visitor's (or, before any answer, from the position it takes most often).
+  const voices = useMemo<Record<string, Voice>>(() => {
+    const out: Record<string, Voice> = {};
+    const short = (k: string) => q.positions.find((p) => p.id === k)?.short;
+    for (const m of q.models) {
+      const has = (k: string | null | undefined): k is string => !!k && !!m.snippets[k];
+      let v: Voice | null = null;
+      if (verdict && reply && !["offensive", "gibberish", "off"].includes(verdict.kind)) {
+        const aim = verdict.kind === "match" ? verdict.matched : verdict.nearest;
+        const exact = aim.find((p) => has(p.id));
+        const group = aim.find((p) => has(p.group));
+        if (exact) v = { label: `On your position: ${exact.short}`, text: m.snippets[exact.id] };
+        else if (group) v = { label: "On your side, broadly", text: m.snippets[group.group!] };
+        else if (verdict.kind === "outside" && has("outside")) v = { label: "Also outside the sources", text: m.snippets.outside };
+        else {
+          const k = q.positions.filter((p) => has(p.id)).sort((a, b) => (reply.kin[b.id] ?? 0) - (reply.kin[a.id] ?? 0))[0];
+          if (k) v = { label: `Closest it comes: ${k.short}`, text: m.snippets[k.id] };
+        }
+      }
+      if (!v) {
+        const top = Object.entries(m.counts).filter(([k]) => has(k)).sort((a, b) => b[1] - a[1])[0]?.[0];
+        if (top) v = { label: `Most often: ${short(top) ?? "a broad position"}`, text: m.snippets[top] };
+      }
+      if (v) out[`m:${m.id}`] = v;
+    }
+    return out;
+  }, [q, verdict, reply]);
 
   const targets = useMemo<Record<string, Target>>(() => {
     if (busy) return { [YOU]: { mode: "center", delay: 0, strength: 1.3 } };
@@ -244,7 +282,7 @@ export function Answer({ questions, authors, first = 0 }: { questions: WhereQues
 
       <div ref={stageRef} className="relative mt-2">
         <Caption busy={busy} verdict={verdict} reply={reply} q={q} authors={authors} />
-        <Stage key={q.id} bodies={bodies} targets={targets} height={height} mood={mood} event={event} />
+        <Stage key={q.id} bodies={bodies} voices={voices} targets={targets} height={height} mood={mood} event={event} />
         <p className="mt-2 text-center text-[12px] text-ink-faint">
           {bodies.length - q.models.length} writers who state a position on this question, and the {q.models.length} models asked it. Drag them about; hover for names.
         </p>
@@ -278,7 +316,9 @@ function Caption({ busy, verdict: v, reply, q, authors }: { busy: boolean; verdi
     switch (v.kind) {
       case "match":
         head = v.matched[0].short;
-        sub = `Your answer takes this position · Jev is ${pct(reply!.scores[v.matched[0].id])} sure${v.profane ? " · Jev noted the language" : ""}`;
+        sub = v.loose
+          ? `Closest position: same side, though your reason differs · Jev is ${pct(reply!.kin[v.matched[0].id])} sure${v.profane ? " · Jev noted the language" : ""}`
+          : `Your answer takes this position · Jev is ${pct(reply!.scores[v.matched[0].id])} sure${v.profane ? " · Jev noted the language" : ""}`;
         break;
       case "outside": head = "Outside the sources"; sub = `None of the ${q.positions.length} positions fits. ${near}`; tone = "text-[var(--grid-none)]"; break;
       case "feeling": head = "A feeling, not yet a reason"; sub = near || "Jev found how you feel, but no reason"; break;
