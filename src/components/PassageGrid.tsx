@@ -331,3 +331,8 @@ export function PassageGrid({
     </figure>
   );
 }
+
+// Square colours in the grid's default order, for the share image.
+export function gridKinds(): Kind[] {
+  return [...askedItems(), ...unaskedItems()].map((x) => x.kind);
+}

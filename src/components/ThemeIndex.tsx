@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DirectionMark } from "@/components/Direction";
 import {
+  authorSorts,
   directionLabel,
   span,
   themeSorts,
@@ -59,7 +60,22 @@ export function ThemeControls({ view }: { view: View }) {
 }
 
 /** On the sources page: the list of works, or one card per theme. */
-export function SourceViewControls({ view, sort }: { view: "works" | "themes"; sort: ThemeSort }) {
+const authorHref = (sort: string, layout: string) => {
+  const q = new URLSearchParams({ view: "authors" });
+  if (sort !== "year") q.set("sort", sort);
+  if (layout !== "cards") q.set("layout", layout);
+  return `/sources?${q}`;
+};
+
+export function SourceViewControls({
+  view,
+  sort,
+  layout = "cards",
+}: {
+  view: "works" | "themes" | "authors";
+  sort: string;
+  layout?: "cards" | "list";
+}) {
   const href = (s: ThemeSort) => (s === "order" ? "/sources?view=themes" : `/sources?view=themes&sort=${s}`);
   return (
     <div className="flex flex-wrap items-baseline gap-x-10 gap-y-2 text-sm">
@@ -68,9 +84,32 @@ export function SourceViewControls({ view, sort }: { view: "works" | "themes"; s
         current={view}
         options={[
           { value: "works", label: "Works", href: "/sources" },
+          { value: "authors", label: "Authors", href: "/sources?view=authors" },
           { value: "themes", label: "By theme", href: "/sources?view=themes" },
         ]}
       />
+      {view === "authors" && (
+        <>
+          <TextToggle
+            label="Show"
+            current={layout}
+            options={(["cards", "list"] as const).map((l) => ({
+              value: l,
+              label: l === "cards" ? "Cards" : "List",
+              href: authorHref(sort, l),
+            }))}
+          />
+          <TextToggle
+            label="Sort"
+            current={sort}
+            options={Object.entries(authorSorts).map(([value, s]) => ({
+              value,
+              label: s.label,
+              href: authorHref(value, layout),
+            }))}
+          />
+        </>
+      )}
       {view === "themes" && (
         <>
           <TextToggle

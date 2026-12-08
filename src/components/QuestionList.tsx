@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Pie, PieLegend, pieSummary } from "@/components/Pie";
 import { Chevron, summaryClass } from "@/components/Row";
 import { Sides } from "@/components/Sides";
-import { heldBackForQuestion, questionStats, questionsForTheme, sidesForQuestion, type Theme } from "@/lib/data";
+import { questionStats, questionsForTheme, sidesForQuestion, type Theme } from "@/lib/data";
 import { resultModels, resultsFor, split, type QuestionResult } from "@/lib/results";
 
 // One row per question, grouped under a heading row for each theme. On wide
@@ -30,14 +30,13 @@ function Sources({ id, r }: { id: string; r?: QuestionResult }) {
   const sides = sidesForQuestion(id);
   const k = (key: string) => sides.find((s) => s.key === key)?.stances.length ?? 0;
   const other = sides.filter((s) => s.key !== "yes" && s.key !== "no").reduce((a, s) => a + s.stances.length, 0);
-  const held = heldBackForQuestion(id);
-  const works = k("yes") + k("no") + other + held;
+  const works = k("yes") + k("no") + other;
   if (!works) return <span className={cls} />;
   return (
     <span className={cls}>
       <b className="font-medium text-ink">{works} works</b>
       <br />
-      {held && !sides.length ? "Hidden: key in progress" : <>{k("yes")} yes · {k("no")} no{other > 0 && ` · ${other} other`}{held > 0 && ` · ${held} held`}</>}
+      {k("yes")} yes · {k("no")} no{other > 0 && ` · ${other} other`}
     </span>
   );
 }
@@ -91,7 +90,7 @@ function QuestionRow({ q }: { q: Question }) {
               {r ? "Open question and model answers →" : "Open question →"}
             </Link>
           </p>
-          <Sides sides={sidesForQuestion(q.id)} held={heldBackForQuestion(q.id)} compact />
+          <Sides sides={sidesForQuestion(q.id)} compact />
         </div>
       </details>
     </li>

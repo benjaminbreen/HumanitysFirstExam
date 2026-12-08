@@ -120,11 +120,6 @@ feedback.
 4. **Analyst-made categories are few, versioned, and labeled as such.**
    Everything else is quoted from sources.
 5. **Design follows `docs/design.md`.**
-6. **No accretion.** The default agent failure here is adding things: extra
-   metrics, captions, chips, asides, widgets. A new item must be a row in an
-   existing structure. A new structure must replace one. When Ben says
-   simplify, cut content. Prefer server rendering and URL state over client
-   JavaScript.
 
 ## Open
 

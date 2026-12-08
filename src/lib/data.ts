@@ -4,6 +4,8 @@ import worksFile from "@data/works.json";
 import stancesFile from "@data/stances.json";
 import passagesFile from "@data/passages.json";
 import modelsFile from "@data/models.json";
+import sourceLinksFile from "@data/source-links.json";
+import authorsFile from "@data/authors.json";
 
 // ---------- Types ----------
 
@@ -79,6 +81,8 @@ export type Passage = {
   notes: string;
   relevance: { verdict?: string; reason?: string };
   translationBy: string | null;
+  /** Translator and edition, when the English is a published translation. */
+  translationCredit?: string;
   status: string;
   selection: string;
   stance?: string;
@@ -128,19 +132,38 @@ export const questionsForTheme = (slug: string) => questions.filter((q) => q.the
 export const themeOf = (q: Question) => getTheme(q.theme);
 export const stancesForQuestion = (id: string) => stances.filter((s) => s.question === id);
 
-// Claude's answers for the six pilot questions are hidden from public pages
-// while Ben and Nathan build those questions' position keys (/keys), so the
-// earlier answers do not shape their reading.
-export const KEY_PILOT = ["Q01", "Q08", "Q18", "Q23", "Q30", "Q39"];
-const heldBack = new Set(stances.filter((s) => KEY_PILOT.includes(s.question)).map((s) => s.id));
-export const isHeldBack = (s: Stance) => heldBack.has(s.id);
-export const heldBackForQuestion = (id: string) => stancesForQuestion(id).filter(isHeldBack).length;
 export const stancesForWork = (id: string) => stances.filter((s) => s.work === id);
 export const passagesForWork = (id: string) => passages.filter((p) => !p.stance && p.selectionStatus !== "reserve" && p.work === id);
 // Passages not tied to one stance (the passage-translation test).
 export const passagesForQuestion = (id: string) => passages.filter((p) => !p.stance && p.selectionStatus !== "reserve" && p.questions.includes(id));
 const passageById = new Map(passages.map((p) => [p.id, p]));
 export const quoteFor = (s: Stance) => (s.passage ? passageById.get(s.passage) : undefined);
+
+// Links that open the online source at a quotation (scripts/source-links.py).
+// exact: the link finds the words; otherwise it opens the work.
+export type SourceLink = { url: string; exact: boolean };
+const sourceLinks = sourceLinksFile as Record<string, SourceLink>;
+export const sourceLink = (passageId: string): SourceLink | undefined => sourceLinks[passageId];
+const siteNames: [RegExp, string][] = [
+  [/(^|\.)archive\.org$/, "Internet Archive"],
+  [/^gutenberg\.org$/, "Project Gutenberg"],
+  [/^projekt-gutenberg\.org$/, "Projekt Gutenberg"],
+  [/hathitrust\.org$/, "HathiTrust"],
+  [/wikisource\.org$/, "Wikisource"],
+  [/^zeno\.org$/, "Zeno.org"],
+  [/^gallica\.bnf\.fr$/, "Gallica"],
+  [/^deutschestextarchiv\.de$/, "Deutsches Textarchiv"],
+];
+// The name of the site a link goes to: "Internet Archive", or the bare host.
+export const host = (url: string) => {
+  let h: string;
+  try {
+    h = new URL(url).hostname.replace(/^www\d?\./, "");
+  } catch {
+    return url;
+  }
+  return siteNames.find(([re]) => re.test(h))?.[1] ?? h;
+};
 
 export function worksForQuestion(id: string): Work[] {
   const ids = new Set([
@@ -158,7 +181,6 @@ export type Side = { key: string; label: string; stances: (Stance & { w: Work })
 export function sidesForQuestion(id: string): Side[] {
   const bySide = new Map<string, Side>();
   for (const s of stancesForQuestion(id)) {
-    if (isHeldBack(s)) continue;
     const w = workById.get(s.work);
     if (!w) continue;
     const side = bySide.get(s.side) ?? { key: s.side, label: s.sideLabel, stances: [] };
@@ -277,6 +299,68 @@ export const workSorts = {
   language: (a: Work, b: Work) => a.language.localeCompare(b.language) || (a.year ?? 0) - (b.year ?? 0),
   questions: (a: Work, b: Work) => b.questions.length - a.questions.length || (a.year ?? 0) - (b.year ?? 0),
 } as const;
+
+// ---------- Authors ----------
+
+export type Person = {
+  id: string; // Wikidata ID, or x-<slug> when no single person was found
+  name: string;
+  wikidata: string | null;
+  description: string | null;
+  url: string | null;
+  image: string | null;
+  born: number | null;
+  died: number | null;
+};
+
+export type Author = Person & {
+  short: string;
+  works: Work[];
+  questions: string[];
+  languages: string[];
+};
+
+const personById = new Map((authorsFile.people as Person[]).map((p) => [p.id, p]));
+const personOf = authorsFile.byAuthor as Record<string, string>;
+
+export const authors: Author[] = (() => {
+  const groups = new Map<string, Work[]>();
+  for (const w of works) {
+    const key = personOf[w.author] ?? `x-${w.author}`;
+    groups.set(key, [...(groups.get(key) ?? []), w]);
+  }
+  return [...groups].map(([key, ws]) => {
+    ws.sort(workSorts.year);
+    const p = personById.get(key) ?? {
+      id: key, name: ws[0].author, wikidata: null, description: null, url: null, image: null, born: null, died: null,
+    };
+    return {
+      ...p,
+      name: p.name.replace(/\s*\(.*?\)$/, ""),
+      short: ws[0].authorShort,
+      works: ws,
+      questions: [...new Set(ws.flatMap((w) => w.questions))].sort(),
+      languages: [...new Set(ws.map((w) => w.language))],
+    };
+  });
+})();
+
+const authorByWork = new Map(authors.flatMap((a) => a.works.map((w) => [w.id, a] as const)));
+export const authorOfWork = (w: Work) => authorByWork.get(w.id);
+
+const firstYear = (a: Author) => a.works[0].year ?? 0;
+
+export const authorSorts = {
+  year: { label: "Date", compare: (a: Author, b: Author) => firstYear(a) - firstYear(b) || a.short.localeCompare(b.short) },
+  name: { label: "Name", compare: (a: Author, b: Author) => a.short.localeCompare(b.short) },
+  questions: {
+    label: "Questions",
+    compare: (a: Author, b: Author) => b.questions.length - a.questions.length || firstYear(a) - firstYear(b),
+  },
+} as const;
+
+export type AuthorSort = keyof typeof authorSorts;
+export const isAuthorSort = (v: unknown): v is AuthorSort => typeof v === "string" && v in authorSorts;
 
 export type WorkSort = keyof typeof workSorts;
 export const isWorkSort = (v: unknown): v is WorkSort => typeof v === "string" && v in workSorts;

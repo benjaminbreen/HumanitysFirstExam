@@ -6,8 +6,8 @@ import {
   Silkscreen,
   UnifrakturMaguntia,
 } from "next/font/google";
-import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Tips } from "@/components/Tips";
 import "./globals.css";
@@ -42,13 +42,25 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
+const description =
+  "What people wrote about humans and machines between 1600 and 1950, used to measure how wide a range of answers today's language models give.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://humanitys-first-exam.vercel.app"),
   title: {
     default: "Humanity's First Exam",
     template: "%s · Humanity's First Exam",
   },
-  description:
-    "Positions on machines and human autonomy from 1600–1950, used as a reference list for testing language models.",
+  description,
+  openGraph: {
+    type: "website",
+    siteName: "Humanity's First Exam",
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    description,
+  },
 };
 
 export default function RootLayout({
@@ -73,18 +85,7 @@ export default function RootLayout({
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-10 pb-24 sm:px-8 sm:pt-14">
           {children}
         </main>
-        <footer className="border-t border-line">
-          <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4 py-6 text-sm text-ink-faint sm:px-8">
-            <span>Benjamin Breen · Nathan Davies</span>
-            <Link href="/keys" className="hover:text-ink">Keys</Link>
-            <a
-              href="https://github.com/benjaminbreen/HumanitysFirstExam"
-              className="hover:text-ink"
-            >
-              Source
-            </a>
-          </div>
-        </footer>
+        <SiteFooter />
         <Tips />
         <Analytics />
       </body>

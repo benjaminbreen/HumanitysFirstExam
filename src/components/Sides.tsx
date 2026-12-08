@@ -1,12 +1,12 @@
+import { Avatar } from "@/components/AuthorCards";
 import { Cite } from "@/components/Cite";
-import { HeldBack } from "@/components/HeldBack";
 import { Quote } from "@/components/Quote";
 import { ReviewCheck } from "@/components/Row";
-import { quoteFor, type Side } from "@/lib/data";
+import { authorOfWork, formatYear, quoteFor, type Side } from "@/lib/data";
 
 // A question's attested answers, one column per side. Yes and No sit side by
 // side; any other side runs full width below them.
-export function Sides({ sides, held = 0, compact = false }: { sides: Side[]; held?: number; compact?: boolean }) {
+export function Sides({ sides, compact = false }: { sides: Side[]; compact?: boolean }) {
   const pair = sides.filter((s) => s.key === "yes" || s.key === "no");
   const rest = sides.filter((s) => s.key !== "yes" && s.key !== "no");
   return (
@@ -25,11 +25,12 @@ export function Sides({ sides, held = 0, compact = false }: { sides: Side[]; hel
           ))}
         </div>
       )}
-      {held > 0 && <HeldBack n={held} />}
     </div>
   );
 }
 
+// Each work: the year hangs in a gutter so names and text align; the
+// summary of its answer comes first, then the quotation that supports it.
 function SideColumn({ side, compact }: { side: Side; compact: boolean }) {
   return (
     <section>
@@ -39,22 +40,28 @@ function SideColumn({ side, compact }: { side: Side; compact: boolean }) {
       </h3>
       <ul>
         {side.stances.map((s) => (
-          <li key={s.id} className="border-b border-line py-2.5 last:border-b-0">
-            <div className="text-[15px] leading-snug">
-              <Cite w={s.w} />
+          <li key={s.id} data-nav-item={compact ? undefined : true} className={`grid scroll-mt-4 grid-cols-[2.75rem_minmax(0,1fr)] border-b border-line last:border-b-0 ${compact ? "py-2.5" : "py-4"}`}>
+            <span className="num pt-[3px] font-mono text-[12px] text-ink-faint">{formatYear(s.w.year)}</span>
+            <div>
+              <div className="flex items-start gap-2.5 text-[15px] leading-snug">
+                <span className="-my-0.5 shrink-0"><Avatar a={authorOfWork(s.w)} /></span>
+                <span className="min-w-0">
+                  <Cite w={s.w} year={false} />
+                </span>
+              </div>
+              <p className={`mt-1 leading-snug ${compact ? "text-[13.5px] text-ink-soft" : "text-[15px]"}`}>{s.argument}</p>
+              {!compact && (
+                <>
+                  <ReviewCheck check={s.reviewCheck} />
+                  {quoteFor(s) && (
+                    <div className="mt-3">
+                      <Quote p={quoteFor(s)!} stack />
+                    </div>
+                  )}
+                  {s.where && <p className="mt-1.5 pl-4 font-mono text-[11.5px] text-ink-faint">{s.where}</p>}
+                </>
+              )}
             </div>
-            {!compact && (
-              <>
-                {quoteFor(s) && <Quote p={quoteFor(s)!} />}
-                <p className={`mt-2 leading-snug ${quoteFor(s) ? "text-[13.5px] text-ink-soft" : "text-[14.5px]"}`}>
-                  {quoteFor(s) && <span className="label mr-2 text-[10px]">Summary</span>}
-                  {s.argument}
-                </p>
-                <ReviewCheck check={s.reviewCheck} />
-                {s.where && <p className="mt-1 font-mono text-[11.5px] text-ink-faint">{s.where}</p>}
-              </>
-            )}
-            {compact && <p className="mt-0.5 text-[13.5px] leading-snug text-ink-soft">{s.argument}</p>}
           </li>
         ))}
       </ul>

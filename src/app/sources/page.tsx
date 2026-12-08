@@ -4,16 +4,19 @@ import { countBy, Facets, type Facet } from "@/components/Facets";
 import { Info } from "@/components/Info";
 import { PageTitle } from "@/components/PageTitle";
 import { SourceViewControls, ThemeCards } from "@/components/ThemeIndex";
-import { HeldBack } from "@/components/HeldBack";
+import { AuthorCards, AuthorList, Avatar } from "@/components/AuthorCards";
 import { Chevron, summaryClass, TextFlag } from "@/components/Row";
 import {
+  authorOfWork,
+  authors,
+  authorSorts,
   centuryOf,
+  isAuthorSort,
   formatYear,
   getQuestion,
   isThemeSort,
   isWorkSort,
   kindLabel,
-  isHeldBack,
   stancesForWork,
   textLabel,
   themeSorts,
@@ -38,7 +41,7 @@ const filters = {
 type FilterKey = keyof typeof filters;
 
 const cols =
-  "grid grid-cols-[5rem_1fr_1rem] items-baseline gap-x-4 sm:grid-cols-[5rem_8rem_1fr_2.5rem_1rem] lg:grid-cols-[5rem_9rem_1fr_6.5rem_6rem_2.5rem_5.5rem_1rem]";
+  "grid grid-cols-[5rem_1fr_1rem] items-center gap-x-4 sm:grid-cols-[5rem_10rem_1fr_2.5rem_1rem] lg:grid-cols-[5rem_11rem_1fr_6.5rem_6rem_2.5rem_5.5rem_1rem]";
 
 export default async function SourcesPage({
   searchParams,
@@ -47,8 +50,10 @@ export default async function SourcesPage({
   const active = Object.fromEntries(
     (Object.keys(filters) as FilterKey[]).map((k) => [k, str(p[k])]),
   ) as Record<FilterKey, string | undefined>;
-  const view = str(p.view) === "themes" ? "themes" : "works";
+  const view = str(p.view) === "themes" ? "themes" : str(p.view) === "authors" ? "authors" : "works";
   const themeSort = view === "themes" && isThemeSort(str(p.sort)) ? (str(p.sort) as keyof typeof themeSorts) : "order";
+  const authorSort = view === "authors" && isAuthorSort(str(p.sort)) ? (str(p.sort) as keyof typeof authorSorts) : "year";
+  const layout = str(p.layout) === "list" ? "list" : "cards";
   const sort: WorkSort = isWorkSort(str(p.sort))
     ? (str(p.sort) as WorkSort)
     : "year";
@@ -124,10 +129,16 @@ export default async function SourcesPage({
       </PageTitle>
 
       <div className="mb-8">
-        <SourceViewControls view={view} sort={themeSort} />
+        <SourceViewControls view={view} sort={view === "authors" ? authorSort : themeSort} layout={layout} />
       </div>
       {view === "themes" ? (
         <ThemeCards themes={[...themes].sort(themeSorts[themeSort].compare)} />
+      ) : view === "authors" ? (
+        layout === "list" ? (
+          <AuthorList authors={[...authors].sort(authorSorts[authorSort].compare)} />
+        ) : (
+          <AuthorCards authors={[...authors].sort(authorSorts[authorSort].compare)} />
+        )
       ) : (
         <WorksList facets={facets} params={params} shown={shown} sort={sort} sortHref={sortHref} />
       )}
@@ -222,8 +233,9 @@ function SourceRow({ w }: { w: Work }) {
           <span className="num font-mono text-[12px] whitespace-nowrap text-ink-soft">
             {formatYear(w.year)}
           </span>
-          <span className="hidden truncate text-[15px] sm:block">
-            {w.authorShort}
+          <span className="hidden min-w-0 items-center gap-2.5 text-[15px] sm:flex">
+            <Avatar a={authorOfWork(w)} />
+            <span className="truncate">{w.authorShort}</span>
           </span>
           <span className="text-[15px] leading-snug">
             <span className="mr-2 sm:hidden">{w.authorShort},</span>
@@ -279,9 +291,7 @@ function SourceRow({ w }: { w: Work }) {
                     </span>
                     {q?.question}
                   </Link>
-                  {isHeldBack(s) ? (
-                    <div className="mt-0.5"><HeldBack /></div>
-                  ) : (
+                  {(
                     <p className="mt-0.5 text-[14px] leading-snug text-ink-soft">
                       <span className="font-semibold text-ink">{s.sideLabel}.</span> {s.argument}
                     </p>

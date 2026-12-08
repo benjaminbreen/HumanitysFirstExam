@@ -79,7 +79,12 @@ def prepare():
         files.append(ROOT / f"data/answers/{q}.json")
     for f in files:
         q = f.stem
-        A = [a for a in (json.load(open(f)) if f.exists() else []) + extra.get(q, []) if a["mode"] == "defend" and (q, a["m"], a["n"]) not in done]
+        A, seen = [], set(done)
+        # An answer can be both in data/answers and in a run file: take it once.
+        for a in (json.load(open(f)) if f.exists() else []) + extra.get(q, []):
+            if a["mode"] == "defend" and (q, a["m"], a["n"]) not in seen:
+                seen.add((q, a["m"], a["n"]))
+                A.append(a)
         random.Random(f"verdicts-{q}").shuffle(A)
         for b in range(0, len(A), 100):
             name = f"{q}-{b // 100 + 1:02d}"

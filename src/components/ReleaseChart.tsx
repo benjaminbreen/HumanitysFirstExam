@@ -1,11 +1,11 @@
 import type { Model } from "@/lib/data";
 import type { ModelMeasure } from "@/lib/measures";
-import { Mark, styleOf } from "@/components/TrendChart";
+import { Mark, Tip, hoverCss, makerClass, styleOf } from "@/components/TrendChart";
 
 // For each model with a release date: the share of the positions in the keys that it names in its
 // survey answers (ring) and the share it takes as its own view (a mark in its maker's colour and shape), placed at its release date.
 // The amber line between the two is the part it names and does not take. Server-rendered SVG;
-// each model's figures are in a hover title, and the leaderboard table above gives them all.
+// pointing at a model dims the other makers and opens a card of its figures (hoverCss).
 const W = 1088, H = 430, L = 46, R = 70, T = 76, B = 40;
 const DAY = 86400000;
 const short = (name: string) => name.replace(/ \(.*\)$/, "").replace(/^Claude /, "").replace(/^GPT-6\.2 /, "");
@@ -45,9 +45,13 @@ export function ReleaseChart({ rows, models }: { rows: ModelMeasure[]; models: M
     return g.map((p, i) => ({ ...p, px: mid + (i - (g.length - 1) / 2) * 20 }));
   });
 
+  const id = "release-known";
+  const makers = [...new Set(placed.map((p) => p.m.maker))];
   return (
     <div className="overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full min-w-[720px]" role="img" aria-label="Positions known and positions taken by each model, by release date">
+      <div id={id} className="relative min-w-[720px]">
+      <style>{hoverCss(id, makers, placed.length)}</style>
+      <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label="Positions known and positions taken by each model, by release date">
         {[0, 0.25, 0.5, 0.75, 1].map((s) => (
           <g key={s}>
             <line x1={L} x2={W - R} y1={y(s)} y2={y(s)} stroke={s === 0 ? "var(--rule)" : "var(--line)"} strokeWidth={1} />
@@ -62,12 +66,12 @@ export function ReleaseChart({ rows, models }: { rows: ModelMeasure[]; models: M
             </text>
           </g>
         ))}
-        {placed.map(({ r, m, px }) => {
+        {placed.map(({ r, m, px }, i) => {
           const known = r.known / r.positions_in_key, taken = r.range / r.positions_in_key;
           return (
-            <g key={r.model}>
-              <title>{`${m.name.replace(/ \(.*\)$/, "")}, released ${dateText(m.released!)}. Names ${r.known} of ${r.positions_in_key} positions in its surveys; takes ${r.range} as its own view; ${r.known_not_used} named and never taken.`}</title>
-              {/* A wide invisible strip so the hover title is easy to reach. */}
+            <g key={r.model} tabIndex={0} className={`pt pt${i} fade h ${makerClass(m.maker)} cursor-default`}
+              aria-label={`${m.name.replace(/ \(.*\)$/, "")}, released ${dateText(m.released!)}. Names ${r.known} of ${r.positions_in_key} positions in its surveys; takes ${r.range} as its own view; ${r.known_not_used} named and never taken.`}>
+              {/* A wide invisible strip so the point is easy to reach. */}
               <rect x={px - 10} y={T - 10} width={20} height={H - T - B + 10} fill="transparent" />
               <line x1={px} x2={px} y1={y(known) + 6} y2={y(taken) - 6} stroke="var(--grid-none)" strokeWidth={3} strokeLinecap="round" />
               <circle cx={px} cy={y(known)} r={5} fill="var(--bg)" stroke="var(--ink)" strokeWidth={1.75} />
@@ -78,6 +82,18 @@ export function ReleaseChart({ rows, models }: { rows: ModelMeasure[]; models: M
           );
         })}
       </svg>
+      {placed.map(({ r, m, px }, i) => (
+        <Tip key={r.model} i={i} px={px} py={y(r.known / r.positions_in_key)} W={W} H={H}>
+          <span className="block font-medium text-white">{m.name.replace(/ \(.*\)$/, "")}</span>
+          <span className="block text-[11.5px] text-[#9a9a96]">{m.maker} · released {dateText(m.released!)}</span>
+          <span className="num mt-1.5 grid grid-cols-[auto_auto] gap-x-3 font-mono text-[12px]">
+            <span className="text-[#9a9a96]">Knows</span><span className="text-white">{r.known} of {r.positions_in_key}</span>
+            <span className="text-[#9a9a96]">Takes</span><span style={{ color: `color-mix(in oklab, ${styleOf(m).color} 55%, white)` }}>{r.range}</span>
+            <span className="text-[#9a9a96]">Knows, never takes</span><span style={{ color: "var(--grid-none)" }}>{r.known_not_used}</span>
+          </span>
+        </Tip>
+      ))}
+      </div>
     </div>
   );
 }

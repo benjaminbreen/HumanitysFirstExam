@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Direction } from "@/components/Direction";
 import { FaceToggle } from "@/components/FaceToggle";
+import { Pager } from "@/components/Pager";
 import { Cite } from "@/components/Cite";
 import { Sides } from "@/components/Sides";
-import { getTheme, heldBackForQuestion, questionsForTheme, sidesForQuestion, span, themeStats, themeWorks, themes } from "@/lib/data";
+import { getTheme, questionsForTheme, sidesForQuestion, span, themeStats, themeWorks, themes } from "@/lib/data";
 import { getTrial } from "@/lib/trials";
 
 export const dynamicParams = false;
@@ -25,7 +26,7 @@ export async function generateMetadata({
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-16">
+    <section data-nav-item className="mt-16">
       <h2 className="mb-6 font-pixel text-[24px] leading-none">
         <FaceToggle>{title}</FaceToggle>
       </h2>
@@ -53,11 +54,16 @@ export default async function ThemePage({ params }: PageProps<"/themes/[slug]">)
 
   return (
     <article>
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-ink-soft">
-        <Link href="/" className="hover:text-ink">Themes</Link>
-        <span className="text-ink-faint">/</span>
-        <span className="theme-name text-[16px]">{theme.name}</span>
-      </nav>
+      <div className="flex items-center justify-between gap-4">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-ink-soft">
+          <Link href="/" className="hover:text-ink">Themes</Link>
+          <span className="text-ink-faint">/</span>
+          <span className="theme-name text-[16px]">{theme.name}</span>
+        </nav>
+        <Pager noun="theme"
+          prev={{ href: `/themes/${prev.slug}`, title: prev.question }}
+          next={{ href: `/themes/${next.slug}`, title: next.question }} />
+      </div>
 
       <header className="mt-5 border-b border-line pb-10">
         <h1 className="max-w-4xl text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.035em] sm:text-[3.9rem]">
@@ -78,7 +84,7 @@ export default async function ThemePage({ params }: PageProps<"/themes/[slug]">)
       <Section title="Questions">
         <ol className="space-y-14">
           {questionsForTheme(theme.slug).map((q) => (
-            <li key={q.id}>
+            <li key={q.id} data-nav-item className="scroll-mt-4">
               <Link href={`/questions/${q.slug}`} className="group block">
                 <span className="num font-mono text-[12px] text-ink-faint">{q.id}</span>
                 <span className="mt-1 block text-[1.5rem] leading-tight font-semibold tracking-[-0.02em] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
@@ -86,7 +92,7 @@ export default async function ThemePage({ params }: PageProps<"/themes/[slug]">)
                 </span>
               </Link>
               <div className="mt-5">
-                <Sides sides={sidesForQuestion(q.id)} held={heldBackForQuestion(q.id)} compact />
+                <Sides sides={sidesForQuestion(q.id)} compact />
               </div>
             </li>
           ))}

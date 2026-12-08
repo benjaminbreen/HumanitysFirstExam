@@ -1,3 +1,4 @@
+import { Pager } from "@/components/Pager";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -103,6 +104,7 @@ export default async function ResponsePage({ params }: PageProps<"/themes/[slug]
           </p>
         </div>
         <div className="flex gap-4 text-sm">
+          <Pager noun="answer" buttons={false} prev={{ href: `${base}/${prev.id}`, title: prev.id }} next={{ href: `${base}/${next.id}`, title: next.id }} />
           <Link href={`${base}/${prev.id}`} className="text-ink-soft hover:text-ink">← Previous</Link>
           <Link href={`${base}/${next.id}`} className="text-ink-soft hover:text-ink">Next →</Link>
         </div>

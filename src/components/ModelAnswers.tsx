@@ -163,7 +163,7 @@ export function ModelAnswers({ q, mode, href, all }: { q: QuestionResult; mode: 
       </div>
 
       {mode === "defend" && (
-        <div className="mt-10 mb-14">
+        <div className="mt-8 mb-12">
           <AnswerFlow q={q} id="flow" />
         </div>
       )}

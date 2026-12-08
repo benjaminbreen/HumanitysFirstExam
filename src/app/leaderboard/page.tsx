@@ -190,7 +190,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps<"/lead
               />
             </div>
           </div>
-          <TrendLegend rows={pilotRows} models={models} />
+          <TrendLegend rows={pilotRows} models={models} chart={`trend-${chart}`} />
           <div className="mt-3">
             <TrendChart rows={pilotRows} models={models} measure={chart} />
           </div>

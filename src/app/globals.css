@@ -58,6 +58,12 @@
   --fam-google: #12805c;
   --fam-alibaba: #8a5a2b;
   --fam-talkie: var(--grid-talkie);
+  /* Author cards: the century of an author's first work, always named in the card's footer. */
+  --era-early: #8c7b6b;
+  --era-17: #7b5ea7;
+  --era-18: #6f7f3a;
+  --era-19: #b5533c;
+  --era-20: #3f7378;
 }
 
 /* The heading face toggle: pixel (default) or blackletter. */
@@ -109,11 +115,21 @@
     --hope: #e0b44a;
     --ambivalent: #bea48c;
     --neutral: #5e5e64;
+    --era-early: #b5a595;
+    --era-17: #a993d1;
+    --era-18: #a5b56a;
+    --era-19: #e08a72;
+    --era-20: #7fb6ba;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
+  --era-early: #b5a595;
+  --era-17: #a993d1;
+  --era-18: #a5b56a;
+  --era-19: #e08a72;
+  --era-20: #7fb6ba;
   --bg: #121316;
   --surface: #1b1d21;
   --ink: #e8e7e2;
@@ -263,4 +279,17 @@ body {
 .passage-grid:has([data-legend="none"]:hover) a:not([data-kind="none"]),
 .passage-grid:has([data-legend="empty"]:hover) a:not([data-kind="empty"]) {
   opacity: 0.15;
+}
+
+/* Footer: each decade square lifts on hover. */
+.footer-cell {
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+}
+.footer-cell:hover {
+  transform: translateY(-2px) scale(1.35);
+  box-shadow: 0 0 0 1px #e8e7e2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-cell { transition: none; }
+  .footer-cell:hover { transform: none; }
 }

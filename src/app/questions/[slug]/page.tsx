@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { FaceToggle } from "@/components/FaceToggle";
 import { Info } from "@/components/Info";
 import { ModelAnswers } from "@/components/ModelAnswers";
+import { Pager } from "@/components/Pager";
 import { PassageView } from "@/components/PassageView";
 import { Sides } from "@/components/Sides";
 import {
@@ -12,7 +13,6 @@ import {
   passagesForQuestion,
   questionStats,
   questions,
-  heldBackForQuestion,
   sidesForQuestion,
   span,
   models,
@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: PageProps<"/questions/[slug]"
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-16">
-      <h2 className="mb-6 font-pixel text-[24px] leading-none">
+    <section data-nav-item className="mt-20 border-t border-rule pt-5">
+      <h2 className="mb-8 font-pixel text-[24px] leading-none">
         <FaceToggle>{title}</FaceToggle>
       </h2>
       {children}
@@ -56,10 +56,12 @@ function aboutAnswers(q: NonNullable<ReturnType<typeof resultsFor>>) {
   ];
 }
 
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+// One fact in the header strip: a ledger label above its value.
+function Fact({ label, className = "", children }: { label: string; className?: string; children: React.ReactNode }) {
   return (
-    <div>
-      <span className="text-ink-faint">{label}</span> <span className="text-ink">{children}</span>
+    <div className={className}>
+      <dt className="label text-ink-faint">{label}</dt>
+      <dd className="mt-1.5 text-[15px] leading-snug text-ink">{children}</dd>
     </div>
   );
 }
@@ -78,32 +80,39 @@ export default async function QuestionPage({ params, searchParams }: PageProps<"
 
   return (
     <article>
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-ink-soft">
-        <Link href="/" className="hover:text-ink">Themes</Link>
-        <span className="text-ink-faint">/</span>
-        <span className="num font-mono text-[13px]">{q.id}</span>
-      </nav>
+      <div className="flex items-center justify-between gap-4">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-ink-soft">
+          <Link href="/" className="hover:text-ink">Themes</Link>
+          <span className="text-ink-faint">/</span>
+          <span className="num font-mono text-[13px]">{q.id}</span>
+        </nav>
+        <Pager noun="question"
+          prev={{ href: `/questions/${prev.slug}`, title: `${prev.id}: ${prev.question}` }}
+          next={{ href: `/questions/${next.slug}`, title: `${next.id}: ${next.question}` }} />
+      </div>
 
-      <header className="mt-5 border-b border-line pb-10">
+      <header className="mt-5">
         {theme && (
           <Link href={`/themes/${theme.slug}`} className="theme-name text-[16px] hover:underline hover:underline-offset-4">
             {theme.name}
           </Link>
         )}
-        <h1 className="mt-3 max-w-4xl text-[2.4rem] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[3.5rem]">
+        <h1 className="mt-3 max-w-5xl text-[2.4rem] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[3.5rem]">
           {q.question}
         </h1>
-        <div className="mt-7 flex flex-wrap items-baseline gap-x-8 gap-y-2 text-[15px]">
-          <Fact label="Span"><span className="num">{span(s)}</span></Fact>
-          <Fact label="Works"><span className="num">{s.workCount}</span></Fact>
-          <Fact label="Languages">{s.languages.join(", ")}</Fact>
-          <Info lines={[
-            !results && <>No model has been asked this question yet. Its list of answers is a draft.</>,
-            results && !results.draft && <>One of the first six questions put to the models.</>,
-            results?.draft && <>The list of answers is a draft. Its quotations have not yet been checked against scans of the original pages.</>,
-            ...(results ? aboutAnswers(results) : []),
-          ]} />
-        </div>
+        <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-rule pt-3 sm:grid-cols-4 lg:grid-cols-12">
+          <Fact label="Question" className="lg:col-span-2"><span className="num font-mono">{q.id}</span></Fact>
+          <Fact label="Span" className="lg:col-span-2"><span className="num">{span(s)}</span></Fact>
+          <Fact label="Works" className="lg:col-span-2"><span className="num">{s.workCount}</span></Fact>
+          <Fact label="Languages" className="lg:col-span-6">
+            {s.languages.join(", ")}{" "}
+            <Info align="right" lines={[
+              !results && <>No model has been asked this question yet.</>,
+              results && !results.draft && <>One of the first six questions, whose positions were checked by hand.</>,
+              ...(results ? aboutAnswers(results) : []),
+            ]} />
+          </Fact>
+        </dl>
       </header>
 
       {results && (
@@ -114,7 +123,7 @@ export default async function QuestionPage({ params, searchParams }: PageProps<"
       )}
 
       <Section title={results ? "Answers in the sources" : "Answers"}>
-        <Sides sides={sidesForQuestion(q.id)} held={heldBackForQuestion(q.id)} />
+        <Sides sides={sidesForQuestion(q.id)} />
       </Section>
 
       {passages.length > 0 && (
