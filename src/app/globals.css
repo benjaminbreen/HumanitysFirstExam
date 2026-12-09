@@ -424,3 +424,12 @@ body {
 .story-text strong { font-weight: 600; }
 @media (min-width: 640px) { .story-text { font-size: 1.2rem; } }
 .story-move { transition: transform 1s cubic-bezier(0.45, 0.05, 0.2, 1); }
+/* The mark under the pointer, while its hover card shows. */
+[data-s] { cursor: default; }
+a[data-s], [data-s^="a|"] { cursor: pointer; }
+[data-s]:hover { outline: 1.5px solid var(--ink); outline-offset: 1px; }
+.story-move[data-s]:hover { outline: none; }
+.story-move[data-s]:hover > :first-child { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink); }
+span[data-s^="r|"]:hover { outline: none; }
+span[data-s^="r|"]:hover > span { outline: 1.5px solid var(--ink); outline-offset: 1px; }
+circle[data-s]:hover { fill: color-mix(in oklab, var(--ink) 8%, transparent); }

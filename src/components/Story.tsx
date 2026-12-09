@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Reach, Story as StoryData } from "@/lib/story";
 
@@ -302,6 +303,7 @@ function Writers({ d, sorted }: { d: StoryData; sorted: boolean }) {
         ))}
         {byYear.map((x) => {
           const p = (sorted ? sortedPos : timeline).get(x.name)!;
+          const code = `w|${d.writers.indexOf(x)}`;
           const face = (
             <>
               {x.image ? (
@@ -323,11 +325,11 @@ function Writers({ d, sorted }: { d: StoryData; sorted: boolean }) {
           const style = { width: s, height: s, transform: `translate(${p.x}px, ${p.y}px)` };
           const cls = "story-move absolute top-0 left-0 block";
           return x.href ? (
-            <Link key={x.name} href={x.href} title={`${x.name}, ${yr(x.year)}`} className={cls} style={style}>
+            <Link key={x.name} href={x.href} data-s={code} aria-label={`${x.name}, ${yr(x.year)}`} className={cls} style={style}>
               {face}
             </Link>
           ) : (
-            <span key={x.name} title={`${x.name}, ${yr(x.year)}`} className={cls} style={style}>
+            <span key={x.name} data-s={code} aria-label={`${x.name}, ${yr(x.year)}`} className={cls} style={style}>
               {face}
             </span>
           );
@@ -348,7 +350,7 @@ function Field({ d }: { d: StoryData }) {
         {d.totalPositions} positions from the sources, {d.field.length} questions
       </p>
       <div ref={ref} className="flex flex-col gap-[5px]">
-        {d.field.map((f) => (
+        {d.field.map((f, qi) => (
           <div key={f.id} className="flex items-center gap-3">
             <span
               className={`shrink-0 truncate text-[12px] ${narrow ? "w-9" : "w-[min(19rem,45%)]"} ${f.id === d.question.id ? "text-ink" : "text-ink-soft"}`}
@@ -357,8 +359,8 @@ function Field({ d }: { d: StoryData }) {
               {!narrow && f.text}
             </span>
             <span className="flex flex-wrap gap-[3px]">
-              {f.dirs.map((dir, i) => (
-                <span key={i} className="rounded-full" style={{ width: s, height: s, boxShadow: `inset 0 0 0 1.5px ${COLOR[dir]}` }} />
+              {f.positions.map((p, i) => (
+                <span key={i} data-s={`f|${qi}|${i}`} className="rounded-full" style={{ width: s, height: s, boxShadow: `inset 0 0 0 1.5px ${COLOR[p.dir]}` }} />
               ))}
             </span>
           </div>
@@ -434,16 +436,17 @@ function Grid({ d, cols }: { d: StoryData; cols: number }) {
                 <span className={narrow ? "truncate" : "line-clamp-2"}>{r.label}</span>
               </div>
               {d.models.map((m, i) => {
-                const n = d.counts[m.id][r.key] ?? 0;
+                const list = d.answers[m.id]?.[r.key] ?? [];
                 return (
                   <div
                     key={m.id}
                     className="flex flex-wrap content-start gap-px transition-opacity duration-700"
                     style={{ width: cw, marginRight: gap, opacity: show(i) ? 1 : 0, transitionDelay: show(i) ? `${(i % 4) * 90}ms` : "0ms" }}
                   >
-                    {Array.from({ length: n }, (_, j) => (
+                    {list.map((a, j) => (
                       <span
-                        key={j}
+                        key={a.n}
+                        data-s={`a|${i}|${r.key}|${j}`}
                         style={{ width: s, height: s, ...(r.hollow ? { boxShadow: `inset 0 0 0 1px ${COLOR[r.dir]}` } : { background: COLOR[r.dir] }) }}
                       />
                     ))}
@@ -486,6 +489,10 @@ function ReachFig({ d, named }: { d: StoryData; named: boolean }) {
                 .filter((r) => r.kind === k)
                 .map((r) => {
                   const c = dotColor(r);
+                  const ri = d.reach.indexOf(r);
+                  const rank = (i: number) => (r.dots[i][0] ? 2 : r.dots[i][1] ? 1 : 0);
+                  // Given first, then named, then neither; within each, in question order.
+                  const order = r.dots.map((_, i) => i).sort((a, b) => rank(b) - rank(a) || a - b);
                   return (
                     <div key={r.id} style={{ width: pw }}>
                       <p className="mb-1 truncate text-[11.5px] leading-tight text-ink sm:text-[12.5px]">{r.name}</p>
@@ -493,10 +500,10 @@ function ReachFig({ d, named }: { d: StoryData; named: boolean }) {
                         {r.given} given{named && <> · {r.named} named</>}
                       </p>
                       <div className="flex flex-wrap" style={{ width: pw }}>
-                        {Array.from({ length: d.totalPositions }, (_, i) => {
-                          const state = i < r.given ? 2 : named && i < r.given + r.named ? 1 : 0;
+                        {order.map((gi, i) => {
+                          const state = rank(gi) === 2 ? 2 : named && rank(gi) === 1 ? 1 : 0;
                           return (
-                            <span key={i} className="flex items-center justify-center" style={{ width: pitch, height: pitch }}>
+                            <span key={gi} data-s={`r|${ri}|${gi}`} className="flex items-center justify-center" style={{ width: pitch, height: pitch }}>
                               <span
                                 className="rounded-full transition-[background,box-shadow] duration-500"
                                 style={{
@@ -568,7 +575,10 @@ function Bench({ d }: { d: StoryData }) {
           return <line key={a} x1={ax + ux * 9} y1={ay + uy * 9} x2={bx - ux * 10} y2={by_ - uy * 10} stroke="var(--ink-soft)" strokeWidth={1.3} markerEnd="url(#story-arrow)" />;
         })}
         {d.reach.map((r) => (
-          <circle key={r.id} cx={X(r.known)} cy={Y(r.spread)} r={5.5} fill={r.kind === "base" ? "var(--bg)" : MAKER[r.maker]} stroke={MAKER[r.maker]} strokeWidth={2} />
+          <circle key={r.id} pointerEvents="none" cx={X(r.known)} cy={Y(r.spread)} r={5.5} fill={r.kind === "base" ? "var(--bg)" : MAKER[r.maker]} stroke={MAKER[r.maker]} strokeWidth={2} />
+        ))}
+        {d.reach.map((r, ri) => (
+          <circle key={`hit-${r.id}`} data-s={`b|${ri}`} cx={X(r.known)} cy={Y(r.spread)} r={13} fill="transparent" />
         ))}
         {labels.map(({ r, y }) => (
           <g key={r.id}>
@@ -594,6 +604,176 @@ function Figure({ d, fig }: { d: StoryData; fig: Fig }) {
     case "reach": return <ReachFig d={d} named={fig.named} />;
     case "bench": return <Bench d={d} />;
   }
+}
+
+
+/* ---------- Hover cards ---------- */
+
+const DIRNAME: Record<string, string> = { yes: "Yes", partly: "Partly", no: "No", other: "Neither", outside: "Outside the sources", unusable: "No usable answer" };
+
+function TipHead({ children }: { children: ReactNode }) {
+  return <div className="num font-mono text-[11px] text-[#9b9b95]">{children}</div>;
+}
+function TipPosition({ dir, label, hollow = false }: { dir: string; label: string; hollow?: boolean }) {
+  return (
+    <div className="flex items-start gap-2 text-[13px] leading-snug text-[#f2f1ec]">
+      <span
+        aria-hidden
+        className="mt-[4px] inline-block size-[9px] flex-none rounded-[1px]"
+        style={hollow ? { boxShadow: `inset 0 0 0 1.5px ${COLOR[dir]}` } : { background: COLOR[dir] }}
+      />
+      <span>
+        {label}
+        <span className="ml-1.5 text-[#9b9b95]">{DIRNAME[dir]}</span>
+      </span>
+    </div>
+  );
+}
+function Rule() {
+  return <div className="my-2 border-t border-white/10" />;
+}
+/** A bar of n out of 50, for counts of answers. */
+function Bar({ n, of = 50, c }: { n: number; of?: number; c: string }) {
+  return (
+    <span className="inline-flex h-[7px] w-[90px] overflow-hidden rounded-[1px] bg-white/10 align-middle">
+      <span style={{ width: `${(100 * n) / of}%`, background: c }} />
+    </span>
+  );
+}
+
+function tipFor(d: StoryData, flat: { qi: number; pi: number }[], code: string): ReactNode {
+  const [k, a, b, c] = code.split("|");
+  if (k === "w") {
+    const x = d.writers[Number(a)];
+    const row = d.rows.find((r) => r.key === x.row);
+    return (
+      <>
+        <TipHead>{d.question.id} · {yr(x.year)}</TipHead>
+        <div className="mt-0.5 font-serif text-[17px] leading-snug">{x.name}</div>
+        <div className="mt-0.5 font-serif text-[13px] text-[#a9a9a3] italic">{x.title}</div>
+        <div className="mt-1.5 font-serif text-[13px] leading-snug text-[#cfcec8]">&ldquo;{x.excerpt}&rdquo;</div>
+        {row && (<><Rule /><TipPosition dir={row.dir} label={row.label} /></>)}
+      </>
+    );
+  }
+  if (k === "f" || k === "r") {
+    const gi = k === "f" ? flat.findIndex((f) => f.qi === Number(a) && f.pi === Number(b)) : Number(b);
+    const { qi, pi } = flat[gi];
+    const f = d.field[qi];
+    const p = f.positions[pi];
+    const by = d.reach.filter((r) => r.dots[gi][0]);
+    const m = k === "r" ? d.reach[Number(a)] : null;
+    return (
+      <>
+        <TipHead>{f.id} · position {pi + 1} of {f.positions.length}</TipHead>
+        <div className="mt-0.5 text-[12px] leading-snug text-[#a9a9a3]">{f.text}</div>
+        <Rule />
+        <TipPosition dir={p.dir} label={p.short} />
+        {p.authors.length > 0 && <div className="mt-1 font-serif text-[13px] text-[#a9a9a3] italic">{p.authors.join(", ")}</div>}
+        <Rule />
+        {m ? (
+          <div className="grid gap-1 font-mono text-[11px] text-[#cfcec8]">
+            <div className="text-[12px] text-[#f2f1ec]">{m.name}</div>
+            <div className="flex items-center justify-between gap-3">Own view <span className="flex items-center gap-2"><Bar n={m.dots[gi][0]} c={dotColor(m)} />{m.dots[gi][0]} of 50</span></div>
+            <div className="flex items-center justify-between gap-3">Survey <span className="flex items-center gap-2"><Bar n={m.dots[gi][1]} c={`color-mix(in oklab, ${dotColor(m)} 55%, #141414)`} />{m.dots[gi][1]} of 50</span></div>
+          </div>
+        ) : (
+          <div className="font-mono text-[11px] text-[#cfcec8]">
+            {by.length ? `Given by ${by.length} of ${d.reach.length} models as their own view` : "No model gives it as its own view"}
+            {by.length > 0 && <div className="mt-1 text-[10.5px] text-[#9b9b95]">{by.map((r) => r.name).join(" · ")}</div>}
+          </div>
+        )}
+      </>
+    );
+  }
+  if (k === "a") {
+    const m = d.models[Number(a)];
+    const row = d.rows.find((r) => r.key === b)!;
+    const ans = d.answers[m.id][b][Number(c)];
+    return (
+      <>
+        <TipHead>{m.name} · answer {ans.n} of 50</TipHead>
+        <div className="mt-1.5 font-mono text-[12px] leading-relaxed text-[#cfcec8]">{ans.text}</div>
+        <Rule />
+        <TipPosition dir={row.dir} label={row.label} hollow={row.hollow} />
+        <div className="mt-1.5 font-mono text-[10.5px] text-[#9b9b95]">
+          {d.counts[m.id][b]} of 50 answers here · click to read in full
+        </div>
+      </>
+    );
+  }
+  if (k === "b") {
+    const r = d.reach[Number(a)];
+    return (
+      <>
+        <div className="text-[14px] font-medium">{r.name}</div>
+        <div className="mt-1.5 grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 font-mono text-[11px] text-[#cfcec8]">
+          <span>Spread</span><span className="num text-[#f2f1ec]">{fmt(r.spread)}</span>
+          <span>Positions given</span><span className="num text-[#f2f1ec]">{r.given} of {d.totalPositions}</span>
+          <span>Named in surveys</span><span className="num text-[#f2f1ec]">{r.known}</span>
+          <span>Named, never given</span><span className="num text-[#f2f1ec]">{r.named}</span>
+        </div>
+      </>
+    );
+  }
+  return null;
+}
+
+/** Hover cards for every mark in the figures: one card, filled from the mark's data-s code. */
+function StoryTips({ d, children }: { d: StoryData; children: ReactNode }) {
+  const router = useRouter();
+  const flat = useMemo(() => d.field.flatMap((f, qi) => f.positions.map((_, pi) => ({ qi, pi }))), [d.field]);
+  const [tip, setTip] = useState<{ code: string; x: number; y: number } | null>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
+
+  const find = (e: React.PointerEvent | React.MouseEvent) => (e.target as Element).closest?.("[data-s]")?.getAttribute("data-s") ?? null;
+  const at = (code: string | null, x: number, y: number) => setTip(code ? { code, x, y } : null);
+
+  useLayoutEffect(() => {
+    if (!tip || !card.current) return setPos(null);
+    const w = card.current.offsetWidth, h = card.current.offsetHeight;
+    const left = Math.max(8, Math.min(tip.x + 16, innerWidth - w - 8));
+    const top = tip.y + 18 + h > innerHeight - 8 ? Math.max(8, tip.y - h - 14) : tip.y + 18;
+    setPos({ left, top });
+  }, [tip]);
+  useEffect(() => {
+    if (!tip) return;
+    const hide = () => setTip(null);
+    addEventListener("scroll", hide, { passive: true });
+    return () => removeEventListener("scroll", hide);
+  }, [tip]);
+
+  return (
+    <div
+      onPointerMove={(e) => e.pointerType === "mouse" && at(find(e), e.clientX, e.clientY)}
+      onPointerLeave={() => setTip(null)}
+      onClick={(e) => {
+        const code = find(e);
+        // An answer square opens that answer; on a touch screen the first tap shows its card.
+        const touch = (e.nativeEvent as PointerEvent).pointerType && (e.nativeEvent as PointerEvent).pointerType !== "mouse";
+        if (code?.startsWith("a|") && (!touch || tip?.code === code)) {
+          const [, a, b, c] = code.split("|");
+          const m = d.models[Number(a)];
+          router.push(`/questions/${d.question.slug}/answers?model=${m.id}#a${d.answers[m.id][b][Number(c)].n}`);
+          return;
+        }
+        if (touch) at(code && tip?.code !== code ? code : null, e.clientX, e.clientY);
+      }}
+    >
+      {children}
+      {tip && (
+        <div
+          ref={card}
+          role="tooltip"
+          className="pointer-events-none fixed z-50 w-[320px] max-w-[calc(100vw-16px)] rounded-[3px] border border-white/10 bg-[#141414] px-3.5 pt-2.5 pb-3 text-[#f2f1ec] shadow-[0_8px_30px_rgba(0,0,0,0.28)]"
+          style={pos ?? { left: tip.x + 16, top: tip.y + 18, visibility: "hidden" }}
+        >
+          {tipFor(d, flat, tip.code)}
+        </div>
+      )}
+    </div>
+  );
 }
 
 /* ---------- Layouts ---------- */
@@ -682,7 +862,7 @@ function Pinned({ d, list }: { d: StoryData; list: Step[] }) {
             key={i}
             ref={(el) => { refs.current[i] = el; }}
             data-step={i}
-            className={`flex min-h-[42svh] items-start pt-6 lg:min-h-[85svh] lg:items-center lg:pt-0 ${i === list.length - 1 ? "pb-[20svh] lg:pb-[30svh]" : ""}`}
+            className={`flex min-h-[42svh] items-start pt-6 lg:min-h-[85svh] lg:items-center lg:pt-0 ${i === list.length - 1 ? "pb-[10svh] lg:min-h-[70svh] lg:pb-0" : ""}`}
           >
             <div
               className="story-text flex max-w-[34rem] flex-col gap-3 transition-opacity duration-300"
@@ -716,8 +896,11 @@ export function Story({ d }: { d: StoryData }) {
 
   return (
     <section aria-label="How the project works">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 border-t border-rule pt-6 sm:mb-10">
-        <h2 className="font-pixel text-[22px] leading-none sm:text-[32px]">How it works</h2>
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 border-t border-line pt-8 sm:mb-10">
+        <div>
+          <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em] sm:text-[28px]">How it works</h2>
+          <p className="mt-1.5 text-[14px] text-ink-soft">Hover over any portrait, circle or square to see what it stands for.</p>
+        </div>
         <div role="group" aria-label="Animation" className="flex items-baseline gap-x-3 text-sm">
           <span className="label">Animation</span>
           {[true, false].map((on) => (
@@ -733,7 +916,7 @@ export function Story({ d }: { d: StoryData }) {
           ))}
         </div>
       </div>
-      {motion ? <Pinned d={d} list={list} /> : <Stacked d={d} list={list} />}
+      <StoryTips d={d}>{motion ? <Pinned d={d} list={list} /> : <Stacked d={d} list={list} />}</StoryTips>
     </section>
   );
 }

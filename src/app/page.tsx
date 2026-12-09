@@ -8,6 +8,8 @@ const link = "underline underline-offset-4 hover:text-ink";
 export default async function Home({ searchParams }: PageProps<"/">) {
   const params = await searchParams;
   const grid = isGridOrder(params.grid) ? params.grid : "coverage";
+  const story = buildStory();
+  const stats = { questions: story.field.length, positions: story.totalPositions, models: story.models.length };
 
   return (
     <div className="flex flex-col">
@@ -53,30 +55,29 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </div>
       </div>
 
-      <Story d={buildStory()} />
+      <Story d={story} />
 
-      <section className="mt-16 border-t border-rule pt-8 sm:mt-24 sm:pt-10">
-        <Link href="/results" className="group block max-w-[44rem]">
-          <span className="font-pixel text-[26px] leading-none group-hover:underline group-hover:underline-offset-8 sm:text-[40px]">Results →</span>
-          <span className="mt-3 block text-[15px] leading-relaxed text-ink-soft sm:text-[1.05rem]">
-            Every question asked so far, by theme: how each model&rsquo;s answers divide, the kinds of reasons they give,
-            and the positions no model took.
+      <section className="mt-12 flex flex-col items-center sm:mt-16">
+        <Link
+          href="/results"
+          className="group block w-full max-w-[40rem] rounded-[4px] border border-line bg-surface px-6 py-7 text-center transition-colors hover:border-ink-faint sm:px-10 sm:py-9"
+        >
+          <span className="label">{`${stats.questions} questions · ${stats.positions} positions · ${stats.models} models`}</span>
+          <span className="mt-3 block text-[24px] leading-tight font-medium tracking-[-0.02em] sm:text-[30px]">
+            See the full results{" "}
+            <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+          </span>
+          <span className="mx-auto mt-3 block max-w-[30rem] text-[15px] leading-relaxed text-ink-soft">
+            Every question asked so far, by theme: how each model&rsquo;s answers divide, the kinds of reasons they
+            give, and the positions no model took.
           </span>
         </Link>
-        <ul className="mt-8 grid gap-x-10 gap-y-5 text-[15px] sm:grid-cols-3">
-          <li>
-            <Link href="/leaderboard" className="text-modern hover:underline hover:underline-offset-4">Leaderboard →</Link>
-            <span className="mt-1 block text-[13.5px] leading-snug text-ink-soft">Models ranked by the spread of their answers.</span>
-          </li>
-          <li>
-            <Link href="/sources" className="text-modern hover:underline hover:underline-offset-4">Sources →</Link>
-            <span className="mt-1 block text-[13.5px] leading-snug text-ink-soft">The works and passages the positions come from.</span>
-          </li>
-          <li>
-            <Link href="/method" className="text-modern hover:underline hover:underline-offset-4">Method →</Link>
-            <span className="mt-1 block text-[13.5px] leading-snug text-ink-soft">How questions, positions and answers were made and sorted.</span>
-          </li>
-        </ul>
+        <nav aria-label="More" className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2 text-[15px]">
+          <Link href="/leaderboard" className="text-modern hover:underline hover:underline-offset-4">Leaderboard</Link>
+          <Link href="/sources" className="text-modern hover:underline hover:underline-offset-4">Sources</Link>
+          <Link href="/method" className="text-modern hover:underline hover:underline-offset-4">Method</Link>
+          <Link href="/experiments/answer" className="text-modern hover:underline hover:underline-offset-4">Answer a question yourself</Link>
+        </nav>
       </section>
     </div>
   );

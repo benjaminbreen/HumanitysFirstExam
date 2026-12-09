@@ -1,3 +1,4 @@
+import answersFile from "@data/answers/Q23.json";
 import { authorPageByName } from "@/lib/authors";
 import { getQuestion } from "@/lib/data";
 import { leaderboard } from "@/lib/measures";
@@ -12,9 +13,22 @@ const QUESTION = "Q23";
 export const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-astra", "gemini-4-neon"];
 
 export type StoryRow = { key: string; label: string; dir: Dir | "outside" | "unusable"; hollow: boolean };
-export type Writer = { name: string; year: number; image: string | null; href: string | null; row: string };
+export type Writer = {
+  name: string; year: number; image: string | null; href: string | null; row: string;
+  /** The opening of the writer's passage for that position. */
+  title: string; excerpt: string;
+};
+/** One own-view answer: its number among the model's answers, and its opening. */
+export type StoryAnswer = { n: number; text: string };
+/** A position in any question, for the hover cards. */
+export type FieldPosition = { short: string; dir: Dir; authors: string[] };
+
 export type StoryModel = { id: string; name: string; head: string; sub: string; kind: "base" | "chat" | "frontier" };
-export type Reach = { id: string; name: string; given: number; named: number; known: number; spread: number; kind: StoryModel["kind"]; maker: string };
+export type Reach = {
+  id: string; name: string; given: number; named: number; known: number; spread: number; kind: StoryModel["kind"]; maker: string;
+  /** For each position, in field order: own-view answers that gave it, and survey answers that named it. */
+  dots: [number, number][];
+};
 
 export type Story = {
   question: { id: string; text: string; slug: string };
@@ -23,11 +37,13 @@ export type Story = {
   models: StoryModel[];
   /** Own-view answers per model, by row key. */
   counts: Record<string, Record<string, number>>;
+  /** The same answers, with their openings. */
+  answers: Record<string, Record<string, StoryAnswer[]>>;
   /** How many of the question's positions each model gave at least once. */
   taken: Record<string, number>;
   positionsHere: number;
   example: { model: string; row: string; text: string } | null;
-  field: { id: string; text: string; dirs: Dir[] }[];
+  field: { id: string; text: string; slug: string; positions: FieldPosition[] }[];
   totalPositions: number;
   reach: Reach[];
 };
@@ -60,7 +76,8 @@ const ORDER = [
 
 /** The first sentence or two of an answer, cut at about `max` characters. */
 function opening(text: string, max = 260) {
-  const t = text.replace(/\s+/g, " ").trim();
+  // Markdown marks are dropped for the hover card; the answer pages show the text as given.
+  const t = text.replace(/\*\*|__|^#+\s*/gm, "").replace(/\s+/g, " ").trim();
   if (t.length <= max) return t;
   const cut = t.slice(0, max);
   const stop = cut.lastIndexOf(". ");
@@ -88,7 +105,10 @@ export function buildStory(): Story {
       const name = page?.person.name ?? x.author.replace(/\s*\(.*?\)$/, "");
       if (seen.has(name)) continue;
       seen.add(name);
-      writers.push({ name, year: Number(x.year), image: page?.person.image ?? null, href: page ? `/authors/${page.slug}` : null, row: p.id });
+      writers.push({
+        name, year: Number(x.year), image: page?.person.image ?? null, href: page ? `/authors/${page.slug}` : null, row: p.id,
+        title: x.title, excerpt: opening(x.text, 220),
+      });
     }
 
   const models: StoryModel[] = ORDER.flatMap((id) => {
@@ -96,6 +116,12 @@ export function buildStory(): Story {
     return m ? [{ id, name: m.name, head: HEADS[id]?.[0] ?? m.head, sub: HEADS[id]?.[1] ?? m.sub, kind: kindOf(id) }] : [];
   });
   const counts = Object.fromEntries(models.map((m) => [m.id, r.modes.defend[m.id]?.counts ?? {}]));
+  type Stored = { m: string; mode: string; n: number | string; keys: string[]; text: string };
+  const answers: Story["answers"] = Object.fromEntries(models.map((m) => [m.id, {}]));
+  for (const a of answersFile as Stored[]) {
+    if (a.mode !== "defend" || !answers[a.m] || !a.keys[0]) continue;
+    (answers[a.m][a.keys[0]] ??= []).push({ n: Number(a.n), text: opening(a.text, 200) });
+  }
   const taken = Object.fromEntries(models.map((m) => [m.id, r.positions.filter((p) => counts[m.id][p.id]).length]));
 
   // One answer from Talkie 1930 base, from the position it gave most often.
@@ -107,29 +133,44 @@ export function buildStory(): Story {
   const field = resultQuestionIds.map((id) => ({
     id,
     text: getQuestion(id)?.question ?? id,
-    dirs: resultsFor(id)!.positions.map((p) => p.dir),
+    slug: getQuestion(id)?.slug ?? id.toLowerCase(),
+    positions: resultsFor(id)!.positions.map((p) => ({
+      short: p.short,
+      dir: p.dir,
+      authors: [...new Set(p.passages.map((x) => authorPageByName(x.author)?.person.name ?? x.author))],
+    })),
   }));
+  const dotsFor = (m: string): [number, number][] =>
+    resultQuestionIds.flatMap((id) => {
+      const x = resultsFor(id)!;
+      return x.positions.map((p): [number, number] => [x.modes.defend[m]?.counts[p.id] ?? 0, x.modes.survey[m]?.counts[p.id] ?? 0]);
+    });
 
   const reach: Reach[] = leaderboard("opus", "stance", "all")
     .filter((s) => ORDER.includes(s.model))
-    .map((s) => ({
+    .map((s) => {
+      // Counted from the same answers as the dots, so the two always agree.
+      const dots = dotsFor(s.model);
+      return {
+      dots,
       id: s.model,
       name: resultModels.find((m) => m.id === s.model)?.name ?? s.model,
-      given: s.range,
-      named: s.known_not_used,
-      known: s.known,
+      given: dots.filter(([g]) => g).length,
+      named: dots.filter(([g, n]) => !g && n).length,
+      known: dots.filter(([, n]) => n).length,
       spread: s.mean_spread,
       kind: kindOf(s.model),
       maker: makerOf(s.model),
-    }));
+      };
+    });
 
   return {
     question: { id: QUESTION, text: q.question, slug: q.slug },
-    rows, writers, models, counts, taken,
+    rows, writers, models, counts, answers, taken,
     positionsHere: r.positions.length,
     example,
     field,
-    totalPositions: field.reduce((s, f) => s + f.dirs.length, 0),
+    totalPositions: field.reduce((s, f) => s + f.positions.length, 0),
     reach,
   };
 }
