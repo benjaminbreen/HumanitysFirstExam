@@ -60,16 +60,19 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             See the full results{" "}
             <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </span>
-          <span className="mx-auto mt-3 block max-w-[30rem] text-[15px] leading-relaxed text-ink-soft">
-            Every question asked so far, by theme: how each model&rsquo;s answers divide, the kinds of reasons they
-            give, and the positions no model took.
-          </span>
         </Link>
-        <nav aria-label="More" className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2 text-[15px]">
+        <nav aria-label="More" className="mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-[17px]">
           <Link href="/leaderboard" className="text-modern hover:underline hover:underline-offset-4">Leaderboard</Link>
           <Link href="/sources" className="text-modern hover:underline hover:underline-offset-4">Sources</Link>
           <Link href="/method" className="text-modern hover:underline hover:underline-offset-4">Method</Link>
-          <Link href="/experiments/answer" className="text-modern hover:underline hover:underline-offset-4">Answer a question yourself</Link>
+          <Link
+            href="/experiments/answer"
+            className="group inline-flex items-center gap-2 rounded-full border border-modern/40 bg-modern/[0.07] py-1.5 pr-4 pl-1.5 text-modern transition-colors hover:border-modern hover:bg-modern/[0.12]"
+          >
+            <span className="rounded-full bg-modern px-2 py-0.5 font-mono text-[10.5px] tracking-wide text-bg uppercase">Try it</span>
+            Answer a question yourself
+            <span className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+          </Link>
         </nav>
       </section>
     </div>
