@@ -542,7 +542,7 @@ export default function MethodPage() {
             fine and coarse granularity.
           </p>
           <p>
-            The passages come from a source list of 291 works: sermons, textbooks, pamphlets, and magazine and
+            The passages come from a source list of 309 works: sermons, textbooks, pamphlets, and magazine and
             newspaper pieces as well as canonical treatises. A work qualifies if it was published between 1600 and
             1950, or earlier with evidence that it was read then, and contains a passage that answers one of the
             questions and gives a reason. Passages were located by searching the full texts of these works, and a wider
