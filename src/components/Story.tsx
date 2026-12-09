@@ -1047,11 +1047,8 @@ export function Story({ d }: { d: StoryData }) {
 
   return (
     <section aria-label="How the project works">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 border-t border-line pt-8 sm:mb-10">
-        <div>
-          <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em] sm:text-[28px]">How it works</h2>
-          <p className="mt-1.5 text-[14px] text-ink-soft">Hover over any portrait, circle or square to see what it stands for.</p>
-        </div>
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 border-t border-line pt-8 sm:mb-4">
+        <h2 className="text-[22px] leading-tight font-medium tracking-[-0.02em] sm:text-[28px]">How it works</h2>
         <div role="group" aria-label="Animation" className="flex items-baseline gap-x-3 text-sm">
           <span className="label">Animation</span>
           {[true, false].map((on) => (

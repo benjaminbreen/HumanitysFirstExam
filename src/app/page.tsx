@@ -20,15 +20,14 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </h1>
           <p className="intro text-[0.98rem] leading-[1.6] sm:text-[1.15rem] sm:leading-relaxed [--d:90ms]">
             When you ask an AI model questions about human autonomy, how many of
-            the positions that <em>actual</em>{" "}humans have historically taken do
-            its answers cover? In part because of the incentivization of the
-            &ldquo;helpful chatbot&rdquo; persona (and due to late 20th and early
-            21st century patterns of thought in training data) language models
-            tend to be significantly more &ldquo;epistemologically narrow&rdquo;
-            than the human historical record. This site collects the perspectives
-            of humans who lived between the years 1600 and 1950 on a set of
-            questions relating to humans and machines, then uses them to test
-            contemporary AI models.
+            the positions that humans have historically taken do its answers
+            cover? In part because of the incentivization of the &ldquo;helpful
+            chatbot&rdquo; persona (and due to late 20th and early 21st century
+            patterns of thought in training data) language models tend to be
+            more &ldquo;epistemologically narrow&rdquo; than the historical record.
+            This site collects the perspectives of humans who lived between 1600
+            and 1950 on questions relating to humans and machines, then uses them
+            to test contemporary AI models.
           </p>
           <p className="intro mt-6 text-[15px] leading-snug font-medium text-ink [--d:180ms]">
             By{" "}
@@ -43,11 +42,6 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               Cosmos Institute grant
             </a>{" "}
             and by compute from Anthropic’s AI for Science program.
-          </p>
-          <p className="intro mt-6 text-[15px] [--d:260ms]">
-            <Link href="/experiments/answer" className="text-modern hover:underline hover:underline-offset-4">
-              Answer a question yourself<span className="hidden sm:inline"> and see who agrees with you</span> →
-            </Link>
           </p>
         </div>
         <div className="mb-10 sm:mb-16 lg:mb-0">
