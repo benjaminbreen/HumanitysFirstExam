@@ -55,9 +55,8 @@ export type Story = {
   /** How many of the question's positions each model gave at least once. */
   taken: Record<string, number>;
   positionsHere: number;
-  example: { model: string; row: string; text: string } | null;
-  /** Talkie 1930 base's 50 own-view answers in order, for the typewritten card. */
-  talkie: { n: number; row: string; text: string; cut: boolean }[];
+  /** Key sentences from three of Talkie 1930 base's own-view answers, for the typewritten card. */
+  talkie: { n: number; row: string; text: string }[];
   /** The own-view prompt, as the base models see it after QUESTION.— */
   prompt: string;
   field: { id: string; text: string; slug: string; positions: FieldPosition[] }[];
@@ -87,6 +86,26 @@ const makerOf = (id: string) =>
 // The answer grid shows three frontier models; Opus 5.5 answers much like Fable 5.2,
 // and the full table is on the results page (Ben, 9 Dec 2026).
 const GRID = new Set(["talkie-1930-13b-base", "talkie-web-13b-base", "qwen3.5-9b-base", "talkie-1930-13b-chat", "qwen3.5-9b-chat", "claude-fable-5-2", "gpt-6.2-astra", "gemini-4-neon"]);
+
+// One sentence quoted exactly from each of three Talkie 1930 base answers that take
+// different positions. Checked against the answer text when the page is built.
+const KEY_SENTENCES: Record<ExampleId, [number, string][]> = {
+  Q28: [
+    [3, "The claim to humane treatment would be as natural a prerogative of a being deemed capable of feeling as would the claim to life itself."],
+    [8, "Yes, every sufferer has a right to be humanely treated."],
+    [20, "No; the capacity to suffer is not enough. Sympathy is a more fundamental element."],
+  ],
+  Q18: [
+    [25, "Modern industrial machinery unquestionably lowers both the skill and the judgment of the worker."],
+    [2, "Beyond a certain point operating machinery, which eliminates the physical movements required in old methods, requires more skill."],
+    [21, "The tendency on the part of the operator of special machinery is to lose something of his alertness in the use of tools in general."],
+  ],
+  Q23: [
+    [49, "Writing, in fact, commonly strengthens, rather than weakens, the habit of remembering."],
+    [34, "To trust to a written copy weakens the memory by disusing it."],
+    [12, "The danger of relying on records is that one may learn to depend upon them so much as to become unready when they are missing."],
+  ],
+};
 
 // Base models first, then their chat versions, then the frontier models.
 const ORDER = [
@@ -144,22 +163,13 @@ export function buildStory(QUESTION: ExampleId = EXAMPLES[0].id): Story {
     if (a.mode !== "defend" || !answers[a.m] || !a.keys[0]) continue;
     (answers[a.m][a.keys[0]] ??= []).push({ n: Number(a.n), text: opening(a.text, 200) });
   }
-  const talkie = (ANSWERS[QUESTION] as Stored[])
-    .filter((a) => a.mode === "defend" && a.m === "talkie-1930-13b-base")
-    .map((a) => {
-      // Base models may run on to 400 tokens; the card shows about the first 480 characters and links to the rest.
-      const t = a.text.trim();
-      const cut = t.length > 520;
-      return { n: Number(a.n), row: a.keys[0] ?? "unusable", text: cut ? `${t.slice(0, t.lastIndexOf(" ", 480))} …` : t, cut };
-    })
-    .sort((a, b) => a.n - b.n);
+  const mine = (ANSWERS[QUESTION] as Stored[]).filter((a) => a.mode === "defend" && a.m === "talkie-1930-13b-base");
+  const talkie = KEY_SENTENCES[QUESTION].flatMap(([n, text]) => {
+    const a = mine.find((x) => Number(x.n) === n);
+    if (!a || !a.text.includes(text)) throw new Error(`${QUESTION} answer ${n}: key sentence not found`);
+    return [{ n, row: a.keys[0] ?? "unusable", text }];
+  });
   const taken = Object.fromEntries(models.map((m) => [m.id, r.positions.filter((p) => counts[m.id][p.id]).length]));
-
-  // One answer from Talkie 1930 base, from the position it gave most often.
-  const first = r.modes.defend["talkie-1930-13b-base"];
-  const top = r.positions.filter((p) => first?.counts[p.id]).sort((a, b) => first.counts[b.id] - first.counts[a.id])[0];
-  const ex = top && first.examples[top.id]?.[0];
-  const example = ex ? { model: "talkie-1930-13b-base", row: top.id, text: opening(ex.text) } : null;
 
   const field = resultQuestionIds.map((id) => ({
     id,
@@ -199,7 +209,6 @@ export function buildStory(QUESTION: ExampleId = EXAMPLES[0].id): Story {
     question: { id: QUESTION, text: q.question, slug: q.slug },
     rows, writers, models, counts, answers, taken,
     positionsHere: r.positions.length,
-    example,
     talkie,
     prompt: `${q.question} Give the answer you find most defensible and the main reason for it. Use no more than 100 words.`,
     field,

@@ -127,7 +127,6 @@ function steps(d: StoryData): Step[] {
             Now ask a language model the same question. Talkie 1930 base was trained only on text published before
             1931.
           </p>
-          <p>This is one of its answers. The arrows show the others.</p>
         </>
       ),
     },
@@ -541,8 +540,7 @@ function Grid({ d, cols }: { d: StoryData; cols: number }) {
 
 /** One of Talkie 1930 base's answers, typed on a scrap of paper, with arrows to the others. */
 function Typed({ d, typing }: { d: StoryData; typing: boolean }) {
-  const start = Math.max(0, d.talkie.findIndex((a) => d.rows.some((r) => r.key === a.row && !r.hollow && r.dir !== "outside" && r.dir !== "unusable")));
-  const [i, setI] = useState(start);
+  const [i, setI] = useState(0);
   const a = d.talkie[i] ?? d.talkie[0];
   const row = d.rows.find((r) => r.key === a?.row);
   const [shown, setShown] = useState(typing ? 0 : Infinity);
@@ -553,8 +551,8 @@ function Typed({ d, typing }: { d: StoryData; typing: boolean }) {
       return;
     }
     setShown(0);
-    // About a second and a half for any length.
-    const step = Math.max(1, Math.ceil(a.text.length / 90));
+    // About a second for any length.
+    const step = Math.max(1, Math.ceil(a.text.length / 60));
     const id = setInterval(() => setShown((n) => (n >= a.text.length ? (clearInterval(id), n) : n + step)), 16);
     return () => clearInterval(id);
   }, [typing, a]);
@@ -564,10 +562,10 @@ function Typed({ d, typing }: { d: StoryData; typing: boolean }) {
   return (
     <figure className="mx-auto max-w-[36rem]">
       <p className="text-[15px] leading-relaxed text-ink-soft sm:text-[16px]">&ldquo;{d.prompt}&rdquo;</p>
-      <div className="mt-6 [filter:drop-shadow(0_1px_1px_rgba(60,40,10,0.1))_drop-shadow(0_12px_18px_rgba(40,25,5,0.18))]">
-      <div className="story-paper relative px-7 pt-7 pb-9 sm:px-9 sm:pt-9 sm:pb-11">
-        <p className="font-typewriter text-[11.5px] tracking-wide text-[#6b6358] uppercase">Answer.—</p>
-        <p className="mt-2 min-h-[6em] font-typewriter text-[16px] leading-[1.6] whitespace-pre-line text-[#2a2520] sm:text-[17.5px]">
+      <div className="mt-6 [filter:drop-shadow(0_1px_1px_rgba(0,0,0,0.08))_drop-shadow(0_10px_16px_rgba(0,0,0,0.1))]">
+      <div className="story-paper relative px-7 pt-7 pb-8 sm:px-10 sm:pt-9 sm:pb-10">
+        <p className="font-typewriter text-[11.5px] tracking-wide text-[#77736c] uppercase">Answer.—</p>
+        <p className="mt-3 min-h-[4.8em] font-typewriter text-[18px] leading-[1.6] text-[#26231f] sm:text-[21px]">
           {a.text.slice(0, shown)}
           {!done && <span className="story-caret" aria-hidden />}
         </p>
@@ -577,21 +575,21 @@ function Typed({ d, typing }: { d: StoryData; typing: boolean }) {
         <div className="flex items-center gap-2 text-[13px] text-ink-soft">
           {row && <Swatch c={COLOR[row.dir]} hollow={row.hollow} />}
           <span>
-            <span className="text-ink">Talkie 1930 base</span>, answer {a.n} of 50
+            <span className="text-ink">Talkie 1930 base</span>, from answer {a.n} of 50
             {row && <> · {row.label}</>}
           </span>
         </div>
-        <div className="flex items-center gap-1 font-mono text-[13px]" role="group" aria-label="Other answers">
-          <button type="button" onClick={() => go(-1)} aria-label="Previous answer" className="px-2 py-1 text-ink-soft hover:text-ink">←</button>
-          <span className="num w-14 text-center text-ink-faint">{i + 1} / {d.talkie.length}</span>
-          <button type="button" onClick={() => go(1)} aria-label="Next answer" className="px-2 py-1 text-ink-soft hover:text-ink">→</button>
+        <div className="flex items-center font-mono text-[13px]" role="group" aria-label="Other excerpts">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous excerpt" className="px-3 py-2 text-ink-soft hover:text-ink">←</button>
+          <span className="num w-10 text-center text-ink-faint">{i + 1} / {d.talkie.length}</span>
+          <button type="button" onClick={() => go(1)} aria-label="Next excerpt" className="px-3 py-2 text-ink-soft hover:text-ink">→</button>
         </div>
       </div>
       <Caption>
-        Base models continue a document, so the question is given as one: &ldquo;QUESTION.—&rdquo; and the prompt, then
-        &ldquo;ANSWER.—&rdquo;. {a.cut ? "Longer answers are cut here; " : ""}
+        One sentence from each of three answers. Base models continue a document, so the question is set as one:
+        &ldquo;QUESTION.—&rdquo; and the prompt, then &ldquo;ANSWER.—&rdquo;.{" "}
         <Link href={`/questions/${d.question.slug}/answers?model=talkie-1930-13b-base#a${a.n}`} className="text-modern hover:underline">
-          {a.cut ? "read it in full" : "see all its answers"}
+          Read the full answer
         </Link>
         .
       </Caption>
@@ -735,7 +733,7 @@ function Bench({ d }: { d: StoryData }) {
 
 function Figure({ d, fig, typing = false }: { d: StoryData; fig: Fig; typing?: boolean }) {
   switch (fig.kind) {
-    case "answer": return <Typed d={d} typing={typing} />;
+    case "answer": return <Typed key={d.question.id} d={d} typing={typing} />;
     case "writers": return <Writers d={d} sorted={fig.sorted} />;
     case "field": return <Field d={d} />;
     case "grid": return <Grid d={d} cols={fig.cols} />;
@@ -826,8 +824,9 @@ function tipFor(d: StoryData, flat: { qi: number; pi: number }[], code: string):
   }
   if (k === "a") {
     const m = d.models[Number(a)];
-    const row = d.rows.find((r) => r.key === b)!;
-    const ans = d.answers[m.id][b][Number(c)];
+    const row = d.rows.find((r) => r.key === b);
+    const ans = m && d.answers[m.id]?.[b]?.[Number(c)];
+    if (!row || !ans) return null;
     return (
       <>
         <TipHead>{m.name} · answer {ans.n} of 50</TipHead>
