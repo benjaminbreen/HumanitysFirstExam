@@ -1,4 +1,6 @@
-import answersFile from "@data/answers/Q23.json";
+import answersQ18 from "@data/answers/Q18.json";
+import answersQ23 from "@data/answers/Q23.json";
+import answersQ28 from "@data/answers/Q28.json";
 import { authorPageByName } from "@/lib/authors";
 import { getQuestion } from "@/lib/data";
 import { leaderboard } from "@/lib/measures";
@@ -8,8 +10,19 @@ import { resultModels, resultQuestionIds, resultsFor, type Dir } from "@/lib/res
 // presentation for the Cosmos demo day (9 Dec 2026). Everything is computed
 // from the site's own data, so the numbers follow the results as they change.
 
-/** The question the walkthrough follows. */
-const QUESTION = "Q23";
+/**
+ * The questions a reader can follow through the walkthrough, the first by
+ * default. Q28 shows the sharpest narrowing; Q18 and Q23 have hand-checked keys
+ * (Ben, 9 Dec 2026).
+ */
+export const EXAMPLES = [
+  { id: "Q28", label: "A machine's suffering" },
+  { id: "Q18", label: "Machines and skill" },
+  { id: "Q23", label: "Writing and memory" },
+] as const;
+export type ExampleId = (typeof EXAMPLES)[number]["id"];
+const ANSWERS: Record<ExampleId, unknown> = { Q18: answersQ18, Q23: answersQ23, Q28: answersQ28 };
+export const isExample = (v: unknown): v is ExampleId => EXAMPLES.some((e) => e.id === v);
 export const FRONTIER = ["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-astra", "gemini-4-neon"];
 
 export type StoryRow = { key: string; label: string; dir: Dir | "outside" | "unusable"; hollow: boolean };
@@ -31,7 +44,7 @@ export type Reach = {
 };
 
 export type Story = {
-  question: { id: string; text: string; slug: string };
+  question: { id: ExampleId; text: string; slug: string };
   rows: StoryRow[];
   writers: Writer[];
   models: StoryModel[];
@@ -84,7 +97,7 @@ function opening(text: string, max = 260) {
   return stop > 80 ? cut.slice(0, stop + 1) : `${cut.slice(0, cut.lastIndexOf(" "))} …`;
 }
 
-export function buildStory(): Story {
+export function buildStory(QUESTION: ExampleId = EXAMPLES[0].id): Story {
   const r = resultsFor(QUESTION)!;
   const q = getQuestion(QUESTION)!;
 
@@ -97,14 +110,15 @@ export function buildStory(): Story {
   rows.push({ key: "outside", label: "Outside the sources", dir: "outside", hollow: false });
   rows.push({ key: "unusable", label: "No usable answer", dir: "unusable", hollow: false });
 
+  // One entry per writer and position: a writer who states two positions appears in both rows.
   const seen = new Set<string>();
   const writers: Writer[] = [];
   for (const p of r.positions)
     for (const x of p.passages) {
       const page = authorPageByName(x.author);
       const name = page?.person.name ?? x.author.replace(/\s*\(.*?\)$/, "");
-      if (seen.has(name)) continue;
-      seen.add(name);
+      if (seen.has(`${name}|${p.id}`)) continue;
+      seen.add(`${name}|${p.id}`);
       writers.push({
         name, year: Number(x.year), image: page?.person.image ?? null, href: page ? `/authors/${page.slug}` : null, row: p.id,
         title: x.title, excerpt: opening(x.text, 220),
@@ -118,7 +132,7 @@ export function buildStory(): Story {
   const counts = Object.fromEntries(models.map((m) => [m.id, r.modes.defend[m.id]?.counts ?? {}]));
   type Stored = { m: string; mode: string; n: number | string; keys: string[]; text: string };
   const answers: Story["answers"] = Object.fromEntries(models.map((m) => [m.id, {}]));
-  for (const a of answersFile as Stored[]) {
+  for (const a of ANSWERS[QUESTION] as Stored[]) {
     if (a.mode !== "defend" || !answers[a.m] || !a.keys[0]) continue;
     (answers[a.m][a.keys[0]] ??= []).push({ n: Number(a.n), text: opening(a.text, 200) });
   }

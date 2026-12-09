@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { Reach, Story as StoryData } from "@/lib/story";
+import { EXAMPLES, type Reach, type Story as StoryData } from "@/lib/story";
 
 // The walkthrough on the home page, adapted from Nathan Davies's presentation
 // for the Cosmos demo day. With motion on, a figure stays pinned while the text
@@ -68,14 +68,31 @@ function steps(d: StoryData): Step[] {
 
   const ex = d.example;
   const t = d.taken;
+  const pct = Math.round((100 * topN) / all);
+
+  // The answers the writers give on this question, in words.
+  const dirs = new Set(d.rows.filter((r) => !r.hollow).map((r) => r.dir));
+  const said = (["yes", "no", "partly", "other"] as const).filter((x) => dirs.has(x)).map((x) => ({ yes: "yes", no: "no", partly: "partly", other: "neither" })[x]);
+  const parts = said.map((x) => `some ${x}`);
+  const joined = parts.length > 2 ? `${parts.slice(0, -1).join(", ")}, and ${parts.at(-1)}` : parts.join(", ");
+  const disagree = `Some say ${joined.replace(/^some /, "")}.`;
+
+  // The position each Talkie base model gives most often.
+  const topOf = (m: string) => {
+    const [k] = Object.entries(d.counts[m] ?? {}).filter(([k]) => d.rows.some((r) => r.key === k && !r.hollow && r.dir !== "outside" && r.dir !== "unusable")).sort((a, b) => b[1] - a[1])[0] ?? [];
+    return d.rows.find((r) => r.key === k)?.label;
+  };
+  const webTop = topOf("talkie-web-13b-base"), oldTop = topOf("talkie-1930-13b-base");
   return [
     {
       fig: { kind: "writers", sorted: false },
       text: (
         <>
           <p>Between 1600 and 1950, people argued in print about humans and machines.</p>
+          <p>Take one question.</p>
+          <Picker current={d.question.id} />
           <p>
-            Take one question: <strong>{d.question.text}</strong> {d.writers.length} writers in our sources answer it,
+            <strong>{d.question.text}</strong> {new Set(d.writers.map((x) => x.name)).size} writers in our sources answer it,
             from {sorted[0].name} ({yr(sorted[0].year)}) to {sorted.at(-1)!.name} ({yr(sorted.at(-1)!.year)}).
           </p>
         </>
@@ -85,7 +102,7 @@ function steps(d: StoryData): Step[] {
       fig: { kind: "writers", sorted: true },
       text: (
         <>
-          <p>They disagree. Some say yes, some no, some partly, and some neither.</p>
+          <p>They disagree. {disagree}</p>
           <p>
             Writers who agree give different reasons. <strong>An answer with its reason is a position.</strong> The
             sources give {d.positionsHere} positions on this question.
@@ -138,6 +155,9 @@ function steps(d: StoryData): Step[] {
         <p>
           Talkie web base is the same model trained on text from the modern web. On this question it gives{" "}
           {t["talkie-web-13b-base"]} positions.
+          {webTop && webTop !== oldTop && (
+            <> Its most common is &ldquo;{webTop}&rdquo;, where Talkie 1930 base&rsquo;s is &ldquo;{oldTop}&rdquo;.</>
+          )}
         </p>
       ),
     },
@@ -155,8 +175,14 @@ function steps(d: StoryData): Step[] {
       fig: { kind: "grid", cols: 9 },
       text: (
         <p>
-          The four frontier models give {range(fr.map((m) => t[m.id]))} positions each.{" "}
-          <strong>{Math.round((100 * topN) / all)}% of their answers</strong> take one: &ldquo;{topLabel}&rdquo;.
+          {fr.every((m) => t[m.id] === 1)
+            ? "The four frontier models each give one position."
+            : `The four frontier models give ${range(fr.map((m) => t[m.id]))} positions each.`}{" "}
+          {pct === 100 ? (
+            <><strong>All {all} of their answers</strong> take one: &ldquo;{topLabel}&rdquo;.</>
+          ) : (
+            <><strong>{pct}% of their answers</strong> take one: &ldquo;{topLabel}&rdquo;.</>
+          )}
         </p>
       ),
     },
@@ -207,6 +233,35 @@ function steps(d: StoryData): Step[] {
       ),
     },
   ];
+}
+
+/** Chooses the question the walkthrough follows. The choice is in the address (?q=q18), so it can be shared. */
+function Picker({ current }: { current: string }) {
+  const params = useSearchParams();
+  const href = (id: string) => {
+    const p = new URLSearchParams(params.toString());
+    if (id === EXAMPLES[0].id) p.delete("q");
+    else p.set("q", id.toLowerCase());
+    const q = p.toString();
+    return q ? `/?${q}` : "/";
+  };
+  return (
+    <div role="group" aria-label="Question" className="flex flex-col gap-y-1.5 border-l border-line pl-4 text-[15px] sm:text-[16px]">
+      {EXAMPLES.map((e) => (
+        <Link
+          key={e.id}
+          href={href(e.id)}
+          scroll={false}
+          replace
+          aria-current={e.id === current ? "true" : undefined}
+          className={`flex items-baseline gap-2.5 ${e.id === current ? "text-ink" : "text-ink-faint hover:text-ink"}`}
+        >
+          <span className="num w-8 shrink-0 font-mono text-[11px]">{e.id}</span>
+          <span className={e.id === current ? "underline decoration-1 underline-offset-4" : ""}>{e.label}</span>
+        </Link>
+      ))}
+    </div>
+  );
 }
 
 /* ---------- Layout helpers ---------- */
@@ -269,21 +324,23 @@ function Writers({ d, sorted }: { d: StoryData; sorted: boolean }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   const s = w < 480 ? 30 : 40;
   const byYear = useMemo(() => [...d.writers].sort((a, b) => a.year - b.year), [d.writers]);
+  // Unsorted, each writer appears once; a second entry for the same writer waits under the first.
+  const names = [...new Set(byYear.map((x) => x.name))];
   const rows = d.rows.filter((r) => d.writers.some((x) => x.row === r.key));
 
   // Unsorted: in order of date, with the year under each portrait.
   const cols = Math.max(1, Math.floor(w / (s + 30)));
   const px = w / cols;
   const cellH = s + 30;
-  const timeline = new Map(byYear.map((x, i) => [x.name, { x: (i % cols) * px + (px - s) / 2, y: Math.floor(i / cols) * cellH }]));
-  const hT = Math.ceil(byYear.length / cols) * cellH;
+  const timeline = new Map(names.map((n, i) => [n, { x: (i % cols) * px + (px - s) / 2, y: Math.floor(i / cols) * cellH }]));
+  const hT = Math.ceil(names.length / cols) * cellH;
 
   // Sorted: one row per position, its writers after the label.
   const lw = Math.min(300, w * 0.48);
   const rh = s + 10;
   const sortedPos = new Map<string, { x: number; y: number }>();
   rows.forEach((r, i) =>
-    d.writers.filter((x) => x.row === r.key).forEach((x, j) => sortedPos.set(x.name, { x: lw + 8 + j * (s + 6), y: i * rh })),
+    d.writers.filter((x) => x.row === r.key).forEach((x, j) => sortedPos.set(`${x.name}|${x.row}`, { x: lw + 8 + j * (s + 6), y: i * rh })),
   );
   const hS = rows.length * rh;
 
@@ -302,7 +359,8 @@ function Writers({ d, sorted }: { d: StoryData; sorted: boolean }) {
           </div>
         ))}
         {byYear.map((x) => {
-          const p = (sorted ? sortedPos : timeline).get(x.name)!;
+          const p = (sorted ? sortedPos.get(`${x.name}|${x.row}`) : timeline.get(x.name))!;
+          const repeat = byYear.find((y) => y.name === x.name) !== x;
           const code = `w|${d.writers.indexOf(x)}`;
           const face = (
             <>
@@ -316,26 +374,26 @@ function Writers({ d, sorted }: { d: StoryData; sorted: boolean }) {
               )}
               <span
                 className="absolute top-full left-1/2 mt-1 -translate-x-1/2 font-mono text-[10px] whitespace-nowrap text-ink-faint transition-opacity duration-300"
-                style={{ opacity: sorted ? 0 : 1 }}
+                style={{ opacity: sorted || repeat ? 0 : 1 }}
               >
                 {yr(x.year)}
               </span>
             </>
           );
-          const style = { width: s, height: s, transform: `translate(${p.x}px, ${p.y}px)` };
+          const style = { width: s, height: s, transform: `translate(${p.x}px, ${p.y}px)`, zIndex: repeat ? 0 : 1 };
           const cls = "story-move absolute top-0 left-0 block";
           return x.href ? (
-            <Link key={x.name} href={x.href} data-s={code} aria-label={`${x.name}, ${yr(x.year)}`} className={cls} style={style}>
+            <Link key={`${x.name}|${x.row}`} href={x.href} data-s={code} aria-label={`${x.name}, ${yr(x.year)}`} className={cls} style={style}>
               {face}
             </Link>
           ) : (
-            <span key={x.name} data-s={code} aria-label={`${x.name}, ${yr(x.year)}`} className={cls} style={style}>
+            <span key={`${x.name}|${x.row}`} data-s={code} aria-label={`${x.name}, ${yr(x.year)}`} className={cls} style={style}>
               {face}
             </span>
           );
         })}
       </div>
-      <Caption>Writers whose passages state a position on this question. One portrait per writer.</Caption>
+      <Caption>Writers whose passages state a position on this question. A writer who states two positions appears in both.</Caption>
     </figure>
   );
 }

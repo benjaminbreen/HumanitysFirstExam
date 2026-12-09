@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { PassageGrid, isGridOrder } from "@/components/PassageGrid";
 import { Story } from "@/components/Story";
-import { buildStory } from "@/lib/story";
+import { buildStory, isExample } from "@/lib/story";
 
 const link = "underline underline-offset-4 hover:text-ink";
 
 export default async function Home({ searchParams }: PageProps<"/">) {
   const params = await searchParams;
   const grid = isGridOrder(params.grid) ? params.grid : "coverage";
-  const story = buildStory();
+  const q = typeof params.q === "string" ? params.q.toUpperCase() : "";
+  const story = buildStory(isExample(q) ? q : undefined);
 
   return (
     <div className="flex flex-col">
