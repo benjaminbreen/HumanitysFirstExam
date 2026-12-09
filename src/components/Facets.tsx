@@ -9,10 +9,13 @@ export function Facets({
   facets,
   params,
   base,
+  clear = base,
 }: {
   facets: Facet[];
   params: Record<string, string | undefined>;
   base: string;
+  /** Where "Clear filters" goes, when it is not the bare base. */
+  clear?: string;
 }) {
   const href = (key: string, value?: string) => {
     const s = new URLSearchParams();
@@ -49,7 +52,7 @@ export function Facets({
         </div>
       ))}
       {active && (
-        <Link href={base} scroll={false} className="inline-block pt-1 font-mono text-[12px] text-modern hover:underline">
+        <Link href={clear} scroll={false} className="inline-block pt-1 font-mono text-[12px] text-modern hover:underline">
           Clear filters
         </Link>
       )}

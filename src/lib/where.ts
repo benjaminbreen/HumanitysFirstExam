@@ -2,19 +2,20 @@ import authorsFile from "@data/authors.json";
 import excerpts from "@data/excerpts.json";
 import snippets from "@data/model-snippets.json";
 import { authors as allAuthors, getQuestion, type Person } from "@/lib/data";
+import { authorHrefByName, workHrefFor } from "@/lib/authors";
 import { authorInfo } from "@/lib/experiments";
 import { asked, resultModels, resultQuestionIds, resultsFor, type Dir } from "@/lib/results";
 
 // Data for "Answer it yourself": each question's positions, the writers who state them, and where each
 // model's own-view answers fell. The visitor's answer is sorted by Jev in /api/where.
 
-export type WhereAuthor = { id: string; name: string; image: string | null; years: string | null; born: number | null };
+export type WhereAuthor = { id: string; name: string; image: string | null; years: string | null; born: number | null; href: string | null };
 export type WherePosition = {
   id: string; dir: Dir; short: string; claim: string; reason: string; authors: string[];
   /** The broad group the position belongs to. */
   group: string | null;
-  /** The first work quoted for each writer in this position. */
-  works: Record<string, { title: string; year: number | string }>;
+  /** The first work quoted for each writer in this position, with its source page when it is in the canon. */
+  works: Record<string, { title: string; year: number | string; href: string | null }>;
   /** A sentence or two from that writer's passage, verbatim (chosen by Opus 5.5 subagents, checked by script). */
   quotes: Record<string, string>;
 };
@@ -48,6 +49,7 @@ function resolve(name: string): WhereAuthor {
     name: shown,
     image: info?.image ?? a?.image ?? null,
     born,
+    href: authorHrefByName(name),
     years: born !== null || died !== null ? `${born === null ? "" : y(born)}–${died === null ? "" : y(died)}` : null,
   };
 }
@@ -63,7 +65,7 @@ export function whereData() {
       const ids = [...new Set(p.passages.map((x, i) => {
         const a = resolve(x.author);
         authors[a.id] ??= a;
-        works[a.id] ??= { title: x.title, year: x.year };
+        works[a.id] ??= { title: x.title, year: x.year, href: workHrefFor(x.author, x.title) };
         const ex = EXCERPTS[id]?.[p.id]?.[i];
         if (ex) quotes[a.id] ??= ex;
         return a.id;

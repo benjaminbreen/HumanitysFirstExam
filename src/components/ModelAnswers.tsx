@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AnswerFlow } from "@/components/AnswerFlow";
+import { AuthorName, WorkTitle } from "@/components/Names";
 import { Pie, pieSummary } from "@/components/Pie";
 import {
   clusterer,
@@ -64,7 +65,7 @@ function Quote({ p }: { p: QuestionResult["positions"][number]["passages"][numbe
         </details>
       )}
       <cite className="mt-1.5 block font-mono text-[12px] text-ink-soft not-italic">
-        {p.author}, <span className="font-serif italic">{p.title}</span>, {p.year}
+        <AuthorName name={p.author} />, <WorkTitle author={p.author} title={p.title} />, {p.year}
       </cite>
     </blockquote>
   );

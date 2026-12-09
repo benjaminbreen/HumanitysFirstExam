@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Info } from "@/components/Info";
+import { AuthorName } from "@/components/Names";
 import { PageTitle } from "@/components/PageTitle";
 import { getQuestion } from "@/lib/data";
 import { authorInfo, experimentModels, experimentQuestions, matchesFor, type AuthorInfo } from "@/lib/experiments";
@@ -101,7 +102,7 @@ export default async function WritersPage({ searchParams }: PageProps<"/experime
                 <Portrait a={a} size="size-10" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="font-medium">{a.name}</span>
+                    <AuthorName name={r.author} className="font-medium">{a.name}</AuthorName>
                     {life(a) && <span className="num font-mono text-[12px] text-ink-faint">{life(a)}</span>}
                   </div>
                   <div className="text-[13px] text-ink-faint">
@@ -129,7 +130,7 @@ export default async function WritersPage({ searchParams }: PageProps<"/experime
             return (
               <li key={r.author} className="flex items-baseline justify-between gap-3 border-b border-line pb-2">
                 <span>
-                  {a.name}
+                  <AuthorName name={r.author}>{a.name}</AuthorName>
                   {life(a) && <span className="num ml-2 font-mono text-[12px] text-ink-faint">{life(a)}</span>}
                 </span>
                 <span className="shrink-0 text-[13px] text-ink-faint">

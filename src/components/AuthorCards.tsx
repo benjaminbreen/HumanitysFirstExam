@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { centuryOf, type Author } from "@/lib/data";
+import { authorHref } from "@/lib/authors";
+import { centuryOf, getQuestion, type Author } from "@/lib/data";
 
 // Each card's colour is the century of the author's first work, named in its footer.
 const eraColour: Record<string, string> = {
@@ -41,13 +42,13 @@ const lifespan = (a: Author) =>
     : null;
 
 /** A small round portrait for list rows; the author's initial when there is none. */
-export function Avatar({ a }: { a: Author | undefined }) {
-  const box = "size-6 shrink-0 rounded-full bg-surface ring-1 ring-line";
+export function Avatar({ a, size = "size-6" }: { a: Author | undefined; size?: string }) {
+  const box = `${size} shrink-0 rounded-full bg-surface ring-1 ring-line`;
   if (!a?.image)
     return (
       <span
         aria-hidden
-        className={`${box} flex items-center justify-center font-serif text-[12px] text-ink-faint`}
+        className={`${box} flex items-center justify-center font-serif text-[13px] text-ink-faint`}
       >
         {a?.short.charAt(0)}
       </span>
@@ -63,14 +64,23 @@ export function Avatar({ a }: { a: Author | undefined }) {
   );
 }
 
-function AuthorNote({ n }: { n: number }) {
+function AuthorNote({ n, list = false }: { n: number; list?: boolean }) {
   return (
-    <p className="num label mb-4">
-      {n} authors · portraits and descriptions from Wikipedia and Wikimedia
-      Commons · colour marks the century of the first work
+    <p className="num label mb-4 flex flex-wrap items-center gap-x-2 gap-y-1">
+      <span>{n} authors · portraits and descriptions from Wikipedia and Wikimedia Commons ·</span>
+      <span>{list ? "the dot marks" : "colour marks"} the century of the first work:</span>
+      {Object.entries(eraColour).map(([era, c]) => (
+        <span key={era} className="inline-flex items-center gap-1 normal-case">
+          <span aria-hidden className="size-2 rounded-full" style={{ background: c }} />
+          {era}
+        </span>
+      ))}
     </p>
   );
 }
+
+const lifeOf = (a: Author) =>
+  a.born !== null || a.died !== null ? `${yr(a.born)}–${a.died === null ? "" : yr(a.died)}` : "";
 
 const eraOf = (a: Author) => {
   const era = centuryOf(a.works[0]);
@@ -78,90 +88,78 @@ const eraOf = (a: Author) => {
 };
 
 const listCols =
-  "grid grid-cols-[1.5rem_1fr_2.5rem] items-center gap-x-3 md:grid-cols-[1.5rem_12rem_6.5rem_1fr_2.5rem] xl:grid-cols-[1.5rem_13rem_6.5rem_1fr_1.2fr_5.5rem_7rem_2.5rem]";
+  "grid grid-cols-[2.25rem_minmax(0,1fr)_2rem] items-center gap-x-4 md:grid-cols-[2.25rem_16rem_minmax(0,1fr)_2rem] xl:grid-cols-[2.25rem_18rem_minmax(0,1fr)_17rem_2rem]";
 
-/** One row per author: the same facts as the cards, for scanning. */
+/** One row per author: name and life, the works in the canon, and the questions they answer. */
 export function AuthorList({ authors }: { authors: Author[] }) {
   return (
     <>
-      <AuthorNote n={authors.length} />
-      <div className="xl:relative xl:left-1/2 xl:w-[min(100vw-4rem,88rem)] xl:-translate-x-1/2">
+      <AuthorNote n={authors.length} list />
+      <div className="xl:relative xl:left-1/2 xl:w-[min(100vw-4rem,80rem)] xl:-translate-x-1/2">
         <div className={`${listCols} border-b border-rule pb-2`}>
           <span />
           <span className="label">Author</span>
-          <span className="label hidden md:block">Lived</span>
-          <span className="label hidden md:block">Description</span>
-          <span className="label hidden xl:block">Works</span>
-          <span className="label hidden xl:block">First work</span>
-          <span className="label hidden xl:block">Language</span>
+          <span className="label hidden md:block">Works in the sources</span>
+          <span className="label hidden xl:block">Questions answered</span>
           <span className="label text-right">Qs</span>
         </div>
         <ol>
           {authors.map((a) => {
-            const { era, colour } = eraOf(a);
+            const { colour } = eraOf(a);
+            const href = authorHref(a);
+            const about = a.description?.replace(/\s*\([^()]*\d[^()]*\)\s*$/, "");
             return (
               <li
                 key={a.id}
-                className={`${listCols} border-b border-line py-1.5 hover:bg-surface`}
+                className={`${listCols} group relative border-b border-line py-2.5 transition-colors hover:bg-surface`}
               >
-                <Avatar a={a} />
-                {a.url ? (
-                  <a
-                    href={a.url}
-                    className="truncate text-[14px] font-medium hover:underline hover:underline-offset-2"
-                    title={a.name}
-                  >
-                    {a.name}
-                  </a>
-                ) : (
+                <span className="relative">
+                  <Avatar a={a} size="size-9" />
                   <span
-                    className="truncate text-[14px] font-medium"
-                    title={a.name}
-                  >
-                    {a.name}
+                    aria-hidden
+                    className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full ring-2 ring-bg"
+                    style={{ background: colour }}
+                  />
+                </span>
+                <span className="min-w-0">
+                  {href ? (
+                    <Link
+                      href={href}
+                      className="block truncate text-[15px] font-medium after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-2"
+                      title={a.name}
+                    >
+                      {a.name}
+                    </Link>
+                  ) : (
+                    <span className="block truncate text-[15px] font-medium">{a.name}</span>
+                  )}
+                  <span className="mt-0.5 flex min-w-0 items-baseline gap-2 text-[12.5px] text-ink-soft">
+                    <span className="num shrink-0 font-mono text-[11.5px] text-ink-faint">{lifeOf(a)}</span>
+                    {about && <span className="truncate" title={about}>{about}</span>}
                   </span>
-                )}
-                <span className="num hidden font-mono text-[11.5px] whitespace-nowrap text-ink-faint md:block">
-                  {a.born !== null || a.died !== null
-                    ? `${yr(a.born)}–${a.died === null ? "" : yr(a.died)}`
-                    : ""}
                 </span>
-                <span
-                  className="hidden truncate font-serif text-[14px] text-ink-soft md:block"
-                  title={a.description ?? undefined}
-                >
-                  {a.description?.replace(/\s*\([^()]*\d[^()]*\)\s*$/, "")}
-                </span>
-                <span className="hidden truncate font-serif text-[14px] italic xl:block">
+                <span className="relative hidden min-w-0 font-serif text-[14.5px] leading-snug md:line-clamp-2">
                   {a.works.map((w, i) => (
                     <span key={w.id}>
-                      {i > 0 && (
-                        <span className="text-ink-faint not-italic">; </span>
-                      )}
+                      {i > 0 && <span className="text-ink-faint">; </span>}
                       <Link
                         href={`/sources/${w.id}`}
-                        className="hover:underline hover:underline-offset-2"
+                        className="relative z-10 italic hover:underline hover:underline-offset-2"
                         title={`${w.title} (${yr(w.year)})`}
                       >
                         {w.title}
                       </Link>
+                      <span className="num ml-1 font-mono text-[10.5px] text-ink-faint">{yr(w.year)}</span>
                     </span>
                   ))}
                 </span>
-                <span className="hidden items-center gap-1.5 text-[12.5px] whitespace-nowrap xl:flex">
-                  <span
-                    aria-hidden
-                    className="size-2 shrink-0 rounded-full"
-                    style={{ background: colour }}
-                  />
-                  {era}
-                </span>
-                <span className="hidden truncate font-mono text-[10.5px] tracking-[0.1em] text-ink-faint uppercase xl:block">
-                  {a.languages.join(" · ")}
+                <span className="relative z-10 hidden flex-wrap gap-1 xl:flex">
+                  {a.questions.map((q) => (
+                    <QuestionTag key={q} id={q} />
+                  ))}
                 </span>
                 <span
-                  className="num text-right font-mono text-[12.5px]"
-                  style={{ color: colour }}
+                  className="num text-right font-mono text-[13px]"
                   title={`Answers ${a.questions.length} of the 40 questions`}
                 >
                   {a.questions.length}
@@ -172,6 +170,20 @@ export function AuthorList({ authors }: { authors: Author[] }) {
         </ol>
       </div>
     </>
+  );
+}
+
+/** A question number that links to the question and shows it on hover. */
+export function QuestionTag({ id }: { id: string }) {
+  const q = getQuestion(id);
+  return (
+    <Link
+      href={`/questions/${id.toLowerCase()}`}
+      data-tip={q?.question}
+      className="num rounded-[2px] border border-line px-1 py-px font-mono text-[10.5px] leading-tight text-ink-soft hover:border-ink hover:text-ink"
+    >
+      {id}
+    </Link>
   );
 }
 
@@ -195,13 +207,13 @@ export function AuthorCards({ authors }: { authors: Author[] }) {
                 <div className="flex items-center gap-3">
                   <Portrait a={a} />
                   <div className="min-w-0 flex-1">
-                    {a.url ? (
-                      <a
-                        href={a.url}
+                    {authorHref(a) ? (
+                      <Link
+                        href={authorHref(a)!}
                         className="block truncate font-serif text-[1.55rem] leading-tight hover:underline hover:decoration-1 hover:underline-offset-4"
                       >
                         {a.short}
-                      </a>
+                      </Link>
                     ) : (
                       <p
                         className="truncate font-serif text-[1.55rem] leading-tight"

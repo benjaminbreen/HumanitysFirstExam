@@ -5,6 +5,7 @@ import { FaceToggle } from "@/components/FaceToggle";
 import { Pager } from "@/components/Pager";
 import { PassageView } from "@/components/PassageView";
 import { Quote } from "@/components/Quote";
+import { authorHref } from "@/lib/authors";
 import { ReviewCheck } from "@/components/Row";
 import {
   authorOfWork,
@@ -254,13 +255,13 @@ export default async function SourcePage({
       <header className="mt-3 sm:mt-5">
         <p className="text-[1.2rem] text-ink-soft">
           <span>
-            {person?.url ? (
-              <a
-                href={person.url}
+            {person && authorHref(person) ? (
+              <Link
+                href={authorHref(person)!}
                 className="hover:text-ink hover:underline hover:underline-offset-4"
               >
                 {w.author}
-              </a>
+              </Link>
             ) : (
               w.author
             )}{" "}
@@ -297,7 +298,7 @@ export default async function SourcePage({
                   className="size-14 text-[1.3rem]"
                 />
                 <div className="min-w-0">
-                  <p className="leading-snug font-medium">{person.name}</p>
+                  <Link href={authorHref(person) ?? "#"} className="leading-snug font-medium hover:underline hover:underline-offset-4">{person.name}</Link>
                   {life && (
                     <p className="num mt-0.5 font-mono text-[12.5px] text-ink-soft">
                       {life}

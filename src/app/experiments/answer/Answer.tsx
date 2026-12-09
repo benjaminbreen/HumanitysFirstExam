@@ -356,8 +356,8 @@ function Writers({ p, authors }: { p: Pos; authors: Record<string, WhereAuthor> 
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface font-serif text-[13px] text-ink-faint ring-1 ring-line">{a.name[0]}</span>
             )}
             <span className="min-w-0 text-[14px] leading-snug">
-              <span className="block font-medium">{a.name}{a.years && <span className="font-normal text-ink-faint"> ({a.years})</span>}</span>
-              {w && <span className="block truncate font-serif text-[14px] text-ink-soft"><em>{w.title}</em>, {w.year}</span>}
+              <span className="block font-medium">{a.href ? <Link href={a.href} className="hover:underline hover:underline-offset-4">{a.name}</Link> : a.name}{a.years && <span className="font-normal text-ink-faint"> ({a.years})</span>}</span>
+              {w && <span className="block truncate font-serif text-[14px] text-ink-soft">{w.href ? <Link href={w.href} className="italic hover:underline hover:underline-offset-4">{w.title}</Link> : <em>{w.title}</em>}, {w.year}</span>}
               {quote && <span className="mt-1 block font-serif text-[14px] leading-snug text-ink-soft">“{quote}”</span>}
             </span>
           </li>

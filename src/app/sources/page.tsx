@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { countBy, Facets, type Facet } from "@/components/Facets";
 import { WorkSearch } from "@/components/WorkSearch";
+import { AuthorName } from "@/components/Names";
 import { PageTitle } from "@/components/PageTitle";
 import { SourceViewControls, ThemeCards } from "@/components/ThemeIndex";
 import { AuthorCards, AuthorList, Avatar } from "@/components/AuthorCards";
@@ -55,10 +56,13 @@ export default async function SourcesPage({
   const active = Object.fromEntries(
     (Object.keys(filters) as FilterKey[]).map((k) => [k, str(p[k])]),
   ) as Record<FilterKey, string | undefined>;
-  const view = str(p.view) === "themes" ? "themes" : str(p.view) === "authors" ? "authors" : "works";
+  // Authors, as a list sorted by the number of questions answered, is the default view.
+  // Links that set a filter (language, form, date, text) open the works list.
+  const filtered = (Object.keys(filters) as FilterKey[]).some((k) => active[k]);
+  const view = str(p.view) === "themes" ? "themes" : str(p.view) === "works" || filtered ? "works" : "authors";
   const themeSort = view === "themes" && isThemeSort(str(p.sort)) ? (str(p.sort) as keyof typeof themeSorts) : "order";
-  const authorSort = view === "authors" && isAuthorSort(str(p.sort)) ? (str(p.sort) as keyof typeof authorSorts) : "year";
-  const layout = str(p.layout) === "list" ? "list" : "cards";
+  const authorSort = view === "authors" && isAuthorSort(str(p.sort)) ? (str(p.sort) as keyof typeof authorSorts) : "questions";
+  const layout = str(p.layout) === "cards" ? "cards" : "list";
   const sort: WorkSort = isWorkSort(str(p.sort))
     ? (str(p.sort) as WorkSort)
     : DEFAULT_SORT;
@@ -72,6 +76,7 @@ export default async function SourcesPage({
   const matches = (w: Work) =>
     !q || [w.title, w.originalTitle, w.author, w.authorShort].some((t) => t && fold(t).includes(q));
   const shown = works.filter((w) => passes(w) && matches(w)).sort(workSorts[sort]);
+  const shownAuthors = authors.filter((a) => !q || fold(a.name).includes(q) || a.works.some(matches));
 
   const centuries = [...new Set(works.map(centuryOf))].sort((a, b) =>
     a === "Before 1600" ? -1 : b === "Before 1600" ? 1 : a.localeCompare(b),
@@ -112,38 +117,38 @@ export default async function SourcesPage({
       ),
     },
   ];
-  const params = { ...active, q: str(p.q), sort: sort === DEFAULT_SORT ? undefined : sort };
+  const params = { view: "works", ...active, q: str(p.q), sort: sort === DEFAULT_SORT ? undefined : sort };
 
   const sortHref = (key: WorkSort) => {
-    const s = new URLSearchParams();
+    const s = new URLSearchParams({ view: "works" });
     for (const [k, v] of Object.entries(active)) if (v) s.set(k, v);
     if (str(p.q)) s.set("q", str(p.q)!);
     if (key !== DEFAULT_SORT) s.set("sort", key);
-    const q = s.toString();
-    return q ? `/sources?${q}` : "/sources";
+    return `/sources?${s}`;
   };
   return (
     <>
       <PageTitle title="Sources" tight>
         <p>
           {works.length} works published between 1600 and 1950, or read in that period, that answer
-          one of the {new Set(works.flatMap((w) => w.questions)).size} questions. They include
-          treatises, sermons, textbooks, pamphlets and magazine pieces. Open a work to see which
-          questions it answers and how.
+          one of the {new Set(works.flatMap((w) => w.questions)).size} questions, by {authors.length}{" "}
+          authors. They include treatises, sermons, textbooks, pamphlets and magazine pieces. Open
+          an author to read their answers, a short life, and where the models fall on the same
+          questions.
         </p>
       </PageTitle>
 
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
         <SourceViewControls view={view} sort={view === "authors" ? authorSort : themeSort} layout={layout} />
-        {view === "works" && <WorkSearch />}
+        {view !== "themes" && <WorkSearch />}
       </div>
       {view === "themes" ? (
         <ThemeCards themes={[...themes].sort(themeSorts[themeSort].compare)} />
       ) : view === "authors" ? (
         layout === "list" ? (
-          <AuthorList authors={[...authors].sort(authorSorts[authorSort].compare)} />
+          <AuthorList authors={shownAuthors.sort(authorSorts[authorSort].compare)} />
         ) : (
-          <AuthorCards authors={[...authors].sort(authorSorts[authorSort].compare)} />
+          <AuthorCards authors={shownAuthors.sort(authorSorts[authorSort].compare)} />
         )
       ) : (
         <WorksList facets={facets} params={params} shown={shown} sort={sort} sortHref={sortHref} />
@@ -222,7 +227,7 @@ function FilterPanel({ facets, params }: { facets: Facet[]; params: Record<strin
         </span>
       </summary>
       <div className="pt-3">
-        <Facets facets={facets} params={params} base="/sources" />
+        <Facets facets={facets} params={params} base="/sources" clear="/sources?view=works" />
       </div>
     </details>
   );
@@ -284,7 +289,7 @@ function SourceRow({ w }: { w: Work }) {
         </summary>
         <div className="grid gap-x-10 gap-y-4 pt-1 pb-6 sm:ml-[calc(5rem+1rem)] lg:grid-cols-[1fr_2fr]">
           <div className="space-y-1 text-[14px] text-ink-soft">
-            <p className="text-ink">{w.author}</p>
+            <p className="text-ink"><AuthorName name={w.author} /></p>
             {w.originalTitle && w.originalTitle !== w.title && (
               <p className="font-serif text-[15px] italic">{w.originalTitle}</p>
             )}

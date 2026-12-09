@@ -61,16 +61,16 @@ export function ThemeControls({ view }: { view: View }) {
 
 /** On the sources page: the list of works, or one card per theme. */
 const authorHref = (sort: string, layout: string) => {
-  const q = new URLSearchParams({ view: "authors" });
-  if (sort !== "year") q.set("sort", sort);
-  if (layout !== "cards") q.set("layout", layout);
-  return `/sources?${q}`;
+  const q = new URLSearchParams();
+  if (sort !== "questions") q.set("sort", sort);
+  if (layout !== "list") q.set("layout", layout);
+  return q.toString() ? `/sources?${q}` : "/sources";
 };
 
 export function SourceViewControls({
   view,
   sort,
-  layout = "cards",
+  layout = "list",
 }: {
   view: "works" | "themes" | "authors";
   sort: string;
@@ -83,8 +83,8 @@ export function SourceViewControls({
         label="View"
         current={view}
         options={[
-          { value: "works", label: "Works", href: "/sources" },
-          { value: "authors", label: "Authors", href: "/sources?view=authors" },
+          { value: "authors", label: "Authors", href: "/sources" },
+          { value: "works", label: "Works", href: "/sources?view=works" },
           { value: "themes", label: "By theme", href: "/sources?view=themes" },
         ]}
       />
@@ -93,7 +93,7 @@ export function SourceViewControls({
           <TextToggle
             label="Show"
             current={layout}
-            options={(["cards", "list"] as const).map((l) => ({
+            options={(["list", "cards"] as const).map((l) => ({
               value: l,
               label: l === "cards" ? "Cards" : "List",
               href: authorHref(sort, l),

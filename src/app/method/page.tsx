@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AuthorName, WorkTitle } from "@/components/Names";
 import { FaceToggle } from "@/components/FaceToggle";
 import { PageTitle } from "@/components/PageTitle";
 import { getQuestion, questions } from "@/lib/data";
@@ -239,7 +240,7 @@ function PassageToKeyFigure({ q23 }: { q23: QuestionResult }) {
             &ldquo;{trimQuote(passage.text, 240)}&rdquo;
           </blockquote>
           <p className="mt-1 text-[12.5px] text-ink-soft">
-            {passage.author}, <em>{passage.title}</em> ({passage.year})
+            <AuthorName name={passage.author} />, <WorkTitle author={passage.author} title={passage.title} /> ({passage.year})
           </p>
         </div>
 
