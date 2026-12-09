@@ -4,6 +4,7 @@ import {
   Instrument_Sans,
   Newsreader,
   Silkscreen,
+  Special_Elite,
   UnifrakturMaguntia,
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -35,6 +36,13 @@ const silkscreen = Silkscreen({
 
 const fraktur = UnifrakturMaguntia({
   variable: "--font-fraktur",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+// Typewriter face for answers from Talkie 1930 on the home page walkthrough.
+const typewriter = Special_Elite({
+  variable: "--font-special-elite",
   subsets: ["latin"],
   weight: "400",
 });
@@ -73,7 +81,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${instrument.variable} ${newsreader.variable} ${silkscreen.variable} ${fraktur.variable} ${plexMono.variable} antialiased`}
+      className={`${instrument.variable} ${newsreader.variable} ${silkscreen.variable} ${fraktur.variable} ${plexMono.variable} ${typewriter.variable} antialiased`}
     >
       <head>
         {/* Apply the saved heading face and colour theme before paint. Some pages are always dark (ForceDark).

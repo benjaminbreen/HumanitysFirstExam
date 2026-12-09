@@ -28,21 +28,22 @@ const MAKER: Record<string, string> = {
 };
 /** Column heads on narrow screens. */
 const SHORT: Record<string, string[]> = {
-  "talkie-1930-13b-base": ["1930", "base"],
-  "talkie-web-13b-base": ["Web", "base"],
+  "talkie-1930-13b-base": ["Talkie", "1930", "base"],
+  "talkie-web-13b-base": ["Talkie", "web", "base"],
   "qwen3.5-9b-base": ["Qwen", "base"],
-  "talkie-1930-13b-chat": ["1930", "chat"],
+  "talkie-1930-13b-chat": ["Talkie", "1930", "chat"],
   "qwen3.5-9b-chat": ["Qwen", "chat"],
   "claude-opus-5-5": ["Opus"],
   "claude-fable-5-2": ["Fable"],
   "gpt-6.2-astra": ["Astra"],
-  "gemini-4-neon": ["Gem-", "ini"],
+  "gemini-4-neon": ["Gemini"],
 };
 const KIND: Record<string, string> = { base: "Base models", chat: "Post-trained open models", frontier: "Frontier models" };
 
 type Fig =
   | { kind: "writers"; sorted: boolean }
   | { kind: "field" }
+  | { kind: "answer" }
   | { kind: "grid"; cols: number }
   | { kind: "reach"; named: boolean }
   | { kind: "bench" };
@@ -66,7 +67,6 @@ function steps(d: StoryData): Step[] {
   const [topKey, topN] = Object.entries(tot).sort((a, b) => b[1] - a[1])[0] ?? ["", 0];
   const topLabel = d.rows.find((r) => r.key === topKey)?.label ?? topKey;
 
-  const ex = d.example;
   const t = d.taken;
   const pct = Math.round((100 * topN) / all);
 
@@ -120,18 +120,14 @@ function steps(d: StoryData): Step[] {
       ),
     },
     {
-      fig: { kind: "grid", cols: 1 },
+      fig: { kind: "answer" },
       text: (
         <>
           <p>
             Now ask a language model the same question. Talkie 1930 base was trained only on text published before
-            1931. One of its answers:
+            1931.
           </p>
-          {ex && (
-            <blockquote className="mt-4 border-l-2 border-line pl-4 font-mono text-[13.5px] leading-relaxed text-ink-soft">
-              {ex.text}
-            </blockquote>
-          )}
+          <p>This is one of its answers. The arrows show the others.</p>
         </>
       ),
     },
@@ -175,9 +171,8 @@ function steps(d: StoryData): Step[] {
       fig: { kind: "grid", cols: 9 },
       text: (
         <p>
-          {fr.every((m) => t[m.id] === 1)
-            ? "The four frontier models each give one position."
-            : `The four frontier models give ${range(fr.map((m) => t[m.id]))} positions each.`}{" "}
+          {`The frontier models ${fr.map((m) => m.name).join(", ").replace(/, ([^,]*)$/, " and $1")} `}
+          {fr.every((m) => t[m.id] === 1) ? "each give one position." : `give ${range(fr.map((m) => t[m.id]))} positions each.`}{" "}
           {pct === 100 ? (
             <><strong>All {all} of their answers</strong> take one: &ldquo;{topLabel}&rdquo;.</>
           ) : (
@@ -446,66 +441,87 @@ function Legend({ items, round = false, hollow = false }: { items: [string, stri
 function Grid({ d, cols }: { d: StoryData; cols: number }) {
   const [ref, w] = useWidth<HTMLDivElement>();
   const narrow = w < 560;
-  // On narrow screens each row's label sits above its squares.
-  const lw = narrow ? 0 : Math.min(250, w * 0.3);
-  const gap = narrow ? 4 : 8;
-  const cw = (w - lw - gap * d.models.length) / d.models.length;
-  const per = cw >= 54 ? 10 : 5;
-  const s = Math.max(2, Math.floor(cw / per) - 1);
-  const lines = (n: number) => Math.ceil(n / per);
+  // Only rows that some model's answers fall in.
+  const rows = d.rows.filter((r) => d.models.some((m) => d.counts[m.id][r.key]));
+  const lw = narrow ? 0 : Math.min(250, w * 0.34);
+  const gap = narrow ? 6 : 14;
+  // Extra space where one kind of model gives way to the next.
+  const brk = (i: number) => (i > 0 && d.models[i].kind !== d.models[i - 1].kind ? (narrow ? 6 : 14) : 0);
+  const extra = d.models.reduce((s, _, i) => s + brk(i), 0);
+  const cw = (w - lw - gap * (d.models.length - 1) - extra) / d.models.length;
+  const per = cw >= 80 ? 10 : 5;
+  const sq = Math.max(3, Math.floor((cw - (per - 1) * 2) / per));
   const show = (i: number) => i < cols;
-  const groups = (["base", "chat", "frontier"] as const).map((k) => ({ k, n: d.models.filter((m) => m.kind === k).length, first: d.models.findIndex((m) => m.kind === k) }));
+  const firstWriter = (key: string) => d.writers.find((x) => x.row === key);
+  const shown = new Set(rows.map((r) => r.dir));
+  const legend = (["yes", "no", "partly", "other", "outside", "unusable"] as const).filter((k) => shown.has(k));
 
   return (
     <figure>
-      <p className="mb-4 text-[15px] font-medium leading-snug sm:text-[17px]">{d.question.text}</p>
-      <div ref={ref} className="text-[11.5px] sm:text-[12.5px]">
-        <div className="flex items-end" style={{ paddingLeft: lw }}>
-          {groups.map((g) => (
-            <div
-              key={g.k}
-              className="label border-b border-rule pb-1 !text-[10px] leading-tight transition-opacity duration-500"
-              style={{ width: g.n * (cw + gap) - gap, marginRight: gap, opacity: show(g.first) ? 1 : 0 }}
-            >
-              {{ base: "Base", chat: "Post-trained", frontier: "Frontier" }[g.k]}
-            </div>
-          ))}
-        </div>
-        <div className="mb-2 flex pt-1.5" style={{ paddingLeft: lw }}>
+      <p className="mb-3 text-[15px] font-medium leading-snug sm:text-[17px]">{d.question.text}</p>
+      <p className="mb-5 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-ink-soft">
+        {legend.map((k) => (
+          <span key={k} className="flex items-center gap-1.5">
+            <Swatch c={COLOR[k]} />
+            {DIRNAME[k]}
+          </span>
+        ))}
+        {rows.some((r) => r.hollow) && (
+          <span className="flex items-center gap-1.5">
+            <Swatch c="var(--ink-faint)" hollow />
+            Other reason
+          </span>
+        )}
+      </p>
+      <div ref={ref}>
+        <div className="mb-2 flex items-end" style={{ paddingLeft: lw }}>
           {d.models.map((m, i) => (
             <div
               key={m.id}
-              className="font-mono text-[9.5px] leading-tight text-ink-soft transition-opacity duration-500 sm:text-[10.5px]"
-              style={{ width: cw, marginRight: gap, opacity: show(i) ? 1 : 0, transitionDelay: `${(i % 4) * 60}ms` }}
+              title={m.name}
+              className="font-mono text-[10.5px] leading-tight text-ink transition-opacity duration-500 sm:text-[11.5px]"
+              style={{ width: cw, marginLeft: i ? gap + brk(i) : 0, opacity: show(i) ? 1 : 0, transitionDelay: `${(i % 3) * 60}ms` }}
             >
-              {narrow ? (SHORT[m.id] ?? [m.head, m.sub]).map((x, j) => <span key={j} className="block">{x}</span>) : <>{m.head}<br />{m.sub}</>}
+              {cw < 80 ? (SHORT[m.id] ?? [m.head, m.sub]).map((x, j) => <span key={j} className="block">{x}</span>) : <>{m.head}<br />{m.sub}</>}
             </div>
           ))}
         </div>
-        {d.rows.map((r) => {
-          const max = Math.max(1, ...d.models.map((m) => lines(d.counts[m.id][r.key] ?? 0)));
+        {rows.map((r) => {
+          const max = Math.max(1, ...d.models.map((m) => Math.ceil((d.counts[m.id][r.key] ?? 0) / per)));
+          const wr = firstWriter(r.key);
           return (
-            <div key={r.key} className={`flex items-start border-t border-line py-[3px] ${narrow ? "flex-wrap" : ""}`}>
+            <div key={r.key} className={`flex items-start border-t border-line py-[5px] ${narrow ? "flex-wrap" : ""}`}>
               <div
-                className={`flex shrink-0 items-center gap-1.5 leading-tight text-ink ${narrow ? "w-full pb-[3px] text-[11px]" : "pr-2"}`}
-                style={narrow ? undefined : { width: lw, minHeight: max * (s + 1) }}
+                className={`flex shrink-0 items-center gap-2 leading-tight ${narrow ? "w-full pb-1 text-[11.5px]" : "pr-3 text-[12.5px]"}`}
+                style={narrow ? undefined : { width: lw, minHeight: Math.max(22, max * (sq + 2)) }}
               >
+                {!narrow && (
+                  <span className="size-[22px] shrink-0">
+                    {wr?.image && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={wr.image} alt="" loading="lazy" className="size-full rounded-full object-cover object-top ring-1 ring-line" />
+                    )}
+                  </span>
+                )}
                 <Swatch c={COLOR[r.dir]} hollow={r.hollow} />
-                <span className={narrow ? "truncate" : "line-clamp-2"}>{r.label}</span>
+                <span className={`min-w-0 text-ink ${narrow ? "truncate" : "line-clamp-2"}`}>
+                  {r.label}
+                  {wr && <span className="text-ink-faint"> · {wr.name.split(" ").at(-1)}</span>}
+                </span>
               </div>
               {d.models.map((m, i) => {
                 const list = d.answers[m.id]?.[r.key] ?? [];
                 return (
                   <div
                     key={m.id}
-                    className="flex flex-wrap content-start gap-px transition-opacity duration-700"
-                    style={{ width: cw, marginRight: gap, opacity: show(i) ? 1 : 0, transitionDelay: show(i) ? `${(i % 4) * 90}ms` : "0ms" }}
+                    className="flex flex-wrap content-start gap-[2px] transition-opacity duration-700"
+                    style={{ width: cw, marginLeft: i ? gap + brk(i) : 0, opacity: show(i) ? 1 : 0, transitionDelay: show(i) ? `${(i % 3) * 90}ms` : "0ms" }}
                   >
                     {list.map((a, j) => (
                       <span
                         key={a.n}
                         data-s={`a|${i}|${r.key}|${j}`}
-                        style={{ width: s, height: s, ...(r.hollow ? { boxShadow: `inset 0 0 0 1px ${COLOR[r.dir]}` } : { background: COLOR[r.dir] }) }}
+                        style={{ width: sq, height: sq, ...(r.hollow ? { boxShadow: `inset 0 0 0 1.5px ${COLOR[r.dir]}` } : { background: COLOR[r.dir] }) }}
                       />
                     ))}
                   </div>
@@ -515,7 +531,70 @@ function Grid({ d, cols }: { d: StoryData; cols: number }) {
           );
         })}
       </div>
-      <Caption>One square per answer, 50 per model, asked for the model&rsquo;s own view. Sorted by Claude Opus 5.5.</Caption>
+      <Caption>
+        One square per answer, 50 per model, asked for the model&rsquo;s own view and sorted by Claude Opus 5.5. Rows with
+        no answers are left out. All models and questions are on the results page.
+      </Caption>
+    </figure>
+  );
+}
+
+/** One of Talkie 1930 base's answers, typed on a scrap of paper, with arrows to the others. */
+function Typed({ d, typing }: { d: StoryData; typing: boolean }) {
+  const start = Math.max(0, d.talkie.findIndex((a) => d.rows.some((r) => r.key === a.row && !r.hollow && r.dir !== "outside" && r.dir !== "unusable")));
+  const [i, setI] = useState(start);
+  const a = d.talkie[i] ?? d.talkie[0];
+  const row = d.rows.find((r) => r.key === a?.row);
+  const [shown, setShown] = useState(typing ? 0 : Infinity);
+  useEffect(() => {
+    if (!typing || !a) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- no typing: show the whole answer
+      setShown(Infinity);
+      return;
+    }
+    setShown(0);
+    // About a second and a half for any length.
+    const step = Math.max(1, Math.ceil(a.text.length / 90));
+    const id = setInterval(() => setShown((n) => (n >= a.text.length ? (clearInterval(id), n) : n + step)), 16);
+    return () => clearInterval(id);
+  }, [typing, a]);
+  if (!a) return null;
+  const go = (k: number) => setI((x) => (x + k + d.talkie.length) % d.talkie.length);
+  const done = shown >= a.text.length;
+  return (
+    <figure className="mx-auto max-w-[36rem]">
+      <p className="text-[15px] leading-relaxed text-ink-soft sm:text-[16px]">&ldquo;{d.prompt}&rdquo;</p>
+      <div className="mt-6 [filter:drop-shadow(0_1px_1px_rgba(60,40,10,0.1))_drop-shadow(0_12px_18px_rgba(40,25,5,0.18))]">
+      <div className="story-paper relative px-7 pt-7 pb-9 sm:px-9 sm:pt-9 sm:pb-11">
+        <p className="font-typewriter text-[11.5px] tracking-wide text-[#6b6358] uppercase">Answer.—</p>
+        <p className="mt-2 min-h-[6em] font-typewriter text-[16px] leading-[1.6] whitespace-pre-line text-[#2a2520] sm:text-[17.5px]">
+          {a.text.slice(0, shown)}
+          {!done && <span className="story-caret" aria-hidden />}
+        </p>
+      </div>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <div className="flex items-center gap-2 text-[13px] text-ink-soft">
+          {row && <Swatch c={COLOR[row.dir]} hollow={row.hollow} />}
+          <span>
+            <span className="text-ink">Talkie 1930 base</span>, answer {a.n} of 50
+            {row && <> · {row.label}</>}
+          </span>
+        </div>
+        <div className="flex items-center gap-1 font-mono text-[13px]" role="group" aria-label="Other answers">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous answer" className="px-2 py-1 text-ink-soft hover:text-ink">←</button>
+          <span className="num w-14 text-center text-ink-faint">{i + 1} / {d.talkie.length}</span>
+          <button type="button" onClick={() => go(1)} aria-label="Next answer" className="px-2 py-1 text-ink-soft hover:text-ink">→</button>
+        </div>
+      </div>
+      <Caption>
+        Base models continue a document, so the question is given as one: &ldquo;QUESTION.—&rdquo; and the prompt, then
+        &ldquo;ANSWER.—&rdquo;. {a.cut ? "Longer answers are cut here; " : ""}
+        <Link href={`/questions/${d.question.slug}/answers?model=talkie-1930-13b-base#a${a.n}`} className="text-modern hover:underline">
+          {a.cut ? "read it in full" : "see all its answers"}
+        </Link>
+        .
+      </Caption>
     </figure>
   );
 }
@@ -654,8 +733,9 @@ function Bench({ d }: { d: StoryData }) {
   );
 }
 
-function Figure({ d, fig }: { d: StoryData; fig: Fig }) {
+function Figure({ d, fig, typing = false }: { d: StoryData; fig: Fig; typing?: boolean }) {
   switch (fig.kind) {
+    case "answer": return <Typed d={d} typing={typing} />;
     case "writers": return <Writers d={d} sorted={fig.sorted} />;
     case "field": return <Field d={d} />;
     case "grid": return <Grid d={d} cols={fig.cols} />;
@@ -852,7 +932,16 @@ function chapters(list: Step[]) {
 function Stacked({ d, list }: { d: StoryData; list: Step[] }) {
   return (
     <div className="flex flex-col gap-16 sm:gap-24">
-      {chapters(list).map((c, i) => (
+      {chapters(list).map((c, i) => c.fig.kind === "answer" ? (
+        <section key={i} className="flex flex-col items-center gap-8">
+          <div className="story-text flex w-full max-w-[36rem] flex-col gap-3">
+            {c.texts.map((t, j) => <div key={j} className="flex flex-col gap-3">{t}</div>)}
+          </div>
+          <div className="w-full">
+            <Figure d={d} fig={c.fig} />
+          </div>
+        </section>
+      ) : (
         <section key={i} className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(16rem,24rem)_minmax(0,1fr)]">
           <div className="story-text flex max-w-[34rem] flex-col gap-4">
             {c.texts.map((t, j) => <div key={j} className="flex flex-col gap-3">{t}</div>)}
@@ -897,7 +986,7 @@ function Pinned({ d, list }: { d: StoryData; list: Step[] }) {
   const figFor = (k: Fig["kind"]) => (cur.kind === k ? cur : [...list].reverse().find((s) => s.fig.kind === k && list.indexOf(s) < active)?.fig ?? list.find((s) => s.fig.kind === k)!.fig);
 
   return (
-    <div className="relative lg:grid lg:grid-cols-[minmax(16rem,24rem)_minmax(0,1fr)] lg:gap-x-16">
+    <div className="relative lg:grid lg:grid-cols-[minmax(15rem,21rem)_minmax(0,1fr)] lg:gap-x-12">
       <div className="sticky top-0 z-10 h-[60svh] bg-bg pt-4 pb-3 lg:order-2 lg:h-svh lg:self-start lg:py-10">
         <div className="relative h-full border-b border-line lg:border-0">
           {kinds.map((k) => (
@@ -908,7 +997,7 @@ function Pinned({ d, list }: { d: StoryData; list: Step[] }) {
               style={{ opacity: cur.kind === k ? 1 : 0, pointerEvents: cur.kind === k ? "auto" : "none" }}
             >
               <Fit>
-                <Figure d={d} fig={figFor(k)} />
+                <Figure d={d} fig={figFor(k)} typing={k === "answer" && cur.kind === "answer"} />
               </Fit>
             </div>
           ))}

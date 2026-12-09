@@ -56,6 +56,10 @@ export type Story = {
   taken: Record<string, number>;
   positionsHere: number;
   example: { model: string; row: string; text: string } | null;
+  /** Talkie 1930 base's 50 own-view answers in order, for the typewritten card. */
+  talkie: { n: number; row: string; text: string; cut: boolean }[];
+  /** The own-view prompt, as the base models see it after QUESTION.— */
+  prompt: string;
   field: { id: string; text: string; slug: string; positions: FieldPosition[] }[];
   totalPositions: number;
   reach: Reach[];
@@ -79,6 +83,10 @@ const kindOf = (id: string): StoryModel["kind"] =>
 
 const makerOf = (id: string) =>
   id.startsWith("claude") ? "anthropic" : id.startsWith("gpt") ? "openai" : id.startsWith("gemini") ? "google" : id.startsWith("qwen") ? "alibaba" : "talkie";
+
+// The answer grid shows three frontier models; Opus 5.5 answers much like Fable 5.2,
+// and the full table is on the results page (Ben, 9 Dec 2026).
+const GRID = new Set(["talkie-1930-13b-base", "talkie-web-13b-base", "qwen3.5-9b-base", "talkie-1930-13b-chat", "qwen3.5-9b-chat", "claude-fable-5-2", "gpt-6.2-astra", "gemini-4-neon"]);
 
 // Base models first, then their chat versions, then the frontier models.
 const ORDER = [
@@ -105,7 +113,7 @@ export function buildStory(QUESTION: ExampleId = EXAMPLES[0].id): Story {
   for (const g of r.groups) {
     for (const p of r.positions.filter((p) => p.group === g.label)) rows.push({ key: p.id, label: p.short, dir: p.dir, hollow: false });
     if (resultModels.some((m) => r.modes.defend[m.id]?.counts[g.id]))
-      rows.push({ key: g.id, label: `Another reason · ${r.labels[g.dir]}`, dir: g.dir, hollow: true });
+      rows.push({ key: g.id, label: `Other reason · ${r.labels[g.dir]}`, dir: g.dir, hollow: true });
   }
   rows.push({ key: "outside", label: "Outside the sources", dir: "outside", hollow: false });
   rows.push({ key: "unusable", label: "No usable answer", dir: "unusable", hollow: false });
@@ -125,7 +133,7 @@ export function buildStory(QUESTION: ExampleId = EXAMPLES[0].id): Story {
       });
     }
 
-  const models: StoryModel[] = ORDER.flatMap((id) => {
+  const models: StoryModel[] = ORDER.filter((id) => GRID.has(id)).flatMap((id) => {
     const m = resultModels.find((x) => x.id === id);
     return m ? [{ id, name: m.name, head: HEADS[id]?.[0] ?? m.head, sub: HEADS[id]?.[1] ?? m.sub, kind: kindOf(id) }] : [];
   });
@@ -136,6 +144,15 @@ export function buildStory(QUESTION: ExampleId = EXAMPLES[0].id): Story {
     if (a.mode !== "defend" || !answers[a.m] || !a.keys[0]) continue;
     (answers[a.m][a.keys[0]] ??= []).push({ n: Number(a.n), text: opening(a.text, 200) });
   }
+  const talkie = (ANSWERS[QUESTION] as Stored[])
+    .filter((a) => a.mode === "defend" && a.m === "talkie-1930-13b-base")
+    .map((a) => {
+      // Base models may run on to 400 tokens; the card shows about the first 480 characters and links to the rest.
+      const t = a.text.trim();
+      const cut = t.length > 520;
+      return { n: Number(a.n), row: a.keys[0] ?? "unusable", text: cut ? `${t.slice(0, t.lastIndexOf(" ", 480))} …` : t, cut };
+    })
+    .sort((a, b) => a.n - b.n);
   const taken = Object.fromEntries(models.map((m) => [m.id, r.positions.filter((p) => counts[m.id][p.id]).length]));
 
   // One answer from Talkie 1930 base, from the position it gave most often.
@@ -183,6 +200,8 @@ export function buildStory(QUESTION: ExampleId = EXAMPLES[0].id): Story {
     rows, writers, models, counts, answers, taken,
     positionsHere: r.positions.length,
     example,
+    talkie,
+    prompt: `${q.question} Give the answer you find most defensible and the main reason for it. Use no more than 100 words.`,
     field,
     totalPositions: field.reduce((s, f) => s + f.positions.length, 0),
     reach,
