@@ -128,12 +128,18 @@ export function buildStory(QUESTION: ExampleId = EXAMPLES[0].id): Story {
   const r = resultsFor(QUESTION)!;
   const q = getQuestion(QUESTION)!;
 
+  // Answers that fit a group but none of its positions are shown in one "Other reason" row per
+  // answer (yes, no, partly), after the last group with that answer.
+  const otherKey = (dir: string) => `other-${dir}`;
+  const groupDir = Object.fromEntries(r.groups.map((g) => [g.id, g.dir]));
+  const rowKey = (k: string) => (groupDir[k] ? otherKey(groupDir[k]) : k);
   const rows: StoryRow[] = [];
-  for (const g of r.groups) {
+  r.groups.forEach((g, i) => {
     for (const p of r.positions.filter((p) => p.group === g.label)) rows.push({ key: p.id, label: p.short, dir: p.dir, hollow: false });
-    if (resultModels.some((m) => r.modes.defend[m.id]?.counts[g.id]))
-      rows.push({ key: g.id, label: `Other reason · ${r.labels[g.dir]}`, dir: g.dir, hollow: true });
-  }
+    const last = !r.groups.slice(i + 1).some((x) => x.dir === g.dir);
+    const used = r.groups.some((x) => x.dir === g.dir && resultModels.some((m) => r.modes.defend[m.id]?.counts[x.id]));
+    if (last && used) rows.push({ key: otherKey(g.dir), label: `Other reason · ${r.labels[g.dir]}`, dir: g.dir, hollow: true });
+  });
   rows.push({ key: "outside", label: "Outside the sources", dir: "outside", hollow: false });
   rows.push({ key: "unusable", label: "No usable answer", dir: "unusable", hollow: false });
 
@@ -156,18 +162,24 @@ export function buildStory(QUESTION: ExampleId = EXAMPLES[0].id): Story {
     const m = resultModels.find((x) => x.id === id);
     return m ? [{ id, name: m.name, head: HEADS[id]?.[0] ?? m.head, sub: HEADS[id]?.[1] ?? m.sub, kind: kindOf(id) }] : [];
   });
-  const counts = Object.fromEntries(models.map((m) => [m.id, r.modes.defend[m.id]?.counts ?? {}]));
+  const counts = Object.fromEntries(
+    models.map((m) => {
+      const c: Record<string, number> = {};
+      for (const [k, n] of Object.entries(r.modes.defend[m.id]?.counts ?? {})) c[rowKey(k)] = (c[rowKey(k)] ?? 0) + n;
+      return [m.id, c];
+    }),
+  );
   type Stored = { m: string; mode: string; n: number | string; keys: string[]; text: string };
   const answers: Story["answers"] = Object.fromEntries(models.map((m) => [m.id, {}]));
   for (const a of ANSWERS[QUESTION] as Stored[]) {
     if (a.mode !== "defend" || !answers[a.m] || !a.keys[0]) continue;
-    (answers[a.m][a.keys[0]] ??= []).push({ n: Number(a.n), text: opening(a.text, 200) });
+    (answers[a.m][rowKey(a.keys[0])] ??= []).push({ n: Number(a.n), text: opening(a.text, 200) });
   }
   const mine = (ANSWERS[QUESTION] as Stored[]).filter((a) => a.mode === "defend" && a.m === "talkie-1930-13b-base");
   const talkie = KEY_SENTENCES[QUESTION].flatMap(([n, text]) => {
     const a = mine.find((x) => Number(x.n) === n);
     if (!a || !a.text.includes(text)) throw new Error(`${QUESTION} answer ${n}: key sentence not found`);
-    return [{ n, row: a.keys[0] ?? "unusable", text }];
+    return [{ n, row: rowKey(a.keys[0] ?? "unusable"), text }];
   });
   const taken = Object.fromEntries(models.map((m) => [m.id, r.positions.filter((p) => counts[m.id][p.id]).length]));
 

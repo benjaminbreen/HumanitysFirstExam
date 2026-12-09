@@ -136,7 +136,8 @@ function steps(d: StoryData): Step[] {
         <>
           <p>
             Ask it 50 times, each from a fresh start. Claude Opus 5.5 sorts each answer into the position it takes, or
-            marks it as outside the sources or unusable.
+            marks it as outside the sources or unusable. An answer that agrees with the writers but gives a reason none
+            of them gives counts as &ldquo;other reason&rdquo; (hollow squares), not as a position.
           </p>
           <p>
             Talkie 1930 base gives <strong>{t["talkie-1930-13b-base"]} of the {d.positionsHere} positions</strong>.
@@ -163,6 +164,10 @@ function steps(d: StoryData): Step[] {
           Post-trained models are trained further to assist users. Talkie 1930 chat gives{" "}
           <strong>{t["talkie-1930-13b-chat"]}</strong> positions and Qwen 3.5 chat <strong>{t["qwen3.5-9b-chat"]}</strong>,
           against {t["talkie-1930-13b-base"]} and {t["qwen3.5-9b-base"]} for their base models.
+          {(() => {
+            const other = d.rows.filter((r) => r.hollow).reduce((n, r) => n + (d.counts["talkie-1930-13b-chat"][r.key] ?? 0), 0);
+            return other >= 10 ? ` Another ${other} of Talkie 1930 chat’s answers give a reason none of the writers gives.` : "";
+          })()}
         </p>
       ),
     },
