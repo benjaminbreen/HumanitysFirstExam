@@ -204,8 +204,10 @@ for m in models:
 author_positions = defaultdict(set)  # author string -> {(question, position id)}
 author_meta = {}
 for q in questions:
-    for p in results["questions"][q]["positions"]:
-        for psg in p["passages"]:
+    # A group's own passages give its answer for a reason none of its positions states; model answers
+    # sorted the same way are counted under the group id.
+    for p in results["questions"][q]["positions"] + results["questions"][q]["groups"]:
+        for psg in p.get("passages", []):
             author_positions[psg["author"]].add((q, p["id"]))
 
 # Merge author strings that are the same person (e.g. with and without a translator).

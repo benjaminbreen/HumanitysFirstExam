@@ -26,7 +26,8 @@ const fold = (t: string) =>
 
 /** A key passage this person wrote, in the position it supports. */
 export type KeyPassage = { title: string; year: number | string; text: string };
-export type KeyHolding = { position: Position; passages: KeyPassage[] };
+/** `broad`: the passage fits a broad group of positions but none of its positions; `position` then stands for the group. */
+export type KeyHolding = { position: Position; passages: KeyPassage[]; broad?: boolean };
 
 export type ModelRow = {
   id: string; name: string; group: string; n: number;
@@ -61,7 +62,11 @@ const canonByKey = new Map(canonAuthors.map((a) => [a.id, a]));
 // Key passages grouped by person, then question, then position.
 const holdingsByKey = new Map<string, Map<string, KeyHolding[]>>();
 for (const qid of resultQuestionIds) {
-  for (const pos of resultsFor(qid)!.positions) {
+  const r = resultsFor(qid)!;
+  const broad = r.groups.filter((g) => g.passages?.length).map((g): Position => (
+    { id: g.id, dir: g.dir, short: g.label, claim: g.label, reason: "For a reason that none of the group's positions gives.", group: g.label, passages: g.passages! }
+  ));
+  for (const pos of [...r.positions, ...broad]) {
     const byPerson = new Map<string, KeyPassage[]>();
     for (const x of pos.passages) {
       const k = personKey(x.author);
@@ -69,7 +74,7 @@ for (const qid of resultQuestionIds) {
     }
     for (const [k, passages] of byPerson) {
       const qs = holdingsByKey.get(k) ?? new Map<string, KeyHolding[]>();
-      qs.set(qid, [...(qs.get(qid) ?? []), { position: pos, passages }]);
+      qs.set(qid, [...(qs.get(qid) ?? []), { position: pos, passages, ...(broad.includes(pos) && { broad: true }) }]);
       holdingsByKey.set(k, qs);
     }
   }

@@ -201,7 +201,7 @@ function AnswerBlock({ ans, page }: { ans: Answer; page: AuthorPage }) {
 
           {ans.holdings.map((h) => (
             <div key={h.position.id} className="mt-5">
-              <p className="label">Position in the key</p>
+              <p className="label">{h.broad ? "Broad group in the key" : "Position in the key"}</p>
               <p className="mt-1.5 text-[15.5px] leading-relaxed">
                 <span className="font-semibold">{h.position.claim}</span>{" "}
                 <span className="text-ink-soft">{h.position.reason}</span>

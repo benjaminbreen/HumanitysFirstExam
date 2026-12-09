@@ -120,6 +120,13 @@ export function Answer({ questions, authors, first = 0 }: { questions: WhereQues
     });
     const quote = (id: string) => q.positions.find((p) => p.quotes[id])?.quotes[id];
     const as: StageBody[] = ids.map((id) => ({ id: `a:${id}`, kind: "author", author: authors[id], note: ((n) => `${n.length > 1 ? "Positions" : "Position"}: ${n.join("; ")}`)(notes(id)), quote: quote(id) }));
+    // Writers whose reason fits a broad group but none of its positions.
+    for (const g of q.groups) for (const id of g.authors) {
+      if (ids.includes(id)) continue;
+      ids.push(id);
+      const w = g.works[id];
+      as.push({ id: `a:${id}`, kind: "author", author: authors[id], note: `Broad position, for a reason of their own: ${g.label}${w ? ` (in ${w.title}, ${w.year})` : ""}`, quote: g.quotes[id] });
+    }
     const ms: StageBody[] = q.models.map((m) => ({ id: `m:${m.id}`, kind: "model", model: m.id, name: m.name, note: `${m.n} answers to this question` }));
     const out: StageBody[] = [];
     const every = Math.max(1, Math.round(as.length / ms.length));
@@ -169,6 +176,8 @@ export function Answer({ questions, authors, first = 0 }: { questions: WhereQues
     if (kind === "match") {
       matched[0].authors.forEach((id, i) => { t[`a:${id}`] = { mode: "center", delay: 0.12 + i * 0.13 }; });
       matched[1]?.authors.forEach((id, i) => { t[`a:${id}`] ??= { mode: "float", lift: 0.35 + 0.3 * (reply!.scores[matched[1].id] ?? 0), delay: 0.5 + (i % 4) * 0.1 }; });
+      // Writers in the same broad group, for a reason none of its positions gives, come up a little way off.
+      q.groups.find((g) => g.id === matched[0].group)?.authors.forEach((id, i) => { t[`a:${id}`] ??= { mode: "float", lift: 0.3, delay: 0.5 + (i % 4) * 0.1 }; });
       const after = 0.55 + matched[0].authors.length * 0.13;
       models.forEach((m, i) => {
         if (best && m.id === best.id) t[`m:${m.id}`] = { mode: "center", delay: after + 0.3, strength: 1.4 };

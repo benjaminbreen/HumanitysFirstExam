@@ -31,7 +31,8 @@ translations by Claude, not checked.
 
 Passages added to the source list on 8 December are placed into existing positions by Opus 5.5
 (research/keys/source-placements.json, scripts/place-sources.py) and listed after a position's
-other passages. Placing them changes no position and no model answer's sorting.
+other passages. A passage that fits a group but none of its positions is listed under the group.
+Placing them changes no position and no model answer's sorting.
 
 The ten questions drafted on 5 and 6 December are built the same way from research/keys/drafts/,
 research/keys/search/, trial/runs/ten-*.jsonl and research/sorting/<sorter>-ten.jsonl; the four
@@ -205,7 +206,8 @@ for q, (cats, groups, passages, draft) in keys.items():
     site_groups = []
     for g in groups:
         c = Counter(dir_of[p] for p in g["positions"]).most_common()
-        site_groups.append({"id": g["id"], "label": g["label"], "dir": "other" if len(c) > 1 and c[0][1] == c[1][1] else c[0][0]})
+        site_groups.append({"id": g["id"], "label": g["label"], "dir": "other" if len(c) > 1 and c[0][1] == c[1][1] else c[0][0],
+                            "passages": placed_passages(q, g["id"])})
     gids = {g["id"] for g in groups}
     gdir = {g["id"]: g["dir"] for g in site_groups}
     every = []

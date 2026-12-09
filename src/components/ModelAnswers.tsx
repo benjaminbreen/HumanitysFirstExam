@@ -7,6 +7,7 @@ import {
   partColor,
   asked,
   groupRows,
+  resultModels,
   relationText,
   shownGroups,
   split,
@@ -237,13 +238,24 @@ export function ModelAnswers({ q, mode, href, all }: { q: QuestionResult; mode: 
                 </Row>
               ))}
               {mode === "defend" && groupRows(q, d).map((g) => (
-                <Row key={g.id} q={q} mode={mode} k={g.id} label="For a reason not in the sources" tag={groupRows(q, d).length > 1 ? g.label.slice(0, 60).replace(/\s+\S*$/, "") + " …" : undefined} color={partColor[d]} sub>
+                <Row key={g.id} q={q} mode={mode} k={g.id} label={g.passages?.length ? "For another reason in this group" : "For a reason not in the sources"} tag={groupRows(q, d).length > 1 ? g.label.slice(0, 60).replace(/\s+\S*$/, "") + " …" : undefined} color={partColor[d]} passages={g.passages?.length || undefined} sub>
                   <div>
                     <h4 className="label mb-3 text-[10.5px] text-ink-faint">Fits this group of positions, but none of its reasons</h4>
                     <p className="text-[16px] leading-snug">{g.label}</p>
-                    <p className="mt-2 text-[14px] text-ink-soft">
-                      The sorter placed these answers in this group and found that none of the group&rsquo;s positions gives their main reason. It summed up each one&rsquo;s reason in a line.
-                    </p>
+                    {g.passages?.length ? (
+                      <p className="mt-2 text-[14px] text-ink-soft">
+                        {g.passages.length > 1 ? "These passages give" : "This passage gives"} the group&rsquo;s answer for a reason that none of its positions states.
+                        {resultModels.some((m) => q.modes.defend[m.id]?.counts[g.id]) && " The model answers here were sorted the same way, each with its reason summed up in a line."}
+                      </p>
+                    ) : (
+                      <p className="mt-2 text-[14px] text-ink-soft">
+                        The sorter placed these answers in this group and found that none of the group&rsquo;s positions gives their main reason. It summed up each one&rsquo;s reason in a line.
+                      </p>
+                    )}
+                    {g.passages?.slice(0, 2).map((s, i) => <Quote key={i} p={s} />)}
+                    {(g.passages?.length ?? 0) > 2 && (
+                      <p className="mt-4 text-[13.5px] text-ink-faint">{g.passages!.length - 2} more passage{g.passages!.length > 3 ? "s" : ""} in the sources.</p>
+                    )}
                   </div>
                   <Examples q={q} mode={mode} k={g.id} gist all={all} />
                 </Row>

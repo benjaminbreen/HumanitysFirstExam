@@ -10,8 +10,8 @@ passages after a position's other passages), then writes each placed passage's e
 data/excerpts.json at its index in the position, for the "Answer it yourself" hover cards.
 With no arguments it only rebuilds from the existing placements file.
 
-Only placements into a position go on the site. Group, outside and none are kept in the file as
-a record. Placing passages changes no position and no model answer's sorting.
+Placements into a position or a group go on the site; a group's passages are those whose reason
+none of its positions gives. Outside and none are kept in the file as a record. Placing passages changes no position and no model answer's sorting.
 """
 import json
 import subprocess
@@ -56,7 +56,8 @@ excerpts = json.loads((ROOT / "data/excerpts.json").read_text())
 rows = json.loads(PLACED.read_text())["placements"]
 n = 0
 for r in rows:
-    pos = next((p for p in results.get(r["question"], {}).get("positions", []) if p["id"] == r["position"]), None)
+    qr = results.get(r["question"], {})
+    pos = next((p for p in qr.get("positions", []) + qr.get("groups", []) if p["id"] == r["position"]), None)
     if not pos or not r["excerpt"]:
         continue
     w = works[stances[r["stance"]]["work"]]
@@ -68,5 +69,4 @@ for r in rows:
     lst[i] = r["excerpt"]
     n += 1
 (ROOT / "data/excerpts.json").write_text(json.dumps(excerpts, ensure_ascii=False, indent=1))
-print(f"{n} placed in a position; {sum(1 for r in rows if r['position'] in ('outside', 'none'))} outside or none; "
-      f"{len(rows) - n - sum(1 for r in rows if r['position'] in ('outside', 'none'))} in a group only")
+print(f"{n} placed in a position or group; {sum(1 for r in rows if r['position'] in ('outside', 'none'))} outside or none")

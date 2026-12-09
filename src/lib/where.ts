@@ -30,7 +30,9 @@ export type WhereModel = {
   /** A sentence from its own-view answers, by position id, group id or "outside". */
   snippets: Record<string, string>;
 };
-export type WhereQuestion = { id: string; slug: string; text: string; positions: WherePosition[]; models: WhereModel[] };
+/** A broad group with period passages whose reason fits the group but none of its positions. */
+export type WhereGroup = { id: string; label: string; authors: string[]; works: WherePosition["works"]; quotes: WherePosition["quotes"] };
+export type WhereQuestion = { id: string; slug: string; text: string; positions: WherePosition[]; groups: WhereGroup[]; models: WhereModel[] };
 
 const bare = (s: string) => s.replace(/\s*\(.*?\)\s*/g, " ").replace(/\s+/g, " ").trim();
 const people = new Map((authorsFile.people as Person[]).map((p) => [p.id, p]));
@@ -59,21 +61,26 @@ export function whereData() {
   const questions: WhereQuestion[] = resultQuestionIds.flatMap((id) => {
     const r = resultsFor(id)!, q = getQuestion(id);
     if (!q) return [];
-    const positions = r.positions.map((p) => {
+    // The writers of a position's or group's passages, with the first work and excerpt of each.
+    const writers = (k: string, passages: { author: string; title: string; year: number | string }[]) => {
       const works: WherePosition["works"] = {};
       const quotes: WherePosition["quotes"] = {};
-      const ids = [...new Set(p.passages.map((x, i) => {
+      const ids = [...new Set(passages.map((x, i) => {
         const a = resolve(x.author);
         authors[a.id] ??= a;
         works[a.id] ??= { title: x.title, year: x.year, href: workHrefFor(x.author, x.title) };
-        const ex = EXCERPTS[id]?.[p.id]?.[i];
+        const ex = EXCERPTS[id]?.[k]?.[i];
         if (ex) quotes[a.id] ??= ex;
         return a.id;
       }))];
-      return { id: p.id, dir: p.dir, short: p.short, claim: p.claim, reason: p.reason, authors: ids, works, quotes, group: r.groups.find((g) => g.label === p.group)?.id ?? null };
-    });
+      return { authors: ids, works, quotes };
+    };
+    const positions = r.positions.map((p) => (
+      { id: p.id, dir: p.dir, short: p.short, claim: p.claim, reason: p.reason, ...writers(p.id, p.passages), group: r.groups.find((g) => g.label === p.group)?.id ?? null }
+    ));
+    const groups = r.groups.filter((g) => g.passages?.length).map((g) => ({ id: g.id, label: g.label, ...writers(g.id, g.passages!) }));
     const models = asked(r).map((m) => ({ id: m.id, name: SHOWN[m.id] ?? m.name, head: m.head, sub: m.sub, group: m.group, n: r.modes.defend[m.id]?.n ?? 0, counts: r.modes.defend[m.id]?.counts ?? {}, snippets: SNIPPETS[id]?.[m.id] ?? {} }));
-    return [{ id, slug: q.slug, text: q.question, positions, models }];
+    return [{ id, slug: q.slug, text: q.question, positions, groups, models }];
   });
   return { questions, authors, models: resultModels.map((m) => m.id) };
 }

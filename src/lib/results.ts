@@ -26,7 +26,7 @@ export type QuestionResult = {
   /** A draft key (5–6 Dec 2026); only some models have been asked. */
   draft: boolean;
   /** Broad groups of positions. An own-view answer that fits a group but none of its positions is counted under the group id. */
-  groups: { id: string; label: string; dir: Dir }[];
+  groups: { id: string; label: string; dir: Dir; /** Period passages whose reason fits the group but none of its positions. */ passages?: Position["passages"] }[];
   positions: Position[];
   outsideGroups: OutsideGroup[];
   modes: Record<Mode, Record<string, ModelResult>>;
@@ -65,7 +65,7 @@ export function split(q: QuestionResult, m: string) {
 
 /** Groups that some model answered into without giving any of their positions' reasons. */
 export const groupRows = (q: QuestionResult, d: Dir) =>
-  q.groups.filter((g) => g.dir === d && resultModels.some((m) => q.modes.defend[m.id]?.counts[g.id]));
+  q.groups.filter((g) => g.dir === d && (g.passages?.length || resultModels.some((m) => q.modes.defend[m.id]?.counts[g.id])));
 
 /** The label of the row an answer counts in. */
 export function rowLabel(q: QuestionResult, k: string) {
