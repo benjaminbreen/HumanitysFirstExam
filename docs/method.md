@@ -46,7 +46,7 @@ given. They do not show how common each one was.
 
 ## Step 1. Make the position keys
 
-The passages come from the working source list of 311 works (see AGENTS.md).
+The passages come from the working source list of 314 works (see AGENTS.md).
 
 For the six pilot questions (Q01, Q08, Q18, Q23, Q30 and Q39), Ben and Nathan
 read 16 to 21 passages per question and agreed a key. Four AI models sorted the

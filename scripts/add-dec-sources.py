@@ -76,7 +76,10 @@ for a in recs:
             "link": "ok", "selected_on": DAY, "suggested_by": SUGGESTED,
         })
     i = mid(a)
-    for tid, role, f, url, lang in [(i, None, a["text_file"], a["text_url"], a["language"]),
+    # A passage from another edition of a work already in the canon is saved
+    # under its own id ("text_id") and listed as an extra edition of the work.
+    main_id, main_role = (a["text_id"], "edition") if a.get("text_id") else (i, None)
+    for tid, role, f, url, lang in [(main_id, main_role, a["text_file"], a["text_url"], a["language"]),
                                     (i + "-en", "translation", a.get("text_file_en"), a.get("text_url_en"), "English")]:
         if not f or tid in have_m:
             continue
@@ -130,9 +133,15 @@ for a in recs:
         works.append(w)
         by_key[(a["author"], a["title"])] = w
         new_works.append(w)
+    if a.get("text_id") and a["text_id"] not in {t["id"] for t in w["texts"]}:
+        w["texts"].append({"id": a["text_id"], "role": "edition", "language": a["language"], "status": "ok",
+                           "file": str(Path(a["text_file"]).relative_to("trial/corpus"))})
     if a["q"] not in w["questions"]:
         w["questions"] = sorted(w["questions"] + [a["q"]])
     sid = f"{a['q'].lower()}-{w['id']}"
+    old = next((s for s in sd["stances"] if s["id"] == sid), None)
+    if old and not old.get("passage") and sid not in passage_ids:
+        old["passage"] = sid  # a stance that had no quotation gets this one
     if sid not in stance_ids:
         key, label, gloss = B.side_group(a["side"])
         sd["stances"].append({
