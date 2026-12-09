@@ -20,10 +20,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     <div className="flex flex-col">
       <div className="contents lg:mb-10 lg:grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_27rem] lg:items-start">
         <div className="mb-10 max-w-[38rem] sm:mb-12 lg:mb-0">
-          <h1 className="mb-4 text-balance text-[24px] sm:mb-6 leading-[1.12] font-medium tracking-[-0.02em] sm:text-[34px]">
+          <h1 className="intro mb-4 text-balance text-[24px] sm:mb-6 leading-[1.12] font-medium tracking-[-0.02em] sm:text-[34px]">
             How can we measure the epistemological range of AI against humanity&rsquo;s past?
           </h1>
-          <p className="text-[0.98rem] leading-[1.6] sm:text-[1.15rem] sm:leading-relaxed">
+          <p className="intro text-[0.98rem] leading-[1.6] sm:text-[1.15rem] sm:leading-relaxed [--d:90ms]">
             When you ask an AI model questions about human autonomy, how many of
             the positions that <em>actual</em>{" "}humans have historically taken do
             its answers cover? In part because of the incentivization of the
@@ -35,21 +35,21 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             questions relating to humans and machines, then uses them to test
             contemporary AI models.
           </p>
-          <p className="mt-6 text-[15px] leading-snug font-medium text-ink">
+          <p className="intro mt-6 text-[15px] leading-snug font-medium text-ink [--d:180ms]">
             By{" "}
             <a href="https://www.linkedin.com/in/nathan-cl-davies" className={link}>Nathan Davies</a>{" "}
             <span className="font-normal text-ink-soft">(University of Oxford)</span> and{" "}
             <a href="https://benjaminpbreen.com" className={link}>Benjamin Breen</a>{" "}
             <span className="font-normal text-ink-soft">(UC Santa Cruz)</span>
           </p>
-          <p className="mt-2 text-[12.5px] leading-relaxed text-ink-soft">
+          <p className="intro mt-2 text-[12.5px] leading-relaxed text-ink-soft [--d:220ms]">
             Supported by a 2026{" "}
             <a href="https://blog.cosmos-institute.org/p/announcing-80-new-cosmos-grantees" className={link}>
               Cosmos Institute grant
             </a>{" "}
             and by compute from Anthropic’s AI for Science program.
           </p>
-          <p className="mt-6 text-[15px]">
+          <p className="intro mt-6 text-[15px] [--d:260ms]">
             <Link href="/experiments/answer" className="text-modern hover:underline hover:underline-offset-4">
               Answer a question yourself<span className="hidden sm:inline"> and see who agrees with you</span> →
             </Link>
@@ -60,6 +60,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </div>
       </div>
 
+      {/* Below the opening: fades in as one block during the intro. */}
+      <div className="intro-soft flex flex-col [--d:500ms]">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
         <h2 className="font-pixel text-[26px] leading-none sm:text-[40px]">
           <FaceToggle>Themes</FaceToggle>
@@ -118,6 +120,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           <TalkieCompare themes={sorted} />
         </>
       )}
+      </div>
     </div>
   );
 }

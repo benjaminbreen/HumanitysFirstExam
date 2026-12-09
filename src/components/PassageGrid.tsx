@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Info } from "@/components/Info";
 import { PassageTip } from "@/components/PassageTip";
 import { getWork, questionById_, stances, themes } from "@/lib/data";
@@ -135,7 +136,14 @@ function unaskedItems(): Item[] {
   return list.sort((a, b) => themeOf(a.q) - themeOf(b.q) || a.q.localeCompare(b.q) || yearNum(a.year) - yearNum(b.year));
 }
 
-function Square({ it, size = "size-[12px]" }: { it: Item; size?: string }) {
+// The intro on a full load of the home page (globals.css): squares land in a
+// sweep down the grid, tilted slightly to the right. `d` is a square's delay
+// in ms, from its row and column.
+const ROW_MS = 30;
+const COL_MS = 7;
+const sweep = (row: number, col: number) => Math.round(row * ROW_MS + col * COL_MS);
+
+function Square({ it, size = "size-[12px]", d = 0 }: { it: Item; size?: string; d?: number }) {
   const q = questionById_(it.q);
   const aria = it.pos
     ? `${it.author}, ${it.title}, ${yearText(it.year)}. “${it.pos}”. ${it.summary}`
@@ -153,7 +161,7 @@ function Square({ it, size = "size-[12px]" }: { it: Item; size?: string }) {
       data-m={it.models}
       aria-label={aria}
       className={`block ${size} rounded-[1.5px] outline-offset-1 hover:outline-[1.5px] hover:outline-ink focus-visible:outline-[1.5px] focus-visible:outline-ink`}
-      style={{ background: `var(--grid-${it.kind})` }}
+      style={{ background: `var(--grid-${it.kind})`, "--d": `${d}ms` } as CSSProperties}
     />
   );
 }
@@ -191,10 +199,16 @@ export function PassageGrid({
 }) {
   const items = askedItems();
   const askedQIds = [...new Set(items.map((x) => x.q))].sort((a, b) => a.localeCompare(b));
+  // Each key row appears as most of its colour has landed in the coverage grid.
+  const keyDelay = (k: AskedKind, n: number) => {
+    if (order !== "coverage") return 300 + n * 90;
+    const ds = items.flatMap((it, i) => (it.kind === k ? [sweep(Math.floor(i / 25), i % 25)] : []));
+    return ds.length ? ds[Math.floor(ds.length * 0.6)] + 350 : 300 + n * 90;
+  };
 
   return (
     <figure className="passage-grid m-0 flex w-full max-w-[27rem] flex-col">
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-2 font-mono text-[11.5px] text-ink-faint">
+      <div className="intro mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-2 font-mono text-[11.5px] text-ink-faint [--d:80ms]">
         <span className="num">
           {items.length} passages · {resultQuestionIds.length} asked questions
         </span>
@@ -223,14 +237,14 @@ export function PassageGrid({
         {order === "coverage" && (
           <div className="grid grid-cols-[repeat(auto-fill,12px)] gap-[4px] sm:grid-cols-[repeat(25,12px)]">
             {items.map((it, i) => (
-              <Square key={i} it={it} />
+              <Square key={i} it={it} d={sweep(Math.floor(i / 25), i % 25)} />
             ))}
           </div>
         )}
 
         {order === "century" && (
           <div className="flex flex-col gap-3">
-            {ERAS.map((era) => {
+            {ERAS.map((era, e) => {
               const subset = items
                 .filter((x) => era.test(yearNum(x.year)))
                 .sort((a, b) => kindRank(a.kind) - kindRank(b.kind) || yearNum(a.year) - yearNum(b.year));
@@ -247,7 +261,7 @@ export function PassageGrid({
                   </div>
                   <div className="flex flex-wrap gap-[3.5px]">
                     {subset.map((it, i) => (
-                      <Square key={i} it={it} size="size-[11px]" />
+                      <Square key={i} it={it} size="size-[11px]" d={sweep(e * 4 + Math.floor(i / 24), i % 24)} />
                     ))}
                   </div>
                 </div>
@@ -258,7 +272,7 @@ export function PassageGrid({
 
         {order === "question" && (
           <div className="flex flex-col gap-1.5">
-            {askedQIds.map((qid) => {
+            {askedQIds.map((qid, r) => {
               const subset = items
                 .filter((x) => x.q === qid)
                 .sort((a, b) => kindRank(a.kind) - kindRank(b.kind) || yearNum(a.year) - yearNum(b.year));
@@ -270,7 +284,7 @@ export function PassageGrid({
                   </Link>
                   <div className="flex flex-wrap gap-[3px]">
                     {subset.map((it, i) => (
-                      <Square key={i} it={it} size="size-[10px]" />
+                      <Square key={i} it={it} size="size-[10px]" d={sweep(r * 0.8, i)} />
                     ))}
                   </div>
                   <span className="num text-right font-mono text-[10.5px] text-ink-faint">{subset.length}</span>
@@ -284,7 +298,7 @@ export function PassageGrid({
       </div>
 
       <figcaption className="order-2 mb-5 sm:order-3 sm:mt-4 sm:mb-0">
-        <p className="text-[13.5px] leading-snug text-ink">
+        <p className="intro text-[13.5px] leading-snug text-ink [--d:250ms]">
           Each square is a passage from the {resultQuestionIds.length} questions asked so far. Who gave the same answer?{" "}
           <Info
             align="right"
@@ -295,14 +309,15 @@ export function PassageGrid({
           />
         </p>
         <ul className="mt-2.5 grid gap-1 font-mono text-[12px] text-ink-soft">
-          {kinds.map((k) => {
+          {kinds.map((k, n) => {
             const count = items.filter((it) => it.kind === k.key).length;
             const pct = items.length ? Math.round((count / items.length) * 100) : 0;
             return (
               <li
                 key={k.key}
                 data-legend={k.key}
-                className="flex cursor-default items-baseline gap-2.5 transition-colors hover:text-ink sm:whitespace-nowrap"
+                className="intro flex cursor-default items-baseline gap-2.5 transition-colors hover:text-ink sm:whitespace-nowrap"
+                style={{ "--d": `${keyDelay(k.key, n)}ms` } as CSSProperties}
               >
                 <span aria-hidden className="inline-block size-2.5 rounded-[1px]" style={{ background: `var(--grid-${k.key})` }} />
                 <b className="num min-w-[2.2em] font-medium text-ink">{count}</b>

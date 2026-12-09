@@ -281,6 +281,42 @@ body {
   opacity: 0.15;
 }
 
+/*
+ * Home page intro. It plays once, on a full load of "/": the head script in
+ * layout.tsx sets data-intro and removes it once the intro is over, so it
+ * does not replay on in-site navigation. Each element waits var(--d).
+ * Squares land in a sweep down the grid, grey first, then take their colour.
+ */
+:root[data-intro] .intro {
+  animation: intro-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) backwards;
+}
+:root[data-intro] .intro-soft {
+  animation: intro-fade 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) backwards;
+}
+:root[data-intro] .passage-grid a[data-kind] {
+  animation: tile-in 0.7s calc(var(--d, 0ms) + 140ms) backwards;
+}
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+}
+@keyframes intro-fade {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes tile-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+    background: var(--grid-empty);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  45% {
+    opacity: 1;
+    transform: none;
+    background: var(--grid-empty);
+    animation-timing-function: ease-out;
+  }
+}
+
 /* Footer: each decade square lifts on hover. */
 .footer-cell {
   transition: transform 120ms ease-out, box-shadow 120ms ease-out;
@@ -379,5 +415,6 @@ body {
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
+  .intro, .intro-soft, .passage-grid a[data-kind],
   .stage .you .halo, .stage-glow, .caption, .fade-up, .reveal > *, .bar, .stage .you-disc { animation: none !important; }
 }

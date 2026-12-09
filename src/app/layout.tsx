@@ -76,10 +76,11 @@ export default function RootLayout({
       className={`${instrument.variable} ${newsreader.variable} ${silkscreen.variable} ${fraktur.variable} ${plexMono.variable} antialiased`}
     >
       <head>
-        {/* Apply the saved heading face and colour theme before paint. Some pages are always dark (ForceDark). */}
+        {/* Apply the saved heading face and colour theme before paint. Some pages are always dark (ForceDark).
+            On a full load of the home page, turn on the intro (globals.css) and turn it off once it has played. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var d=document.documentElement;if(localStorage.getItem("face")==="fraktur")d.dataset.face="fraktur";var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t;var p=location.pathname;if(p.length>1&&p.slice(-1)==="/")p=p.slice(0,-1);if(${JSON.stringify(DARK_PATHS)}.indexOf(p)>=0)d.dataset.theme="dark"}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(localStorage.getItem("face")==="fraktur")d.dataset.face="fraktur";var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.dataset.theme=t;var p=location.pathname;if(p.length>1&&p.slice(-1)==="/")p=p.slice(0,-1);if(${JSON.stringify(DARK_PATHS)}.indexOf(p)>=0)d.dataset.theme="dark";if(p==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.dataset.intro="";addEventListener("DOMContentLoaded",function(){setTimeout(function(){delete d.dataset.intro},2500)})}}catch(e){}`,
           }}
         />
       </head>
