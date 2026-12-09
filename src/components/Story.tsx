@@ -8,7 +8,7 @@ import { EXAMPLES, type Reach, type Story as StoryData } from "@/lib/story";
 // The walkthrough on the home page, adapted from Nathan Davies's presentation
 // for the Cosmos demo day. With motion on, a figure stays pinned while the text
 // scrolls past and changes at each step. With motion off (the default when the
-// system asks for reduced motion, and what renders before scripts run), each
+// default; also what renders before scripts run), each
 // chapter is its text followed by its figure.
 
 const COLOR: Record<string, string> = {
@@ -1033,7 +1033,7 @@ export function Story({ d }: { d: StoryData }) {
     let saved: string | null = null;
     try { saved = localStorage.getItem(KEY); } catch {}
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the saved choice exists only in the browser
-    setMotion(saved ? saved === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setMotion(saved === "on");
   }, []);
   const choose = (on: boolean) => {
     setMotion(on);
