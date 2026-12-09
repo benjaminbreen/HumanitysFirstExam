@@ -12,20 +12,20 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const COLOUR: Record<string, string> = {
-  frontier: "#2450c8",
-  open: "#0ea5d9",
-  qt: "#0f9d80",
+  both: "#2450c8",
+  fonly: "#93a6e8",
   talkie: "#c2366b",
+  other: "#0f9d80",
   none: "#e8a514",
   empty: "#ececea",
 };
 
 // Labels as on the home page grid.
 const LEGEND = [
-  ["frontier", "Frontier chat models"],
-  ["open", "Only Qwen3.5 9B"],
-  ["qt", "Qwen and Talkie only"],
-  ["talkie", "Only Talkie (pre-1931 text)"],
+  ["both", "Frontier and Talkie 1930"],
+  ["fonly", "Frontier, not Talkie 1930"],
+  ["talkie", "Talkie 1930, not frontier"],
+  ["other", "Only Qwen or Talkie web"],
   ["none", "No model"],
   ["empty", "Question not asked yet"],
 ] as const;

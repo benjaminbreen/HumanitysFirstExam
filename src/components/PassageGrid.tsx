@@ -6,9 +6,11 @@ import { getWork, questionById_, stances, themes } from "@/lib/data";
 import { asked, resultModels, resultQuestionIds, resultsFor } from "@/lib/results";
 
 // One square per passage from the sources. For questions the models have been
-// asked, a square's colour gives the narrowest modern tier whose own-view
-// answers include that position: frontier chat models, Qwen3.5 9B (no
-// frontier), only Talkie (pre-1931 text), or no model.
+// asked, a square's colour says whether the frontier models and Talkie 1930
+// (base or chat, trained on pre-1931 text) give that position in their
+// own-view answers: both, frontier only, Talkie 1930 only, only Qwen3.5 9B or
+// Talkie web, or no model (Ben, 9 Dec 2026). GPT-6.2 Sol, asked on six
+// questions only, is left out of the grouping.
 const FRONTIER = new Set(["claude-opus-5-5", "claude-fable-5-2", "gpt-6.2-astra", "gemini-4-neon"]);
 const OPEN = new Set(resultModels.filter((m) => m.id.startsWith("qwen")).map((m) => m.id));
 const SHORT: Record<string, string> = {
@@ -28,11 +30,13 @@ export type GridOrder = "coverage" | "century" | "question";
 export const isGridOrder = (v: unknown): v is GridOrder =>
   v === "coverage" || v === "century" || v === "question";
 
+const TALKIE_1930 = new Set(["talkie-1930-13b-base", "talkie-1930-13b-chat"]);
+
 const kinds = [
-  { key: "frontier", label: "Frontier chat models" },
-  { key: "open", label: "Only Qwen3.5 9B" },
-  { key: "qt", label: "Qwen and Talkie, no frontier" },
-  { key: "talkie", label: "Only Talkie, trained on pre-1931 text" },
+  { key: "both", label: "Frontier and Talkie 1930" },
+  { key: "fonly", label: "Frontier, not Talkie 1930" },
+  { key: "talkie", label: "Talkie 1930, not frontier" },
+  { key: "other", label: "Only Qwen or Talkie web" },
   { key: "none", label: "No model" },
 ] as const;
 type AskedKind = (typeof kinds)[number]["key"];
@@ -55,7 +59,7 @@ const yearNum = (y: Item["year"]) => (typeof y === "number" ? y : Number.parseIn
 const yearText = (y: Item["year"]) => (typeof y === "number" && y < 0 ? `${-y} BC` : String(y ?? ""));
 const kindRank = (k: Kind) => (k === "empty" ? kinds.length : kinds.findIndex((x) => x.key === k));
 const themeOf = (q: string) => themeRank[questionById_(q)?.theme ?? ""] ?? 99;
-const tierOf = (id: string): AskedKind => (FRONTIER.has(id) ? "frontier" : OPEN.has(id) ? "open" : "talkie");
+const tierOf = (id: string) => (FRONTIER.has(id) ? "frontier" : OPEN.has(id) ? "open" : "talkie");
 
 function clip(text: string | undefined, max = 128) {
   const clean = (text ?? "").replace(/\s+/g, " ").trim();
@@ -76,18 +80,10 @@ function askedItems(): Item[] {
         return { id: m.id, label: SHORT[m.id] ?? m.head, count: d.counts[p.id] ?? 0, n: d.n, tier: tierOf(m.id) };
       });
       const hits = entries.filter((e) => e.count > 0);
-      const hasFrontier = hits.some((e) => e.tier === "frontier");
-      const hasOpen = hits.some((e) => e.tier === "open");
-      const hasTalkie = hits.some((e) => e.tier === "talkie");
-      const kind: AskedKind = hasFrontier
-        ? "frontier"
-        : hasOpen && hasTalkie
-          ? "qt"
-          : hasOpen
-            ? "open"
-            : hasTalkie
-              ? "talkie"
-              : "none";
+      const counted = hits.filter((e) => e.id !== "gpt-6.2-sol");
+      const f = counted.some((e) => FRONTIER.has(e.id));
+      const t = counted.some((e) => TALKIE_1930.has(e.id));
+      const kind: AskedKind = f && t ? "both" : f ? "fonly" : t ? "talkie" : counted.length ? "other" : "none";
       const top = hits.reduce<{ count: number; n: number } | null>(
         (best, e) => (!best || e.count / e.n > best.count / best.n ? { count: e.count, n: e.n } : best),
         null,
@@ -249,7 +245,7 @@ export function PassageGrid({
                 .filter((x) => era.test(yearNum(x.year)))
                 .sort((a, b) => kindRank(a.kind) - kindRank(b.kind) || yearNum(a.year) - yearNum(b.year));
               const fPct = subset.length
-                ? Math.round((subset.filter((x) => x.kind === "frontier").length / subset.length) * 100)
+                ? Math.round((subset.filter((x) => x.kind === "both" || x.kind === "fonly").length / subset.length) * 100)
                 : 0;
               return (
                 <div key={era.label} className="grid grid-cols-[4rem_1fr] items-start gap-2.5">
@@ -303,7 +299,7 @@ export function PassageGrid({
           <Info
             align="right"
             lines={[
-              "Frontier chat models: Claude Opus 5.5 and Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon. Qwen is Qwen3.5 9B (base and chat).",
+              "Frontier models: Claude Opus 5.5 and Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon. Talkie 1930 is the base and chat models trained on text published before 1931. Talkie web is the same model trained on modern web text. Qwen is Qwen3.5 9B, base and chat.",
               "Each model was asked each question 50 times.",
             ]}
           />
