@@ -9,7 +9,6 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   const params = await searchParams;
   const grid = isGridOrder(params.grid) ? params.grid : "coverage";
   const story = buildStory();
-  const stats = { questions: story.field.length, positions: story.totalPositions, models: story.models.length };
 
   return (
     <div className="flex flex-col">
@@ -62,8 +61,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           href="/results"
           className="group block w-full max-w-[40rem] rounded-[4px] border border-line bg-surface px-6 py-7 text-center transition-colors hover:border-ink-faint sm:px-10 sm:py-9"
         >
-          <span className="label">{`${stats.questions} questions · ${stats.positions} positions · ${stats.models} models`}</span>
-          <span className="mt-3 block text-[24px] leading-tight font-medium tracking-[-0.02em] sm:text-[30px]">
+          <span className="block text-[24px] leading-tight font-medium tracking-[-0.02em] sm:text-[30px]">
             See the full results{" "}
             <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </span>
