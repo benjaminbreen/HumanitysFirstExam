@@ -29,6 +29,10 @@ The 15 positions added on 5 December take their passages from research/keys/outs
 (ADDED below says which). Three of those passages are not in English; TRANSLATIONS holds working
 translations by Claude, not checked.
 
+Passages added to the source list on 8 December are placed into existing positions by Opus 5.5
+(research/keys/source-placements.json, scripts/place-sources.py) and listed after a position's
+other passages. Placing them changes no position and no model answer's sorting.
+
 The ten questions drafted on 5 and 6 December are built the same way from research/keys/drafts/,
 research/keys/search/, trial/runs/ten-*.jsonl and research/sorting/<sorter>-ten.jsonl; the four
 of 7 December from trial/runs/more-*.jsonl and research/sorting/<sorter>-more.jsonl. They carry
@@ -127,6 +131,23 @@ def added_passages(q, pid):
     return out
 
 
+_placed = json.loads((ROOT / "research/keys/source-placements.json").read_text())["placements"]
+_pw = {w["id"]: w for w in json.loads((ROOT / "data/works.json").read_text())["works"]}
+_pp = {p["id"]: p for p in json.loads((ROOT / "data/passages.json").read_text())["passages"]}
+_ps = {s["id"]: s for s in json.loads((ROOT / "data/stances.json").read_text())["stances"]}
+
+
+def placed_passages(q, pid):
+    out = []
+    for x in _placed:
+        if x["question"] != q or x["position"] != pid:
+            continue
+        w, p = _pw[_ps[x["stance"]]["work"]], _pp[x["stance"]]
+        text = (p.get("translation") if w["language"] != "English" else None) or p.get("corrected") or p["original"]
+        out.append({"author": w["author"], "title": w["title"], "year": w["year"], "text": text.strip()})
+    return out
+
+
 def excerpt(t):
     t = t.strip()
     return t if len(t) <= EXCERPT else t[:EXCERPT].rsplit(" ", 1)[0] + " …"
@@ -177,7 +198,7 @@ for q, (cats, groups, passages, draft) in keys.items():
         "id": c["id"], "dir": c["direction"], "short": labels[q][c["id"]], "claim": c["claim"], "reason": c["reason"],
         "group": group_of.get(c["id"], "Other"),
         "passages": [{"author": passages[p]["author"], "title": passages[p]["title"], "year": passages[p]["year"],
-                      "text": passages[p]["display"].strip()} for p in c["passages"] if p in passages] + added_passages(q, c["id"]),
+                      "text": passages[p]["display"].strip()} for p in c["passages"] if p in passages] + added_passages(q, c["id"]) + placed_passages(q, c["id"]),
     } for c in cats), key=lambda p: order.get(p["group"], 99))
     ids = {p["id"] for p in positions}
     dir_of = {c["id"]: c["direction"] for c in cats}
