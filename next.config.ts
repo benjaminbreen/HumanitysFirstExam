@@ -10,8 +10,10 @@ const nextConfig: NextConfig = {
     "/search": ["./data/search-index/**"],
   },
   async redirects() {
-    return [{ source: "/themes", destination: "/", permanent: false },
-      { source: "/questions", destination: "/", permanent: false }];
+    return [{ source: "/themes", destination: "/results", permanent: false },
+      { source: "/questions", destination: "/results", permanent: false },
+      // The theme list was on the home page until 9 Dec 2026.
+      { source: "/", has: [{ type: "query", key: "view", value: "talkie" }], destination: "/results", permanent: false }];
   },
 };
 

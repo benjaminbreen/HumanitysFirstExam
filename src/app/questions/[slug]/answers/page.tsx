@@ -42,7 +42,7 @@ export default async function AnswersPage({ params, searchParams }: PageProps<"/
   return (
     <article>
       <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-ink-soft">
-        <Link href="/" className="hover:text-ink">Themes</Link>
+        <Link href="/results" className="hover:text-ink">Results</Link>
         <span className="text-ink-faint">/</span>
         <Link href={`/questions/${q.slug}${mode === "survey" ? "?prompt=survey" : ""}`} className="num font-mono text-[13px] hover:text-ink">{q.id}</Link>
         <span className="text-ink-faint">/</span>

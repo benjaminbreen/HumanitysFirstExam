@@ -59,7 +59,7 @@ export default async function ResultsPage({ params, searchParams }: PageProps<"/
   return (
     <article>
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[15px] text-ink-soft">
-        <Link href="/" className="hover:text-ink">Themes</Link>
+        <Link href="/results" className="hover:text-ink">Results</Link>
         <span className="text-ink-faint">/</span>
         <Link href={`/themes/${theme.slug}`} className="theme-name text-[16px] hover:text-ink">{theme.name}</Link>
         <span className="text-ink-faint">/</span>

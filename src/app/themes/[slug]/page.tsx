@@ -56,7 +56,7 @@ export default async function ThemePage({ params }: PageProps<"/themes/[slug]">)
     <article>
       <div className="flex items-center justify-between gap-4">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-ink-soft">
-          <Link href="/" className="hover:text-ink">Themes</Link>
+          <Link href="/results" className="hover:text-ink">Results</Link>
           <span className="text-ink-faint">/</span>
           <span className="theme-name text-[16px]">{theme.name}</span>
         </nav>

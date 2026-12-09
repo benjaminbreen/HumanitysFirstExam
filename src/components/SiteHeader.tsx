@@ -7,7 +7,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { Wordmark } from "@/components/Wordmark";
 
 const nav = [
-  { href: "/", label: "Themes" },
+  { href: "/results", label: "Results" },
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/sources", label: "Sources" },
   { href: "/search", label: "Search" },
@@ -18,7 +18,7 @@ const nav = [
 ];
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/" || pathname.startsWith("/themes") || pathname.startsWith("/questions");
+  if (href === "/results") return pathname.startsWith("/results") || pathname.startsWith("/themes") || pathname.startsWith("/questions");
   return pathname.startsWith(href);
 }
 

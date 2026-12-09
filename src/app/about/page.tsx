@@ -28,7 +28,7 @@ export default function AboutPage() {
         </p>
         <p>
           These are early results. Twenty of the 40 planned questions have been asked so far. The{" "}
-          <Link className={link} href="/">main page</Link> shows the answers, and the{" "}
+          <Link className={link} href="/results">results page</Link> shows the answers, and the{" "}
           <Link className={link} href="/method">method</Link> page explains how they were collected and
           measured.
         </p>

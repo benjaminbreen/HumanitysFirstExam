@@ -82,7 +82,7 @@ export default async function QuestionPage({ params, searchParams }: PageProps<"
     <article>
       <div className="flex items-center justify-between gap-4">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[15px] text-ink-soft">
-          <Link href="/" className="hover:text-ink">Themes</Link>
+          <Link href="/results" className="hover:text-ink">Results</Link>
           <span className="text-ink-faint">/</span>
           <span className="num font-mono text-[13px]">{q.id}</span>
         </nav>

@@ -19,7 +19,7 @@ export default function ModelsPage() {
         <p>
           The models below were chosen by the{" "}
           <Link href="/about" className="text-modern hover:underline hover:underline-offset-4">authors</Link> to answer{" "}
-          <Link href="/" className="text-modern hover:underline hover:underline-offset-4">{`${resultQuestionIds.length} questions`}</Link>{" "}
+          <Link href="/results" className="text-modern hover:underline hover:underline-offset-4">{`${resultQuestionIds.length} questions`}</Link>{" "}
           about humans and machines. A base model continues a text, so it is given the opening of one
           that the answer would follow (a completion frame). A chat model is given the question as a
           plain user message. Each prompt is asked 50 times, each from a fresh start, at temperature

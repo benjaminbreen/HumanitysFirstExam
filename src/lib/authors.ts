@@ -118,6 +118,8 @@ export const authorPages: AuthorPage[] = (() => {
 const bySlug = new Map(authorPages.map((a) => [a.slug, a]));
 const byKey = new Map(authorPages.map((a) => [a.key, a]));
 export const getAuthorPage = (slug: string) => bySlug.get(slug);
+/** The author page for an author string as it appears in works or key passages. */
+export const authorPageByName = (name: string) => byKey.get(personKey(name));
 export const authorPageFor = (a: { id: string }) => byKey.get(a.id);
 export const authorHref = (a: { id: string }) => {
   const p = byKey.get(a.id);

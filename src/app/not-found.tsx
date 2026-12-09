@@ -6,7 +6,7 @@ export default function NotFound() {
     <PageTitle title="Not found">
       <p>
         <Link href="/" className="underline decoration-line underline-offset-4">
-          Themes
+          Home
         </Link>
       </p>
     </PageTitle>

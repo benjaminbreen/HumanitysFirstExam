@@ -51,8 +51,8 @@ export function ThemeControls({ view }: { view: View }) {
         label="View"
         current={view}
         options={[
-          { value: "list", label: "All models", href: "/" },
-          { value: "talkie", label: "Talkie 1930 vs web", href: "/?view=talkie" },
+          { value: "list", label: "All models", href: "/results" },
+          { value: "talkie", label: "Talkie 1930 vs web", href: "/results?view=talkie" },
         ]}
       />
     </div>
