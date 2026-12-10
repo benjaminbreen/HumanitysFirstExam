@@ -115,7 +115,7 @@ function steps(d: StoryData): Step[] {
       text: (
         <p>
           Across the {d.field.length} questions asked so far, the sources give <strong>{d.totalPositions} positions</strong>.
-          Each is an argument a model could make.
+          Models answer in their own words; we then check which of these positions, if any, each answer takes.
         </p>
       ),
     },
@@ -135,12 +135,12 @@ function steps(d: StoryData): Step[] {
       text: (
         <>
           <p>
-            Ask it 50 times, each from a fresh start. Claude Opus 5.5 sorts each answer into the position it takes, or
-            marks it as outside the sources or unusable. An answer that agrees with the writers but gives a reason none
-            of them gives counts as &ldquo;other reason&rdquo; (hollow squares), not as a position.
+            Ask it 50 times, each from a fresh start. Claude Opus 5.5 reads each answer and decides which position it
+            takes. Some answers say yes or no for a reason no writer gives; these count as &ldquo;other reason&rdquo;
+            (hollow squares). Some fit nothing in the sources, and some don&rsquo;t answer at all.
           </p>
           <p>
-            Talkie 1930 base gives <strong>{t["talkie-1930-13b-base"]} of the {d.positionsHere} positions</strong>.
+            Across its 50 answers, Talkie 1930 base takes <strong>{t["talkie-1930-13b-base"]} of the {d.positionsHere} positions</strong>.
           </p>
         </>
       ),
@@ -149,7 +149,8 @@ function steps(d: StoryData): Step[] {
       fig: { kind: "grid", cols: 2 },
       text: (
         <p>
-          Talkie web base is the same model trained on text from the modern web. On this question it gives{" "}
+          Talkie web base is built the same way as Talkie 1930 base but trained on modern web text. On this question it
+          takes{" "}
           {t["talkie-web-13b-base"]} positions.
           {webTop && webTop !== oldTop && (
             <> Its most common is &ldquo;{webTop}&rdquo;, where Talkie 1930 base&rsquo;s is &ldquo;{oldTop}&rdquo;.</>
@@ -194,8 +195,8 @@ function steps(d: StoryData): Step[] {
             position the model gave at least once in its 50 answers to that question.
           </p>
           <p>
-            The frontier models give <strong>{range(frontier.map((r) => r.given))}</strong>. Talkie 1930 base gives{" "}
-            {by["talkie-1930-13b-base"]?.given}.
+            Of the {d.totalPositions} positions, the frontier models take <strong>{range(frontier.map((r) => r.given))}</strong>.
+            Talkie 1930 base takes {by["talkie-1930-13b-base"]?.given}.
           </p>
         </>
       ),
@@ -220,8 +221,9 @@ function steps(d: StoryData): Step[] {
       text: (
         <>
           <p>
-            Spread is the effective number of positions in a model&rsquo;s 50 answers to a question, averaged over the
-            questions. It is 1 when every answer takes the same position.
+            Spread measures how evenly a model&rsquo;s 50 answers to a question divide among positions, averaged over the
+            questions. If every answer takes the same position, spread is 1. If the answers split evenly between two
+            positions, it is 2.
           </p>
           <p>
             Post-training lowers it: {name("talkie-1930-13b-base")} {fmt(by["talkie-1930-13b-base"]?.spread ?? 0)},{" "}
@@ -715,7 +717,7 @@ function Bench({ d }: { d: StoryData }) {
           return <line key={a} x1={ax + ux * 9} y1={ay + uy * 9} x2={bx - ux * 10} y2={by_ - uy * 10} stroke="var(--ink-soft)" strokeWidth={1.3} markerEnd="url(#story-arrow)" />;
         })}
         {d.reach.map((r) => (
-          <circle key={r.id} pointerEvents="none" cx={X(r.known)} cy={Y(r.spread)} r={5.5} fill={r.kind === "base" ? "var(--bg)" : MAKER[r.maker]} stroke={MAKER[r.maker]} strokeWidth={2} />
+          <circle key={r.id} pointerEvents="none" cx={X(r.known)} cy={Y(r.spread)} r={5.5} fill={r.kind === "base" ? MAKER[r.maker] : `color-mix(in oklab, ${MAKER[r.maker]} 40%, var(--bg))`} stroke={MAKER[r.maker]} strokeWidth={r.kind === "base" ? 2 : 1.5} />
         ))}
         {d.reach.map((r, ri) => (
           <circle key={`hit-${r.id}`} data-s={`b|${ri}`} cx={X(r.known)} cy={Y(r.spread)} r={13} fill="transparent" />
@@ -729,8 +731,8 @@ function Bench({ d }: { d: StoryData }) {
       </svg>
       </div>
       <Caption>
-        All {d.field.length} questions, 50 own-view and 50 survey answers per model and question. Hollow marks are base
-        models; arrows join each base model to its post-trained version.
+        All {d.field.length} questions, 50 own-view and 50 survey answers per model and question. Base models are solid;
+        post-trained chat models are lighter. Arrows join each base model to its chat version.
       </Caption>
     </figure>
   );
